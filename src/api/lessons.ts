@@ -5,6 +5,7 @@ import { submissions } from '../util/db/submissions'
 import { type AuthEnv, requireAuth } from '../util/http/auth'
 import { readJsonBody } from '../util/http/body'
 import { Errors, ok } from '../util/http/response'
+import { LOCKED_MESSAGE, lessonGate } from '../util/lesson-lock'
 import { problemsOfLesson, TYPE_LABEL } from '../util/problems'
 import { questionById } from './problems/questions'
 
@@ -24,6 +25,9 @@ lessonsApi.post('/:lessonId/complete', requireAuth, async (c) => {
     throw Errors.invalidInput(`language 는 ${STUDY_LANGUAGE.join(', ')} 중 하나`)
   }
 
+  const isOpen = await lessonGate(c.get('userId'))
+  if (!isOpen(lessonId)) throw Errors.forbidden(LOCKED_MESSAGE)
+
   const row = await lessons.complete(c.get('userId'), lessonId, body.language as string)
   return ok(c, { lessonId: row.lessonId, language: row.language, completedAt: row.completedAt })
 })
@@ -36,6 +40,8 @@ lessonsApi.get('/:lessonId/problems', requireAuth, async (c) => {
   }
   const list = problemsOfLesson(lessonId)
   if (list.length === 0) throw Errors.notFound('문제가 있는 레슨이 아님')
+  const isOpen = await lessonGate(c.get('userId'))
+  if (!isOpen(lessonId)) throw Errors.forbidden(LOCKED_MESSAGE)
 
   const solved = await submissions.solvedMapByUser(c.get('userId'))
   const problems = list.map((problem, i) => {
