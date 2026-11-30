@@ -6,9 +6,9 @@ import { users } from '../../util/db/users'
 import { type AuthEnv, requireAuth } from '../../util/http/auth'
 import { readJsonBody } from '../../util/http/body'
 import { pickProblemId } from '../../util/learning'
+import { LOCKED_MESSAGE, lessonGate } from '../../util/lesson-lock'
 import {
   excludeSolved,
-  explanationOf,
   filterByLanguage,
   filterByLevel,
   isStudyLevel,
@@ -65,6 +65,8 @@ mcq.get('', requireAuth, async (c) => {
   if (requestedId) {
     const found = mcqProblems.find((problem) => problem.id === requestedId)
     if (!found) return c.json({ message: '문제를 찾을 수 없습니다' }, 404)
+    const isOpen = await lessonGate(c.get('userId'))
+    if (!isOpen(found.lessonId)) return c.json({ message: LOCKED_MESSAGE }, 403)
     return c.json({ problem: toQuestion(found) }, 200)
   }
 
@@ -73,7 +75,11 @@ mcq.get('', requireAuth, async (c) => {
   if (level !== undefined && !isStudyLevel(level)) {
     return c.json({ message: `level 은 ${STUDY_LEVEL.join(', ')} 중 하나` }, 400)
   }
-  const pool = filterByLevel(filterByLanguage(mcqProblems, language), level)
+  // 잠긴 레슨 문제는 내지 않는다
+  const isOpen = await lessonGate(c.get('userId'))
+  const pool = filterByLevel(filterByLanguage(mcqProblems, language), level).filter((p) =>
+    isOpen(p.lessonId),
+  )
   if (pool.length === 0) {
     const label = [language, level].filter(Boolean).join(' ')
     const message = label ? `${label} 문제가 아직 없습니다` : '문제 풀이 비어있습니다'
@@ -103,6 +109,8 @@ mcq.post('', requireAuth, async (c) => {
   if (!problem) {
     return c.json({ message: '문제를 찾을 수 없습니다' }, 404)
   }
+  const isOpen = await lessonGate(c.get('userId'))
+  if (!isOpen(problem.lessonId)) return c.json({ message: LOCKED_MESSAGE }, 403)
 
   // answer 는 보기 배열의 번호라 0부터 센다. "1" 처럼 글자로 와도 숫자로 본다
   const picked = typeof answer === 'string' && /^\d+$/.test(answer.trim()) ? Number(answer) : answer

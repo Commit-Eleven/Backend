@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 import { type AuthEnv, requireAuth } from '../../util/http/auth'
+import { LOCKED_MESSAGE, lessonGate } from '../../util/lesson-lock'
+import { problemMetaById } from '../../util/problems'
 import { blankProblems, toQuestion as blankQuestion } from './blank'
 import { codeProblems, toQuestion as codeQuestion } from './code'
 import { mcqProblems, toQuestion as mcqQuestion } from './mcq'
@@ -24,8 +26,13 @@ const lookups = [
 export const problemDetail = new Hono<AuthEnv>()
 
 // 유형을 몰라도 문제 id 하나로 본문을 가져온다. 응답은 유형별 조회와 같다
-problemDetail.get('/:id', requireAuth, (c) => {
+problemDetail.get('/:id', requireAuth, async (c) => {
   const id = c.req.param('id')
+  const lessonId = problemMetaById.get(id)?.lessonId
+  if (lessonId) {
+    const isOpen = await lessonGate(c.get('userId'))
+    if (!isOpen(lessonId)) return c.json({ message: LOCKED_MESSAGE }, 403)
+  }
   for (const find of lookups) {
     const problem = find(id)
     if (problem) return c.json({ problem }, 200)

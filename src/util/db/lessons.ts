@@ -19,6 +19,15 @@ export const lessons = {
     return row
   },
 
+  // 언어 상관없이 완료한 레슨 id 전체. 레슨 잠금 계산용
+  async listIdsByUser(userId: number): Promise<string[]> {
+    const rows = await db
+      .select({ lessonId: lessonProgress.lessonId })
+      .from(lessonProgress)
+      .where(eq(lessonProgress.userId, userId))
+    return rows.map((row) => row.lessonId)
+  },
+
   async listByUser(userId: number, language: string): Promise<LessonRow[]> {
     return db
       .select()
