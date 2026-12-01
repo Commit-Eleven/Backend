@@ -179,6 +179,12 @@ login.get('/google', async (c) => {
   return c.redirect(url, 302)
 })
 
+// 콜백은 브라우저가 직접 여는 주소라 JSON 을 주면 화면에 그대로 보인다.
+// 실패하면 프론트 오류 화면으로 보내고 reason 만 붙인다 (토큰·code·state 는 안 붙임)
+type AuthErrorReason = 'invalid_callback' | 'login_canceled'
+const toAuthError = (c: Context, reason: AuthErrorReason) =>
+  c.redirect(`${env.frontendUrl}/auth/error?reason=${reason}`, 302)
+
 // 첫 방문이면 가입, 이미 있으면 로그인. 둘 다 { token, user }
 login.get('/google/callback', async (c) => {
   if (!googleReady) return fail(c, 'NOT_CONFIGURED', 'GOOGLE_* 환경변수 없음', 503)
@@ -186,14 +192,24 @@ login.get('/google/callback', async (c) => {
   const saved = await getSignedCookie(c, env.cookieSecret, OAUTH_COOKIE)
   deleteCookie(c, OAUTH_COOKIE, { path: '/api/social/login/google' })
 
-  if (error) return fail(c, 'GOOGLE_DENIED', `구글 로그인 취소: ${error}`, 400)
-  if (!code || !state || !saved) return fail(c, 'INVALID_INPUT', '잘못된 콜백', 400)
+  if (error) {
+    // 동의 화면에서 취소하면 구글이 error=access_denied 로 돌려보낸다
+    return toAuthError(c, error === 'access_denied' ? 'login_canceled' : 'invalid_callback')
+  }
+  if (!code || !state || !saved) return toAuthError(c, 'invalid_callback')
   const s = JSON.parse(saved) as { state: string; nonce: string; codeVerifier: string }
-  if (s.state !== state) return fail(c, 'INVALID_INPUT', 'state 불일치', 400)
+  if (s.state !== state) return toAuthError(c, 'invalid_callback')
 
-  const { id_token } = await exchangeCode(code, s.codeVerifier)
-  const profile = await verifyIdToken(id_token, s.nonce)
-  if (!profile.emailVerified) return fail(c, 'FORBIDDEN', '인증 안 된 구글 이메일', 403)
+  // 코드 만료·재사용, nonce 불일치면 구글 교환이나 검증에서 에러가 난다
+  let profile: GoogleProfile
+  try {
+    const { id_token } = await exchangeCode(code, s.codeVerifier)
+    profile = await verifyIdToken(id_token, s.nonce)
+  } catch (e) {
+    console.warn('[auth] 구글 콜백 실패', e)
+    return toAuthError(c, 'invalid_callback')
+  }
+  if (!profile.emailVerified) return toAuthError(c, 'invalid_callback')
 
   const u = await findOrCreateUser(profile)
   // 프론트가 /auth/callback?token= 으로 받는다. 리프레시 토큰은 여기서 쿠키로
