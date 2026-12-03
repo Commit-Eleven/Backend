@@ -1,0 +1,7086 @@
+[
+ {
+  "id": "py-16-1-mcq-1",
+  "type": "mcq",
+  "title": "상수 이름 짓는 약속",
+  "description": "파이썬에서 '바꾸지 않을 값(상수)'은 보통 어떻게 이름을 지을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "choices": [
+    "소문자로만 쓴다 (max_users)",
+    "대문자와 밑줄로 쓴다 (MAX_USERS)",
+    "이름 앞에 const 를 붙인다 (const max_users)",
+    "숫자로 시작한다 (1MAX_USERS)"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"대문자와 밑줄로 쓴다 (MAX_USERS)\"예요. 파이썬에는 진짜 상수가 없어서, 바꾸지 않을 값은 대문자와 밑줄 이름으로 약속합니다."
+ },
+ {
+  "id": "py-16-1-mcq-2",
+  "type": "mcq",
+  "title": "상수 올바른 코드",
+  "description": "최대 사용자 수 100을 상수로 만들고 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "choices": [
+    "const MAX_USERS = 100\nprint(MAX_USERS)",
+    "MAX_USERS == 100\nprint(MAX_USERS)",
+    "MAX_USERS = 100\nprint(MAX_USERS)",
+    "MAX_USERS = 100\nprint(\"MAX_USERS\")"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 파이썬에는 const 키워드가 없고, == 는 비교 연산자예요. print(\"MAX_USERS\") 는 값이 아니라 글자 MAX_USERS 를 출력합니다."
+ },
+ {
+  "id": "py-16-1-mcq-3",
+  "type": "mcq",
+  "title": "상수 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nMAX_USERS = 100\nMAX_USERS = 200\nprint(MAX_USERS)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "choices": [
+    "100",
+    "200",
+    "오류가 난다",
+    "MAX_USERS"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"200\"이에요. 대문자 이름은 '바꾸지 말자'는 약속일 뿐이라, 파이썬은 값을 바꾸는 것을 막지 않습니다."
+ },
+ {
+  "id": "py-16-1-parsons-1",
+  "type": "parsons",
+  "title": "상수 순서 맞추기 1",
+  "description": "상수 MAX_USERS 를 만들고 그 값을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "fragments": [
+    "print(MAX_USERS)",
+    "MAX_USERS = 100",
+    "# 최대 사용자 수"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "바꾸지 않을 값은 대문자와 밑줄 이름으로 만들고, 만든 다음에 사용합니다.\n\n올바른 순서:\n1) # 최대 사용자 수\n2) MAX_USERS = 100\n3) print(MAX_USERS)"
+ },
+ {
+  "id": "py-16-1-parsons-2",
+  "type": "parsons",
+  "title": "상수 순서 맞추기 2",
+  "description": "상수 PI 로 반지름이 2인 원의 넓이를 계산해 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "fragments": [
+    "area = PI * radius ** 2",
+    "print(area)",
+    "PI = 3.14",
+    "radius = 2"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "상수와 변수를 먼저 만들고, 그 값으로 계산한 뒤 출력합니다.\n\n올바른 순서:\n1) PI = 3.14\n2) radius = 2\n3) area = PI * radius ** 2\n4) print(area)"
+ },
+ {
+  "id": "py-16-1-parsons-3",
+  "type": "parsons",
+  "title": "상수 순서 맞추기 3",
+  "description": "현재 사용자가 최대 사용자 수보다 적을 때만 \"입장 가능\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "fragments": [
+    "    print(\"입장 가능\")",
+    "current = 42",
+    "else:",
+    "MAX_USERS = 100",
+    "if current < MAX_USERS:",
+    "    print(\"가득 찼어요\")"
+   ],
+   "answer_order": [
+    3,
+    1,
+    4,
+    0,
+    2,
+    5
+   ]
+  },
+  "explanation": "상수는 파일 위쪽에 먼저 정해 두고, 아래 코드에서 비교할 때 사용합니다.\n\n올바른 순서:\n1) MAX_USERS = 100\n2) current = 42\n3) if current < MAX_USERS:\n4)     print(\"입장 가능\")\n5) else:\n6)     print(\"가득 찼어요\")"
+ },
+ {
+  "id": "py-16-1-blank-1",
+  "type": "blank",
+  "title": "상수 만들기 빈칸",
+  "description": "최대 사용자 수 100을 상수로 저장하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "template": "{{1}} 100\nprint(MAX_USERS)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "MAX_USERS =",
+      "MAX_USERS="
+     ],
+     "hint": "대문자 상수 이름과 대입 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"MAX_USERS =\"예요. 바꾸지 않을 값은 대문자와 밑줄 이름에 = 로 저장합니다."
+ },
+ {
+  "id": "py-16-1-blank-2",
+  "type": "blank",
+  "title": "상수 출력 빈칸",
+  "description": "상수 MAX_USERS 의 값을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "template": "MAX_USERS = 100\n{{1}}MAX_USERS)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. print() 로 상수에 저장된 값을 출력합니다."
+ },
+ {
+  "id": "py-16-1-short-3",
+  "type": "short",
+  "title": "상수 이름 쓰기",
+  "description": "최대 사용자 수를 뜻하는 상수 이름을 약속대로 빈칸(___)에 쓰세요. (max_users 를 상수 규칙에 맞게)",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "code": "___ = 100",
+   "answer": [
+    "MAX_USERS"
+   ]
+  },
+  "explanation": "정답은 \"MAX_USERS\"예요. 상수 이름은 모두 대문자로 쓰고 단어 사이는 밑줄로 잇습니다."
+ },
+ {
+  "id": "py-16-1-code-1",
+  "type": "code",
+  "title": "상수 만들고 출력하기",
+  "description": "MAX_USERS = 100 상수를 만들고 print() 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-1",
+  "content": {
+   "starter_code": "# MAX_USERS 상수를 만들고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*MAX_USERS\\s*=\\s*100\\s*$",
+     "flags": "m",
+     "message": "MAX_USERS = 100 으로 상수를 만들어요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*MAX_USERS\\s*\\)",
+     "message": "print(MAX_USERS) 로 상수 값을 출력해요"
+    }
+   ],
+   "solution": "MAX_USERS = 100\nprint(MAX_USERS)"
+  },
+  "explanation": "파이썬에는 진짜 상수가 없지만, 바꾸지 않을 값은 대문자와 밑줄 이름으로 약속합니다.\n\n모범 답안:\nMAX_USERS = 100\nprint(MAX_USERS)"
+ },
+ {
+  "id": "py-16-2-mcq-1",
+  "type": "mcq",
+  "title": "여러 변수 할당 개념",
+  "description": "a, b, c = 1, 2, 3 을 실행하면 각 변수에는 어떤 값이 들어갈까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "choices": [
+    "a, b, c 모두 3",
+    "오류가 나서 값이 들어가지 않는다",
+    "a 에 1, b 에 2, c 에 3",
+    "a 에 1, 2, 3 이 모두 들어간다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"a 에 1, b 에 2, c 에 3\"이에요. 쉼표로 나열한 변수와 값이 순서대로 짝지어져 한 번에 저장됩니다."
+ },
+ {
+  "id": "py-16-2-mcq-2",
+  "type": "mcq",
+  "title": "여러 변수 할당 올바른 코드",
+  "description": "한 줄에서 x 에 10, y 에 20 을 넣는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "choices": [
+    "x, y = 10, 20",
+    "x, y = 10 20",
+    "x y = 10, 20",
+    "x = 10, y = 20"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 변수끼리, 값끼리 모두 쉼표로 구분해야 해요. x = 10, y = 20 처럼 쓰면 오류가 납니다."
+ },
+ {
+  "id": "py-16-2-mcq-3",
+  "type": "mcq",
+  "title": "여러 변수 할당 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nname, age = \"민수\", 15\nprint(name, age + 1)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "choices": [
+    "민수 15",
+    "민수 16",
+    "name age",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"민수 16\"이에요. name 에는 \"민수\", age 에는 15 가 들어가고, age + 1 은 16 이 됩니다."
+ },
+ {
+  "id": "py-16-2-parsons-1",
+  "type": "parsons",
+  "title": "여러 변수 할당 순서 맞추기 1",
+  "description": "a, b, c 에 1, 2, 3 을 한 번에 넣고, 세 값을 더한 합계를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "fragments": [
+    "print(total)",
+    "total = a + b + c",
+    "a, b, c = 1, 2, 3"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "변수에 값을 먼저 넣어야 그 값으로 계산할 수 있어요. 여러 변수는 쉼표로 한 줄에 만들 수 있습니다.\n\n올바른 순서:\n1) a, b, c = 1, 2, 3\n2) total = a + b + c\n3) print(total)"
+ },
+ {
+  "id": "py-16-2-parsons-2",
+  "type": "parsons",
+  "title": "여러 변수 할당 순서 맞추기 2",
+  "description": "가로와 세로를 한 줄에서 만들고 넓이를 계산한 뒤, 가로 → 세로 → 넓이 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "fragments": [
+    "print(\"넓이:\", area)",
+    "area = width * height",
+    "width, height = 8, 5",
+    "print(\"세로:\", height)",
+    "print(\"가로:\", width)"
+   ],
+   "answer_order": [
+    2,
+    1,
+    4,
+    3,
+    0
+   ]
+  },
+  "explanation": "width, height = 8, 5 처럼 쓰면 두 변수가 한 번에 만들어져요. 계산한 다음에 원하는 순서대로 출력합니다.\n\n올바른 순서:\n1) width, height = 8, 5\n2) area = width * height\n3) print(\"가로:\", width)\n4) print(\"세로:\", height)\n5) print(\"넓이:\", area)"
+ },
+ {
+  "id": "py-16-2-parsons-3",
+  "type": "parsons",
+  "title": "여러 변수 할당 순서 맞추기 3",
+  "description": "세 과목 점수를 한 줄에서 만들고 평균을 구한 뒤, 평균이 90 이상이면 \"우수\", 아니면 \"보통\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "fragments": [
+    "kor, eng, math = 90, 85, 100",
+    "avg = total / 3",
+    "    print(\"우수\")",
+    "else:",
+    "if avg >= 90:",
+    "    print(\"보통\")",
+    "total = kor + eng + math"
+   ],
+   "answer_order": [
+    0,
+    6,
+    1,
+    4,
+    2,
+    3,
+    5
+   ]
+  },
+  "explanation": "여러 변수에 한 번에 값을 넣은 뒤, 그 값으로 합계와 평균을 차례로 계산하고 조건에 따라 출력합니다.\n\n올바른 순서:\n1) kor, eng, math = 90, 85, 100\n2) total = kor + eng + math\n3) avg = total / 3\n4) if avg >= 90:\n5)     print(\"우수\")\n6) else:\n7)     print(\"보통\")"
+ },
+ {
+  "id": "py-16-2-blank-1",
+  "type": "blank",
+  "title": "여러 변수 할당 빈칸",
+  "description": "a, b, c 에 1, 2, 3 을 한 줄에서 넣도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "template": "{{1}} 1, 2, 3\nprint(a, b, c)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "a, b, c =",
+      "a,b,c =",
+      "a, b, c=",
+      "a,b,c="
+     ],
+     "hint": "쉼표로 나열한 세 변수 이름과 대입 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"a, b, c =\"예요. 변수 이름을 쉼표로 나열하고 = 오른쪽에 같은 개수의 값을 쓰면 순서대로 들어갑니다."
+ },
+ {
+  "id": "py-16-2-blank-2",
+  "type": "blank",
+  "title": "여러 변수 출력 빈칸",
+  "description": "세 변수의 값을 한 번에 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "template": "a, b, c = 1, 2, 3\n{{1}}a, b, c)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. print() 에 여러 값을 쉼표로 넣으면 한 줄에 띄어쓰기로 구분해 출력합니다."
+ },
+ {
+  "id": "py-16-2-short-3",
+  "type": "short",
+  "title": "여러 변수 할당 기호 쓰기",
+  "description": "x 에 10, y 에 20 을 한 줄에서 넣으려고 해요. 값과 값 사이를 구분하는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "code": "x, y = 10___ 20\nprint(x, y)",
+   "answer": [
+    ","
+   ]
+  },
+  "explanation": "정답은 \",\"(쉼표)예요. 여러 변수에 한 번에 값을 넣을 때는 변수 사이와 값 사이를 모두 쉼표로 구분합니다."
+ },
+ {
+  "id": "py-16-2-code-1",
+  "type": "code",
+  "title": "세 변수에 한 번에 값 넣기",
+  "description": "한 줄에서 a, b, c 에 1, 2, 3 을 할당하고, print(a, b, c) 로 세 값을 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-2",
+  "content": {
+   "starter_code": "# 한 줄에서 a, b, c 에 1, 2, 3 을 넣고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*\\(?\\s*a\\s*,\\s*b\\s*,\\s*c\\s*\\)?\\s*=\\s*\\(?\\s*1\\s*,\\s*2\\s*,\\s*3\\s*\\)?\\s*$",
+     "message": "한 줄에서 a, b, c = 1, 2, 3 으로 세 변수에 값을 넣어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*a\\s*,\\s*b\\s*,\\s*c\\s*\\)",
+     "message": "print(a, b, c) 로 세 값을 출력해요"
+    }
+   ],
+   "solution": "a, b, c = 1, 2, 3\nprint(a, b, c)"
+  },
+  "explanation": "쉼표로 변수와 값을 나열하면 한 줄에서 여러 변수에 값을 순서대로 넣을 수 있습니다.\n\n모범 답안:\na, b, c = 1, 2, 3\nprint(a, b, c)"
+ },
+ {
+  "id": "py-16-3-mcq-1",
+  "type": "mcq",
+  "title": "변수 값 교환 개념",
+  "description": "파이썬에서 임시 변수 없이 두 변수 a, b 의 값을 서로 바꾸는 방법은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "choices": [
+    "a = b 한 줄만 쓴다",
+    "a, b = b, a 처럼 한 줄에 쓴다",
+    "swap(a, b) 를 쓴다",
+    "변수 값은 서로 바꿀 수 없다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"a, b = b, a 처럼 한 줄에 쓴다\"예요. 오른쪽 값들을 먼저 묶어 두었다가 왼쪽에 나눠 넣는 튜플 할당이라 임시 변수가 필요 없습니다."
+ },
+ {
+  "id": "py-16-3-mcq-2",
+  "type": "mcq",
+  "title": "변수 값 교환 올바른 코드",
+  "description": "x = 1, y = 2 일 때, 두 변수의 값을 서로 바꾸는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "choices": [
+    "x = y\ny = x",
+    "x, y = x, y",
+    "x, y == y, x",
+    "x, y = y, x"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. x = y 를 먼저 하면 x 의 원래 값이 사라지고, x, y = x, y 는 아무것도 바꾸지 않아요. == 는 비교 연산자입니다."
+ },
+ {
+  "id": "py-16-3-mcq-3",
+  "type": "mcq",
+  "title": "변수 값 교환 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\na, b = 1, 2\na = b\nb = a\nprint(a, b)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "choices": [
+    "2 2",
+    "2 1",
+    "1 2",
+    "1 1"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"2 2\"예요. a = b 에서 a 가 2 가 되면서 원래 값 1 이 사라져서, b = a 를 해도 b 는 2 가 됩니다. 그래서 교환은 a, b = b, a 로 해요."
+ },
+ {
+  "id": "py-16-3-parsons-1",
+  "type": "parsons",
+  "title": "변수 값 교환 순서 맞추기 1",
+  "description": "a 에 1, b 에 2 를 넣고 두 값을 서로 바꾼 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "fragments": [
+    "a, b = 1, 2",
+    "print(a, b)",
+    "a, b = b, a"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "값을 만든 다음 a, b = b, a 로 한 번에 바꾸고, 바뀐 결과를 출력합니다.\n\n올바른 순서:\n1) a, b = 1, 2\n2) a, b = b, a\n3) print(a, b)"
+ },
+ {
+  "id": "py-16-3-parsons-2",
+  "type": "parsons",
+  "title": "변수 값 교환 순서 맞추기 2",
+  "description": "두 과일 이름을 만들고, 바꾸기 전 값을 출력한 뒤 서로 바꾸고, 바꾼 후 값을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "fragments": [
+    "print(\"바꾸기 전:\", left, right)",
+    "left, right = right, left",
+    "print(\"바꾼 후:\", left, right)",
+    "left, right = \"사과\", \"바나나\""
+   ],
+   "answer_order": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  "explanation": "문자열도 숫자와 똑같이 left, right = right, left 로 임시 변수 없이 바꿀 수 있어요.\n\n올바른 순서:\n1) left, right = \"사과\", \"바나나\"\n2) print(\"바꾸기 전:\", left, right)\n3) left, right = right, left\n4) print(\"바꾼 후:\", left, right)"
+ },
+ {
+  "id": "py-16-3-parsons-3",
+  "type": "parsons",
+  "title": "변수 값 교환 순서 맞추기 3",
+  "description": "a 가 b 보다 크면 두 값을 바꿔서, 항상 a 에 작은 수가 오도록 하세요. 처음 값을 출력한 뒤 작은 수 → 큰 수 순서로 출력합니다.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "fragments": [
+    "a, b = 9, 4",
+    "if a > b:",
+    "    a, b = b, a",
+    "print(\"큰 수:\", b)",
+    "print(\"처음:\", a, b)",
+    "print(\"작은 수:\", a)"
+   ],
+   "answer_order": [
+    0,
+    4,
+    1,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "조건문 안에서도 a, b = b, a 로 값을 바꿀 수 있어요. 바꾸는 코드는 if 아래에 들여쓰기해야 조건이 참일 때만 실행됩니다.\n\n올바른 순서:\n1) a, b = 9, 4\n2) print(\"처음:\", a, b)\n3) if a > b:\n4)     a, b = b, a\n5) print(\"작은 수:\", a)\n6) print(\"큰 수:\", b)"
+ },
+ {
+  "id": "py-16-3-blank-1",
+  "type": "blank",
+  "title": "변수 값 교환 빈칸",
+  "description": "a 와 b 의 값을 임시 변수 없이 서로 바꾸도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "template": "a, b = 1, 2\n{{1}}\nprint(a, b)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "a, b = b, a",
+      "a,b = b,a",
+      "a, b=b, a",
+      "a,b=b,a",
+      "a, b = b,a",
+      "a,b = b, a"
+     ],
+     "hint": "왼쪽은 a, b / 오른쪽은 순서를 뒤집어서"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"a, b = b, a\"예요. 오른쪽의 b, a 값을 먼저 묶은 뒤 왼쪽 a, b 에 차례로 넣어서 값이 서로 바뀝니다."
+ },
+ {
+  "id": "py-16-3-blank-2",
+  "type": "blank",
+  "title": "교환 결과 출력 빈칸",
+  "description": "값을 바꾼 뒤 a 와 b 를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "template": "a, b = 1, 2\na, b = b, a\n{{1}}a, b)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 값을 바꾼 다음 print(a, b) 로 출력하면 2 1 이 나옵니다."
+ },
+ {
+  "id": "py-16-3-short-3",
+  "type": "short",
+  "title": "변수 값 교환 이름 쓰기",
+  "description": "a 와 b 의 값을 서로 바꾸는 코드예요. 빈칸(___)에 들어갈 변수 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "code": "a, b = 1, 2\na, b = b, ___\nprint(a, b)",
+   "answer": [
+    "a"
+   ]
+  },
+  "explanation": "정답은 \"a\"예요. 왼쪽 a, b 의 순서를 뒤집은 b, a 를 오른쪽에 써야 두 값이 서로 바뀝니다."
+ },
+ {
+  "id": "py-16-3-code-1",
+  "type": "code",
+  "title": "두 변수 값 바꾸기",
+  "description": "a 에 1, b 에 2 를 넣은 뒤, 임시 변수 없이 a, b = b, a 로 두 값을 서로 바꾸고 print(a, b) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-3",
+  "content": {
+   "starter_code": "# a = 1, b = 2 를 만들고 두 값을 서로 바꿔 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "(^\\s*a\\s*,\\s*b\\s*=\\s*1\\s*,\\s*2\\s*$)|(^\\s*a\\s*=\\s*1\\s*$[\\s\\S]*^\\s*b\\s*=\\s*2\\s*$)",
+     "message": "a 에 1, b 에 2 를 넣어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "^\\s*a\\s*,\\s*b\\s*=\\s*b\\s*,\\s*a\\s*$",
+     "message": "a, b = b, a 로 두 값을 한 줄에서 바꿔요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*a\\s*,\\s*b\\s*\\)",
+     "message": "print(a, b) 로 바뀐 값을 출력해요"
+    }
+   ],
+   "solution": "a, b = 1, 2\na, b = b, a\nprint(a, b)"
+  },
+  "explanation": "튜플 할당 a, b = b, a 는 오른쪽 값을 먼저 묶어 두고 왼쪽에 나눠 넣기 때문에, 임시 변수 없이 값을 바꿀 수 있습니다.\n\n모범 답안:\na, b = 1, 2\na, b = b, a\nprint(a, b)"
+ },
+ {
+  "id": "py-16-4-mcq-1",
+  "type": "mcq",
+  "title": "자리 표시자 변수 개념",
+  "description": "x, _, z = 1, 2, 3 에서 _ 는 어떤 뜻으로 쓰였을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "choices": [
+    "값을 지우라는 특별한 명령",
+    "x 와 z 를 더하라는 기호",
+    "이름이 없어서 오류가 난다",
+    "쓰지 않을 값을 받아 두는 자리 표시용 이름"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"쓰지 않을 값을 받아 두는 자리 표시용 이름\"이에요. _ 는 \"이 값은 안 쓸 거예요\" 라는 뜻으로 자리만 채워 두는 관례적인 이름입니다."
+ },
+ {
+  "id": "py-16-4-mcq-2",
+  "type": "mcq",
+  "title": "자리 표시자 변수 올바른 코드",
+  "description": "1, 2, 3 중 가운데 값은 쓰지 않고 x 와 z 에만 값을 받는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "choices": [
+    "x, , z = 1, 2, 3",
+    "x, _, z = 1, 2, 3",
+    "x, z = 1, 2, 3",
+    "x _ z = 1, 2, 3"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 쓰지 않을 값도 자리는 채워야 해서 _ 를 넣어요. 자리를 비우거나 변수 수가 값 수보다 적으면 오류가 납니다."
+ },
+ {
+  "id": "py-16-4-mcq-3",
+  "type": "mcq",
+  "title": "자리 표시자 변수 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nx, _, z = 10, 20, 30\nprint(x + z, _)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "choices": [
+    "40",
+    "60 20",
+    "40 20",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"40 20\"이에요. x + z 는 40 이고, _ 도 보통 변수라서 가운데 값 20 이 들어 있어요. 다만 관례상 _ 의 값은 쓰지 않습니다."
+ },
+ {
+  "id": "py-16-4-parsons-1",
+  "type": "parsons",
+  "title": "자리 표시자 변수 순서 맞추기 1",
+  "description": "1, 2, 3 중 가운데 값은 _ 로 무시하고, x 와 z 를 차례로 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "fragments": [
+    "x, _, z = 1, 2, 3",
+    "print(z)",
+    "print(x)"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "쓰지 않을 가운데 값은 _ 로 받아 두고, 필요한 x 와 z 만 사용합니다.\n\n올바른 순서:\n1) x, _, z = 1, 2, 3\n2) print(x)\n3) print(z)"
+ },
+ {
+  "id": "py-16-4-parsons-2",
+  "type": "parsons",
+  "title": "자리 표시자 변수 순서 맞추기 2",
+  "description": "이름, 나이, 점수 중 나이는 _ 로 무시하세요. 이름 → 점수 순서로 출력하고, 점수가 90 이상이면 \"합격\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "fragments": [
+    "print(\"이름:\", name)",
+    "if score >= 90:",
+    "print(\"점수:\", score)",
+    "name, _, score = \"민지\", 15, 92",
+    "    print(\"합격\")"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    1,
+    4
+   ]
+  },
+  "explanation": "필요 없는 값은 _ 자리에 받아 두면, 코드를 읽는 사람도 \"이 값은 쓰지 않는구나\" 하고 바로 알 수 있어요.\n\n올바른 순서:\n1) name, _, score = \"민지\", 15, 92\n2) print(\"이름:\", name)\n3) print(\"점수:\", score)\n4) if score >= 90:\n5)     print(\"합격\")"
+ },
+ {
+  "id": "py-16-4-parsons-3",
+  "type": "parsons",
+  "title": "자리 표시자 변수 순서 맞추기 3",
+  "description": "반복 변수가 필요 없는 for 문에 _ 를 써서 3번 반복하세요. 반복할 때마다 count 를 1씩 늘려 \"반복 1\", \"반복 2\", \"반복 3\" 을 출력하고, 마지막에 \"끝!\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "fragments": [
+    "for _ in range(3):",
+    "    print(\"반복\", count)",
+    "count = 0",
+    "    count = count + 1",
+    "print(\"끝!\")"
+   ],
+   "answer_order": [
+    2,
+    0,
+    3,
+    1,
+    4
+   ]
+  },
+  "explanation": "반복 횟수만 필요하고 반복 변수는 쓰지 않을 때도 _ 를 써요. 값을 먼저 1 늘린 뒤 출력해야 1부터 나옵니다.\n\n올바른 순서:\n1) count = 0\n2) for _ in range(3):\n3)     count = count + 1\n4)     print(\"반복\", count)\n5) print(\"끝!\")"
+ },
+ {
+  "id": "py-16-4-blank-1",
+  "type": "blank",
+  "title": "자리 표시자 변수 빈칸",
+  "description": "1, 2, 3 중 가운데 값은 쓰지 않도록 자리 표시자로 받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "template": "x{{1}} z = 1, 2, 3\nprint(x, z)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ", _,",
+      ",_,",
+      ", _ ,",
+      ",_ ,"
+     ],
+     "hint": "쉼표 사이에 자리 표시자 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \", _,\"예요. 가운데 자리에 _ 를 두면 그 값은 받기만 하고 쓰지 않겠다는 뜻이 됩니다."
+ },
+ {
+  "id": "py-16-4-blank-2",
+  "type": "blank",
+  "title": "자리 표시자 변수 출력 빈칸",
+  "description": "x 와 z 의 값만 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "template": "x, _, z = 1, 2, 3\n{{1}}x, z)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. _ 로 받은 값은 쓰지 않고, 필요한 x 와 z 만 출력합니다."
+ },
+ {
+  "id": "py-16-4-short-3",
+  "type": "short",
+  "title": "자리 표시자 이름 쓰기",
+  "description": "반복 횟수만 필요하고 반복 변수는 쓰지 않을 때, 관례적으로 쓰는 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "code": "for ___ in range(3):\n    print(\"안녕\")",
+   "answer": [
+    "_"
+   ]
+  },
+  "explanation": "정답은 \"_\"(밑줄)이에요. 쓰지 않는 값은 _ 라는 이름으로 자리만 채워 두는 것이 파이썬의 관례입니다."
+ },
+ {
+  "id": "py-16-4-code-1",
+  "type": "code",
+  "title": "가운데 값 무시하기",
+  "description": "x, _, z = 1, 2, 3 으로 가운데 값은 _ 에 받아 무시하고, print(x, z) 로 x 와 z 만 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-4",
+  "content": {
+   "starter_code": "# _ 로 가운데 값을 무시하고 x 와 z 를 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*\\(?\\s*x\\s*,\\s*_\\s*,\\s*z\\s*\\)?\\s*=\\s*\\(?\\s*1\\s*,\\s*2\\s*,\\s*3\\s*\\)?\\s*$",
+     "message": "x, _, z = 1, 2, 3 으로 가운데 값을 _ 에 받아요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*x\\s*,\\s*z\\s*\\)",
+     "message": "print(x, z) 로 x 와 z 만 출력해요"
+    }
+   ],
+   "solution": "x, _, z = 1, 2, 3\nprint(x, z)"
+  },
+  "explanation": "_ 는 쓰지 않을 값을 받아 두는 관례적인 이름이에요. 자리는 채우되 그 값은 사용하지 않습니다.\n\n모범 답안:\nx, _, z = 1, 2, 3\nprint(x, z)"
+ },
+ {
+  "id": "py-16-5-mcq-1",
+  "type": "mcq",
+  "title": "숫자 반올림 개념",
+  "description": "round(3.14159, 2) 에서 두 번째 값 2 는 무엇을 뜻할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "choices": [
+    "반올림해서 남길 소수 자리 수",
+    "결과에 2 를 곱한다",
+    "결과를 2번 출력한다",
+    "2 보다 작은 값은 버린다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"반올림해서 남길 소수 자리 수\"예요. round(값, 자릿수) 는 값을 지정한 소수 자리까지 반올림합니다."
+ },
+ {
+  "id": "py-16-5-mcq-2",
+  "type": "mcq",
+  "title": "숫자 반올림 올바른 코드",
+  "description": "2.71828 을 소수 첫째 자리까지 반올림해 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "choices": [
+    "print(round(2.71828 1))",
+    "print(round(2.71828, 2))",
+    "print(\"round(2.71828, 1)\")",
+    "print(round(2.71828, 1))"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 값과 자릿수 사이에는 쉼표가 필요하고, 소수 첫째 자리는 1 이에요. 따옴표로 감싸면 계산 대신 글자가 그대로 출력됩니다."
+ },
+ {
+  "id": "py-16-5-mcq-3",
+  "type": "mcq",
+  "title": "숫자 반올림 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nprint(round(7.456, 1))",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "choices": [
+    "7.4",
+    "7.46",
+    "7.5",
+    "7"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"7.5\"예요. 소수 첫째 자리까지 남기므로 둘째 자리 5 를 보고 반올림해 7.456 이 7.5 가 됩니다."
+ },
+ {
+  "id": "py-16-5-parsons-1",
+  "type": "parsons",
+  "title": "숫자 반올림 순서 맞추기 1",
+  "description": "원주율 값을 소수 둘째 자리까지 반올림해서 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "fragments": [
+    "result = round(pi, 2)",
+    "print(result)",
+    "pi = 3.14159"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "값을 먼저 만들고 round(값, 2) 로 소수 둘째 자리까지 반올림한 뒤 출력합니다.\n\n올바른 순서:\n1) pi = 3.14159\n2) result = round(pi, 2)\n3) print(result)"
+ },
+ {
+  "id": "py-16-5-parsons-2",
+  "type": "parsons",
+  "title": "숫자 반올림 순서 맞추기 2",
+  "description": "세 점수의 평균을 구하고, 소수 첫째 자리까지 반올림해 \"평균:\" 과 함께 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "fragments": [
+    "print(\"평균:\", avg)",
+    "a, b, c = 91, 85, 78",
+    "avg = (a + b + c) / 3",
+    "avg = round(avg, 1)"
+   ],
+   "answer_order": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "explanation": "나눗셈 결과는 소수가 길게 나올 수 있어요. round(avg, 1) 로 소수 첫째 자리까지 정리해서 출력합니다.\n\n올바른 순서:\n1) a, b, c = 91, 85, 78\n2) avg = (a + b + c) / 3\n3) avg = round(avg, 1)\n4) print(\"평균:\", avg)"
+ },
+ {
+  "id": "py-16-5-parsons-3",
+  "type": "parsons",
+  "title": "숫자 반올림 순서 맞추기 3",
+  "description": "거리(distance) → 시간(time) 순서로 변수를 만들고 속력을 계산해 소수 둘째 자리까지 반올림하세요. 속력을 출력한 뒤, 3 보다 크면 \"빠르다\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "fragments": [
+    "speed = round(speed, 2)",
+    "print(\"속력:\", speed)",
+    "    print(\"빠르다\")",
+    "distance = 10",
+    "if speed > 3:",
+    "speed = distance / time",
+    "time = 3"
+   ],
+   "answer_order": [
+    3,
+    6,
+    5,
+    0,
+    1,
+    4,
+    2
+   ]
+  },
+  "explanation": "계산한 값을 round() 로 반올림해 같은 변수에 다시 저장할 수 있어요. 반올림한 값으로 비교도 할 수 있습니다.\n\n올바른 순서:\n1) distance = 10\n2) time = 3\n3) speed = distance / time\n4) speed = round(speed, 2)\n5) print(\"속력:\", speed)\n6) if speed > 3:\n7)     print(\"빠르다\")"
+ },
+ {
+  "id": "py-16-5-blank-1",
+  "type": "blank",
+  "title": "반올림 함수 빈칸",
+  "description": "3.14159 를 소수 둘째 자리까지 반올림해 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "template": "print({{1}}3.14159, 2))",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "round(",
+      "round ("
+     ],
+     "hint": "반올림 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"round(\"예요. round(값, 자릿수) 는 값을 지정한 소수 자리까지 반올림합니다."
+ },
+ {
+  "id": "py-16-5-blank-2",
+  "type": "blank",
+  "title": "반올림 결과 출력 빈칸",
+  "description": "반올림한 결과를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "template": "{{1}}round(3.14159, 2))",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. round() 가 돌려준 값 3.14 를 print() 로 출력합니다."
+ },
+ {
+  "id": "py-16-5-short-3",
+  "type": "short",
+  "title": "반올림 함수 이름 쓰기",
+  "description": "숫자를 지정한 소수 자리까지 반올림하는 내장 함수 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "code": "x = ___(2.567, 1)\nprint(x)",
+   "answer": [
+    "round"
+   ]
+  },
+  "explanation": "정답은 \"round\"예요. round(2.567, 1) 은 소수 첫째 자리까지 반올림해 2.6 을 돌려줍니다."
+ },
+ {
+  "id": "py-16-5-code-1",
+  "type": "code",
+  "title": "원주율 반올림하기",
+  "description": "round() 로 3.14159 를 소수 둘째 자리까지 반올림해 print() 로 출력하세요. (3.14 가 출력되어야 해요)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-5",
+  "content": {
+   "starter_code": "# round() 로 3.14159 를 소수 둘째 자리까지 반올림해 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "round\\s*\\(\\s*3\\.14159\\s*,\\s*(ndigits\\s*=\\s*)?2\\s*\\)",
+     "message": "round(3.14159, 2) 로 소수 둘째 자리까지 반올림해요"
+    },
+    {
+     "pattern": "print\\s*\\(",
+     "message": "print() 로 반올림한 결과를 출력해요"
+    }
+   ],
+   "solution": "print(round(3.14159, 2))"
+  },
+  "explanation": "round(값, 자릿수) 는 값을 지정한 소수 자리까지 반올림한 결과를 돌려줍니다.\n\n모범 답안:\nprint(round(3.14159, 2))"
+ },
+ {
+  "id": "py-16-6-mcq-1",
+  "type": "mcq",
+  "title": "리스트 형 변환 개념",
+  "description": "list() 함수에 문자열을 넣으면 어떤 일이 일어날까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "choices": [
+    "리스트를 문자열로 바꾼다",
+    "문자열을 글자 하나씩 담은 리스트로 바꾼다",
+    "문자열의 길이를 센다",
+    "문자열을 거꾸로 뒤집는다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"문자열을 글자 하나씩 담은 리스트로 바꾼다\"예요. list() 는 문자열 같은 시퀀스의 항목을 하나씩 꺼내 리스트로 만듭니다."
+ },
+ {
+  "id": "py-16-6-mcq-2",
+  "type": "mcq",
+  "title": "리스트 형 변환 올바른 코드",
+  "description": "문자열 \"xyz\" 를 글자 하나씩 담은 리스트로 바꿔 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "choices": [
+    "print(list(xyz))",
+    "print([\"xyz\"])",
+    "print(list(\"xyz\"))",
+    "print(list[\"xyz\"])"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 문자열은 따옴표로 감싸야 하고, list 는 대괄호가 아니라 소괄호로 호출해요. [\"xyz\"] 는 글자 하나씩이 아니라 문자열 하나가 든 리스트입니다."
+ },
+ {
+  "id": "py-16-6-mcq-3",
+  "type": "mcq",
+  "title": "리스트 형 변환 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nletters = list(\"hi!\")\nprint(letters)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "choices": [
+    "['h', 'i', '!']",
+    "['hi!']",
+    "['h', 'i']",
+    "hi!"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"['h', 'i', '!']\"예요. list() 는 문자열의 글자를 느낌표까지 하나씩 나눠 리스트로 만듭니다."
+ },
+ {
+  "id": "py-16-6-parsons-1",
+  "type": "parsons",
+  "title": "리스트 형 변환 순서 맞추기 1",
+  "description": "문자열 \"abc\" 를 리스트로 바꿔서 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "fragments": [
+    "print(letters)",
+    "letters = list(word)",
+    "word = \"abc\""
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "문자열을 먼저 만들고 list() 로 바꾼 뒤 출력합니다.\n\n올바른 순서:\n1) word = \"abc\"\n2) letters = list(word)\n3) print(letters)"
+ },
+ {
+  "id": "py-16-6-parsons-2",
+  "type": "parsons",
+  "title": "리스트 형 변환 순서 맞추기 2",
+  "description": "\"python\" 을 글자 리스트로 바꾸고, 첫 글자 → 글자 수 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "fragments": [
+    "word = \"python\"",
+    "print(\"글자 수:\", len(letters))",
+    "letters = list(word)",
+    "print(\"첫 글자:\", letters[0])"
+   ],
+   "answer_order": [
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  "explanation": "list() 로 바꾼 리스트는 인덱스로 글자를 꺼내거나 len() 으로 개수를 셀 수 있어요.\n\n올바른 순서:\n1) word = \"python\"\n2) letters = list(word)\n3) print(\"첫 글자:\", letters[0])\n4) print(\"글자 수:\", len(letters))"
+ },
+ {
+  "id": "py-16-6-parsons-3",
+  "type": "parsons",
+  "title": "리스트 형 변환 순서 맞추기 3",
+  "description": "\"banana\" 를 글자 리스트로 바꾼 뒤, 개수 변수 count 를 0 으로 만들고, 반복하며 \"a\" 의 개수를 세어 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "fragments": [
+    "print(\"a 개수:\", count)",
+    "        count = count + 1",
+    "letters = list(word)",
+    "for ch in letters:",
+    "word = \"banana\"",
+    "count = 0",
+    "    if ch == \"a\":"
+   ],
+   "answer_order": [
+    4,
+    2,
+    5,
+    3,
+    6,
+    1,
+    0
+   ]
+  },
+  "explanation": "문자열을 list() 로 바꾸면 for 문으로 글자를 하나씩 꺼내 확인할 수 있어요. 개수는 반복이 끝난 뒤 출력합니다.\n\n올바른 순서:\n1) word = \"banana\"\n2) letters = list(word)\n3) count = 0\n4) for ch in letters:\n5)     if ch == \"a\":\n6)         count = count + 1\n7) print(\"a 개수:\", count)"
+ },
+ {
+  "id": "py-16-6-blank-1",
+  "type": "blank",
+  "title": "리스트 형 변환 빈칸",
+  "description": "문자열 \"abc\" 를 리스트로 바꾸도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "template": "letters = {{1}}\"abc\")\nprint(letters)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "list(",
+      "list ("
+     ],
+     "hint": "리스트로 바꾸는 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"list(\"예요. list(\"abc\") 는 ['a', 'b', 'c'] 를 만듭니다."
+ },
+ {
+  "id": "py-16-6-blank-2",
+  "type": "blank",
+  "title": "리스트 형 변환 출력 빈칸",
+  "description": "바꾼 리스트를 바로 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "template": "{{1}}list(\"abc\"))",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. list(\"abc\") 의 결과를 print() 로 바로 출력합니다."
+ },
+ {
+  "id": "py-16-6-short-3",
+  "type": "short",
+  "title": "리스트 변환 함수 이름 쓰기",
+  "description": "문자열을 글자 하나씩 담은 리스트로 바꾸는 함수 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "code": "letters = ___(\"abc\")\nprint(letters)",
+   "answer": [
+    "list"
+   ]
+  },
+  "explanation": "정답은 \"list\"예요. list() 는 문자열 같은 시퀀스를 리스트로 바꿉니다."
+ },
+ {
+  "id": "py-16-6-code-1",
+  "type": "code",
+  "title": "문자열을 리스트로 바꾸기",
+  "description": "문자열 \"abc\" 를 list() 로 리스트로 바꿔 print() 로 출력하세요. (['a', 'b', 'c'] 가 출력되어야 해요)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-16-6",
+  "content": {
+   "starter_code": "# 문자열 \"abc\" 를 list() 로 바꿔 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "\\blist\\s*\\(",
+     "message": "list() 로 문자열을 리스트로 바꿔요"
+    },
+    {
+     "pattern": "(list\\s*\\(\\s*|=\\s*)[\"\\']abc[\"\\']",
+     "message": "바꿀 문자열은 \"abc\" 예요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(",
+     "message": "print() 로 결과를 출력해요"
+    }
+   ],
+   "solution": "print(list(\"abc\"))"
+  },
+  "explanation": "list() 는 문자열 같은 시퀀스의 항목을 하나씩 꺼내 리스트로 만듭니다.\n\n모범 답안:\nprint(list(\"abc\"))"
+ },
+ {
+  "id": "py-17-1-mcq-1",
+  "type": "mcq",
+  "title": "딕셔너리 개념",
+  "description": "딕셔너리에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "choices": [
+    "값을 순서 번호(인덱스)로만 찾는다",
+    "숫자만 저장할 수 있다",
+    "{키: 값} 형태로, 키를 이름표 삼아 값을 찾는다",
+    "[ ] 대괄호 안에 값만 나열해서 만든다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"{키: 값} 형태로, 키를 이름표 삼아 값을 찾는다\"예요. 딕셔너리는 중괄호 안에 키: 값 쌍을 넣고, 키로 값을 찾는 자료구조입니다."
+ },
+ {
+  "id": "py-17-1-mcq-2",
+  "type": "mcq",
+  "title": "딕셔너리 올바른 코드",
+  "description": "키 \"name\" 에 값 \"Kim\" 이 들어 있는 딕셔너리 person 을 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "choices": [
+    "person = {\"name\": \"Kim\"}",
+    "person = {\"name\" = \"Kim\"}",
+    "person = [\"name\": \"Kim\"]",
+    "person = {\"name\", \"Kim\"}"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 딕셔너리는 중괄호 { } 안에 키와 값을 콜론(:)으로 이어 써요. = 나 쉼표로 잇거나 대괄호를 쓰면 딕셔너리가 아닙니다."
+ },
+ {
+  "id": "py-17-1-mcq-3",
+  "type": "mcq",
+  "title": "딕셔너리 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nperson = {\"name\": \"Kim\"}\nprint(person)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "choices": [
+    "Kim",
+    "{'name': 'Kim'}",
+    "{name: Kim}",
+    "name: Kim"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"{'name': 'Kim'}\"이에요. 딕셔너리를 그대로 출력하면 중괄호와 키: 값 쌍이 함께 나오고, 문자열은 작은따옴표로 표시됩니다."
+ },
+ {
+  "id": "py-17-1-parsons-1",
+  "type": "parsons",
+  "title": "딕셔너리 순서 맞추기 1",
+  "description": "키 \"name\" 에 값 \"Kim\" 이 든 딕셔너리 person 을 여러 줄로 만들고 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "fragments": [
+    "}",
+    "print(person)",
+    "    \"name\": \"Kim\"",
+    "person = {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "딕셔너리는 { 로 시작해서 } 로 닫아요. 그 사이에 키: 값 쌍을 씁니다.\n\n올바른 순서:\n1) person = {\n2)     \"name\": \"Kim\"\n3) }\n4) print(person)"
+ },
+ {
+  "id": "py-17-1-parsons-2",
+  "type": "parsons",
+  "title": "딕셔너리 순서 맞추기 2",
+  "description": "나라 이름을 키로, 수도를 값으로 하는 딕셔너리를 만들고, 나라 이름 변수 → 수도 꺼내기 → 출력 순서가 되도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "fragments": [
+    "city = capital[country]",
+    "capital = {\"한국\": \"서울\"}",
+    "print(country, city)",
+    "country = \"한국\""
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "딕셔너리는 키를 이름표처럼 써서 값을 찾아요. capital[country] 는 키 \"한국\" 에 짝지어진 값 \"서울\" 을 꺼냅니다.\n\n올바른 순서:\n1) capital = {\"한국\": \"서울\"}\n2) country = \"한국\"\n3) city = capital[country]\n4) print(country, city)"
+ },
+ {
+  "id": "py-17-1-parsons-3",
+  "type": "parsons",
+  "title": "딕셔너리 순서 맞추기 3",
+  "description": "책 제목과 쪽수가 든 딕셔너리 book 을 여러 줄로 만들어 출력하고, 쪽수가 100 보다 많으면 \"두꺼운 책\", 아니면 \"얇은 책\" 을 출력하도록 조각을 놓으세요. (제목 → 쪽수 순서)",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "fragments": [
+    "print(book)",
+    "    print(\"두꺼운 책\")",
+    "    \"title\": \"어린 왕자\",",
+    "else:",
+    "book = {",
+    "    \"pages\": 120",
+    "}",
+    "    print(\"얇은 책\")",
+    "if book[\"pages\"] > 100:"
+   ],
+   "answer_order": [
+    4,
+    2,
+    5,
+    6,
+    0,
+    8,
+    1,
+    3,
+    7
+   ]
+  },
+  "explanation": "쌍이 여러 개면 쉼표로 구분하고, 마지막 쌍 뒤에는 쉼표 없이 } 로 닫아요. book[\"pages\"] 처럼 키로 값을 꺼내 비교할 수 있습니다.\n\n올바른 순서:\n1) book = {\n2)     \"title\": \"어린 왕자\",\n3)     \"pages\": 120\n4) }\n5) print(book)\n6) if book[\"pages\"] > 100:\n7)     print(\"두꺼운 책\")\n8) else:\n9)     print(\"얇은 책\")"
+ },
+ {
+  "id": "py-17-1-blank-1",
+  "type": "blank",
+  "title": "딕셔너리 만들기 빈칸",
+  "description": "딕셔너리 person 을 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "template": "{{1}}\"name\": \"Kim\"}\nprint(person)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "person = {",
+      "person={",
+      "person ={",
+      "person= {"
+     ],
+     "hint": "변수 이름, 대입 기호, 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"person = {\"예요. 딕셔너리는 중괄호 { 로 시작하고, 변수에 = 로 저장합니다."
+ },
+ {
+  "id": "py-17-1-blank-2",
+  "type": "blank",
+  "title": "키와 값 잇기 빈칸",
+  "description": "키 \"name\" 과 값 \"Kim\" 을 한 쌍으로 잇도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "template": "person = {\"name\"{{1}} \"Kim\"}\nprint(person)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":"
+     ],
+     "hint": "키와 값 사이에 쓰는 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":\"(콜론)이에요. 딕셔너리에서는 키: 값 처럼 콜론으로 키와 값을 짝지어요."
+ },
+ {
+  "id": "py-17-1-short-3",
+  "type": "short",
+  "title": "딕셔너리 키 쓰기",
+  "description": "아래 코드가 Kim 을 출력하도록 빈칸(___)에 알맞은 키를 따옴표까지 포함해 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "code": "person = {___: \"Kim\"}\nprint(person[\"name\"])",
+   "answer": [
+    "\"name\"",
+    "'name'"
+   ]
+  },
+  "explanation": "정답은 \"name\"(따옴표 포함)이에요. person[\"name\"] 으로 값을 찾으니, 딕셔너리에도 같은 키 \"name\" 이 있어야 합니다."
+ },
+ {
+  "id": "py-17-1-code-1",
+  "type": "code",
+  "title": "딕셔너리 person 만들기",
+  "description": "키 \"name\" 과 값 \"Kim\" 한 쌍이 있는 딕셔너리 person 을 만들고 print(person) 으로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-1",
+  "content": {
+   "starter_code": "# 키 \"name\", 값 \"Kim\" 인 딕셔너리 person 을 만들고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*person\\s*=\\s*\\{",
+     "message": "person = { ... } 처럼 중괄호로 딕셔너리를 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "\\{\\s*[\"\\']name[\"\\']\\s*:\\s*[\"\\']Kim[\"\\']\\s*,?\\s*\\}",
+     "message": "키 \"name\" 과 값 \"Kim\" 을 콜론(:)으로 이어요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*person\\s*\\)",
+     "message": "print(person) 으로 딕셔너리를 출력해요"
+    }
+   ],
+   "solution": "person = {\"name\": \"Kim\"}\nprint(person)"
+  },
+  "explanation": "딕셔너리는 {키: 값} 형태로 만들고, 키를 이름표 삼아 값을 찾는 자료구조입니다.\n\n모범 답안:\nperson = {\"name\": \"Kim\"}\nprint(person)"
+ },
+ {
+  "id": "py-17-2-mcq-1",
+  "type": "mcq",
+  "title": "딕셔너리 만들기 개념",
+  "description": "딕셔너리에 여러 쌍을 넣는 방법과 빈 딕셔너리를 만드는 방법으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "choices": [
+    "쌍과 쌍 사이는 세미콜론(;)으로 구분하고, 빈 딕셔너리는 [] 로 만든다",
+    "쌍과 쌍 사이는 콜론(:)으로 구분하고, 빈 딕셔너리는 () 로 만든다",
+    "한 딕셔너리에는 한 쌍만 넣을 수 있다",
+    "쌍과 쌍 사이는 쉼표로 구분하고, 빈 딕셔너리는 {} 로 만든다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"쌍과 쌍 사이는 쉼표로 구분하고, 빈 딕셔너리는 {} 로 만든다\"예요. 콜론은 키와 값을 잇고, 쉼표는 쌍과 쌍을 나눕니다."
+ },
+ {
+  "id": "py-17-2-mcq-2",
+  "type": "mcq",
+  "title": "딕셔너리 만들기 올바른 코드",
+  "description": "name 이 \"Lee\", age 가 20 인 딕셔너리 student 를 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "choices": [
+    "student = {\"name\": \"Lee\" \"age\": 20}",
+    "student = {\"name\": \"Lee\", \"age\": 20}",
+    "student = {\"name\": \"Lee\"}, {\"age\": 20}",
+    "student = {\"name\"; \"Lee\", \"age\"; 20}"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 쌍 사이에는 쉼표가 필요하고, 키와 값은 콜론으로 이어요. 중괄호를 두 번 쓰면 딕셔너리가 두 개 생깁니다."
+ },
+ {
+  "id": "py-17-2-mcq-3",
+  "type": "mcq",
+  "title": "딕셔너리 만들기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nempty = {}\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(len(empty), len(student))",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "choices": [
+    "0 4",
+    "1 2",
+    "0 2",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"0 2\"예요. len() 은 딕셔너리에 든 키: 값 쌍의 개수를 세요. 빈 딕셔너리 {} 는 0, 두 쌍이 든 student 는 2 입니다."
+ },
+ {
+  "id": "py-17-2-parsons-1",
+  "type": "parsons",
+  "title": "딕셔너리 만들기 순서 맞추기 1",
+  "description": "name 이 \"Lee\", age 가 20 인 딕셔너리 student 를 여러 줄로 만들고 출력하도록 조각을 놓으세요. (name → age 순서)",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "fragments": [
+    "}",
+    "    \"age\": 20",
+    "student = {",
+    "    \"name\": \"Lee\",",
+    "print(student)"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0,
+    4
+   ]
+  },
+  "explanation": "여러 쌍은 쉼표로 구분해요. 마지막 쌍 뒤에는 쉼표 없이 } 로 닫습니다.\n\n올바른 순서:\n1) student = {\n2)     \"name\": \"Lee\",\n3)     \"age\": 20\n4) }\n5) print(student)"
+ },
+ {
+  "id": "py-17-2-parsons-2",
+  "type": "parsons",
+  "title": "딕셔너리 만들기 순서 맞추기 2",
+  "description": "빈 장바구니 딕셔너리를 만들어 출력한 뒤, 상품 두 개가 든 딕셔너리로 다시 만들어 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "fragments": [
+    "print(\"지금 장바구니:\", cart)",
+    "print(\"처음 장바구니:\", cart)",
+    "cart = {}",
+    "cart = {\"사과\": 2, \"우유\": 1}"
+   ],
+   "answer_order": [
+    2,
+    1,
+    3,
+    0
+   ]
+  },
+  "explanation": "{} 는 아무 쌍도 없는 빈 딕셔너리예요. 쌍이 여러 개인 딕셔너리는 쉼표로 나열해서 만듭니다.\n\n올바른 순서:\n1) cart = {}\n2) print(\"처음 장바구니:\", cart)\n3) cart = {\"사과\": 2, \"우유\": 1}\n4) print(\"지금 장바구니:\", cart)"
+ },
+ {
+  "id": "py-17-2-parsons-3",
+  "type": "parsons",
+  "title": "딕셔너리 만들기 순서 맞추기 3",
+  "description": "과일 개수가 든 딕셔너리 fruits 를 여러 줄로 만들고(apple → banana → cherry 순서), 세 개수를 더한 합계를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "fragments": [
+    "total = fruits[\"apple\"] + fruits[\"banana\"] + fruits[\"cherry\"]",
+    "fruits = {",
+    "    \"apple\": 3,",
+    "    \"cherry\": 7",
+    "}",
+    "print(\"과일 합계:\", total)",
+    "    \"banana\": 5,"
+   ],
+   "answer_order": [
+    1,
+    2,
+    6,
+    3,
+    4,
+    0,
+    5
+   ]
+  },
+  "explanation": "쌍이 많을 때는 한 줄에 한 쌍씩 쓰면 읽기 쉬워요. 각 쌍 뒤에 쉼표를 붙이고, 마지막 쌍만 쉼표 없이 닫습니다.\n\n올바른 순서:\n1) fruits = {\n2)     \"apple\": 3,\n3)     \"banana\": 5,\n4)     \"cherry\": 7\n5) }\n6) total = fruits[\"apple\"] + fruits[\"banana\"] + fruits[\"cherry\"]\n7) print(\"과일 합계:\", total)"
+ },
+ {
+  "id": "py-17-2-blank-1",
+  "type": "blank",
+  "title": "딕셔너리 만들기 빈칸",
+  "description": "딕셔너리 student 를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "template": "{{1}}\"name\": \"Lee\", \"age\": 20}\nprint(student)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "student = {",
+      "student={",
+      "student ={",
+      "student= {"
+     ],
+     "hint": "변수 이름, 대입 기호, 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"student = {\"예요. 중괄호를 열고 키: 값 쌍을 쉼표로 나열합니다."
+ },
+ {
+  "id": "py-17-2-blank-2",
+  "type": "blank",
+  "title": "딕셔너리 출력 빈칸",
+  "description": "만든 딕셔너리 student 를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\n{{1}}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(student)",
+      "print( student )",
+      "print (student)"
+     ],
+     "hint": "print() 안에 딕셔너리 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(student)\"예요. 딕셔너리 이름을 print() 에 넣으면 모든 키: 값 쌍이 출력됩니다."
+ },
+ {
+  "id": "py-17-2-short-3",
+  "type": "short",
+  "title": "빈 딕셔너리 쓰기",
+  "description": "아무 쌍도 없는 빈 딕셔너리를 만들려고 해요. 빈칸(___)에 들어갈 코드를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "code": "cart = ___\nprint(cart)",
+   "answer": [
+    "{}",
+    "{ }",
+    "dict()"
+   ]
+  },
+  "explanation": "정답은 \"{}\"예요. 중괄호 안에 아무것도 쓰지 않으면 빈 딕셔너리가 만들어집니다."
+ },
+ {
+  "id": "py-17-2-code-1",
+  "type": "code",
+  "title": "학생 딕셔너리 만들기",
+  "description": "name 이 \"Lee\", age 가 20 인 딕셔너리 student 를 만들고 print(student) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-2",
+  "content": {
+   "starter_code": "# name 과 age 가 있는 딕셔너리 student 를 만들고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*student\\s*=\\s*\\{",
+     "message": "student = { ... } 처럼 중괄호로 딕셔너리를 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "[{,]\\s*[\"\\']name[\"\\']\\s*:\\s*[\"\\']Lee[\"\\']",
+     "message": "\"name\": \"Lee\" 쌍을 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "[{,]\\s*[\"\\']age[\"\\']\\s*:\\s*20\\b",
+     "message": "\"age\": 20 쌍을 쉼표로 이어서 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*student\\s*\\)",
+     "message": "print(student) 로 딕셔너리를 출력해요"
+    }
+   ],
+   "solution": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student)"
+  },
+  "explanation": "여러 키: 값 쌍은 쉼표로 나열해요. 아무 쌍도 없는 빈 딕셔너리는 {} 입니다.\n\n모범 답안:\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(student)"
+ },
+ {
+  "id": "py-17-3-mcq-1",
+  "type": "mcq",
+  "title": "값에 접근하기 개념",
+  "description": "student 딕셔너리에 \"phone\" 키가 없을 때, student.get(\"phone\") 은 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "choices": [
+    "None 을 돌려준다",
+    "KeyError 오류가 난다",
+    "빈 문자열 \"\" 을 돌려준다",
+    "\"phone\" 키를 새로 만든다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"None 을 돌려준다\"예요. 대괄호로 없는 키를 찾으면 오류가 나지만, get() 은 오류 대신 None 을 돌려줍니다."
+ },
+ {
+  "id": "py-17-3-mcq-2",
+  "type": "mcq",
+  "title": "값에 접근하기 올바른 코드",
+  "description": "student 딕셔너리에서 \"name\" 키의 값을 꺼내 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "choices": [
+    "print(student(\"name\"))",
+    "print(student.name)",
+    "print(student[name])",
+    "print(student[\"name\"])"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 딕셔너리의 값은 대괄호 안에 키를 넣어 꺼내요. 키가 문자열이면 따옴표도 꼭 필요합니다."
+ },
+ {
+  "id": "py-17-3-mcq-3",
+  "type": "mcq",
+  "title": "값에 접근하기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(student[\"age\"], student.get(\"city\"))",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "choices": [
+    "20",
+    "20 None",
+    "오류가 난다",
+    "Lee None"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"20 None\"이에요. student[\"age\"] 는 20 을 꺼내고, 없는 키 \"city\" 를 get() 으로 찾으면 오류 대신 None 이 나옵니다."
+ },
+ {
+  "id": "py-17-3-parsons-1",
+  "type": "parsons",
+  "title": "값에 접근하기 순서 맞추기 1",
+  "description": "student 딕셔너리를 만들고, 대괄호로 이름을 꺼내 출력한 뒤 get() 으로 나이를 꺼내 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "fragments": [
+    "print(student[\"name\"])",
+    "print(student.get(\"age\"))",
+    "student = {\"name\": \"Lee\", \"age\": 20}"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "딕셔너리를 먼저 만든 뒤, 대괄호나 get() 에 키를 넣어 값을 꺼냅니다.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) print(student[\"name\"])\n3) print(student.get(\"age\"))"
+ },
+ {
+  "id": "py-17-3-parsons-2",
+  "type": "parsons",
+  "title": "값에 접근하기 순서 맞추기 2",
+  "description": "student 의 나이를 꺼내 내년 나이를 계산하고 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "fragments": [
+    "next_age = age + 1",
+    "student = {\"name\": \"Lee\", \"age\": 20}",
+    "print(\"내년 나이:\", next_age)",
+    "age = student[\"age\"]"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "키로 꺼낸 값은 보통 변수처럼 계산에 쓸 수 있어요.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) age = student[\"age\"]\n3) next_age = age + 1\n4) print(\"내년 나이:\", next_age)"
+ },
+ {
+  "id": "py-17-3-parsons-3",
+  "type": "parsons",
+  "title": "값에 접근하기 순서 맞추기 3",
+  "description": "메뉴 딕셔너리 → 주문 메뉴 → get() 으로 가격 꺼내기 → 출력 순서로 놓고, 가격이 3500 보다 크면 \"비싼 메뉴예요\", 아니면 \"저렴한 메뉴예요\" 를 출력하세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "fragments": [
+    "else:",
+    "order = \"라면\"",
+    "    print(\"비싼 메뉴예요\")",
+    "    print(\"저렴한 메뉴예요\")",
+    "print(order, \"가격:\", price)",
+    "price = menu.get(order)",
+    "menu = {\"김밥\": 3000, \"라면\": 4000}",
+    "if price > 3500:"
+   ],
+   "answer_order": [
+    6,
+    1,
+    5,
+    4,
+    7,
+    2,
+    0,
+    3
+   ]
+  },
+  "explanation": "get() 에 변수를 넣어도 그 변수에 든 키로 값을 찾아요. 꺼낸 값으로 조건을 비교할 수 있습니다.\n\n올바른 순서:\n1) menu = {\"김밥\": 3000, \"라면\": 4000}\n2) order = \"라면\"\n3) price = menu.get(order)\n4) print(order, \"가격:\", price)\n5) if price > 3500:\n6)     print(\"비싼 메뉴예요\")\n7) else:\n8)     print(\"저렴한 메뉴예요\")"
+ },
+ {
+  "id": "py-17-3-blank-1",
+  "type": "blank",
+  "title": "대괄호로 값 꺼내기 빈칸",
+  "description": "student 에서 \"name\" 키의 값을 꺼내 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student{{1}})",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "[\"name\"]",
+      "['name']",
+      "[ \"name\" ]"
+     ],
+     "hint": "대괄호 안에 키"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 [\"name\"]이에요. 딕셔너리[키] 형태로 키에 짝지어진 값을 꺼냅니다."
+ },
+ {
+  "id": "py-17-3-blank-2",
+  "type": "blank",
+  "title": "get() 으로 값 꺼내기 빈칸",
+  "description": "get() 메서드로 \"age\" 키의 값을 꺼내 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student{{1}}\"age\"))",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".get(",
+      ".get ("
+     ],
+     "hint": "점, 메서드 이름, 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \".get(\"이에요. get() 은 키가 있으면 값을, 없으면 오류 대신 None 을 돌려줍니다."
+ },
+ {
+  "id": "py-17-3-short-3",
+  "type": "short",
+  "title": "get 메서드 이름 쓰기",
+  "description": "키가 없어도 오류 대신 None 을 돌려주는 딕셔너리 메서드 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "code": "student = {\"name\": \"Lee\"}\nprint(student.___(\"phone\"))",
+   "answer": [
+    "get"
+   ]
+  },
+  "explanation": "정답은 \"get\"이에요. student.get(\"phone\") 은 \"phone\" 키가 없으므로 None 을 출력합니다."
+ },
+ {
+  "id": "py-17-3-code-1",
+  "type": "code",
+  "title": "이름과 나이 꺼내기",
+  "description": "student = {\"name\": \"Lee\", \"age\": 20} 을 만든 뒤, print(student[\"name\"]) 과 print(student.get(\"age\")) 로 두 값을 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-3",
+  "content": {
+   "starter_code": "# student 딕셔너리를 만들고 이름과 나이를 꺼내 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*student\\s*=\\s*\\{",
+     "message": "student 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*student\\s*\\[\\s*[\"\\']name[\"\\']\\s*\\]\\s*\\)",
+     "message": "print(student[\"name\"]) 처럼 대괄호로 이름을 꺼내 출력해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*student\\s*\\.\\s*get\\s*\\(\\s*[\"\\']age[\"\\']\\s*\\)\\s*\\)",
+     "message": "print(student.get(\"age\")) 로 나이를 꺼내 출력해요",
+     "in": "source"
+    }
+   ],
+   "solution": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student[\"name\"])\nprint(student.get(\"age\"))"
+  },
+  "explanation": "딕셔너리[키] 로 값을 꺼낼 수 있고, get(키) 는 키가 없을 때 오류 대신 None 을 돌려줍니다.\n\n모범 답안:\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(student[\"name\"])\nprint(student.get(\"age\"))"
+ },
+ {
+  "id": "py-17-4-mcq-1",
+  "type": "mcq",
+  "title": "딕셔너리 수정하기 개념",
+  "description": "student 에 \"city\" 키가 없을 때 student[\"city\"] = \"Seoul\" 을 실행하면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "choices": [
+    "KeyError 오류가 난다",
+    "아무 일도 일어나지 않는다",
+    "새 키 city 가 값 Seoul 과 함께 추가된다",
+    "기존 딕셔너리가 모두 지워진다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"새 키 city 가 값 Seoul 과 함께 추가된다\"예요. 없는 키에 대입하면 새로 추가되고, 있는 키에 대입하면 값이 수정됩니다."
+ },
+ {
+  "id": "py-17-4-mcq-2",
+  "type": "mcq",
+  "title": "딕셔너리 수정하기 올바른 코드",
+  "description": "student 의 \"age\" 값을 21 로 바꾸는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "choices": [
+    "student[\"age\"] = 21",
+    "student(\"age\") = 21",
+    "student[\"age\"] == 21",
+    "student.age = 21"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 대괄호에 키를 넣고 = 로 새 값을 대입해요. == 는 비교만 하고 값을 바꾸지 않습니다."
+ },
+ {
+  "id": "py-17-4-mcq-3",
+  "type": "mcq",
+  "title": "딕셔너리 수정하기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nstudent = {\"name\": \"Lee\", \"age\": 20}\nstudent[\"age\"] = 21\nstudent[\"city\"] = \"Seoul\"\ndel student[\"name\"]\nprint(student)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "choices": [
+    "{'name': 'Lee', 'age': 21, 'city': 'Seoul'}",
+    "{'age': 20, 'city': 'Seoul'}",
+    "{'age': 21}",
+    "{'age': 21, 'city': 'Seoul'}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"{'age': 21, 'city': 'Seoul'}\"이에요. age 는 21 로 수정되고, city 는 새로 추가되고, del 로 name 쌍은 삭제됩니다."
+ },
+ {
+  "id": "py-17-4-parsons-1",
+  "type": "parsons",
+  "title": "딕셔너리 수정하기 순서 맞추기 1",
+  "description": "student 의 나이를 21 로 바꾸고 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "fragments": [
+    "student = {\"name\": \"Lee\", \"age\": 20}",
+    "print(student)",
+    "student[\"age\"] = 21"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "이미 있는 키에 값을 대입하면 그 값이 새 값으로 바뀝니다.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) student[\"age\"] = 21\n3) print(student)"
+ },
+ {
+  "id": "py-17-4-parsons-2",
+  "type": "parsons",
+  "title": "딕셔너리 수정하기 순서 맞추기 2",
+  "description": "과일 재고 딕셔너리에서 사과를 1개 줄이고 → 체리 10개를 추가하고 → pop() 으로 바나나를 지운 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "fragments": [
+    "stock.pop(\"banana\")",
+    "stock[\"cherry\"] = 10",
+    "stock[\"apple\"] = stock[\"apple\"] - 1",
+    "print(stock)",
+    "stock = {\"apple\": 5, \"banana\": 2}"
+   ],
+   "answer_order": [
+    4,
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "있는 키에 대입하면 수정, 없는 키에 대입하면 추가예요. pop(키) 는 그 키의 쌍을 삭제합니다.\n\n올바른 순서:\n1) stock = {\"apple\": 5, \"banana\": 2}\n2) stock[\"apple\"] = stock[\"apple\"] - 1\n3) stock[\"cherry\"] = 10\n4) stock.pop(\"banana\")\n5) print(stock)"
+ },
+ {
+  "id": "py-17-4-parsons-3",
+  "type": "parsons",
+  "title": "딕셔너리 수정하기 순서 맞추기 3",
+  "description": "게임 캐릭터 player 의 레벨을 1 올리고 → hp 를 120 으로 바꾸고 → 무기를 추가하세요. 레벨이 2 이상이면 \"레벨 업!\" 을 출력하고, 마지막에 player 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "fragments": [
+    "player[\"hp\"] = 120",
+    "print(player)",
+    "player[\"weapon\"] = \"검\"",
+    "player = {\"name\": \"용사\", \"level\": 1, \"hp\": 100}",
+    "if player[\"level\"] >= 2:",
+    "player[\"level\"] = player[\"level\"] + 1",
+    "    print(\"레벨 업!\")"
+   ],
+   "answer_order": [
+    3,
+    5,
+    0,
+    2,
+    4,
+    6,
+    1
+   ]
+  },
+  "explanation": "딕셔너리 값은 원래 값을 꺼내 계산한 결과로 다시 대입해 수정할 수 있어요. 새 키에 대입하면 항목이 추가됩니다.\n\n올바른 순서:\n1) player = {\"name\": \"용사\", \"level\": 1, \"hp\": 100}\n2) player[\"level\"] = player[\"level\"] + 1\n3) player[\"hp\"] = 120\n4) player[\"weapon\"] = \"검\"\n5) if player[\"level\"] >= 2:\n6)     print(\"레벨 업!\")\n7) print(player)"
+ },
+ {
+  "id": "py-17-4-blank-1",
+  "type": "blank",
+  "title": "값 수정하기 빈칸",
+  "description": "student 의 \"age\" 값을 21 로 바꾸도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nstudent{{1}} 21\nprint(student)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "[\"age\"] =",
+      "[\"age\"]=",
+      "['age'] =",
+      "['age']="
+     ],
+     "hint": "대괄호 안의 키와 대입 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 [\"age\"] =이에요. 이미 있는 키에 대입하면 값이 새 값으로 수정됩니다."
+ },
+ {
+  "id": "py-17-4-blank-2",
+  "type": "blank",
+  "title": "키 추가하기 빈칸",
+  "description": "student 에 \"city\" 키를 새로 추가하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nstudent{{1}} \"Seoul\"\nprint(student)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "[\"city\"] =",
+      "[\"city\"]=",
+      "['city'] =",
+      "['city']="
+     ],
+     "hint": "새 키를 대괄호에 넣고 대입 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 [\"city\"] =이에요. 없는 키에 대입하면 새로운 키: 값 쌍이 추가됩니다."
+ },
+ {
+  "id": "py-17-4-short-3",
+  "type": "short",
+  "title": "키 삭제 키워드 쓰기",
+  "description": "student 에서 \"age\" 쌍을 삭제하려고 해요. 빈칸(___)에 들어갈 키워드를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "code": "student = {\"name\": \"Lee\", \"age\": 20}\n___ student[\"age\"]\nprint(student)",
+   "answer": [
+    "del"
+   ]
+  },
+  "explanation": "정답은 \"del\"이에요. del 딕셔너리[키] 로 그 키: 값 쌍을 삭제해요. student.pop(\"age\") 로도 지울 수 있습니다."
+ },
+ {
+  "id": "py-17-4-code-1",
+  "type": "code",
+  "title": "나이 바꾸고 도시 추가하기",
+  "description": "student = {\"name\": \"Lee\", \"age\": 20} 을 만든 뒤, student[\"age\"] 를 21 로 바꾸고 student[\"city\"] 에 \"Seoul\" 을 추가하세요. 마지막에 print(student) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-4",
+  "content": {
+   "starter_code": "# age 를 21 로 바꾸고 city 키를 추가한 뒤 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*student\\s*=\\s*\\{",
+     "message": "student 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "student\\s*\\[\\s*[\"\\']age[\"\\']\\s*\\]\\s*=\\s*21\\b",
+     "message": "student[\"age\"] = 21 로 나이를 수정해요",
+     "in": "source"
+    },
+    {
+     "pattern": "student\\s*\\[\\s*[\"\\']city[\"\\']\\s*\\]\\s*=\\s*[\"\\']Seoul[\"\\']",
+     "message": "student[\"city\"] = \"Seoul\" 로 새 키를 추가해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*student\\s*\\)",
+     "message": "print(student) 로 바뀐 딕셔너리를 출력해요"
+    }
+   ],
+   "solution": "student = {\"name\": \"Lee\", \"age\": 20}\nstudent[\"age\"] = 21\nstudent[\"city\"] = \"Seoul\"\nprint(student)"
+  },
+  "explanation": "있는 키에 대입하면 값이 수정되고, 없는 키에 대입하면 새 쌍이 추가됩니다. 삭제할 때는 del 이나 pop() 을 써요.\n\n모범 답안:\nstudent = {\"name\": \"Lee\", \"age\": 20}\nstudent[\"age\"] = 21\nstudent[\"city\"] = \"Seoul\"\nprint(student)"
+ },
+ {
+  "id": "py-17-5-mcq-1",
+  "type": "mcq",
+  "title": "레시피 딕셔너리 개념",
+  "description": "recipe = {\"flour\": 200} 에서 \"flour\" 와 200 은 각각 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "choices": [
+    "flour 는 값, 200 은 키",
+    "flour 는 키, 200 은 값",
+    "둘 다 키",
+    "flour 는 변수 이름, 200 은 인덱스"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"flour 는 키, 200 은 값\"이에요. 콜론 왼쪽이 키(재료 이름), 오른쪽이 값(양)입니다."
+ },
+ {
+  "id": "py-17-5-mcq-2",
+  "type": "mcq",
+  "title": "레시피 항목 추가 올바른 코드",
+  "description": "recipe = {\"flour\": 200} 에 \"milk\": 100 항목을 추가하는 올바른 코드는 무엇일까요? (기존 항목은 그대로 둬야 해요)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "choices": [
+    "recipe.add(\"milk\", 100)",
+    "recipe = {\"milk\": 100}",
+    "recipe[\"milk\": 100]",
+    "recipe[\"milk\"] = 100"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 새 키에 대입하면 항목이 추가돼요. recipe = {\"milk\": 100} 처럼 다시 만들면 원래 있던 flour 가 사라집니다."
+ },
+ {
+  "id": "py-17-5-mcq-3",
+  "type": "mcq",
+  "title": "레시피 관리자 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nrecipe = {\"flour\": 200}\nrecipe[\"milk\"] = 100\nrecipe[\"flour\"] = 250\nprint(recipe)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "choices": [
+    "{'flour': 250, 'milk': 100}",
+    "{'milk': 100, 'flour': 250}",
+    "{'flour': 200, 'milk': 100, 'flour': 250}",
+    "{'flour': 200, 'milk': 100}"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"{'flour': 250, 'milk': 100}\"이에요. milk 는 새로 추가되고, 이미 있던 flour 는 자리 그대로 값만 250 으로 바뀝니다. 같은 키는 두 번 들어가지 않아요."
+ },
+ {
+  "id": "py-17-5-parsons-1",
+  "type": "parsons",
+  "title": "레시피 관리자 순서 맞추기 1",
+  "description": "밀가루 200 이 든 recipe 를 만들고 우유 100 을 추가한 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "fragments": [
+    "print(recipe)",
+    "recipe = {\"flour\": 200}",
+    "recipe[\"milk\"] = 100"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "딕셔너리를 만든 뒤 새 키에 대입해 항목을 추가하고, 마지막에 출력합니다.\n\n올바른 순서:\n1) recipe = {\"flour\": 200}\n2) recipe[\"milk\"] = 100\n3) print(recipe)"
+ },
+ {
+  "id": "py-17-5-parsons-2",
+  "type": "parsons",
+  "title": "레시피 관리자 순서 맞추기 2",
+  "description": "빈 recipe 딕셔너리를 만들고 밀가루 200 → 우유 100 순서로 추가한 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "fragments": [
+    "recipe[\"flour\"] = 200",
+    "recipe = {}",
+    "recipe[\"milk\"] = 100",
+    "print(recipe)"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "explanation": "빈 딕셔너리 {} 에서 시작해 키에 하나씩 대입하면 항목이 추가된 순서대로 쌓입니다.\n\n올바른 순서:\n1) recipe = {}\n2) recipe[\"flour\"] = 200\n3) recipe[\"milk\"] = 100\n4) print(recipe)"
+ },
+ {
+  "id": "py-17-5-parsons-3",
+  "type": "parsons",
+  "title": "레시피 관리자 순서 맞추기 3",
+  "description": "recipe 에 달걀 2 를 추가하고 → 밀가루와 우유 양을 각각 2배로 늘린 뒤 출력하세요. 밀가루가 300 보다 많으면 \"큰 그릇이 필요해요\" 를 출력하도록 조각을 놓으세요. (밀가루 → 우유 순서)",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "fragments": [
+    "if recipe[\"flour\"] > 300:",
+    "recipe[\"egg\"] = 2",
+    "recipe[\"flour\"] = recipe[\"flour\"] * 2",
+    "    print(\"큰 그릇이 필요해요\")",
+    "recipe = {\"flour\": 200, \"milk\": 100}",
+    "recipe[\"milk\"] = recipe[\"milk\"] * 2",
+    "print(recipe)"
+   ],
+   "answer_order": [
+    4,
+    1,
+    2,
+    5,
+    6,
+    0,
+    3
+   ]
+  },
+  "explanation": "키로 값을 읽어 계산한 뒤 같은 키에 다시 대입하면 값이 수정돼요. 없는 키에 대입하면 새 재료가 추가됩니다.\n\n올바른 순서:\n1) recipe = {\"flour\": 200, \"milk\": 100}\n2) recipe[\"egg\"] = 2\n3) recipe[\"flour\"] = recipe[\"flour\"] * 2\n4) recipe[\"milk\"] = recipe[\"milk\"] * 2\n5) print(recipe)\n6) if recipe[\"flour\"] > 300:\n7)     print(\"큰 그릇이 필요해요\")"
+ },
+ {
+  "id": "py-17-5-blank-1",
+  "type": "blank",
+  "title": "레시피 만들기 빈칸",
+  "description": "재료별 양을 담을 딕셔너리 recipe 를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "template": "{{1}}\"flour\": 200}\nrecipe[\"milk\"] = 100\nprint(recipe)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "recipe = {",
+      "recipe={",
+      "recipe ={",
+      "recipe= {"
+     ],
+     "hint": "변수 이름, 대입 기호, 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"recipe = {\"예요. 중괄호를 열고 재료: 양 쌍을 넣어 딕셔너리를 만듭니다."
+ },
+ {
+  "id": "py-17-5-blank-2",
+  "type": "blank",
+  "title": "재료 추가 빈칸",
+  "description": "recipe 에 우유 100 을 추가하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "template": "recipe = {\"flour\": 200}\nrecipe{{1}} 100\nprint(recipe)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "[\"milk\"] =",
+      "[\"milk\"]=",
+      "['milk'] =",
+      "['milk']="
+     ],
+     "hint": "새 키를 대괄호에 넣고 대입 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 [\"milk\"] =이에요. 없는 키에 값을 대입하면 새 항목이 추가됩니다."
+ },
+ {
+  "id": "py-17-5-blank-3",
+  "type": "blank",
+  "title": "레시피 출력 빈칸",
+  "description": "완성한 recipe 를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "template": "recipe = {\"flour\": 200}\nrecipe[\"milk\"] = 100\n{{1}}recipe)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. print(recipe) 는 추가된 재료까지 모두 출력합니다."
+ },
+ {
+  "id": "py-17-5-code-1",
+  "type": "code",
+  "title": "레시피에 재료 추가하기",
+  "description": "밀가루 양이 담긴 딕셔너리 recipe = {\"flour\": 200} 을 만들고, recipe[\"milk\"] = 100 으로 우유를 추가한 뒤 print(recipe) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-17-5",
+  "content": {
+   "starter_code": "# recipe 딕셔너리에 milk 를 추가하고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*recipe\\s*=\\s*\\{",
+     "message": "recipe 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "[{,]\\s*[\"\\']flour[\"\\']\\s*:\\s*200\\b",
+     "message": "\"flour\": 200 쌍을 넣어 만들어요",
+     "in": "source"
+    },
+    {
+     "pattern": "recipe\\s*\\[\\s*[\"\\']milk[\"\\']\\s*\\]\\s*=\\s*100\\b",
+     "message": "recipe[\"milk\"] = 100 으로 우유를 추가해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*recipe\\s*\\)",
+     "message": "print(recipe) 로 레시피를 출력해요"
+    }
+   ],
+   "solution": "recipe = {\"flour\": 200}\nrecipe[\"milk\"] = 100\nprint(recipe)"
+  },
+  "explanation": "새 키에 값을 대입하면 딕셔너리에 항목이 추가돼요. 출력하면 추가된 항목까지 모두 볼 수 있습니다.\n\n모범 답안:\nrecipe = {\"flour\": 200}\nrecipe[\"milk\"] = 100\nprint(recipe)"
+ },
+ {
+  "id": "py-18-1-mcq-1",
+  "type": "mcq",
+  "title": "딕셔너리 메서드 개념",
+  "description": "딕셔너리의 items() 메서드는 무엇을 돌려줄까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "choices": [
+    "키만 모아서",
+    "값만 모아서",
+    "(키, 값) 쌍을 모아서",
+    "쌍의 개수를 숫자로"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"(키, 값) 쌍을 모아서\"예요. keys() 는 키, values() 는 값, items() 는 (키, 값) 쌍을 돌려줍니다."
+ },
+ {
+  "id": "py-18-1-mcq-2",
+  "type": "mcq",
+  "title": "딕셔너리 메서드 올바른 코드",
+  "description": "student 딕셔너리의 값만 모두 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "choices": [
+    "print(student.keys())",
+    "print(student.values())",
+    "print(student.values)",
+    "print(values(student))"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 값만 얻으려면 values() 를 써요. 괄호 () 를 빼면 메서드가 실행되지 않고, values 는 혼자 쓰는 함수가 아니라 딕셔너리에 점으로 붙여 쓰는 메서드입니다."
+ },
+ {
+  "id": "py-18-1-mcq-3",
+  "type": "mcq",
+  "title": "딕셔너리 메서드 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(list(student.keys()))",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "choices": [
+    "['Lee', 20]",
+    "dict_keys(['name', 'age'])",
+    "[('name', 'Lee'), ('age', 20)]",
+    "['name', 'age']"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"['name', 'age']\"이에요. keys() 는 키만 돌려주고, list() 로 감싸면 보통 리스트 모양으로 출력됩니다."
+ },
+ {
+  "id": "py-18-1-parsons-1",
+  "type": "parsons",
+  "title": "딕셔너리 메서드 순서 맞추기 1",
+  "description": "student 딕셔너리를 만들고 keys() → values() → items() 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "fragments": [
+    "print(student.keys())",
+    "student = {\"name\": \"Lee\", \"age\": 20}",
+    "print(student.values())",
+    "print(student.items())"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "explanation": "keys() 는 키, values() 는 값, items() 는 (키, 값) 쌍을 돌려줘요.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) print(student.keys())\n3) print(student.values())\n4) print(student.items())"
+ },
+ {
+  "id": "py-18-1-parsons-2",
+  "type": "parsons",
+  "title": "딕셔너리 메서드 순서 맞추기 2",
+  "description": "가격 딕셔너리에서 상품 이름 리스트 → 가격 리스트를 차례로 만들고, 상품 → 가격 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "fragments": [
+    "print(\"상품:\", names)",
+    "values = list(prices.values())",
+    "print(\"가격:\", values)",
+    "names = list(prices.keys())",
+    "prices = {\"apple\": 1000, \"milk\": 2500}"
+   ],
+   "answer_order": [
+    4,
+    3,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "keys() 와 values() 의 결과를 list() 로 감싸면 보통 리스트로 바꿔 쓸 수 있어요.\n\n올바른 순서:\n1) prices = {\"apple\": 1000, \"milk\": 2500}\n2) names = list(prices.keys())\n3) values = list(prices.values())\n4) print(\"상품:\", names)\n5) print(\"가격:\", values)"
+ },
+ {
+  "id": "py-18-1-parsons-3",
+  "type": "parsons",
+  "title": "딕셔너리 메서드 순서 맞추기 3",
+  "description": "과목 점수 딕셔너리에서 values() 로 점수만 꺼내 총점을 구하세요. 반복이 끝난 뒤 과목 이름 리스트 → 총점 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "fragments": [
+    "total = 0",
+    "print(\"과목:\", list(scores.keys()))",
+    "scores = {\"kor\": 90, \"eng\": 80, \"math\": 100}",
+    "print(\"총점:\", total)",
+    "    total = total + score",
+    "for score in scores.values():"
+   ],
+   "answer_order": [
+    2,
+    0,
+    5,
+    4,
+    1,
+    3
+   ]
+  },
+  "explanation": "values() 로 값만 꺼내 for 문으로 하나씩 더할 수 있어요. keys() 로는 키만 모을 수 있습니다.\n\n올바른 순서:\n1) scores = {\"kor\": 90, \"eng\": 80, \"math\": 100}\n2) total = 0\n3) for score in scores.values():\n4)     total = total + score\n5) print(\"과목:\", list(scores.keys()))\n6) print(\"총점:\", total)"
+ },
+ {
+  "id": "py-18-1-blank-1",
+  "type": "blank",
+  "title": "keys() 빈칸",
+  "description": "student 의 키만 모두 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student.{{1}})",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "keys()"
+     ],
+     "hint": "키만 돌려주는 메서드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"keys()\"예요. keys() 는 딕셔너리의 키만 모아서 돌려줍니다."
+ },
+ {
+  "id": "py-18-1-blank-2",
+  "type": "blank",
+  "title": "values() 빈칸",
+  "description": "student 의 값만 모두 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student.{{1}})",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "values()"
+     ],
+     "hint": "값만 돌려주는 메서드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"values()\"예요. values() 는 딕셔너리의 값만 모아서 돌려줍니다."
+ },
+ {
+  "id": "py-18-1-blank-3",
+  "type": "blank",
+  "title": "items() 빈칸",
+  "description": "student 의 (키, 값) 쌍을 모두 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student.{{1}})",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "items()"
+     ],
+     "hint": "(키, 값) 쌍을 돌려주는 메서드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"items()\"예요. items() 는 (키, 값) 쌍을 묶어서 돌려줍니다."
+ },
+ {
+  "id": "py-18-1-code-1",
+  "type": "code",
+  "title": "키, 값, 쌍 출력하기",
+  "description": "student = {\"name\": \"Lee\", \"age\": 20} 을 만들고, keys(), values(), items() 의 결과를 각각 print() 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-1",
+  "content": {
+   "starter_code": "# student 의 keys(), values(), items() 를 각각 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*student\\s*=\\s*\\{",
+     "message": "student 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\([^\\n]*student\\s*\\.\\s*keys\\s*\\(\\s*\\)",
+     "message": "print(student.keys()) 로 키를 출력해요"
+    },
+    {
+     "pattern": "print\\s*\\([^\\n]*student\\s*\\.\\s*values\\s*\\(\\s*\\)",
+     "message": "print(student.values()) 로 값을 출력해요"
+    },
+    {
+     "pattern": "print\\s*\\([^\\n]*student\\s*\\.\\s*items\\s*\\(\\s*\\)",
+     "message": "print(student.items()) 로 (키, 값) 쌍을 출력해요"
+    }
+   ],
+   "solution": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(student.keys())\nprint(student.values())\nprint(student.items())"
+  },
+  "explanation": "keys() 는 키, values() 는 값, items() 는 (키, 값) 쌍을 돌려줍니다.\n\n모범 답안:\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(student.keys())\nprint(student.values())\nprint(student.items())"
+ },
+ {
+  "id": "py-18-2-mcq-1",
+  "type": "mcq",
+  "title": "중첩 딕셔너리 개념",
+  "description": "users = {\"kim\": {\"age\": 20}} 에서 20 을 꺼내려면 키를 어떤 순서로 써야 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "choices": [
+    "바깥 키 kim → 안쪽 키 age 순서로 [ ][ ] 를 이어 쓴다",
+    "안쪽 키 age → 바깥 키 kim 순서로 쓴다",
+    "대괄호 하나에 두 키를 함께 넣는다",
+    "안쪽 키 age 하나만 쓰면 된다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"바깥 키 kim → 안쪽 키 age 순서로 [ ][ ] 를 이어 쓴다\"예요. users[\"kim\"] 으로 안쪽 딕셔너리를 먼저 꺼내고, 거기서 [\"age\"] 를 찾습니다."
+ },
+ {
+  "id": "py-18-2-mcq-2",
+  "type": "mcq",
+  "title": "중첩 딕셔너리 올바른 코드",
+  "description": "users = {\"lee\": {\"city\": \"Busan\"}} 에서 \"Busan\" 을 꺼내 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "choices": [
+    "print(users[\"city\"][\"lee\"])",
+    "print(users[\"lee\", \"city\"])",
+    "print(users[\"lee\"][\"city\"])",
+    "print(users[\"lee\"].[\"city\"])"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 바깥 키 \"lee\" 로 안쪽 딕셔너리를 꺼낸 뒤 [\"city\"] 를 이어 붙여요. 순서를 바꾸거나 한 대괄호에 넣으면 오류가 납니다."
+ },
+ {
+  "id": "py-18-2-mcq-3",
+  "type": "mcq",
+  "title": "중첩 딕셔너리 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nusers = {\"kim\": {\"age\": 20}, \"lee\": {\"age\": 25}}\nusers[\"kim\"][\"age\"] = 21\nprint(users[\"kim\"][\"age\"] + users[\"lee\"][\"age\"])",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "choices": [
+    "45",
+    "46",
+    "21",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"46\"이에요. users[\"kim\"][\"age\"] 를 21 로 바꾼 뒤, 21 과 users[\"lee\"][\"age\"] 의 25 를 더하면 46 입니다."
+ },
+ {
+  "id": "py-18-2-parsons-1",
+  "type": "parsons",
+  "title": "중첩 딕셔너리 순서 맞추기 1",
+  "description": "값이 딕셔너리인 users 를 만들고, kim 의 나이를 꺼내 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "fragments": [
+    "print(age)",
+    "users = {\"kim\": {\"age\": 20}}",
+    "age = users[\"kim\"][\"age\"]"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "중첩 딕셔너리는 [바깥 키][안쪽 키] 순서로 값을 꺼냅니다.\n\n올바른 순서:\n1) users = {\"kim\": {\"age\": 20}}\n2) age = users[\"kim\"][\"age\"]\n3) print(age)"
+ },
+ {
+  "id": "py-18-2-parsons-2",
+  "type": "parsons",
+  "title": "중첩 딕셔너리 순서 맞추기 2",
+  "description": "kim → lee 순서로 사용자 정보를 담은 users 를 여러 줄로 만들고, lee 의 도시를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "fragments": [
+    "}",
+    "    \"kim\": {\"age\": 20, \"city\": \"Seoul\"},",
+    "users = {",
+    "    \"lee\": {\"age\": 25, \"city\": \"Busan\"}",
+    "print(users[\"lee\"][\"city\"])"
+   ],
+   "answer_order": [
+    2,
+    1,
+    3,
+    0,
+    4
+   ]
+  },
+  "explanation": "바깥 딕셔너리의 값마다 안쪽 딕셔너리를 넣어 계층 구조를 만들 수 있어요. 안쪽 딕셔너리 사이도 쉼표로 구분합니다.\n\n올바른 순서:\n1) users = {\n2)     \"kim\": {\"age\": 20, \"city\": \"Seoul\"},\n3)     \"lee\": {\"age\": 25, \"city\": \"Busan\"}\n4) }\n5) print(users[\"lee\"][\"city\"])"
+ },
+ {
+  "id": "py-18-2-parsons-3",
+  "type": "parsons",
+  "title": "중첩 딕셔너리 순서 맞추기 3",
+  "description": "users 에 lee 의 정보를 새 딕셔너리로 추가하고 → lee 의 도시를 추가한 뒤 출력하세요. lee 가 kim 보다 나이가 많으면 \"lee 가 더 나이가 많아요\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "fragments": [
+    "    print(\"lee 가 더 나이가 많아요\")",
+    "print(users[\"lee\"])",
+    "users[\"lee\"][\"city\"] = \"Busan\"",
+    "if users[\"lee\"][\"age\"] > users[\"kim\"][\"age\"]:",
+    "users = {\"kim\": {\"age\": 20}}",
+    "users[\"lee\"] = {\"age\": 25}"
+   ],
+   "answer_order": [
+    4,
+    5,
+    2,
+    1,
+    3,
+    0
+   ]
+  },
+  "explanation": "바깥 키에 딕셔너리를 대입하면 새 사용자가 추가되고, [바깥 키][안쪽 키] 에 대입하면 안쪽에 항목이 추가됩니다.\n\n올바른 순서:\n1) users = {\"kim\": {\"age\": 20}}\n2) users[\"lee\"] = {\"age\": 25}\n3) users[\"lee\"][\"city\"] = \"Busan\"\n4) print(users[\"lee\"])\n5) if users[\"lee\"][\"age\"] > users[\"kim\"][\"age\"]:\n6)     print(\"lee 가 더 나이가 많아요\")"
+ },
+ {
+  "id": "py-18-2-blank-1",
+  "type": "blank",
+  "title": "중첩 딕셔너리 만들기 빈칸",
+  "description": "값이 딕셔너리인 users 를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "template": "{{1}}\"kim\": {\"age\": 20}}\nprint(users[\"kim\"][\"age\"])",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "users = {",
+      "users={",
+      "users ={",
+      "users= {"
+     ],
+     "hint": "변수 이름, 대입 기호, 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"users = {\"예요. 바깥 딕셔너리를 열고, 값 자리에 다시 딕셔너리를 넣습니다."
+ },
+ {
+  "id": "py-18-2-blank-2",
+  "type": "blank",
+  "title": "안쪽 값 꺼내기 빈칸",
+  "description": "kim 의 나이 20 을 꺼내 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "template": "users = {\"kim\": {\"age\": 20}}\nprint(users{{1}})",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "[\"kim\"][\"age\"]",
+      "['kim']['age']",
+      "[ \"kim\" ][ \"age\" ]"
+     ],
+     "hint": "바깥 키 → 안쪽 키 순서의 대괄호 두 개"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 [\"kim\"][\"age\"]예요. 바깥 키로 안쪽 딕셔너리를 꺼내고, 이어서 안쪽 키로 값을 꺼냅니다."
+ },
+ {
+  "id": "py-18-2-short-3",
+  "type": "short",
+  "title": "안쪽 키 쓰기",
+  "description": "아래 코드가 20 을 출력하도록, 빈칸(___)에 알맞은 안쪽 키를 따옴표까지 포함해 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "code": "users = {\"kim\": {\"age\": 20}}\nprint(users[\"kim\"][___])",
+   "answer": [
+    "\"age\"",
+    "'age'"
+   ]
+  },
+  "explanation": "정답은 \"age\"(따옴표 포함)예요. users[\"kim\"] 이 {\"age\": 20} 이므로, 이어서 [\"age\"] 를 써야 20 이 나옵니다."
+ },
+ {
+  "id": "py-18-2-code-1",
+  "type": "code",
+  "title": "중첩 딕셔너리 값 꺼내기",
+  "description": "값이 딕셔너리인 users = {\"kim\": {\"age\": 20}} 을 만들고, print(users[\"kim\"][\"age\"]) 로 안쪽 값 20 을 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-2",
+  "content": {
+   "starter_code": "# 값이 딕셔너리인 users 를 만들고 안쪽 값을 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*users\\s*=\\s*\\{",
+     "message": "users 딕셔너리를 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "[{,]\\s*[\"\\']kim[\"\\']\\s*:\\s*\\{",
+     "message": "\"kim\" 의 값으로 안쪽 딕셔너리 { } 를 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "\\{\\s*[\"\\']age[\"\\']\\s*:\\s*20\\b",
+     "message": "안쪽 딕셔너리에 \"age\": 20 을 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*users\\s*\\[\\s*[\"\\']kim[\"\\']\\s*\\]\\s*\\[\\s*[\"\\']age[\"\\']\\s*\\]\\s*\\)",
+     "message": "print(users[\"kim\"][\"age\"]) 처럼 바깥 키 → 안쪽 키 순서로 꺼내 출력해요",
+     "in": "source"
+    }
+   ],
+   "solution": "users = {\"kim\": {\"age\": 20}}\nprint(users[\"kim\"][\"age\"])"
+  },
+  "explanation": "딕셔너리의 값으로 다시 딕셔너리를 넣으면 계층 구조가 돼요. 안쪽 값은 [바깥 키][안쪽 키] 순서로 꺼냅니다.\n\n모범 답안:\nusers = {\"kim\": {\"age\": 20}}\nprint(users[\"kim\"][\"age\"])"
+ },
+ {
+  "id": "py-18-3-mcq-1",
+  "type": "mcq",
+  "title": "키 확인하기 개념",
+  "description": "student 딕셔너리에 \"name\" in student 를 쓰면 무엇을 검사할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "choices": [
+    "student 의 값 중에 name 이 있는지",
+    "student 의 쌍이 4개인지",
+    "student 에 name 을 새로 추가한다",
+    "student 의 키 중에 name 이 있는지"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"student 의 키 중에 name 이 있는지\"예요. 딕셔너리에서 in 은 키가 있는지를 검사해 True 나 False 를 돌려줍니다."
+ },
+ {
+  "id": "py-18-3-mcq-2",
+  "type": "mcq",
+  "title": "키 확인하기 올바른 코드",
+  "description": "student 에 \"age\" 키가 있는지 True 나 False 로 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "choices": [
+    "print(\"age\" in student)",
+    "print(student in \"age\")",
+    "print(\"age\" is student)",
+    "print(in student \"age\")"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. \"찾을 키\" in 딕셔너리 순서로 써요. 순서를 뒤집거나 in 대신 다른 키워드를 쓰면 키를 검사할 수 없습니다."
+ },
+ {
+  "id": "py-18-3-mcq-3",
+  "type": "mcq",
+  "title": "키 확인하기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(\"Lee\" in student, \"age\" in student)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "choices": [
+    "True True",
+    "True False",
+    "False True",
+    "False False"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"False True\"예요. in 은 값이 아니라 키를 검사해요. \"Lee\" 는 값이라 False, \"age\" 는 키라서 True 입니다."
+ },
+ {
+  "id": "py-18-3-parsons-1",
+  "type": "parsons",
+  "title": "키 확인하기 순서 맞추기 1",
+  "description": "student 에 \"name\" 키가 있는지 검사한 결과를 변수에 담아 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "fragments": [
+    "has_name = \"name\" in student",
+    "student = {\"name\": \"Lee\", \"age\": 20}",
+    "print(has_name)"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "in 검사 결과 True / False 도 변수에 담아 둘 수 있어요.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) has_name = \"name\" in student\n3) print(has_name)"
+ },
+ {
+  "id": "py-18-3-parsons-2",
+  "type": "parsons",
+  "title": "키 확인하기 순서 맞추기 2",
+  "description": "student 에 \"phone\" 키가 있으면 그 값을, 없으면 \"전화번호가 없어요\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "fragments": [
+    "if \"phone\" in student:",
+    "student = {\"name\": \"Lee\", \"age\": 20}",
+    "    print(student[\"phone\"])",
+    "else:",
+    "    print(\"전화번호가 없어요\")"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  "explanation": "없는 키를 대괄호로 꺼내면 오류가 나요. in 으로 먼저 확인하면 안전하게 꺼낼 수 있습니다.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) if \"phone\" in student:\n3)     print(student[\"phone\"])\n4) else:\n5)     print(\"전화번호가 없어요\")"
+ },
+ {
+  "id": "py-18-3-parsons-3",
+  "type": "parsons",
+  "title": "키 확인하기 순서 맞추기 3",
+  "description": "재고 딕셔너리 → 상품 이름 순서로 만들고, 상품이 이미 있으면 개수를 1 늘리고 없으면 1 로 새로 추가한 뒤 재고를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "fragments": [
+    "item = \"banana\"",
+    "else:",
+    "stock = {\"apple\": 3}",
+    "    stock[item] = 1",
+    "print(stock)",
+    "if item in stock:",
+    "    stock[item] = stock[item] + 1"
+   ],
+   "answer_order": [
+    2,
+    0,
+    5,
+    6,
+    1,
+    3,
+    4
+   ]
+  },
+  "explanation": "in 으로 키가 있는지 확인한 뒤, 있으면 수정하고 없으면 새로 추가할 수 있어요.\n\n올바른 순서:\n1) stock = {\"apple\": 3}\n2) item = \"banana\"\n3) if item in stock:\n4)     stock[item] = stock[item] + 1\n5) else:\n6)     stock[item] = 1\n7) print(stock)"
+ },
+ {
+  "id": "py-18-3-blank-1",
+  "type": "blank",
+  "title": "in 연산자 빈칸",
+  "description": "student 에 \"name\" 키가 있는지 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(\"name\" {{1}} student)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "in"
+     ],
+     "hint": "키가 있는지 검사하는 연산자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"in\"이에요. \"name\" in student 는 키 \"name\" 이 있으면 True 를 돌려줍니다."
+ },
+ {
+  "id": "py-18-3-blank-2",
+  "type": "blank",
+  "title": "키 확인 결과 출력 빈칸",
+  "description": "키 확인 결과를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\n{{1}}\"name\" in student)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. in 검사 결과인 True 나 False 가 출력됩니다."
+ },
+ {
+  "id": "py-18-3-short-3",
+  "type": "short",
+  "title": "키 확인 연산자 쓰기",
+  "description": "student 에 \"name\" 키가 있을 때만 메시지를 출력하려고 해요. 빈칸(___)에 들어갈 연산자를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "code": "student = {\"name\": \"Lee\"}\nif \"name\" ___ student:\n    print(\"이름이 있어요\")",
+   "answer": [
+    "in"
+   ]
+  },
+  "explanation": "정답은 \"in\"이에요. if 키 in 딕셔너리: 로 키가 있을 때만 코드를 실행할 수 있습니다."
+ },
+ {
+  "id": "py-18-3-code-1",
+  "type": "code",
+  "title": "name 키 확인하기",
+  "description": "student = {\"name\": \"Lee\", \"age\": 20} 을 만들고, in 연산자로 \"name\" 키가 있는지 print() 로 출력하세요. (True 가 출력되어야 해요)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-3",
+  "content": {
+   "starter_code": "# in 연산자로 \"name\" 키가 있는지 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*student\\s*=\\s*\\{",
+     "message": "student 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "[(=]\\s*[\"\\']name[\"\\']\\s+in\\s+student\\b",
+     "message": "\"name\" in student 로 키가 있는지 검사해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(",
+     "message": "print() 로 검사 결과를 출력해요"
+    }
+   ],
+   "solution": "student = {\"name\": \"Lee\", \"age\": 20}\nprint(\"name\" in student)"
+  },
+  "explanation": "딕셔너리에서 in 은 키가 있는지 검사해 True 나 False 를 돌려줍니다.\n\n모범 답안:\nstudent = {\"name\": \"Lee\", \"age\": 20}\nprint(\"name\" in student)"
+ },
+ {
+  "id": "py-18-4-mcq-1",
+  "type": "mcq",
+  "title": "딕셔너리 순회 개념",
+  "description": "for key, value in student.items(): 로 반복하면 key 와 value 에는 무엇이 들어갈까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "choices": [
+    "key 에는 값, value 에는 키가 들어간다",
+    "key 에는 키, value 에는 그 키의 값이 차례로 들어간다",
+    "둘 다 키가 들어간다",
+    "전체 쌍의 개수가 들어간다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"key 에는 키, value 에는 그 키의 값이 차례로 들어간다\"예요. items() 가 돌려주는 (키, 값) 쌍이 반복마다 두 변수에 나뉘어 들어갑니다."
+ },
+ {
+  "id": "py-18-4-mcq-2",
+  "type": "mcq",
+  "title": "딕셔너리 순회 올바른 코드",
+  "description": "student 의 키와 값을 함께 순회하며 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "choices": [
+    "for key, value in student:\n    print(key, value)",
+    "for key, value in student.items:\n    print(key, value)",
+    "for key value in student.items():\n    print(key, value)",
+    "for key, value in student.items():\n    print(key, value)"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 키와 값을 함께 받으려면 items() 를 괄호까지 붙여 호출하고, 두 변수는 쉼표로 구분해요."
+ },
+ {
+  "id": "py-18-4-mcq-3",
+  "type": "mcq",
+  "title": "딕셔너리 순회 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nprices = {\"apple\": 1000, \"milk\": 2500}\nfor name, price in prices.items():\n    print(name, price)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "choices": [
+    "apple 1000\nmilk 2500",
+    "apple milk",
+    "1000 2500",
+    "('apple', 1000)\n('milk', 2500)"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 출력이에요. 반복마다 name 에는 키, price 에는 값이 들어가서 한 줄에 하나씩 \"키 값\" 이 출력됩니다."
+ },
+ {
+  "id": "py-18-4-parsons-1",
+  "type": "parsons",
+  "title": "딕셔너리 순회 순서 맞추기 1",
+  "description": "student 의 키와 값을 함께 순회하며 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "fragments": [
+    "    print(key, value)",
+    "for key, value in student.items():",
+    "student = {\"name\": \"Lee\", \"age\": 20}"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "for 키, 값 in 딕셔너리.items(): 로 쌍을 하나씩 꺼내고, 반복할 코드는 들여씁니다.\n\n올바른 순서:\n1) student = {\"name\": \"Lee\", \"age\": 20}\n2) for key, value in student.items():\n3)     print(key, value)"
+ },
+ {
+  "id": "py-18-4-parsons-2",
+  "type": "parsons",
+  "title": "딕셔너리 순회 순서 맞추기 2",
+  "description": "가격 딕셔너리를 순회하며 각 가격에서 100 원을 뺀 할인 가격을 상품 이름과 함께 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "fragments": [
+    "prices = {\"apple\": 1000, \"milk\": 2500}",
+    "    sale = price - 100",
+    "    print(name, sale)",
+    "for name, price in prices.items():"
+   ],
+   "answer_order": [
+    0,
+    3,
+    1,
+    2
+   ]
+  },
+  "explanation": "반복 안에서 꺼낸 값으로 계산한 뒤 출력할 수 있어요. 반복할 코드는 모두 같은 깊이로 들여씁니다.\n\n올바른 순서:\n1) prices = {\"apple\": 1000, \"milk\": 2500}\n2) for name, price in prices.items():\n3)     sale = price - 100\n4)     print(name, sale)"
+ },
+ {
+  "id": "py-18-4-parsons-3",
+  "type": "parsons",
+  "title": "딕셔너리 순회 순서 맞추기 3",
+  "description": "과목 점수를 순회하며 총점에 더하고, 80 점 이상인 과목은 \"통과\" 와 함께 출력하세요. 반복이 끝나면 총점을 출력하도록 조각을 놓으세요. (총점에 더하기 → 조건 검사 순서)",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "fragments": [
+    "total = 0",
+    "scores = {\"kor\": 90, \"eng\": 70, \"math\": 85}",
+    "        print(subject, \"통과\")",
+    "for subject, score in scores.items():",
+    "print(\"총점:\", total)",
+    "    total = total + score",
+    "    if score >= 80:"
+   ],
+   "answer_order": [
+    1,
+    0,
+    3,
+    5,
+    6,
+    2,
+    4
+   ]
+  },
+  "explanation": "items() 로 순회하면 키와 값을 함께 쓸 수 있어요. 반복 밖(들여쓰기 없음)에 둔 코드는 반복이 끝난 뒤 한 번만 실행됩니다.\n\n올바른 순서:\n1) scores = {\"kor\": 90, \"eng\": 70, \"math\": 85}\n2) total = 0\n3) for subject, score in scores.items():\n4)     total = total + score\n5)     if score >= 80:\n6)         print(subject, \"통과\")\n7) print(\"총점:\", total)"
+ },
+ {
+  "id": "py-18-4-blank-1",
+  "type": "blank",
+  "title": "items() 순회 빈칸",
+  "description": "student 의 키와 값을 함께 순회하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nfor key, value in student.{{1}}:\n    print(key, value)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "items()"
+     ],
+     "hint": "(키, 값) 쌍을 돌려주는 메서드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"items()\"예요. items() 가 (키, 값) 쌍을 돌려줘서 key, value 에 나눠 담을 수 있습니다."
+ },
+ {
+  "id": "py-18-4-blank-2",
+  "type": "blank",
+  "title": "반복문 키워드 빈칸",
+  "description": "student 의 쌍을 하나씩 순회하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\n{{1}} key, value in student.items():\n    print(key, value)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "for"
+     ],
+     "hint": "반복문을 시작하는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"for\"예요. for 키, 값 in 딕셔너리.items(): 로 쌍을 차례로 순회합니다."
+ },
+ {
+  "id": "py-18-4-blank-3",
+  "type": "blank",
+  "title": "순회 출력 빈칸",
+  "description": "반복할 때마다 키와 값을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "template": "student = {\"name\": \"Lee\", \"age\": 20}\nfor key, value in student.items():\n    {{1}}key, value)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 반복 안에서 print(key, value) 를 하면 쌍마다 한 줄씩 출력됩니다."
+ },
+ {
+  "id": "py-18-4-code-1",
+  "type": "code",
+  "title": "키와 값 함께 출력하기",
+  "description": "student = {\"name\": \"Lee\", \"age\": 20} 을 만들고, for key, value in student.items(): 로 순회하며 print(key, value) 로 키와 값을 함께 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-4",
+  "content": {
+   "starter_code": "# items() 로 student 의 키와 값을 함께 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*student\\s*=\\s*\\{",
+     "message": "student 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\s+student\\s*\\.\\s*items\\s*\\(\\s*\\)\\s*:",
+     "message": "for key, value in student.items(): 로 쌍을 순회해요"
+    },
+    {
+     "pattern": "^[ \\t]+print\\s*\\(",
+     "message": "반복문 안에서(들여쓰기) print() 로 키와 값을 출력해요",
+     "flags": "m"
+    }
+   ],
+   "solution": "student = {\"name\": \"Lee\", \"age\": 20}\nfor key, value in student.items():\n    print(key, value)"
+  },
+  "explanation": "for 키, 값 in 딕셔너리.items(): 로 쌍을 하나씩 꺼내면 키와 값을 함께 쓸 수 있습니다.\n\n모범 답안:\nstudent = {\"name\": \"Lee\", \"age\": 20}\nfor key, value in student.items():\n    print(key, value)"
+ },
+ {
+  "id": "py-18-5-mcq-1",
+  "type": "mcq",
+  "title": "빈도 카운터 개념",
+  "description": "counts[ch] = counts.get(ch, 0) + 1 에서 get(ch, 0) 의 0 은 어떤 역할일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "choices": [
+    "ch 를 0 번째 자리에 넣는다",
+    "매번 개수를 0 으로 되돌린다",
+    "키가 아직 없을 때 대신 돌려줄 기본값",
+    "오류가 나면 0 을 출력한다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"키가 아직 없을 때 대신 돌려줄 기본값\"이에요. 글자가 처음 나오면 get() 이 0 을 돌려주고, 거기에 1 을 더해 개수를 시작합니다."
+ },
+ {
+  "id": "py-18-5-mcq-2",
+  "type": "mcq",
+  "title": "빈도 카운터 올바른 코드",
+  "description": "for ch in word: 안에서 글자 ch 의 개수를 1 늘리는 올바른 코드는 무엇일까요? (counts 는 처음에 빈 딕셔너리예요)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "choices": [
+    "counts[ch] = counts.get(ch, 0) + 1",
+    "counts[ch] = counts[ch] + 1",
+    "counts.get(ch, 0) + 1",
+    "counts[ch] = counts.get(ch) + 1"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. counts[ch] 는 처음에 키가 없어 오류가 나고, get(ch) 만 쓰면 None 에 1 을 더해 오류가 나요. 계산만 하고 대입하지 않으면 저장되지 않습니다."
+ },
+ {
+  "id": "py-18-5-mcq-3",
+  "type": "mcq",
+  "title": "빈도 카운터 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ncounts = {}\nfor ch in \"hello\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "choices": [
+    "{'h': 1, 'e': 1, 'l': 1, 'o': 1}",
+    "{'hello': 1}",
+    "{'h': 1, 'e': 1, 'l': 2, 'o': 2}",
+    "{'h': 1, 'e': 1, 'l': 2, 'o': 1}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"{'h': 1, 'e': 1, 'l': 2, 'o': 1}\"이에요. 글자가 나올 때마다 그 글자 키의 값이 1씩 늘어서, 두 번 나온 l 만 2 가 됩니다."
+ },
+ {
+  "id": "py-18-5-parsons-1",
+  "type": "parsons",
+  "title": "빈도 카운터 순서 맞추기 1",
+  "description": "\"banana\" 의 글자별 등장 횟수를 세어 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "fragments": [
+    "for ch in \"banana\":",
+    "    counts[ch] = counts.get(ch, 0) + 1",
+    "counts = {}",
+    "print(counts)"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "빈 딕셔너리에서 시작해 글자마다 get(글자, 0) + 1 로 개수를 누적합니다.\n\n올바른 순서:\n1) counts = {}\n2) for ch in \"banana\":\n3)     counts[ch] = counts.get(ch, 0) + 1\n4) print(counts)"
+ },
+ {
+  "id": "py-18-5-parsons-2",
+  "type": "parsons",
+  "title": "빈도 카운터 순서 맞추기 2",
+  "description": "과일 이름 리스트 → 빈 딕셔너리 순서로 만들고, 이름별 개수를 센 뒤 전체 결과 → 사과 개수 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "fragments": [
+    "counts = {}",
+    "words = [\"사과\", \"배\", \"사과\"]",
+    "print(counts)",
+    "    counts[w] = counts.get(w, 0) + 1",
+    "print(\"사과 개수:\", counts[\"사과\"])",
+    "for w in words:"
+   ],
+   "answer_order": [
+    1,
+    0,
+    5,
+    3,
+    2,
+    4
+   ]
+  },
+  "explanation": "get(키, 0) + 1 패턴은 글자뿐 아니라 리스트의 단어 개수를 셀 때도 똑같이 쓸 수 있어요.\n\n올바른 순서:\n1) words = [\"사과\", \"배\", \"사과\"]\n2) counts = {}\n3) for w in words:\n4)     counts[w] = counts.get(w, 0) + 1\n5) print(counts)\n6) print(\"사과 개수:\", counts[\"사과\"])"
+ },
+ {
+  "id": "py-18-5-parsons-3",
+  "type": "parsons",
+  "title": "빈도 카운터 순서 맞추기 3",
+  "description": "\"banana\" 의 글자 수를 센 다음, items() 로 순회하며 2번 이상 나온 글자만 개수와 함께 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "fragments": [
+    "    counts[ch] = counts.get(ch, 0) + 1",
+    "counts = {}",
+    "    if n >= 2:",
+    "        print(ch, n)",
+    "for ch in \"banana\":",
+    "for ch, n in counts.items():"
+   ],
+   "answer_order": [
+    1,
+    4,
+    0,
+    5,
+    2,
+    3
+   ]
+  },
+  "explanation": "먼저 개수를 모두 센 뒤, 두 번째 반복에서 items() 로 결과를 살펴봐요. 두 반복은 들여쓰기 없이 차례로 놓습니다.\n\n올바른 순서:\n1) counts = {}\n2) for ch in \"banana\":\n3)     counts[ch] = counts.get(ch, 0) + 1\n4) for ch, n in counts.items():\n5)     if n >= 2:\n6)         print(ch, n)"
+ },
+ {
+  "id": "py-18-5-blank-1",
+  "type": "blank",
+  "title": "빈 딕셔너리 빈칸",
+  "description": "글자별 개수를 담을 빈 딕셔너리를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "template": "{{1}}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "counts = {}",
+      "counts={}",
+      "counts = { }",
+      "counts = dict()"
+     ],
+     "hint": "변수 이름과 빈 딕셔너리"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"counts = {}\"예요. 아무 쌍도 없는 빈 딕셔너리에서 시작해 개수를 하나씩 쌓습니다."
+ },
+ {
+  "id": "py-18-5-blank-2",
+  "type": "blank",
+  "title": "get() 누적 빈칸",
+  "description": "글자가 처음 나올 때도 오류 없이 개수를 셀 수 있도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "template": "counts = {}\nfor ch in \"banana\":\n    counts[ch] = counts{{1}}ch, 0) + 1\nprint(counts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".get(",
+      ".get ("
+     ],
+     "hint": "점, 메서드 이름, 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \".get(\"이에요. get(ch, 0) 은 키가 없으면 0 을 돌려줘서 처음 나온 글자도 1 부터 셀 수 있습니다."
+ },
+ {
+  "id": "py-18-5-blank-3",
+  "type": "blank",
+  "title": "글자 반복 빈칸",
+  "description": "\"banana\" 의 글자를 하나씩 꺼내 반복하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "template": "counts = {}\n{{1}} ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "for"
+     ],
+     "hint": "반복문을 시작하는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"for\"예요. for ch in 문자열: 은 글자를 하나씩 ch 에 넣으며 반복합니다."
+ },
+ {
+  "id": "py-18-5-code-1",
+  "type": "code",
+  "title": "글자 빈도 세기",
+  "description": "빈 딕셔너리 counts 를 만들고, for 문으로 \"banana\" 의 글자를 하나씩 돌며 counts[ch] = counts.get(ch, 0) + 1 로 글자별 등장 횟수를 센 뒤 print(counts) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-18-5",
+  "content": {
+   "starter_code": "# \"banana\" 의 글자별 등장 횟수를 딕셔너리로 세어 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*counts\\s*=\\s*(\\{\\s*\\}|dict\\s*\\(\\s*\\))",
+     "message": "counts = {} 로 빈 딕셔너리를 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "for\\s+\\w+\\s+in\\s+",
+     "message": "for 문으로 글자를 하나씩 꺼내요"
+    },
+    {
+     "pattern": "(in|=)\\s*[\"\\']banana[\"\\']",
+     "message": "\"banana\" 의 글자를 세요",
+     "in": "source"
+    },
+    {
+     "pattern": "counts\\s*\\[\\s*(\\w+)\\s*\\]\\s*=\\s*counts\\s*\\.\\s*get\\s*\\(\\s*\\1\\s*,\\s*0\\s*\\)\\s*\\+\\s*1",
+     "message": "counts[ch] = counts.get(ch, 0) + 1 로 개수를 누적해요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*counts\\s*\\)",
+     "message": "print(counts) 로 결과를 출력해요"
+    }
+   ],
+   "solution": "counts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)"
+  },
+  "explanation": "get(키, 0) + 1 패턴은 키가 없으면 0 에서 시작하고, 있으면 기존 개수에 1 을 더해 등장 횟수를 누적합니다.\n\n모범 답안:\ncounts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)"
+ },
+ {
+  "id": "py-19-1-mcq-1",
+  "type": "mcq",
+  "title": "메뉴 표시 개념",
+  "description": "연락처 관리 프로그램을 시작할 때 메뉴를 먼저 출력하는 이유로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "choices": [
+    "사용자가 어떤 기능을 고를 수 있는지 알려 주려고",
+    "프로그램을 더 빠르게 실행하려고",
+    "연락처를 자동으로 저장하려고",
+    "오류가 나지 않게 막으려고"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"사용자가 어떤 기능을 고를 수 있는지 알려 주려고\"예요. 프로그램은 메뉴를 보여 주며 시작하고, 사용자는 메뉴를 보고 원하는 기능의 번호를 고릅니다."
+ },
+ {
+  "id": "py-19-1-mcq-2",
+  "type": "mcq",
+  "title": "메뉴 표시 올바른 코드",
+  "description": "메뉴의 첫 줄 1. 추가 를 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "choices": [
+    "print(1. 추가)",
+    "print \"1. 추가\"",
+    "print(\"1. 추가\")",
+    "Print(\"1. 추가\")"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 글자는 따옴표로 감싸서 print() 괄호 안에 넣어요. 괄호를 빼거나 Print 처럼 대문자로 쓰면 오류가 납니다."
+ },
+ {
+  "id": "py-19-1-mcq-3",
+  "type": "mcq",
+  "title": "메뉴 표시 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nmenu = [\"추가\", \"보기\", \"종료\"]\nfor i in range(3):\n    print(str(i + 1) + \".\", menu[i])",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "choices": [
+    "0. 추가\n1. 보기\n2. 종료",
+    "1. 추가\n2. 보기\n3. 종료",
+    "1.추가\n2.보기\n3.종료",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 출력이에요. i 는 0, 1, 2 로 바뀌지만 i + 1 을 써서 1, 2, 3 이 되고, print() 에서 쉼표로 이은 값 사이에는 띄어쓰기가 들어갑니다."
+ },
+ {
+  "id": "py-19-1-parsons-1",
+  "type": "parsons",
+  "title": "메뉴 표시 순서 맞추기 1",
+  "description": "1. 추가, 2. 보기, 3. 종료 메뉴를 번호 순서대로 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "fragments": [
+    "print(\"2. 보기\")",
+    "print(\"3. 종료\")",
+    "print(\"1. 추가\")"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "print() 는 쓴 순서대로 한 줄씩 출력해요. 메뉴는 번호 순서대로 보여 줍니다.\n\n올바른 순서:\n1) print(\"1. 추가\")\n2) print(\"2. 보기\")\n3) print(\"3. 종료\")"
+ },
+ {
+  "id": "py-19-1-parsons-2",
+  "type": "parsons",
+  "title": "메뉴 표시 순서 맞추기 2",
+  "description": "제목 → 메뉴 1~3 → 안내 문구 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "fragments": [
+    "print(\"=== 연락처 관리 ===\")",
+    "print(\"3. 종료\")",
+    "print(\"1. 추가\")",
+    "print(\"번호를 고르세요\")",
+    "print(\"2. 보기\")"
+   ],
+   "answer_order": [
+    0,
+    2,
+    4,
+    1,
+    3
+   ]
+  },
+  "explanation": "프로그램 이름을 먼저 보여 주고, 메뉴와 안내 문구를 이어서 출력하면 사용자가 무엇을 할지 알기 쉬워요.\n\n올바른 순서:\n1) print(\"=== 연락처 관리 ===\")\n2) print(\"1. 추가\")\n3) print(\"2. 보기\")\n4) print(\"3. 종료\")\n5) print(\"번호를 고르세요\")"
+ },
+ {
+  "id": "py-19-1-parsons-3",
+  "type": "parsons",
+  "title": "메뉴 표시 순서 맞추기 3",
+  "description": "메뉴 이름 리스트 → 제목 출력 → 번호 변수 1 순서로 놓고, 반복하며 \"1. 추가\" 처럼 번호와 메뉴를 출력한 뒤 번호를 1 늘리도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "fragments": [
+    "menu = [\"추가\", \"보기\", \"종료\"]",
+    "    print(str(number) + \".\", item)",
+    "print(\"=== 메뉴 ===\")",
+    "for item in menu:",
+    "number = 1",
+    "    number = number + 1"
+   ],
+   "answer_order": [
+    0,
+    2,
+    4,
+    3,
+    1,
+    5
+   ]
+  },
+  "explanation": "메뉴 이름을 리스트에 담아 두면 반복문으로 번호를 붙여 출력할 수 있어요. 번호는 출력한 다음에 1 늘립니다.\n\n올바른 순서:\n1) menu = [\"추가\", \"보기\", \"종료\"]\n2) print(\"=== 메뉴 ===\")\n3) number = 1\n4) for item in menu:\n5)     print(str(number) + \".\", item)\n6)     number = number + 1"
+ },
+ {
+  "id": "py-19-1-blank-1",
+  "type": "blank",
+  "title": "메뉴 출력 빈칸",
+  "description": "메뉴 첫 줄을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "template": "{{1}}\"1. 추가\")\nprint(\"2. 보기\")\nprint(\"3. 종료\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. print() 로 메뉴를 한 줄씩 출력합니다."
+ },
+ {
+  "id": "py-19-1-blank-2",
+  "type": "blank",
+  "title": "첫 번째 메뉴 번호 빈칸",
+  "description": "첫 번째 메뉴의 번호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "template": "print(\"{{1}} 추가\")\nprint(\"2. 보기\")\nprint(\"3. 종료\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "1."
+     ],
+     "hint": "첫 번째 번호와 점"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"1.\"이에요. 메뉴 앞에 번호를 붙이면 사용자가 번호로 기능을 고를 수 있습니다."
+ },
+ {
+  "id": "py-19-1-blank-3",
+  "type": "blank",
+  "title": "두 번째 메뉴 번호 빈칸",
+  "description": "두 번째 메뉴의 번호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "template": "print(\"1. 추가\")\nprint(\"{{1}} 보기\")\nprint(\"3. 종료\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "2."
+     ],
+     "hint": "두 번째 번호와 점"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"2.\"예요. 메뉴 번호는 1, 2, 3 처럼 차례로 붙입니다."
+ },
+ {
+  "id": "py-19-1-code-1",
+  "type": "code",
+  "title": "메뉴 출력하기",
+  "description": "print() 를 세 번 써서 \"1. 추가\", \"2. 보기\", \"3. 종료\" 메뉴를 한 줄씩 차례로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-1",
+  "content": {
+   "starter_code": "# 1. 추가 2. 보기 3. 종료 메뉴를 한 줄씩 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "print\\s*\\(\\s*[\"\\']1\\.\\s*추가[\"\\']\\s*\\)",
+     "message": "print(\"1. 추가\") 로 첫 번째 메뉴를 출력해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*[\"\\']2\\.\\s*보기[\"\\']\\s*\\)",
+     "message": "print(\"2. 보기\") 로 두 번째 메뉴를 출력해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*[\"\\']3\\.\\s*종료[\"\\']\\s*\\)",
+     "message": "print(\"3. 종료\") 로 세 번째 메뉴를 출력해요",
+     "in": "source"
+    }
+   ],
+   "solution": "print(\"1. 추가\")\nprint(\"2. 보기\")\nprint(\"3. 종료\")"
+  },
+  "explanation": "프로그램은 메뉴를 보여 주며 시작해요. 번호를 붙여 출력하면 사용자가 번호로 기능을 고를 수 있습니다.\n\n모범 답안:\nprint(\"1. 추가\")\nprint(\"2. 보기\")\nprint(\"3. 종료\")"
+ },
+ {
+  "id": "py-19-2-mcq-1",
+  "type": "mcq",
+  "title": "연락처 추가 개념",
+  "description": "연락처를 contacts 딕셔너리에 저장할 때, 보통 무엇을 키로 하고 무엇을 값으로 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "choices": [
+    "번호를 키로, 이름을 값으로",
+    "이름과 번호를 모두 키로",
+    "키 없이 번호만 값으로",
+    "이름을 키로, 번호를 값으로"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"이름을 키로, 번호를 값으로\"예요. 이름을 키로 저장해 두면 나중에 이름으로 번호를 바로 찾을 수 있습니다."
+ },
+ {
+  "id": "py-19-2-mcq-2",
+  "type": "mcq",
+  "title": "연락처 추가 올바른 코드",
+  "description": "입력받은 name 과 phone 을 contacts 에 한 쌍으로 저장하는 올바른 코드는 무엇일까요? (기존 연락처는 그대로 둬야 해요)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "choices": [
+    "contacts[phone] = name",
+    "contacts[name] = phone",
+    "contacts = {name: phone}",
+    "contacts[\"name\"] = phone"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 변수 name 에 든 이름을 키로 써야 해요. \"name\" 처럼 따옴표를 붙이면 글자 name 이 키가 되고, contacts = {...} 로 다시 만들면 기존 연락처가 사라집니다."
+ },
+ {
+  "id": "py-19-2-mcq-3",
+  "type": "mcq",
+  "title": "연락처 추가 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ncontacts = {}\nname = \"Kim\"\nphone = \"010-1234\"\ncontacts[name] = phone\ncontacts[\"Lee\"] = \"010-5678\"\nprint(len(contacts), contacts[\"Kim\"])",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "choices": [
+    "2 010-1234",
+    "1 010-1234",
+    "2 Kim",
+    "오류가 난다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"2 010-1234\"예요. Kim 과 Lee 두 연락처가 저장되어 len() 은 2 이고, contacts[\"Kim\"] 은 Kim 의 번호입니다."
+ },
+ {
+  "id": "py-19-2-parsons-1",
+  "type": "parsons",
+  "title": "연락처 추가 순서 맞추기 1",
+  "description": "빈 contacts 를 만들고 이름 → 번호 순서로 입력받아 저장하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "fragments": [
+    "phone = input()",
+    "name = input()",
+    "contacts = {}",
+    "contacts[name] = phone"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "먼저 빈 딕셔너리를 만들고, 입력받은 이름을 키로, 번호를 값으로 저장합니다.\n\n올바른 순서:\n1) contacts = {}\n2) name = input()\n3) phone = input()\n4) contacts[name] = phone"
+ },
+ {
+  "id": "py-19-2-parsons-2",
+  "type": "parsons",
+  "title": "연락처 추가 순서 맞추기 2",
+  "description": "안내 문구와 함께 이름 → 번호 순서로 입력받아 contacts 에 저장하고, 저장했다는 메시지를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "fragments": [
+    "name = input(\"이름: \")",
+    "print(name, \"님을 저장했어요\")",
+    "contacts = {}",
+    "contacts[name] = phone",
+    "phone = input(\"번호: \")"
+   ],
+   "answer_order": [
+    2,
+    0,
+    4,
+    3,
+    1
+   ]
+  },
+  "explanation": "input() 괄호 안에 안내 문구를 넣으면 무엇을 입력해야 하는지 보여 줄 수 있어요.\n\n올바른 순서:\n1) contacts = {}\n2) name = input(\"이름: \")\n3) phone = input(\"번호: \")\n4) contacts[name] = phone\n5) print(name, \"님을 저장했어요\")"
+ },
+ {
+  "id": "py-19-2-parsons-3",
+  "type": "parsons",
+  "title": "연락처 추가 순서 맞추기 3",
+  "description": "연락처 두 개를 반복해서 입력받아(이름 → 번호) 저장하고, 반복이 끝나면 저장된 연락처 수 → 전체 연락처 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "fragments": [
+    "for _ in range(2):",
+    "    name = input(\"이름: \")",
+    "    contacts[name] = phone",
+    "print(\"저장된 연락처 수:\", len(contacts))",
+    "print(contacts)",
+    "contacts = {}",
+    "    phone = input(\"번호: \")"
+   ],
+   "answer_order": [
+    5,
+    0,
+    1,
+    6,
+    2,
+    3,
+    4
+   ]
+  },
+  "explanation": "입력과 저장을 반복문 안에 넣으면 여러 연락처를 차례로 추가할 수 있어요. 반복 변수가 필요 없으니 _ 를 씁니다.\n\n올바른 순서:\n1) contacts = {}\n2) for _ in range(2):\n3)     name = input(\"이름: \")\n4)     phone = input(\"번호: \")\n5)     contacts[name] = phone\n6) print(\"저장된 연락처 수:\", len(contacts))\n7) print(contacts)"
+ },
+ {
+  "id": "py-19-2-blank-1",
+  "type": "blank",
+  "title": "빈 연락처 딕셔너리 빈칸",
+  "description": "연락처를 담을 빈 딕셔너리를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "template": "{{1}}\nname = input()\nphone = input()\ncontacts[name] = phone",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "contacts = {}",
+      "contacts={}",
+      "contacts = { }",
+      "contacts = dict()"
+     ],
+     "hint": "변수 이름과 빈 딕셔너리"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"contacts = {}\"예요. 처음에는 빈 딕셔너리로 시작해서 연락처를 하나씩 추가합니다."
+ },
+ {
+  "id": "py-19-2-blank-2",
+  "type": "blank",
+  "title": "이름 입력 빈칸",
+  "description": "사용자에게 이름을 입력받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "template": "contacts = {}\nname = {{1}})\nphone = input()\ncontacts[name] = phone",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "input(",
+      "input ("
+     ],
+     "hint": "입력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"input(\"이에요. input() 은 사용자가 입력한 글자를 문자열로 돌려줍니다."
+ },
+ {
+  "id": "py-19-2-blank-3",
+  "type": "blank",
+  "title": "연락처 저장 빈칸",
+  "description": "입력받은 이름을 키로 번호를 저장하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "template": "contacts = {}\nname = input()\nphone = input()\n{{1}} = phone",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "contacts[name]",
+      "contacts[ name ]"
+     ],
+     "hint": "딕셔너리 이름과 대괄호 안의 이름 변수"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"contacts[name]\"이에요. 이름 변수를 키로 넣어 번호를 값으로 저장합니다."
+ },
+ {
+  "id": "py-19-2-code-1",
+  "type": "code",
+  "title": "연락처 입력받아 저장하기",
+  "description": "빈 딕셔너리 contacts 를 만들고, input() 으로 이름(name)과 번호(phone)를 차례로 입력받아 contacts[name] = phone 으로 저장한 뒤 print(contacts) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-2",
+  "content": {
+   "starter_code": "# 이름과 번호를 입력받아 contacts 에 저장하고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*contacts\\s*=\\s*(\\{\\s*\\}|dict\\s*\\(\\s*\\))",
+     "message": "contacts = {} 로 빈 딕셔너리를 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "\\bname\\s*=\\s*input\\s*\\(",
+     "message": "name = input() 으로 이름을 입력받아요"
+    },
+    {
+     "pattern": "\\bphone\\s*=\\s*input\\s*\\(",
+     "message": "phone = input() 으로 번호를 입력받아요"
+    },
+    {
+     "pattern": "contacts\\s*\\[\\s*name\\s*\\]\\s*=\\s*phone\\b",
+     "message": "contacts[name] = phone 으로 이름을 키, 번호를 값으로 저장해요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*contacts\\s*\\)",
+     "message": "print(contacts) 로 저장된 연락처를 출력해요"
+    }
+   ],
+   "solution": "contacts = {}\nname = input()\nphone = input()\ncontacts[name] = phone\nprint(contacts)"
+  },
+  "explanation": "이름을 키로, 번호를 값으로 저장하면 나중에 이름으로 번호를 바로 찾을 수 있습니다.\n\n모범 답안:\ncontacts = {}\nname = input()\nphone = input()\ncontacts[name] = phone\nprint(contacts)"
+ },
+ {
+  "id": "py-19-3-mcq-1",
+  "type": "mcq",
+  "title": "연락처 보기 개념",
+  "description": "이름으로 번호를 찾기 전에 먼저 name in contacts 로 확인하는 이유는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "choices": [
+    "번호를 더 빨리 바꾸려고",
+    "없는 이름을 contacts[name] 으로 읽으면 오류가 나기 때문에",
+    "이름을 자동으로 추가하려고",
+    "출력 순서를 정하려고"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"없는 이름을 contacts[name] 으로 읽으면 오류가 나기 때문에\"예요. in 으로 존재를 먼저 확인한 뒤 읽으면 오류 없이 \"없음\" 같은 안내를 할 수 있습니다."
+ },
+ {
+  "id": "py-19-3-mcq-2",
+  "type": "mcq",
+  "title": "연락처 보기 올바른 코드",
+  "description": "name 이 contacts 에 있으면 번호를, 없으면 \"없음\" 을 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "choices": [
+    "if name in contacts:\n    print(contacts[name])\nelse:\n    print(\"없음\")",
+    "if contacts in name:\n    print(contacts[name])\nelse:\n    print(\"없음\")",
+    "if name in contacts:\n    print(contacts[name])\nelse\n    print(\"없음\")",
+    "if name in contacts:\nprint(contacts[name])\nelse:\nprint(\"없음\")"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. \"찾을 키 in 딕셔너리\" 순서로 쓰고, else 뒤에도 콜론이 필요해요. if 와 else 아래 코드는 들여써야 합니다."
+ },
+ {
+  "id": "py-19-3-mcq-3",
+  "type": "mcq",
+  "title": "연락처 보기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ncontacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Park\"\nif name in contacts:\n    print(contacts[name])\nelse:\n    print(\"없음\")",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "choices": [
+    "010-1234",
+    "Park",
+    "없음",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"없음\"이에요. \"Park\" 은 contacts 의 키가 아니라서 in 검사가 False 가 되고, else 쪽이 실행됩니다."
+ },
+ {
+  "id": "py-19-3-parsons-1",
+  "type": "parsons",
+  "title": "연락처 보기 순서 맞추기 1",
+  "description": "contacts 에 \"Kim\" 이 있으면 Kim 의 번호를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "fragments": [
+    "contacts = {\"Kim\": \"010-1234\"}",
+    "    print(contacts[\"Kim\"])",
+    "if \"Kim\" in contacts:"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "in 으로 키가 있는지 확인한 뒤, 있을 때만 대괄호로 값을 읽습니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) if \"Kim\" in contacts:\n3)     print(contacts[\"Kim\"])"
+ },
+ {
+  "id": "py-19-3-parsons-2",
+  "type": "parsons",
+  "title": "연락처 보기 순서 맞추기 2",
+  "description": "contacts → 이름 입력 순서로 놓고, 입력한 이름이 있으면 번호를, 없으면 \"없음\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "fragments": [
+    "    print(contacts[name])",
+    "contacts = {\"Kim\": \"010-1234\"}",
+    "else:",
+    "    print(\"없음\")",
+    "name = input()",
+    "if name in contacts:"
+   ],
+   "answer_order": [
+    1,
+    4,
+    5,
+    0,
+    2,
+    3
+   ]
+  },
+  "explanation": "입력받은 이름이 키에 있는지 in 으로 확인하고, 없을 때는 else 에서 \"없음\" 을 출력해요.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) name = input()\n3) if name in contacts:\n4)     print(contacts[name])\n5) else:\n6)     print(\"없음\")"
+ },
+ {
+  "id": "py-19-3-parsons-3",
+  "type": "parsons",
+  "title": "연락처 보기 순서 맞추기 3",
+  "description": "contacts → 찾은 개수 found = 0 순서로 놓고, 두 이름을 차례로 찾으세요. 있으면 이름과 번호를 출력한 뒤 found 를 1 늘리고, 없으면 \"없음\" 을 출력하세요. 마지막에 찾은 개수를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "fragments": [
+    "    else:",
+    "        found = found + 1",
+    "        print(name, contacts[name])",
+    "        print(name, \"없음\")",
+    "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}",
+    "for name in [\"Lee\", \"Park\"]:",
+    "    if name in contacts:",
+    "print(\"찾은 연락처:\", found)",
+    "found = 0"
+   ],
+   "answer_order": [
+    4,
+    8,
+    5,
+    6,
+    2,
+    1,
+    0,
+    3,
+    7
+   ]
+  },
+  "explanation": "반복문 안에서도 in 으로 확인한 뒤 읽으면 없는 이름이 섞여 있어도 오류가 나지 않아요.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\n2) found = 0\n3) for name in [\"Lee\", \"Park\"]:\n4)     if name in contacts:\n5)         print(name, contacts[name])\n6)         found = found + 1\n7)     else:\n8)         print(name, \"없음\")\n9) print(\"찾은 연락처:\", found)"
+ },
+ {
+  "id": "py-19-3-blank-1",
+  "type": "blank",
+  "title": "연락처 존재 확인 빈칸",
+  "description": "name 이 contacts 의 키에 있는지 확인하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nif name {{1}}:\n    print(contacts[name])\nelse:\n    print(\"없음\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "in contacts"
+     ],
+     "hint": "in 연산자와 딕셔너리 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"in contacts\"예요. name in contacts 는 이름 키가 있으면 True 가 됩니다."
+ },
+ {
+  "id": "py-19-3-blank-2",
+  "type": "blank",
+  "title": "없을 때 처리 빈칸",
+  "description": "이름이 없을 때 \"없음\" 을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Park\"\nif name in contacts:\n    print(contacts[name])\n{{1}}\n    print(\"없음\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "else:",
+      "else :"
+     ],
+     "hint": "조건이 거짓일 때 실행할 부분"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"else:\"예요. if 조건이 거짓일 때는 else 아래 코드가 실행됩니다."
+ },
+ {
+  "id": "py-19-3-blank-3",
+  "type": "blank",
+  "title": "없음 출력 빈칸",
+  "description": "이름이 없을 때 안내 문구를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Park\"\nif name in contacts:\n    print(contacts[name])\nelse:\n    {{1}}\"없음\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 찾는 이름이 없으면 print(\"없음\") 으로 알려 줍니다."
+ },
+ {
+  "id": "py-19-3-code-1",
+  "type": "code",
+  "title": "이름으로 번호 찾기",
+  "description": "contacts = {\"Kim\": \"010-1234\"} 와 name = \"Kim\" 을 만든 뒤, if name in contacts: 로 확인해서 있으면 print(contacts[name]) 으로 번호를, 없으면 print(\"없음\") 을 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-3",
+  "content": {
+   "starter_code": "# in 으로 이름이 있는지 확인하고 번호 또는 \"없음\" 을 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "if\\s+name\\s+in\\s+contacts\\s*:",
+     "message": "if name in contacts: 로 이름이 있는지 먼저 확인해요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*contacts\\s*\\[\\s*name\\s*\\]\\s*\\)",
+     "message": "있으면 print(contacts[name]) 으로 번호를 출력해요"
+    },
+    {
+     "pattern": "^\\s*else\\s*:",
+     "message": "else: 로 이름이 없을 때를 처리해요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*[\"\\']없음[\"\\']\\s*\\)",
+     "message": "없으면 print(\"없음\") 을 출력해요",
+     "in": "source"
+    }
+   ],
+   "solution": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nif name in contacts:\n    print(contacts[name])\nelse:\n    print(\"없음\")"
+  },
+  "explanation": "in 으로 키가 있는지 먼저 확인한 뒤 읽으면, 없는 이름을 찾아도 오류 없이 \"없음\" 을 출력할 수 있습니다.\n\n모범 답안:\ncontacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nif name in contacts:\n    print(contacts[name])\nelse:\n    print(\"없음\")"
+ },
+ {
+  "id": "py-19-4-mcq-1",
+  "type": "mcq",
+  "title": "연락처 수정 개념",
+  "description": "contacts 에 이미 있는 이름 키에 새 번호를 대입하면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "choices": [
+    "같은 이름의 연락처가 하나 더 생긴다",
+    "오류가 난다",
+    "기존 번호가 새 번호로 바뀐다",
+    "새 번호는 무시된다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"기존 번호가 새 번호로 바뀐다\"예요. 딕셔너리의 키는 하나뿐이라, 기존 키에 새 값을 대입하면 값이 수정됩니다."
+ },
+ {
+  "id": "py-19-4-mcq-2",
+  "type": "mcq",
+  "title": "연락처 수정 올바른 코드",
+  "description": "name 이 contacts 에 있을 때만 번호를 new_phone 으로 바꾸는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "choices": [
+    "if name in contacts:\n    contacts[name] == new_phone",
+    "if name in contacts:\n    contacts[new_phone] = name",
+    "if name in contacts:\n    contacts = new_phone",
+    "if name in contacts:\n    contacts[name] = new_phone"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 이름 키에 새 번호를 = 로 대입해야 해요. == 는 비교만 하고, contacts = new_phone 은 딕셔너리 전체를 문자열로 바꿔 버립니다."
+ },
+ {
+  "id": "py-19-4-mcq-3",
+  "type": "mcq",
+  "title": "연락처 수정 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ncontacts = {\"Kim\": \"010-1234\"}\nfor name in [\"Kim\", \"Lee\"]:\n    if name in contacts:\n        contacts[name] = \"010-9999\"\nprint(contacts)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "choices": [
+    "{'Kim': '010-1234'}",
+    "{'Kim': '010-9999'}",
+    "{'Kim': '010-9999', 'Lee': '010-9999'}",
+    "{'Kim': '010-1234', 'Lee': '010-9999'}"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"{'Kim': '010-9999'}\"예요. Kim 은 contacts 에 있어서 번호가 수정되지만, Lee 는 in 검사가 False 라서 추가되지 않습니다."
+ },
+ {
+  "id": "py-19-4-parsons-1",
+  "type": "parsons",
+  "title": "연락처 수정 순서 맞추기 1",
+  "description": "contacts 에 \"Kim\" 이 있으면 번호를 \"010-9999\" 로 바꾸고 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "fragments": [
+    "    contacts[\"Kim\"] = \"010-9999\"",
+    "contacts = {\"Kim\": \"010-1234\"}",
+    "print(contacts)",
+    "if \"Kim\" in contacts:"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "있는지 확인한 뒤 기존 키에 새 값을 대입하면 번호가 수정됩니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) if \"Kim\" in contacts:\n3)     contacts[\"Kim\"] = \"010-9999\"\n4) print(contacts)"
+ },
+ {
+  "id": "py-19-4-parsons-2",
+  "type": "parsons",
+  "title": "연락처 수정 순서 맞추기 2",
+  "description": "contacts → 수정할 이름 순서로 놓고, 이름이 있으면 번호를 바꾼 다음 \"수정했어요\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "fragments": [
+    "name = \"Kim\"",
+    "    contacts[name] = \"010-9999\"",
+    "    print(\"수정했어요\")",
+    "contacts = {\"Kim\": \"010-1234\"}",
+    "if name in contacts:"
+   ],
+   "answer_order": [
+    3,
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  "explanation": "if 아래에 들여쓴 두 줄은 이름이 있을 때만 실행돼요. 수정한 다음에 결과를 알려 줍니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) name = \"Kim\"\n3) if name in contacts:\n4)     contacts[name] = \"010-9999\"\n5)     print(\"수정했어요\")"
+ },
+ {
+  "id": "py-19-4-parsons-3",
+  "type": "parsons",
+  "title": "연락처 수정 순서 맞추기 3",
+  "description": "contacts → 이름 입력 → 새 번호 입력 순서로 놓고, 이름이 있으면 번호를 바꾼 뒤 \"수정 완료\", 없으면 \"없는 이름이에요\" 를 출력하세요. 마지막에 contacts 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "fragments": [
+    "name = input()",
+    "    print(\"수정 완료\")",
+    "if name in contacts:",
+    "    print(\"없는 이름이에요\")",
+    "new_phone = input()",
+    "    contacts[name] = new_phone",
+    "else:",
+    "contacts = {\"Kim\": \"010-1234\"}",
+    "print(contacts)"
+   ],
+   "answer_order": [
+    7,
+    0,
+    4,
+    2,
+    5,
+    1,
+    6,
+    3,
+    8
+   ]
+  },
+  "explanation": "없는 이름에 대입하면 수정이 아니라 새 연락처가 추가돼요. 그래서 수정할 때는 in 으로 먼저 확인합니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) name = input()\n3) new_phone = input()\n4) if name in contacts:\n5)     contacts[name] = new_phone\n6)     print(\"수정 완료\")\n7) else:\n8)     print(\"없는 이름이에요\")\n9) print(contacts)"
+ },
+ {
+  "id": "py-19-4-blank-1",
+  "type": "blank",
+  "title": "수정 전 확인 빈칸",
+  "description": "이름이 contacts 에 있을 때만 수정하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nnew_phone = \"010-9999\"\nif name {{1}}:\n    contacts[name] = new_phone\nprint(contacts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "in contacts"
+     ],
+     "hint": "in 연산자와 딕셔너리 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"in contacts\"예요. 이름이 있는지 확인한 뒤에만 번호를 바꿉니다."
+ },
+ {
+  "id": "py-19-4-blank-2",
+  "type": "blank",
+  "title": "번호 수정 빈칸",
+  "description": "이름 키의 번호를 new_phone 으로 바꾸도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nnew_phone = \"010-9999\"\nif name in contacts:\n    {{1}} new_phone\nprint(contacts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "contacts[name] =",
+      "contacts[name]=",
+      "contacts[ name ] ="
+     ],
+     "hint": "이름 키와 대입 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"contacts[name] =\"이에요. 기존 키에 새 값을 대입하면 값이 수정됩니다."
+ },
+ {
+  "id": "py-19-4-short-3",
+  "type": "short",
+  "title": "대입 기호 쓰기",
+  "description": "Kim 의 번호를 새 번호로 바꾸려고 해요. 비교가 아니라 값을 바꾸는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "code": "contacts = {\"Kim\": \"010-1234\"}\ncontacts[\"Kim\"] ___ \"010-9999\"\nprint(contacts)",
+   "answer": [
+    "="
+   ]
+  },
+  "explanation": "정답은 \"=\"예요. = 는 값을 대입해서 수정하고, == 는 두 값이 같은지 비교만 합니다."
+ },
+ {
+  "id": "py-19-4-code-1",
+  "type": "code",
+  "title": "연락처 번호 수정하기",
+  "description": "contacts = {\"Kim\": \"010-1234\"}, name = \"Kim\", new_phone = \"010-9999\" 를 만든 뒤, name 이 contacts 에 있으면 contacts[name] = new_phone 으로 번호를 수정하고 print(contacts) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-4",
+  "content": {
+   "starter_code": "# 이름이 있으면 새 번호로 수정하고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "new_phone\\s*=\\s*[\"\\']010-9999[\"\\']",
+     "message": "new_phone = \"010-9999\" 로 새 번호를 만들어요",
+     "in": "source"
+    },
+    {
+     "pattern": "if\\s+name\\s+in\\s+contacts\\s*:",
+     "message": "if name in contacts: 로 이름이 있는지 확인해요"
+    },
+    {
+     "pattern": "^\\s+contacts\\s*\\[\\s*name\\s*\\]\\s*=\\s*new_phone\\b",
+     "message": "if 안에서 contacts[name] = new_phone 으로 번호를 수정해요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*contacts\\s*\\)",
+     "message": "print(contacts) 로 수정된 연락처를 출력해요"
+    }
+   ],
+   "solution": "contacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nnew_phone = \"010-9999\"\nif name in contacts:\n    contacts[name] = new_phone\nprint(contacts)"
+  },
+  "explanation": "기존 키에 새 값을 대입하면 수정돼요. in 으로 먼저 확인하면 없는 이름이 새로 추가되는 것을 막을 수 있습니다.\n\n모범 답안:\ncontacts = {\"Kim\": \"010-1234\"}\nname = \"Kim\"\nnew_phone = \"010-9999\"\nif name in contacts:\n    contacts[name] = new_phone\nprint(contacts)"
+ },
+ {
+  "id": "py-19-5-mcq-1",
+  "type": "mcq",
+  "title": "연락처 삭제 개념",
+  "description": "del contacts[name] 은 어떤 일을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "choices": [
+    "name 키와 그 값(번호)을 contacts 에서 삭제한다",
+    "contacts 딕셔너리 전체를 삭제한다",
+    "번호만 지우고 이름 키는 남긴다",
+    "name 변수만 지운다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"name 키와 그 값(번호)을 contacts 에서 삭제한다\"예요. del 딕셔너리[키] 는 그 키: 값 쌍을 통째로 지웁니다."
+ },
+ {
+  "id": "py-19-5-mcq-2",
+  "type": "mcq",
+  "title": "연락처 삭제 올바른 코드",
+  "description": "name 이 contacts 에 있을 때만 그 연락처를 삭제하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "choices": [
+    "if name in contacts:\n    del contacts",
+    "if name in contacts:\n    del contacts[name]",
+    "if name in contacts:\n    delete contacts[name]",
+    "if name in contacts:\n    contacts[name] = del"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. del 뒤에 딕셔너리[키] 를 써야 그 항목만 지워져요. del contacts 는 딕셔너리 전체를 지우고, delete 는 파이썬 키워드가 아닙니다."
+ },
+ {
+  "id": "py-19-5-mcq-3",
+  "type": "mcq",
+  "title": "연락처 삭제 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ncontacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Kim\"\nif name in contacts:\n    del contacts[name]\nprint(contacts)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "choices": [
+    "{'Kim': '010-1234'}",
+    "{}",
+    "{'Kim': '010-1234', 'Lee': '010-5678'}",
+    "{'Lee': '010-5678'}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"{'Lee': '010-5678'}\"이에요. name 이 \"Kim\" 이고 contacts 에 있으니 Kim 쌍만 삭제되고 Lee 는 남습니다."
+ },
+ {
+  "id": "py-19-5-parsons-1",
+  "type": "parsons",
+  "title": "연락처 삭제 순서 맞추기 1",
+  "description": "contacts 에서 \"Kim\" 연락처를 삭제하고 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "fragments": [
+    "print(contacts)",
+    "del contacts[\"Kim\"]",
+    "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "del 딕셔너리[키] 로 항목을 지운 뒤 출력하면 남은 연락처만 보입니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\n2) del contacts[\"Kim\"]\n3) print(contacts)"
+ },
+ {
+  "id": "py-19-5-parsons-2",
+  "type": "parsons",
+  "title": "연락처 삭제 순서 맞추기 2",
+  "description": "contacts → 지울 이름 순서로 놓고, 이름이 있을 때만 삭제한 뒤 contacts 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "fragments": [
+    "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}",
+    "    del contacts[name]",
+    "name = \"Lee\"",
+    "print(contacts)",
+    "if name in contacts:"
+   ],
+   "answer_order": [
+    0,
+    2,
+    4,
+    1,
+    3
+   ]
+  },
+  "explanation": "없는 키를 del 로 지우면 오류가 나요. in 으로 먼저 확인한 뒤 삭제합니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\n2) name = \"Lee\"\n3) if name in contacts:\n4)     del contacts[name]\n5) print(contacts)"
+ },
+ {
+  "id": "py-19-5-parsons-3",
+  "type": "parsons",
+  "title": "연락처 삭제 순서 맞추기 3",
+  "description": "contacts → 이름 입력 순서로 놓고, 이름이 있으면 삭제한 뒤 \"삭제 완료\", 없으면 \"없는 이름이에요\" 를 출력하세요. 마지막에 남은 연락처 수를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "fragments": [
+    "else:",
+    "    print(name, \"삭제 완료\")",
+    "name = input()",
+    "    print(\"없는 이름이에요\")",
+    "if name in contacts:",
+    "print(\"남은 연락처 수:\", len(contacts))",
+    "    del contacts[name]",
+    "contacts = {\"Kim\": \"010-1234\"}"
+   ],
+   "answer_order": [
+    7,
+    2,
+    4,
+    6,
+    1,
+    0,
+    3,
+    5
+   ]
+  },
+  "explanation": "in 으로 확인해서 있을 때만 del 로 지우고, 없을 때는 안내 문구를 보여 주면 오류 없이 삭제 기능을 만들 수 있어요.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) name = input()\n3) if name in contacts:\n4)     del contacts[name]\n5)     print(name, \"삭제 완료\")\n6) else:\n7)     print(\"없는 이름이에요\")\n8) print(\"남은 연락처 수:\", len(contacts))"
+ },
+ {
+  "id": "py-19-5-blank-1",
+  "type": "blank",
+  "title": "연락처 삭제 빈칸",
+  "description": "이름이 있을 때 그 연락처를 삭제하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Kim\"\nif name in contacts:\n    {{1}}name]\nprint(contacts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "del contacts[",
+      "del contacts ["
+     ],
+     "hint": "삭제 키워드, 딕셔너리 이름, 여는 대괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"del contacts[\"예요. del contacts[name] 은 name 키의 쌍을 삭제합니다."
+ },
+ {
+  "id": "py-19-5-blank-2",
+  "type": "blank",
+  "title": "삭제 전 확인 빈칸",
+  "description": "이름이 contacts 에 있을 때만 삭제하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Kim\"\nif name {{1}}:\n    del contacts[name]\nprint(contacts)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "in contacts"
+     ],
+     "hint": "in 연산자와 딕셔너리 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"in contacts\"예요. 없는 키를 지우면 오류가 나서, 먼저 in 으로 확인합니다."
+ },
+ {
+  "id": "py-19-5-short-3",
+  "type": "short",
+  "title": "삭제 키워드 쓰기",
+  "description": "딕셔너리에서 항목을 삭제하는 키워드를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "code": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Kim\"\nif name in contacts:\n    ___ contacts[name]\nprint(contacts)",
+   "answer": [
+    "del"
+   ]
+  },
+  "explanation": "정답은 \"del\"이에요. del 딕셔너리[키] 로 그 키: 값 쌍을 삭제합니다."
+ },
+ {
+  "id": "py-19-5-code-1",
+  "type": "code",
+  "title": "연락처 삭제하기",
+  "description": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"} 와 name = \"Kim\" 을 만든 뒤, name 이 contacts 에 있으면 del 로 그 연락처를 삭제하고 print(contacts) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-5",
+  "content": {
+   "starter_code": "# 이름이 있으면 del 로 연락처를 삭제하고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "if\\s+name\\s+in\\s+contacts\\s*:",
+     "message": "if name in contacts: 로 이름이 있는지 확인해요"
+    },
+    {
+     "pattern": "^\\s+del\\s+contacts\\s*\\[\\s*name\\s*\\]",
+     "message": "if 안에서 del contacts[name] 으로 삭제해요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*contacts\\s*\\)",
+     "message": "print(contacts) 로 남은 연락처를 출력해요"
+    }
+   ],
+   "solution": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Kim\"\nif name in contacts:\n    del contacts[name]\nprint(contacts)"
+  },
+  "explanation": "del 딕셔너리[키] 로 항목을 삭제해요. 없는 키를 지우면 오류가 나므로 in 으로 먼저 확인합니다.\n\n모범 답안:\ncontacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nname = \"Kim\"\nif name in contacts:\n    del contacts[name]\nprint(contacts)"
+ },
+ {
+  "id": "py-19-6-mcq-1",
+  "type": "mcq",
+  "title": "전체 목록 개념",
+  "description": "모든 연락처를 \"이름: 번호\" 형식으로 출력할 때 items() 로 순회하는 이유는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "choices": [
+    "이름만 순서대로 꺼내려고",
+    "번호만 꺼내려고",
+    "연락처를 가나다순으로 정렬하려고",
+    "이름(키)과 번호(값)를 함께 꺼내려고"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"이름(키)과 번호(값)를 함께 꺼내려고\"예요. items() 로 순회하면 반복마다 이름과 번호를 두 변수로 함께 받을 수 있습니다."
+ },
+ {
+  "id": "py-19-6-mcq-2",
+  "type": "mcq",
+  "title": "전체 목록 올바른 코드",
+  "description": "name 이 \"Kim\", phone 이 \"010-1234\" 일 때 Kim: 010-1234 를 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "choices": [
+    "print(\"{name}: {phone}\")",
+    "print(f\"name: phone\")",
+    "print(f\"{name}: {phone}\")",
+    "print(f{name}: {phone})"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 따옴표 앞에 f 를 붙이고 변수를 { } 로 감싸야 값이 들어가요. f 를 빼면 {name} 이 글자 그대로 출력됩니다."
+ },
+ {
+  "id": "py-19-6-mcq-3",
+  "type": "mcq",
+  "title": "전체 목록 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ncontacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nfor name, phone in contacts.items():\n    print(f\"{name}: {phone}\")",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "choices": [
+    "Kim: 010-1234\nLee: 010-5678",
+    "{name}: {phone}\n{name}: {phone}",
+    "Kim Lee",
+    "Kim: 010-1234"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 출력이에요. 연락처마다 한 번씩 반복하면서 f-문자열의 {name}, {phone} 자리에 실제 값이 들어갑니다."
+ },
+ {
+  "id": "py-19-6-parsons-1",
+  "type": "parsons",
+  "title": "전체 목록 순서 맞추기 1",
+  "description": "모든 연락처를 \"이름: 번호\" 형식으로 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "fragments": [
+    "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}",
+    "    print(f\"{name}: {phone}\")",
+    "for name, phone in contacts.items():"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "items() 로 이름과 번호를 함께 꺼내고, f-문자열로 원하는 형식을 만들어 출력합니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\n2) for name, phone in contacts.items():\n3)     print(f\"{name}: {phone}\")"
+ },
+ {
+  "id": "py-19-6-parsons-2",
+  "type": "parsons",
+  "title": "전체 목록 순서 맞추기 2",
+  "description": "contacts → 제목 출력 순서로 놓고, 모든 연락처를 \"이름: 번호\" 로 출력한 뒤 마지막에 총 인원을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "fragments": [
+    "    print(f\"{name}: {phone}\")",
+    "print(\"=== 전체 목록 ===\")",
+    "for name, phone in contacts.items():",
+    "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}",
+    "print(f\"총 {len(contacts)}명\")"
+   ],
+   "answer_order": [
+    3,
+    1,
+    2,
+    0,
+    4
+   ]
+  },
+  "explanation": "반복 안의 코드는 연락처마다 실행되고, 반복 밖의 마지막 줄은 한 번만 실행돼요.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\n2) print(\"=== 전체 목록 ===\")\n3) for name, phone in contacts.items():\n4)     print(f\"{name}: {phone}\")\n5) print(f\"총 {len(contacts)}명\")"
+ },
+ {
+  "id": "py-19-6-parsons-3",
+  "type": "parsons",
+  "title": "전체 목록 순서 맞추기 3",
+  "description": "연락처가 하나도 없으면 \"연락처가 없어요\" 를 출력하세요. 있으면 번호 number 를 1 부터 붙여 \"1. Kim: 010-1234\" 형식으로 출력하고 번호를 1씩 늘리도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "fragments": [
+    "        print(f\"{number}. {name}: {phone}\")",
+    "    number = 1",
+    "    print(\"연락처가 없어요\")",
+    "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}",
+    "if len(contacts) == 0:",
+    "else:",
+    "    for name, phone in contacts.items():",
+    "        number = number + 1"
+   ],
+   "answer_order": [
+    3,
+    4,
+    2,
+    5,
+    1,
+    6,
+    0,
+    7
+   ]
+  },
+  "explanation": "f-문자열의 { } 안에는 여러 변수를 넣을 수 있어요. 빈 목록일 때를 따로 처리하면 더 친절한 프로그램이 됩니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\n2) if len(contacts) == 0:\n3)     print(\"연락처가 없어요\")\n4) else:\n5)     number = 1\n6)     for name, phone in contacts.items():\n7)         print(f\"{number}. {name}: {phone}\")\n8)         number = number + 1"
+ },
+ {
+  "id": "py-19-6-blank-1",
+  "type": "blank",
+  "title": "items() 목록 빈칸",
+  "description": "이름과 번호를 함께 꺼내며 순회하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nfor name, phone in contacts.{{1}}:\n    print(f\"{name}: {phone}\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "items()"
+     ],
+     "hint": "(키, 값) 쌍을 돌려주는 메서드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"items()\"예요. items() 가 (이름, 번호) 쌍을 돌려줘서 두 변수에 나눠 담습니다."
+ },
+ {
+  "id": "py-19-6-blank-2",
+  "type": "blank",
+  "title": "f-문자열 빈칸",
+  "description": "변수 값이 들어간 \"이름: 번호\" 문자열을 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nfor name, phone in contacts.items():\n    print({{1}}{name}: {phone}\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "f\"",
+      "F\""
+     ],
+     "hint": "f-문자열을 시작하는 글자와 따옴표"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 f\"예요. 따옴표 앞에 f 를 붙이면 { } 안의 변수 자리에 실제 값이 들어갑니다."
+ },
+ {
+  "id": "py-19-6-blank-3",
+  "type": "blank",
+  "title": "목록 출력 빈칸",
+  "description": "연락처를 한 줄씩 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "template": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nfor name, phone in contacts.items():\n    {{1}}f\"{name}: {phone}\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 반복 안에서 출력하면 연락처마다 한 줄씩 나옵니다."
+ },
+ {
+  "id": "py-19-6-code-1",
+  "type": "code",
+  "title": "전체 연락처 출력하기",
+  "description": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"} 를 만들고, for name, phone in contacts.items(): 로 순회하며 print(f\"{name}: {phone}\") 처럼 \"이름: 번호\" 형식으로 모든 연락처를 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-6",
+  "content": {
+   "starter_code": "# 모든 연락처를 \"이름: 번호\" 형식으로 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*contacts\\s*=\\s*\\{",
+     "message": "contacts 딕셔너리를 먼저 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\s+contacts\\s*\\.\\s*items\\s*\\(\\s*\\)\\s*:",
+     "message": "for name, phone in contacts.items(): 로 순회해요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*[fF][\"\\']\\{\\s*\\w+\\s*\\}:\\s*\\{\\s*\\w+\\s*\\}[\"\\']\\s*\\)",
+     "message": "print(f\"{name}: {phone}\") 처럼 \"이름: 번호\" 형식으로 출력해요",
+     "in": "source"
+    }
+   ],
+   "solution": "contacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nfor name, phone in contacts.items():\n    print(f\"{name}: {phone}\")"
+  },
+  "explanation": "items() 로 이름과 번호를 함께 꺼내고, f-문자열의 { } 자리에 변수를 넣으면 원하는 형식으로 출력할 수 있습니다.\n\n모범 답안:\ncontacts = {\"Kim\": \"010-1234\", \"Lee\": \"010-5678\"}\nfor name, phone in contacts.items():\n    print(f\"{name}: {phone}\")"
+ },
+ {
+  "id": "py-19-7-mcq-1",
+  "type": "mcq",
+  "title": "메뉴 반복 개념",
+  "description": "while True: 반복 안에서 break 는 어떤 역할을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "choices": [
+    "반복을 처음부터 다시 시작한다",
+    "반복을 멈추고 빠져나온다",
+    "메뉴를 다시 출력한다",
+    "사용자에게 입력을 받는다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"반복을 멈추고 빠져나온다\"예요. while True 는 끝없이 반복하므로, 종료 메뉴를 골랐을 때 break 로 반복을 빠져나옵니다."
+ },
+ {
+  "id": "py-19-7-mcq-2",
+  "type": "mcq",
+  "title": "메뉴 반복 올바른 코드",
+  "description": "사용자가 3 을 입력하면 반복을 끝내는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "choices": [
+    "while True:\n    choice = input()\n    if choice == 3:\n        break",
+    "while True:\n    choice = input()\n    if choice = \"3\":\n        break",
+    "while True\n    choice = input()\n    if choice == \"3\":\n        break",
+    "while True:\n    choice = input()\n    if choice == \"3\":\n        break"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. input() 은 문자열을 돌려주므로 숫자 3 이 아니라 \"3\" 과 비교해야 해요. 비교는 == 로 하고, while 줄 끝에는 콜론이 필요합니다."
+ },
+ {
+  "id": "py-19-7-mcq-3",
+  "type": "mcq",
+  "title": "메뉴 반복 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nchoices = [\"1\", \"2\", \"3\", \"1\"]\ni = 0\nwhile True:\n    choice = choices[i]\n    i = i + 1\n    if choice == \"3\":\n        break\n    print(\"선택:\", choice)\nprint(\"종료\")",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "choices": [
+    "선택: 1\n선택: 2\n선택: 3\n종료",
+    "종료",
+    "선택: 1\n선택: 2\n종료",
+    "선택: 1\n선택: 2\n선택: 1\n종료"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 출력이에요. \"1\", \"2\" 는 출력되고, \"3\" 이 나오면 print 전에 break 로 반복을 빠져나가 \"종료\" 만 출력됩니다. 마지막 \"1\" 까지는 가지 않아요."
+ },
+ {
+  "id": "py-19-7-parsons-1",
+  "type": "parsons",
+  "title": "메뉴 반복 순서 맞추기 1",
+  "description": "메뉴 번호를 계속 입력받다가 \"3\" 을 입력하면 반복을 끝내도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "fragments": [
+    "        break",
+    "    if choice == \"3\":",
+    "    choice = input()",
+    "while True:"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "while True 로 계속 반복하고, 종료 조건을 만나면 break 로 빠져나옵니다.\n\n올바른 순서:\n1) while True:\n2)     choice = input()\n3)     if choice == \"3\":\n4)         break"
+ },
+ {
+  "id": "py-19-7-parsons-2",
+  "type": "parsons",
+  "title": "메뉴 반복 순서 맞추기 2",
+  "description": "반복할 때마다 메뉴를 출력하고 번호를 입력받으세요. \"3\" 이면 반복을 끝내고, 반복이 끝나면 \"프로그램을 끝냅니다\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "fragments": [
+    "    choice = input()",
+    "    if choice == \"3\":",
+    "        break",
+    "    print(\"1. 추가 2. 보기 3. 종료\")",
+    "print(\"프로그램을 끝냅니다\")",
+    "while True:"
+   ],
+   "answer_order": [
+    5,
+    3,
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  "explanation": "메뉴 출력과 입력은 반복 안에 들여쓰고, 끝난 뒤 실행할 코드는 들여쓰기 없이 반복 밖에 둡니다.\n\n올바른 순서:\n1) while True:\n2)     print(\"1. 추가 2. 보기 3. 종료\")\n3)     choice = input()\n4)     if choice == \"3\":\n5)         break\n6) print(\"프로그램을 끝냅니다\")"
+ },
+ {
+  "id": "py-19-7-parsons-3",
+  "type": "parsons",
+  "title": "메뉴 반복 순서 맞추기 3",
+  "description": "빈 contacts 를 만들고 반복하며 번호를 입력받으세요. \"1\" 이면 Kim 연락처를 추가하고, \"2\" 면 contacts 를 출력하고, \"3\" 이면 반복을 끝내도록 조각을 놓으세요. (1 → 2 → 3 순서로 검사)",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "fragments": [
+    "        print(contacts)",
+    "    if choice == \"1\":",
+    "contacts = {}",
+    "        break",
+    "    elif choice == \"2\":",
+    "        contacts[\"Kim\"] = \"010-1234\"",
+    "while True:",
+    "    elif choice == \"3\":",
+    "    choice = input()"
+   ],
+   "answer_order": [
+    2,
+    6,
+    8,
+    1,
+    5,
+    4,
+    0,
+    7,
+    3
+   ]
+  },
+  "explanation": "선택한 번호에 따라 if / elif 로 기능을 나누고, 종료를 고르면 break 로 반복을 끝냅니다.\n\n올바른 순서:\n1) contacts = {}\n2) while True:\n3)     choice = input()\n4)     if choice == \"1\":\n5)         contacts[\"Kim\"] = \"010-1234\"\n6)     elif choice == \"2\":\n7)         print(contacts)\n8)     elif choice == \"3\":\n9)         break"
+ },
+ {
+  "id": "py-19-7-blank-1",
+  "type": "blank",
+  "title": "무한 반복 빈칸",
+  "description": "메뉴를 끝없이 반복하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "template": "{{1}}:\n    choice = input()\n    if choice == \"3\":\n        break",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "while True"
+     ],
+     "hint": "항상 참인 조건의 반복문"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"while True\"예요. 조건이 항상 True 라서 break 를 만날 때까지 계속 반복합니다."
+ },
+ {
+  "id": "py-19-7-blank-2",
+  "type": "blank",
+  "title": "메뉴 입력 빈칸",
+  "description": "사용자에게 메뉴 번호를 입력받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "template": "while True:\n    choice = {{1}})\n    if choice == \"3\":\n        break",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "input(",
+      "input ("
+     ],
+     "hint": "입력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"input(\"이에요. input() 으로 받은 번호는 문자열이라 \"3\" 과 비교합니다."
+ },
+ {
+  "id": "py-19-7-blank-3",
+  "type": "blank",
+  "title": "반복 종료 빈칸",
+  "description": "\"3\" 을 입력하면 반복을 끝내도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "template": "while True:\n    choice = input()\n    if choice == \"3\":\n        {{1}}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "break"
+     ],
+     "hint": "반복을 빠져나오는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"break\"예요. break 를 만나면 반복을 즉시 멈추고 빠져나옵니다."
+ },
+ {
+  "id": "py-19-7-code-1",
+  "type": "code",
+  "title": "연락처 메뉴 프로그램",
+  "description": "contacts = {} 를 만들고, while True: 반복 안에서 메뉴 번호를 input() 으로 입력받으세요. \"1\" 이면 이름과 번호를 input() 으로 받아 contacts 에 추가하고, \"2\" 면 print(contacts) 로 보여 주고, \"3\" 이면 break 로 반복을 끝내세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-19-7",
+  "content": {
+   "starter_code": "# while True 반복으로 메뉴(1 추가, 2 보기, 3 종료)를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "while\\s+True\\s*:",
+     "message": "while True: 로 메뉴를 계속 반복해요"
+    },
+    {
+     "pattern": "=\\s*input\\s*\\(",
+     "message": "input() 으로 메뉴 번호를 입력받아요"
+    },
+    {
+     "pattern": "==\\s*[\"\\']1[\"\\']",
+     "message": "\"1\" 을 고르면 연락처를 추가해요",
+     "in": "source"
+    },
+    {
+     "pattern": "contacts\\s*\\[\\s*\\w+\\s*\\]\\s*=",
+     "message": "contacts[이름] = 번호 로 연락처를 추가해요"
+    },
+    {
+     "pattern": "==\\s*[\"\\']2[\"\\']",
+     "message": "\"2\" 를 고르면 연락처를 보여 줘요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*contacts\\s*\\)",
+     "message": "print(contacts) 로 연락처를 보여 줘요"
+    },
+    {
+     "pattern": "==\\s*[\"\\']3[\"\\']",
+     "message": "\"3\" 을 고르면 종료해요",
+     "in": "source"
+    },
+    {
+     "pattern": "^\\s+break\\b",
+     "message": "break 로 반복을 끝내요",
+     "flags": "m"
+    }
+   ],
+   "solution": "contacts = {}\nwhile True:\n    print(\"1. 추가 2. 보기 3. 종료\")\n    choice = input()\n    if choice == \"1\":\n        name = input()\n        phone = input()\n        contacts[name] = phone\n    elif choice == \"2\":\n        print(contacts)\n    elif choice == \"3\":\n        break"
+  },
+  "explanation": "while True 로 메뉴를 계속 보여 주고, 입력한 번호에 따라 if / elif 로 기능을 나눠 실행해요. 종료를 고르면 break 로 반복을 빠져나옵니다.\n\n모범 답안:\ncontacts = {}\nwhile True:\n    print(\"1. 추가 2. 보기 3. 종료\")\n    choice = input()\n    if choice == \"1\":\n        name = input()\n        phone = input()\n        contacts[name] = phone\n    elif choice == \"2\":\n        print(contacts)\n    elif choice == \"3\":\n        break"
+ },
+ {
+  "id": "py-20-1-mcq-1",
+  "type": "mcq",
+  "title": "삼항 연산자 개념",
+  "description": "label = \"adult\" if age >= 18 else \"minor\" 는 어떻게 동작할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "choices": [
+    "조건이 참이면 앞의 값 adult, 거짓이면 뒤의 값 minor 가 label 에 들어간다",
+    "조건이 참이면 minor, 거짓이면 adult 가 들어간다",
+    "adult 와 minor 를 둘 다 label 에 넣는다",
+    "age 에 18 을 넣는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"조건이 참이면 앞의 값 adult, 거짓이면 뒤의 값 minor 가 label 에 들어간다\"예요. 값 if 조건 else 값 형태로 조건에 따라 둘 중 하나를 고릅니다."
+ },
+ {
+  "id": "py-20-1-mcq-2",
+  "type": "mcq",
+  "title": "삼항 연산자 올바른 코드",
+  "description": "score 가 60 이상이면 \"pass\", 아니면 \"fail\" 을 result 에 넣는 올바른 한 줄 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "choices": [
+    "result = \"pass\" if score >= 60 \"fail\"",
+    "result = if score >= 60 \"pass\" else \"fail\"",
+    "result = \"pass\" if score >= 60 else \"fail\"",
+    "result = \"pass\" if score >= 60: else \"fail\""
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 참일 때 값을 맨 앞에 쓰고, if 조건 else 거짓일 때 값 순서로 이어요. else 를 빼거나 콜론을 넣으면 오류가 납니다."
+ },
+ {
+  "id": "py-20-1-mcq-3",
+  "type": "mcq",
+  "title": "삼항 연산자 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nn = 7\nkind = \"짝수\" if n % 2 == 0 else \"홀수\"\nprint(n, kind)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "choices": [
+    "7 짝수",
+    "홀수",
+    "짝수 홀수",
+    "7 홀수"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"7 홀수\"예요. 7 % 2 는 1 이라 조건 n % 2 == 0 이 거짓이므로 else 뒤의 \"홀수\" 가 kind 에 들어갑니다."
+ },
+ {
+  "id": "py-20-1-parsons-1",
+  "type": "parsons",
+  "title": "삼항 연산자 순서 맞추기 1",
+  "description": "나이에 따라 \"adult\" 또는 \"minor\" 를 한 줄로 골라 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "fragments": [
+    "print(label)",
+    "label = \"adult\" if age >= 18 else \"minor\"",
+    "age = 20"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "값 if 조건 else 값 형태는 if 문 네 줄을 한 줄로 줄여 줍니다.\n\n올바른 순서:\n1) age = 20\n2) label = \"adult\" if age >= 18 else \"minor\"\n3) print(label)"
+ },
+ {
+  "id": "py-20-1-parsons-2",
+  "type": "parsons",
+  "title": "삼항 연산자 순서 맞추기 2",
+  "description": "상품 가격 → 회원 여부 순서로 만들고, 회원이면 배송비 0, 아니면 3000 을 한 줄로 고른 뒤 결제 금액을 계산해 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "fragments": [
+    "total = price + fee",
+    "fee = 0 if member else 3000",
+    "member = True",
+    "print(\"결제 금액:\", total)",
+    "price = 12000"
+   ],
+   "answer_order": [
+    4,
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "삼항 연산자로 고른 값도 보통 값처럼 변수에 담아 계산에 쓸 수 있어요.\n\n올바른 순서:\n1) price = 12000\n2) member = True\n3) fee = 0 if member else 3000\n4) total = price + fee\n5) print(\"결제 금액:\", total)"
+ },
+ {
+  "id": "py-20-1-parsons-3",
+  "type": "parsons",
+  "title": "삼항 연산자 순서 맞추기 3",
+  "description": "점수 리스트를 돌며 60 이상이면 \"합격\", 아니면 \"불합격\" 을 골라 점수와 함께 출력하세요. 반복이 끝나면 앞의 두 점수 중 큰 값을 삼항 연산자로 골라 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "fragments": [
+    "    result = \"합격\" if s >= 60 else \"불합격\"",
+    "print(\"앞 두 점수 중 큰 값:\", max_score)",
+    "scores = [85, 42, 70]",
+    "for s in scores:",
+    "max_score = scores[0] if scores[0] > scores[1] else scores[1]",
+    "    print(s, result)"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    5,
+    4,
+    1
+   ]
+  },
+  "explanation": "반복문 안에서도 삼항 연산자로 값마다 결과를 고를 수 있어요. 두 값 중 큰 값을 고를 때도 자주 씁니다.\n\n올바른 순서:\n1) scores = [85, 42, 70]\n2) for s in scores:\n3)     result = \"합격\" if s >= 60 else \"불합격\"\n4)     print(s, result)\n5) max_score = scores[0] if scores[0] > scores[1] else scores[1]\n6) print(\"앞 두 점수 중 큰 값:\", max_score)"
+ },
+ {
+  "id": "py-20-1-blank-1",
+  "type": "blank",
+  "title": "삼항 연산자 if 빈칸",
+  "description": "나이가 18 이상이면 \"adult\" 를 고르도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "template": "age = 20\nlabel = \"adult\" {{1}} age >= 18 else \"minor\"\nprint(label)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "if"
+     ],
+     "hint": "조건 앞에 쓰는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"if\"예요. 참일 때 값 다음에 if 조건을 씁니다."
+ },
+ {
+  "id": "py-20-1-blank-2",
+  "type": "blank",
+  "title": "삼항 연산자 else 빈칸",
+  "description": "조건이 거짓이면 \"minor\" 를 고르도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "template": "age = 20\nlabel = \"adult\" if age >= 18 {{1}} \"minor\"\nprint(label)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "else"
+     ],
+     "hint": "거짓일 때 값 앞에 쓰는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"else\"예요. 삼항 연산자는 else 뒤에 조건이 거짓일 때의 값을 씁니다."
+ },
+ {
+  "id": "py-20-1-blank-3",
+  "type": "blank",
+  "title": "삼항 연산자 결과 출력 빈칸",
+  "description": "고른 값을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "template": "age = 20\nlabel = \"adult\" if age >= 18 else \"minor\"\n{{1}}label)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. age 가 20 이라 label 에는 \"adult\" 가 들어 있어 adult 가 출력됩니다."
+ },
+ {
+  "id": "py-20-1-code-1",
+  "type": "code",
+  "title": "나이로 adult / minor 고르기",
+  "description": "age = 20 을 만들고, 삼항 연산자로 age 가 18 이상이면 \"adult\", 아니면 \"minor\" 를 한 줄로 골라 label 에 저장한 뒤 print(label) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-1",
+  "content": {
+   "starter_code": "# 삼항 연산자로 label 에 \"adult\" 또는 \"minor\" 를 넣고 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*age\\s*=\\s*20\\s*$",
+     "message": "age = 20 을 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "label\\s*=\\s*([\"\\']adult[\"\\']\\s+if\\s+age\\s*>=\\s*18\\s+else\\s+[\"\\']minor[\"\\']|[\"\\']minor[\"\\']\\s+if\\s+age\\s*<\\s*18\\s+else\\s+[\"\\']adult[\"\\'])",
+     "message": "label = \"adult\" if age >= 18 else \"minor\" 처럼 한 줄로 골라요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*label\\s*\\)",
+     "message": "print(label) 로 고른 값을 출력해요"
+    }
+   ],
+   "solution": "age = 20\nlabel = \"adult\" if age >= 18 else \"minor\"\nprint(label)"
+  },
+  "explanation": "값 if 조건 else 값 형태의 삼항 연산자는 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 고릅니다.\n\n모범 답안:\nage = 20\nlabel = \"adult\" if age >= 18 else \"minor\"\nprint(label)"
+ },
+ {
+  "id": "py-20-2-mcq-1",
+  "type": "mcq",
+  "title": "멤버십 확인 개념",
+  "description": "in / not in 연산자에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "choices": [
+    "두 값이 같은 객체인지 비교한다",
+    "두 숫자의 크기를 비교한다",
+    "값이 문자열이나 리스트 같은 컬렉션 안에 있는지 검사한다",
+    "리스트에 값을 추가한다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"값이 문자열이나 리스트 같은 컬렉션 안에 있는지 검사한다\"예요. in 은 들어 있으면 True, not in 은 들어 있지 않으면 True 를 돌려줍니다."
+ },
+ {
+  "id": "py-20-2-mcq-2",
+  "type": "mcq",
+  "title": "멤버십 확인 올바른 코드",
+  "description": "\"z\" 가 \"apple\" 에 들어 있지 않은지 검사해 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "choices": [
+    "print(\"z\" in not \"apple\")",
+    "print(\"z\" not in \"apple\")",
+    "print(\"z\" !in \"apple\")",
+    "print(not in \"z\" \"apple\")"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. \"들어 있지 않다\" 는 not in 을 붙여서 써요. in not 처럼 순서를 바꾸거나 !in 처럼 쓰면 오류가 납니다."
+ },
+ {
+  "id": "py-20-2-mcq-3",
+  "type": "mcq",
+  "title": "멤버십 확인 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfruits = [\"apple\", \"banana\"]\nprint(\"app\" in \"apple\", \"app\" in fruits)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "choices": [
+    "True False",
+    "True True",
+    "False True",
+    "False False"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"True False\"예요. 문자열에서 in 은 글자 조각이 들어 있는지 보기 때문에 \"app\" in \"apple\" 은 True 지만, 리스트에서는 항목이 통째로 같아야 해서 False 입니다."
+ },
+ {
+  "id": "py-20-2-parsons-1",
+  "type": "parsons",
+  "title": "멤버십 확인 순서 맞추기 1",
+  "description": "\"apple\" 에 \"a\" 가 들어 있는지 검사한 결과를 변수에 담아 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "fragments": [
+    "word = \"apple\"",
+    "print(has_a)",
+    "has_a = \"a\" in word"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "in 검사 결과는 True 나 False 라서 변수에 담아 둘 수 있어요.\n\n올바른 순서:\n1) word = \"apple\"\n2) has_a = \"a\" in word\n3) print(has_a)"
+ },
+ {
+  "id": "py-20-2-parsons-2",
+  "type": "parsons",
+  "title": "멤버십 확인 순서 맞추기 2",
+  "description": "모음 문자열 → 검사할 글자 순서로 만들고, 글자가 모음이면 \"는 모음\", 아니면 \"는 자음\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "fragments": [
+    "else:",
+    "ch = \"e\"",
+    "    print(ch, \"는 모음\")",
+    "    print(ch, \"는 자음\")",
+    "if ch in vowels:",
+    "vowels = \"aeiou\""
+   ],
+   "answer_order": [
+    5,
+    1,
+    4,
+    2,
+    0,
+    3
+   ]
+  },
+  "explanation": "in 은 if 조건에 바로 쓸 수 있어요. 글자가 문자열 안에 있으면 True 가 됩니다.\n\n올바른 순서:\n1) vowels = \"aeiou\"\n2) ch = \"e\"\n3) if ch in vowels:\n4)     print(ch, \"는 모음\")\n5) else:\n6)     print(ch, \"는 자음\")"
+ },
+ {
+  "id": "py-20-2-parsons-3",
+  "type": "parsons",
+  "title": "멤버십 확인 순서 맞추기 3",
+  "description": "단어 리스트 → 빈 리스트 unique 순서로 만들고, 단어를 하나씩 보며 unique 에 아직 없을 때만 추가한 뒤 unique 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "fragments": [
+    "words = [\"cat\", \"dog\", \"cat\", \"bird\"]",
+    "for w in words:",
+    "print(unique)",
+    "    if w not in unique:",
+    "        unique.append(w)",
+    "unique = []"
+   ],
+   "answer_order": [
+    0,
+    5,
+    1,
+    3,
+    4,
+    2
+   ]
+  },
+  "explanation": "not in 은 값이 들어 있지 않을 때 True 예요. 이를 이용하면 중복 없이 값을 모을 수 있습니다.\n\n올바른 순서:\n1) words = [\"cat\", \"dog\", \"cat\", \"bird\"]\n2) unique = []\n3) for w in words:\n4)     if w not in unique:\n5)         unique.append(w)\n6) print(unique)"
+ },
+ {
+  "id": "py-20-2-blank-1",
+  "type": "blank",
+  "title": "in 연산자 빈칸",
+  "description": "\"a\" 가 \"apple\" 에 들어 있는지 검사하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "template": "print(\"a\" {{1}} \"apple\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "in"
+     ],
+     "hint": "포함 여부를 검사하는 연산자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"in\"이에요. \"a\" in \"apple\" 은 \"apple\" 에 a 가 있으므로 True 입니다."
+ },
+ {
+  "id": "py-20-2-blank-2",
+  "type": "blank",
+  "title": "멤버십 결과 출력 빈칸",
+  "description": "검사 결과를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "template": "{{1}}\"a\" in \"apple\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. in 검사 결과인 True 가 출력됩니다."
+ },
+ {
+  "id": "py-20-2-short-3",
+  "type": "short",
+  "title": "not in 연산자 쓰기",
+  "description": "\"z\" 가 \"apple\" 에 들어 있지 않으면 True 가 나오도록, 빈칸(___)에 알맞은 연산자를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "code": "print(\"z\" ___ \"apple\")",
+   "answer": [
+    "not in"
+   ]
+  },
+  "explanation": "정답은 \"not in\"이에요. not in 은 값이 들어 있지 않을 때 True 를 돌려줍니다."
+ },
+ {
+  "id": "py-20-2-code-1",
+  "type": "code",
+  "title": "글자 포함 확인하기",
+  "description": "in 연산자로 \"a\" 가 \"apple\" 에 포함되는지 확인해 print() 로 출력하세요. (True 가 출력되어야 해요)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-2",
+  "content": {
+   "starter_code": "# in 으로 \"a\" 가 \"apple\" 에 있는지 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "[(=]\\s*[\"\\']a[\"\\']\\s+in\\s+[\"\\']apple[\"\\']",
+     "message": "\"a\" in \"apple\" 로 포함되는지 확인해요",
+     "in": "source"
+    },
+    {
+     "pattern": "print\\s*\\(",
+     "message": "print() 로 검사 결과를 출력해요"
+    }
+   ],
+   "solution": "print(\"a\" in \"apple\")"
+  },
+  "explanation": "in 은 문자열이나 컬렉션 안에 값이 있는지 검사해 True 나 False 를 돌려줍니다.\n\n모범 답안:\nprint(\"a\" in \"apple\")"
+ },
+ {
+  "id": "py-20-3-mcq-1",
+  "type": "mcq",
+  "title": "동일성 확인 개념",
+  "description": "== 와 is 의 차이로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "choices": [
+    "== 는 같은 객체인지, is 는 값이 같은지 비교한다",
+    "둘은 완전히 같은 연산자다",
+    "is 는 숫자에만 쓸 수 있다",
+    "== 는 값이 같은지, is 는 같은 객체인지 비교한다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"== 는 값이 같은지, is 는 같은 객체인지 비교한다\"예요. 내용이 같은 리스트라도 따로 만들었다면 == 는 True, is 는 False 입니다."
+ },
+ {
+  "id": "py-20-3-mcq-2",
+  "type": "mcq",
+  "title": "동일성 확인 올바른 코드",
+  "description": "변수 result 가 None 인지 검사하는 가장 알맞은 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "choices": [
+    "if result is None:\n    print(\"값이 없어요\")",
+    "if result = None:\n    print(\"값이 없어요\")",
+    "if result is \"None\":\n    print(\"값이 없어요\")",
+    "if None in result:\n    print(\"값이 없어요\")"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. None 은 is None 으로 검사해요. = 는 대입이라 오류가 나고, \"None\" 은 None 이 아니라 글자입니다."
+ },
+ {
+  "id": "py-20-3-mcq-3",
+  "type": "mcq",
+  "title": "동일성 확인 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\na = [1]\nb = [1]\nc = a\nprint(a == b, a is b, a is c)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "choices": [
+    "True True True",
+    "True False True",
+    "False False True",
+    "True False False"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"True False True\"예요. a 와 b 는 값은 같지만 따로 만든 리스트라 is 는 False 이고, c = a 는 같은 리스트를 가리켜서 a is c 는 True 입니다."
+ },
+ {
+  "id": "py-20-3-parsons-1",
+  "type": "parsons",
+  "title": "동일성 확인 순서 맞추기 1",
+  "description": "a → b 순서로 내용이 같은 리스트를 따로 만들고, == 비교 → is 비교 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "fragments": [
+    "a = [1]",
+    "print(a is b)",
+    "b = [1]",
+    "print(a == b)"
+   ],
+   "answer_order": [
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  "explanation": "== 는 값이 같으면 True, is 는 같은 객체일 때만 True 예요. 따로 만든 리스트는 값이 같아도 다른 객체입니다.\n\n올바른 순서:\n1) a = [1]\n2) b = [1]\n3) print(a == b)\n4) print(a is b)"
+ },
+ {
+  "id": "py-20-3-parsons-2",
+  "type": "parsons",
+  "title": "동일성 확인 순서 맞추기 2",
+  "description": "b = a 로 같은 리스트를 가리키게 한 뒤 b 에 3 을 추가하세요. 그다음 a → a is b 결과 순서로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "fragments": [
+    "print(a is b)",
+    "print(a)",
+    "b.append(3)",
+    "b = a",
+    "a = [1, 2]"
+   ],
+   "answer_order": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "b = a 는 리스트를 복사하지 않고 같은 객체를 가리켜요. 그래서 b 를 바꾸면 a 도 바뀌고, a is b 는 True 입니다.\n\n올바른 순서:\n1) a = [1, 2]\n2) b = a\n3) b.append(3)\n4) print(a)\n5) print(a is b)"
+ },
+ {
+  "id": "py-20-3-parsons-3",
+  "type": "parsons",
+  "title": "동일성 확인 순서 맞추기 3",
+  "description": "contacts 에서 get() 으로 \"Lee\" 의 번호를 꺼내고, 값이 None 이면 \"번호가 없어요\", 아니면 번호를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "fragments": [
+    "    print(\"번호가 없어요\")",
+    "if phone is None:",
+    "contacts = {\"Kim\": \"010-1234\"}",
+    "    print(phone)",
+    "else:",
+    "phone = contacts.get(\"Lee\")"
+   ],
+   "answer_order": [
+    2,
+    5,
+    1,
+    0,
+    4,
+    3
+   ]
+  },
+  "explanation": "get() 은 키가 없으면 None 을 돌려줘요. None 인지는 == 대신 is None 으로 검사합니다.\n\n올바른 순서:\n1) contacts = {\"Kim\": \"010-1234\"}\n2) phone = contacts.get(\"Lee\")\n3) if phone is None:\n4)     print(\"번호가 없어요\")\n5) else:\n6)     print(phone)"
+ },
+ {
+  "id": "py-20-3-blank-1",
+  "type": "blank",
+  "title": "값 비교 빈칸",
+  "description": "a 와 b 의 값이 같은지 비교하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "template": "a = [1]\nb = [1]\nprint(a {{1}} b)\nprint(a is b)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "=="
+     ],
+     "hint": "값이 같은지 비교하는 연산자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"==\"예요. a 와 b 는 값이 [1] 로 같아서 a == b 는 True 입니다."
+ },
+ {
+  "id": "py-20-3-blank-2",
+  "type": "blank",
+  "title": "객체 비교 빈칸",
+  "description": "a 와 b 가 같은 객체인지 비교하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "template": "a = [1]\nb = [1]\nprint(a == b)\nprint(a {{1}} b)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "is"
+     ],
+     "hint": "같은 객체인지 비교하는 연산자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"is\"예요. a 와 b 는 따로 만든 리스트라서 a is b 는 False 입니다."
+ },
+ {
+  "id": "py-20-3-blank-3",
+  "type": "blank",
+  "title": "비교 결과 출력 빈칸",
+  "description": "is 비교 결과를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "template": "a = [1]\nb = [1]\nprint(a == b)\n{{1}}a is b)",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 두 비교 결과를 출력하면 True 와 False 로 차이를 확인할 수 있습니다."
+ },
+ {
+  "id": "py-20-3-code-1",
+  "type": "code",
+  "title": "== 와 is 비교하기",
+  "description": "a = [1], b = [1] 을 만들고, print(a == b) 와 print(a is b) 로 값 비교와 객체 비교 결과를 각각 출력하세요. (True, False 가 차례로 출력돼요)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-3",
+  "content": {
+   "starter_code": "# a 와 b 를 == 와 is 로 비교해 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*a\\s*=\\s*\\[\\s*1\\s*\\]\\s*$",
+     "message": "a = [1] 을 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "^\\s*b\\s*=\\s*\\[\\s*1\\s*\\]\\s*$",
+     "message": "b = [1] 을 따로 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*a\\s*==\\s*b\\s*\\)",
+     "message": "print(a == b) 로 값이 같은지 출력해요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*a\\s+is\\s+b\\s*\\)",
+     "message": "print(a is b) 로 같은 객체인지 출력해요"
+    }
+   ],
+   "solution": "a = [1]\nb = [1]\nprint(a == b)\nprint(a is b)"
+  },
+  "explanation": "== 는 값이 같은지, is 는 같은 객체인지 비교해요. 따로 만든 리스트는 값이 같아도 다른 객체입니다.\n\n모범 답안:\na = [1]\nb = [1]\nprint(a == b)\nprint(a is b)"
+ },
+ {
+  "id": "py-20-4-mcq-1",
+  "type": "mcq",
+  "title": "들여쓰기 개념",
+  "description": "파이썬에서 if 블록에 속한 코드를 구분하는 방법은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "choices": [
+    "중괄호 { } 로 감싼다",
+    "같은 칸 수만큼 들여쓴다",
+    "줄 끝에 세미콜론을 붙인다",
+    "end 키워드로 블록을 끝낸다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"같은 칸 수만큼 들여쓴다\"예요. 파이썬은 들여쓰기로 블록을 구분하므로, 같은 블록의 줄은 같은 칸 수만큼 들여써야 합니다."
+ },
+ {
+  "id": "py-20-4-mcq-2",
+  "type": "mcq",
+  "title": "들여쓰기 올바른 코드",
+  "description": "조건이 참일 때 ok 와 done 을 모두 출력하는, 들여쓰기가 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "choices": [
+    "if True:\nprint(\"ok\")\nprint(\"done\")",
+    "if True:\n    print(\"ok\")\n  print(\"done\")",
+    "if True:\n    print(\"ok\")\n        print(\"done\")",
+    "if True:\n    print(\"ok\")\n    print(\"done\")"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 콜론 다음 줄부터 같은 블록은 똑같이 4칸 들여써요. 들여쓰지 않거나 칸 수가 서로 다르면 IndentationError 가 납니다."
+ },
+ {
+  "id": "py-20-4-mcq-3",
+  "type": "mcq",
+  "title": "들여쓰기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nx = 5\nif x > 10:\n    print(\"큰 수\")\n    print(\"확인 끝\")\nprint(\"프로그램 끝\")",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "choices": [
+    "큰 수\n확인 끝\n프로그램 끝",
+    "확인 끝\n프로그램 끝",
+    "프로그램 끝",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"프로그램 끝\"이에요. 들여쓴 두 줄은 모두 if 블록이라 조건이 거짓이면 함께 건너뛰고, 들여쓰지 않은 마지막 줄만 실행됩니다."
+ },
+ {
+  "id": "py-20-4-parsons-1",
+  "type": "parsons",
+  "title": "들여쓰기 순서 맞추기 1",
+  "description": "조건이 참일 때 \"ok\" → \"done\" 순서로 출력하도록, 들여쓰기에 주의해 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "fragments": [
+    "    print(\"ok\")",
+    "    print(\"done\")",
+    "if True:"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "if 블록 안의 두 줄은 같은 칸 수(4칸)만큼 들여씁니다.\n\n올바른 순서:\n1) if True:\n2)     print(\"ok\")\n3)     print(\"done\")"
+ },
+ {
+  "id": "py-20-4-parsons-2",
+  "type": "parsons",
+  "title": "들여쓰기 순서 맞추기 2",
+  "description": "점수가 80 이상이면 \"잘했어요\" → \"등급: A\" 를 출력하고, 조건과 상관없이 마지막에 \"채점 끝\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "fragments": [
+    "    print(\"등급: A\")",
+    "score = 85",
+    "print(\"채점 끝\")",
+    "if score >= 80:",
+    "    print(\"잘했어요\")"
+   ],
+   "answer_order": [
+    1,
+    3,
+    4,
+    0,
+    2
+   ]
+  },
+  "explanation": "들여쓴 줄은 if 블록에 속하고, 들여쓰지 않은 줄은 블록이 끝난 뒤 항상 실행돼요.\n\n올바른 순서:\n1) score = 85\n2) if score >= 80:\n3)     print(\"잘했어요\")\n4)     print(\"등급: A\")\n5) print(\"채점 끝\")"
+ },
+ {
+  "id": "py-20-4-parsons-3",
+  "type": "parsons",
+  "title": "들여쓰기 순서 맞추기 3",
+  "description": "나이 → 표 여부 순서로 만들고, 표가 있으면 \"표 확인\" 을 출력한 뒤 나이가 12 이상이면 \"입장 가능\", 아니면 \"보호자와 함께 오세요\" 를 출력하세요. 마지막에는 항상 \"안내 끝\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "fragments": [
+    "age = 15",
+    "        print(\"입장 가능\")",
+    "print(\"안내 끝\")",
+    "if has_ticket:",
+    "    else:",
+    "    print(\"표 확인\")",
+    "has_ticket = True",
+    "    if age >= 12:",
+    "        print(\"보호자와 함께 오세요\")"
+   ],
+   "answer_order": [
+    0,
+    6,
+    3,
+    5,
+    7,
+    1,
+    4,
+    8,
+    2
+   ]
+  },
+  "explanation": "if 안에 if 를 넣으면 들여쓰기가 한 단계 더 깊어져요(8칸). 짝이 되는 if 와 else 는 같은 칸 수로 맞춥니다.\n\n올바른 순서:\n1) age = 15\n2) has_ticket = True\n3) if has_ticket:\n4)     print(\"표 확인\")\n5)     if age >= 12:\n6)         print(\"입장 가능\")\n7)     else:\n8)         print(\"보호자와 함께 오세요\")\n9) print(\"안내 끝\")"
+ },
+ {
+  "id": "py-20-4-blank-1",
+  "type": "blank",
+  "title": "조건문 키워드 빈칸",
+  "description": "조건문을 시작하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "template": "{{1}} True:\n    print(\"ok\")\n    print(\"done\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "if"
+     ],
+     "hint": "조건문을 시작하는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"if\"예요. if 조건: 다음 줄부터 들여쓴 코드가 if 블록이 됩니다."
+ },
+ {
+  "id": "py-20-4-blank-2",
+  "type": "blank",
+  "title": "블록 시작 콜론 빈칸",
+  "description": "if 블록이 시작되도록 빈칸에 알맞은 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "template": "score = 90\nif score >= 80{{1}}\n    print(\"합격\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":"
+     ],
+     "hint": "블록을 시작하는 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":\"예요. if 줄은 콜론(:)으로 끝내고, 다음 줄부터 4칸 들여써서 블록을 씁니다."
+ },
+ {
+  "id": "py-20-4-blank-3",
+  "type": "blank",
+  "title": "블록 안 출력 빈칸",
+  "description": "if 블록 안에서 \"done\" 을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "template": "if True:\n    print(\"ok\")\n    {{1}}\"done\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 앞 줄과 같은 칸 수로 들여써서 같은 블록에 넣습니다."
+ },
+ {
+  "id": "py-20-4-code-1",
+  "type": "code",
+  "title": "올바르게 들여쓴 if 블록",
+  "description": "score = 90 을 만들고, if score >= 80: 블록 안에 print(\"ok\") 와 print(\"done\") 두 줄을 같은 칸 수로 들여써서 작성하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-4",
+  "content": {
+   "starter_code": "# if 블록 안에 두 줄을 같은 칸 수로 들여써서 작성하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*score\\s*=\\s*90\\s*$",
+     "message": "score = 90 을 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "^if\\s+score\\s*>=\\s*80\\s*:\\s*$",
+     "message": "if score >= 80: 으로 조건문을 시작해요 (줄 끝 콜론 포함)",
+     "flags": "m"
+    },
+    {
+     "pattern": "^([ \\t]+)print\\s*\\(\\s*[\"\\']ok[\"\\']\\s*\\)[ \\t]*\\n\\1print\\s*\\(\\s*[\"\\']done[\"\\']\\s*\\)",
+     "message": "print(\"ok\") 와 print(\"done\") 을 같은 칸 수만큼 들여써요",
+     "flags": "m",
+     "in": "source"
+    }
+   ],
+   "solution": "score = 90\nif score >= 80:\n    print(\"ok\")\n    print(\"done\")"
+  },
+  "explanation": "파이썬은 들여쓰기로 블록을 구분해요. 같은 블록의 줄은 같은 칸 수만큼 들여씁니다.\n\n모범 답안:\nscore = 90\nif score >= 80:\n    print(\"ok\")\n    print(\"done\")"
+ },
+ {
+  "id": "py-20-5-mcq-1",
+  "type": "mcq",
+  "title": "휴가 필터 개념",
+  "description": "if days >= 5 and approved: 의 조건이 참이 되려면 어떻게 되어야 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "choices": [
+    "둘 중 하나만 참이면 된다",
+    "둘 다 거짓이어야 한다",
+    "days >= 5 와 approved 가 둘 다 참이어야 한다",
+    "days 가 정확히 5 일 때만 참이다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"days >= 5 와 approved 가 둘 다 참이어야 한다\"예요. and 로 연결한 조건은 모두 참일 때만 참이 됩니다."
+ },
+ {
+  "id": "py-20-5-mcq-2",
+  "type": "mcq",
+  "title": "휴가 필터 올바른 코드",
+  "description": "일수가 5 이상이고 승인된 휴가일 때만 OK 를 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "choices": [
+    "if days >= 5 and approved:\n    print(\"OK\")",
+    "if days >= 5 or approved:\n    print(\"OK\")",
+    "if days >= 5 && approved:\n    print(\"OK\")",
+    "if days >= 5 and approved\n    print(\"OK\")"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 두 조건이 모두 참이어야 하니 and 를 써요. or 는 하나만 참이어도 되고, && 는 파이썬 문법이 아니며, 줄 끝 콜론도 필요합니다."
+ },
+ {
+  "id": "py-20-5-mcq-3",
+  "type": "mcq",
+  "title": "휴가 필터 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntrips = [\n    {\"name\": \"제주\", \"days\": 6, \"approved\": True},\n    {\"name\": \"부산\", \"days\": 3, \"approved\": True},\n    {\"name\": \"강릉\", \"days\": 7, \"approved\": False},\n]\nfor t in trips:\n    if t[\"days\"] >= 5 and t[\"approved\"]:\n        print(t[\"name\"])",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "choices": [
+    "제주\n강릉",
+    "제주",
+    "제주\n부산",
+    "제주\n부산\n강릉"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"제주\"예요. 부산은 일수가 3 이라 첫 조건이 거짓이고, 강릉은 승인되지 않아 두 번째 조건이 거짓이라 걸러집니다."
+ },
+ {
+  "id": "py-20-5-parsons-1",
+  "type": "parsons",
+  "title": "휴가 필터 순서 맞추기 1",
+  "description": "일수 → 승인 여부 순서로 만들고, 일수가 5 이상이고 승인되었으면 \"OK\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "fragments": [
+    "if days >= 5 and approved:",
+    "approved = True",
+    "days = 6",
+    "    print(\"OK\")"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "조건에 쓸 값을 먼저 만들고, 두 조건을 and 로 연결해 검사합니다.\n\n올바른 순서:\n1) days = 6\n2) approved = True\n3) if days >= 5 and approved:\n4)     print(\"OK\")"
+ },
+ {
+  "id": "py-20-5-parsons-2",
+  "type": "parsons",
+  "title": "휴가 필터 순서 맞추기 2",
+  "description": "일수 → 승인 여부 순서로 만들고, 두 조건을 모두 만족하면 \"휴가 승인\", 아니면 \"조건이 맞지 않아요\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "fragments": [
+    "approved = True",
+    "if days >= 5 and approved:",
+    "    print(\"조건이 맞지 않아요\")",
+    "days = 3",
+    "    print(\"휴가 승인\")",
+    "else:"
+   ],
+   "answer_order": [
+    3,
+    0,
+    1,
+    4,
+    5,
+    2
+   ]
+  },
+  "explanation": "and 조건 중 하나라도 거짓이면 전체가 거짓이 되어 else 쪽이 실행돼요.\n\n올바른 순서:\n1) days = 3\n2) approved = True\n3) if days >= 5 and approved:\n4)     print(\"휴가 승인\")\n5) else:\n6)     print(\"조건이 맞지 않아요\")"
+ },
+ {
+  "id": "py-20-5-parsons-3",
+  "type": "parsons",
+  "title": "휴가 필터 순서 맞추기 3",
+  "description": "여행지별 일수 딕셔너리 → 승인된 여행지 리스트 순서로 만들고, items() 로 순회하며 일수가 5 이상이고 승인된 여행지만 출력하세요. 마지막에 \"필터 끝\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "fragments": [
+    "    if days >= 5 and name in approved:",
+    "approved = [\"제주\", \"부산\"]",
+    "for name, days in trips.items():",
+    "        print(name, days, \"일\")",
+    "trips = {\"제주\": 6, \"부산\": 3, \"강릉\": 7}",
+    "print(\"필터 끝\")"
+   ],
+   "answer_order": [
+    4,
+    1,
+    2,
+    0,
+    3,
+    5
+   ]
+  },
+  "explanation": "and 로 비교 조건과 in 검사를 함께 연결할 수 있어요. 두 조건을 모두 만족하는 항목만 걸러집니다.\n\n올바른 순서:\n1) trips = {\"제주\": 6, \"부산\": 3, \"강릉\": 7}\n2) approved = [\"제주\", \"부산\"]\n3) for name, days in trips.items():\n4)     if days >= 5 and name in approved:\n5)         print(name, days, \"일\")\n6) print(\"필터 끝\")"
+ },
+ {
+  "id": "py-20-5-blank-1",
+  "type": "blank",
+  "title": "필터 조건문 빈칸",
+  "description": "조건문을 시작하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "template": "days = 6\napproved = True\n{{1}} days >= 5 and approved:\n    print(\"OK\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "if"
+     ],
+     "hint": "조건문을 시작하는 키워드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"if\"예요. if 뒤에 검사할 조건을 쓰고 콜론으로 끝냅니다."
+ },
+ {
+  "id": "py-20-5-blank-2",
+  "type": "blank",
+  "title": "조건 연결 빈칸",
+  "description": "두 조건이 모두 참일 때만 실행되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "template": "days = 6\napproved = True\nif days >= 5 {{1}} approved:\n    print(\"OK\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "and"
+     ],
+     "hint": "둘 다 참이어야 하는 논리 연산자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"and\"예요. and 는 양쪽 조건이 모두 참일 때만 참이 됩니다."
+ },
+ {
+  "id": "py-20-5-blank-3",
+  "type": "blank",
+  "title": "필터 결과 출력 빈칸",
+  "description": "조건을 만족하면 \"OK\" 를 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "template": "days = 6\napproved = True\nif days >= 5 and approved:\n    {{1}}\"OK\")",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "print(",
+      "print ("
+     ],
+     "hint": "출력 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"print(\"예요. 두 조건을 모두 만족할 때만 OK 가 출력됩니다."
+ },
+ {
+  "id": "py-20-5-code-1",
+  "type": "code",
+  "title": "휴가 조건 검사하기",
+  "description": "휴가 일수 days = 6, 승인 여부 approved = True 를 만들고, 일수가 5 이상이고(and) 승인된 경우에만 print(\"OK\") 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "python",
+  "lessonId": "py-20-5",
+  "content": {
+   "starter_code": "# days 와 approved 를 만들고 두 조건을 and 로 검사해 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "^\\s*days\\s*=\\s*6\\s*$",
+     "message": "days = 6 을 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "^\\s*approved\\s*=\\s*True\\s*$",
+     "message": "approved = True 를 만들어요",
+     "flags": "m"
+    },
+    {
+     "pattern": "if\\s+[^\\n]*days\\s*>=\\s*5[^\\n]*\\band\\b[^\\n]*approved|if\\s+[^\\n]*approved[^\\n]*\\band\\b[^\\n]*days\\s*>=\\s*5",
+     "message": "if days >= 5 and approved: 처럼 두 조건을 and 로 이어요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*[\"\\']OK[\"\\']\\s*\\)",
+     "message": "print(\"OK\") 로 출력해요",
+     "in": "source"
+    }
+   ],
+   "solution": "days = 6\napproved = True\nif days >= 5 and approved:\n    print(\"OK\")"
+  },
+  "explanation": "여러 조건을 and 로 연결하면 모든 조건이 참일 때만 실행돼요.\n\n모범 답안:\ndays = 6\napproved = True\nif days >= 5 and approved:\n    print(\"OK\")"
+ }
+]

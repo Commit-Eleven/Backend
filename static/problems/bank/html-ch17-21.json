@@ -1,0 +1,6527 @@
+[
+ {
+  "id": "html-17-1-mcq-1",
+  "type": "mcq",
+  "title": "배경색 개념",
+  "description": "CSS 의 background-color 속성은 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "choices": [
+    "글자의 색",
+    "요소의 배경색",
+    "테두리의 색",
+    "글자의 크기"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"요소의 배경색\"이에요. background-color 는 요소 뒤쪽을 칠하는 색을 정하고, 글자색은 color 가 정합니다."
+ },
+ {
+  "id": "html-17-1-mcq-2",
+  "type": "mcq",
+  "title": "배경색 올바른 코드",
+  "description": "페이지(body) 전체의 배경색을 lightyellow 로 바꾸는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "choices": [
+    "<style>\nbody { background color: lightyellow; }\n</style>",
+    "<style>\nbody { color: lightyellow; }\n</style>",
+    "<style>\nbody { background-color: lightyellow; }\n</style>",
+    "<style>\nbody { background-color = lightyellow; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 속성 이름은 하이픈(-)으로 이어 쓴 background-color 이고, 속성과 값 사이에는 콜론(:)을 씁니다. color 는 글자색을 바꿉니다."
+ },
+ {
+  "id": "html-17-1-mcq-3",
+  "type": "mcq",
+  "title": "배경색 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"안녕하세요\" 문단은 어떻게 보일까요?\n<style>\np { background-color: lightblue; }\n</style>\n<p>안녕하세요</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "choices": [
+    "문단 뒤가 하늘색으로 칠해지고 글자는 검은색이다",
+    "글자가 하늘색이고 배경은 흰색이다",
+    "문단은 그대로이고 페이지 전체 배경만 하늘색이 된다",
+    "문단이 화면에 보이지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"문단 뒤가 하늘색으로 칠해지고 글자는 검은색이다\"예요. p 에 준 background-color 는 그 문단의 배경만 칠하고, 글자색은 바꾸지 않습니다."
+ },
+ {
+  "id": "html-17-1-parsons-1",
+  "type": "parsons",
+  "title": "배경색 순서 맞추기 1",
+  "description": "style 요소 안에서 body 의 배경색을 lightyellow 로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "fragments": [
+    "  background-color: lightyellow;",
+    "</style>",
+    "body {",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    4,
+    1
+   ]
+  },
+  "explanation": "선택자 body 뒤에 { 를 열고, background-color: 값; 을 쓴 뒤 } 로 닫습니다.\n\n올바른 순서:\n1) <style>\n2) body {\n3)   background-color: lightyellow;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-17-1-parsons-2",
+  "type": "parsons",
+  "title": "배경색 순서 맞추기 2",
+  "description": "body 배경을 lightyellow 로 하는 규칙을 먼저, h1 배경을 lightblue 로 하는 규칙을 다음에 쓰고, 그 아래 제목 \"환영합니다\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "fragments": [
+    "h1 { background-color: lightblue; }",
+    "<h1>환영합니다</h1>",
+    "</style>",
+    "body { background-color: lightyellow; }",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    3,
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "body 에 준 배경색은 페이지 전체에, h1 에 준 배경색은 제목 뒤에만 칠해집니다.\n\n올바른 순서:\n1) <style>\n2) body { background-color: lightyellow; }\n3) h1 { background-color: lightblue; }\n4) </style>\n5) <h1>환영합니다</h1>"
+ },
+ {
+  "id": "html-17-1-parsons-3",
+  "type": "parsons",
+  "title": "배경색 순서 맞추기 3",
+  "description": ".box 규칙에 배경색 lightgreen 을 먼저, 글자색 darkgreen 을 다음에 쓰고, 그 아래 class=\"box\" 인 div \"초록 상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "fragments": [
+    "  color: darkgreen;",
+    "<div class=\"box\">초록 상자</div>",
+    ".box {",
+    "</style>",
+    "  background-color: lightgreen;",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    5,
+    2,
+    4,
+    0,
+    6,
+    3,
+    1
+   ]
+  },
+  "explanation": "한 규칙 안에 background-color 와 color 를 함께 쓰면 배경색과 글자색을 동시에 정할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .box {\n3)   background-color: lightgreen;\n4)   color: darkgreen;\n5) }\n6) </style>\n7) <div class=\"box\">초록 상자</div>"
+ },
+ {
+  "id": "html-17-1-blank-1",
+  "type": "blank",
+  "title": "배경색 빈칸",
+  "description": "페이지 전체 배경이 lightyellow 가 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbody { {{1}}: lightyellow; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "background-color",
+      "background"
+     ],
+     "hint": "배경색을 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"background-color\"예요. background-color 는 요소의 배경색을 정하는 속성입니다."
+ },
+ {
+  "id": "html-17-1-short-2",
+  "type": "short",
+  "title": "공지 배경색",
+  "description": "다음 코드를 브라우저로 열면 \"공지\" 문단의 배경은 무슨 색일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\np { background-color: pink; color: navy; }\n</style>\n<h1>소식</h1>\n<p>공지</p>",
+   "answer": [
+    "pink"
+   ]
+  },
+  "explanation": "정답은 \"pink\"예요. background-color 가 배경색을 정하므로 배경은 pink 이고, navy 는 color 로 정한 글자색입니다."
+ },
+ {
+  "id": "html-17-1-short-3",
+  "type": "short",
+  "title": "배경색 속성 이름 쓰기",
+  "description": "h1 제목 뒤를 skyblue 색으로 칠하려고 해요. 배경색을 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "h1 {\n  ___: skyblue;\n}",
+   "answer": [
+    "background-color",
+    "background"
+   ]
+  },
+  "explanation": "정답은 \"background-color\"예요. background-color 는 요소 뒤쪽 배경을 칠하는 속성입니다."
+ },
+ {
+  "id": "html-17-1-code-1",
+  "type": "code",
+  "title": "body 배경색 지정",
+  "description": "style 요소 안에서 body 의 배경색(background-color)을 lightyellow 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-1",
+  "content": {
+   "starter_code": "<!-- style 요소를 만들고 body 의 배경색을 lightyellow 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])body\\s*\\{[^}]*\\bbackground-color\\s*:\\s*lightyellow\\b",
+     "flags": "i",
+     "message": "body { background-color: lightyellow; } 처럼 body 의 배경색을 지정해요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\nbody {\n  background-color: lightyellow;\n}\n</style>\n<h1>안녕하세요</h1>"
+  },
+  "explanation": "background-color 는 요소의 배경색을 정합니다. body 에 지정하면 페이지 전체 배경이 바뀝니다.\n\n모범 답안:\n<style>\nbody {\n  background-color: lightyellow;\n}\n</style>\n<h1>안녕하세요</h1>"
+ },
+ {
+  "id": "html-17-2-mcq-1",
+  "type": "mcq",
+  "title": "HEX 색상 개념",
+  "description": "#RRGGBB 형식의 HEX 색상에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "choices": [
+    "# 뒤에 색 이름을 영어로 쓴다",
+    "# 뒤에 0~255 숫자 세 개를 쉼표로 나눠 쓴다",
+    "# 뒤 첫 두 자리는 투명도를 나타낸다",
+    "# 뒤에 빨강·초록·파랑 값을 두 자리씩 16진수로 쓴다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"# 뒤에 빨강·초록·파랑 값을 두 자리씩 16진수로 쓴다\"예요. #RRGGBB 에서 RR 은 빨강, GG 는 초록, BB 는 파랑이고 각각 00~ff 로 씁니다."
+ },
+ {
+  "id": "html-17-2-mcq-2",
+  "type": "mcq",
+  "title": "HEX 색상 올바른 코드",
+  "description": "p 의 글자색을 HEX 색상 #ff5733 으로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "choices": [
+    "<style>\np { color: ff5733; }\n</style>",
+    "<style>\np { color: #ff5733; }\n</style>",
+    "<style>\np { color: \"#ff5733\"; }\n</style>",
+    "<style>\np { hex: #ff5733; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. HEX 색상은 따옴표 없이 # 을 붙여 쓰고, 글자색 속성은 color 입니다. # 이 빠지면 색으로 인식되지 않습니다."
+ },
+ {
+  "id": "html-17-2-mcq-3",
+  "type": "mcq",
+  "title": "HEX 색상 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"알림\" 상자는 어떻게 보일까요?\n<style>\ndiv {\n  background-color: #000000;\n  color: #ffffff;\n}\n</style>\n<div>알림</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "choices": [
+    "흰 배경에 검은 글자",
+    "검은 배경에 검은 글자",
+    "검은 배경에 흰 글자",
+    "빨간 배경에 흰 글자"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"검은 배경에 흰 글자\"예요. #000000 은 빨강·초록·파랑이 모두 0 인 검은색, #ffffff 는 모두 가장 큰 값(ff)인 흰색입니다."
+ },
+ {
+  "id": "html-17-2-parsons-1",
+  "type": "parsons",
+  "title": "HEX 색상 순서 맞추기 1",
+  "description": "p 의 글자색을 #ff5733 으로 지정한 뒤, 그 아래 문단 \"주황빛 글자\" 를 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "p { color: #ff5733; }",
+    "<p>주황빛 글자</p>",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "HEX 색상은 # 뒤에 여섯 자리 16진수를 써서 color 값으로 넣습니다.\n\n올바른 순서:\n1) <style>\n2) p { color: #ff5733; }\n3) </style>\n4) <p>주황빛 글자</p>"
+ },
+ {
+  "id": "html-17-2-parsons-2",
+  "type": "parsons",
+  "title": "HEX 색상 순서 맞추기 2",
+  "description": "h1 의 글자색을 #ff0000 으로 지정하는 규칙을 여러 줄로 쓰고, 그 아래 제목 \"빨간 제목\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "fragments": [
+    "  color: #ff0000;",
+    "<h1>빨간 제목</h1>",
+    "<style>",
+    "}",
+    "h1 {",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    4,
+    0,
+    3,
+    5,
+    1
+   ]
+  },
+  "explanation": "#ff0000 은 빨강만 가장 크고(ff) 초록·파랑은 0 이라 빨간색입니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   color: #ff0000;\n4) }\n5) </style>\n6) <h1>빨간 제목</h1>"
+ },
+ {
+  "id": "html-17-2-parsons-3",
+  "type": "parsons",
+  "title": "HEX 색상 순서 맞추기 3",
+  "description": "h1 규칙(글자색 #ffffff 먼저, 배경색 #333333 다음)을 쓰고, 이어서 p 글자색을 #0000ff 로 하는 규칙을 쓴 뒤, 제목 \"공지\" 와 문단 \"파란 문단\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "fragments": [
+    "p { color: #0000ff; }",
+    "  background-color: #333333;",
+    "<h1>공지</h1>",
+    "<style>",
+    "}",
+    "  color: #ffffff;",
+    "</style>",
+    "h1 {",
+    "<p>파란 문단</p>"
+   ],
+   "answer_order": [
+    3,
+    7,
+    5,
+    1,
+    4,
+    0,
+    6,
+    2,
+    8
+   ]
+  },
+  "explanation": "HEX 색상은 color 와 background-color 어디에나 값으로 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   color: #ffffff;\n4)   background-color: #333333;\n5) }\n6) p { color: #0000ff; }\n7) </style>\n8) <h1>공지</h1>\n9) <p>파란 문단</p>"
+ },
+ {
+  "id": "html-17-2-blank-1",
+  "type": "blank",
+  "title": "HEX 기호 빈칸",
+  "description": "p 의 글자색이 HEX 색상 ff5733 이 되도록 빈칸에 들어갈 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { color: {{1}}ff5733; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "#"
+     ],
+     "hint": "HEX 색상 맨 앞에 붙는 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"#\"이에요. HEX 색상은 # 뒤에 RRGGBB 여섯 자리를 이어 씁니다."
+ },
+ {
+  "id": "html-17-2-short-2",
+  "type": "short",
+  "title": "HEX 글자색 결과",
+  "description": "다음 코드를 브라우저로 열면 \"안내\" 의 글자색은 무슨 색일까요? red, green, blue 중 하나로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\np { color: #ff0000; }\n</style>\n<p>안내</p>",
+   "answer": [
+    "red",
+    "빨간색",
+    "빨강"
+   ]
+  },
+  "explanation": "정답은 \"red\"예요. #ff0000 은 빨강(RR)이 ff 로 가장 크고 초록과 파랑이 00 이라 빨간색입니다."
+ },
+ {
+  "id": "html-17-2-short-3",
+  "type": "short",
+  "title": "HEX 색상 쓰기",
+  "description": "빨강 ff, 초록 00, 파랑 00 인 색을 #RRGGBB 형식의 HEX 색상으로 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "p { color: ___; }",
+   "answer": [
+    "#ff0000",
+    "#f00"
+   ]
+  },
+  "explanation": "정답은 \"#ff0000\"이에요. # 뒤에 빨강 ff, 초록 00, 파랑 00 을 차례로 이어 씁니다."
+ },
+ {
+  "id": "html-17-2-code-1",
+  "type": "code",
+  "title": "HEX 색상으로 글자색 지정",
+  "description": "style 요소 안에서 p 의 글자색(color)을 HEX 색상 #ff5733 으로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-2",
+  "content": {
+   "starter_code": "<!-- style 요소를 만들고 p 의 글자색을 #ff5733 으로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[\\s;])?color\\s*:\\s*#ff5733\\b",
+     "flags": "i",
+     "message": "p { color: #ff5733; } 처럼 # 으로 시작하는 HEX 색상을 써요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\np {\n  color: #ff5733;\n}\n</style>\n<p>주황빛 글자</p>"
+  },
+  "explanation": "HEX 색상은 # 뒤에 빨강·초록·파랑 값을 두 자리씩 16진수로 씁니다.\n\n모범 답안:\n<style>\np {\n  color: #ff5733;\n}\n</style>\n<p>주황빛 글자</p>"
+ },
+ {
+  "id": "html-17-3-mcq-1",
+  "type": "mcq",
+  "title": "RGB 색상 개념",
+  "description": "rgb(255, 87, 51) 의 세 숫자는 무엇을 나타낼까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "choices": [
+    "빨강, 초록, 파랑의 양을 각각 0~255 로 나타낸다",
+    "글자 크기, 굵기, 기울기를 나타낸다",
+    "빨강, 노랑, 파랑의 양을 각각 0~100 으로 나타낸다",
+    "요소의 가로, 세로, 깊이를 나타낸다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"빨강, 초록, 파랑의 양을 각각 0~255 로 나타낸다\"예요. rgb() 는 빨강·초록·파랑 순서로 0 부터 255 까지의 값을 받아 색을 만듭니다."
+ },
+ {
+  "id": "html-17-3-mcq-2",
+  "type": "mcq",
+  "title": "RGB 색상 올바른 코드",
+  "description": "p 의 글자색을 rgb 색상 (255, 87, 51) 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "choices": [
+    "<style>\np { color: (255, 87, 51); }\n</style>",
+    "<style>\np { color: rgb[255, 87, 51]; }\n</style>",
+    "<style>\np { color: \"rgb(255, 87, 51)\"; }\n</style>",
+    "<style>\np { color: rgb(255, 87, 51); }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. rgb 뒤에 바로 소괄호를 열고 세 값을 쉼표로 나눠 씁니다. 따옴표로 감싸거나 대괄호를 쓰면 색으로 인식되지 않습니다."
+ },
+ {
+  "id": "html-17-3-mcq-3",
+  "type": "mcq",
+  "title": "RGB 색상 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"제목\" 은 무슨 색 글자로 보일까요?\n<style>\nh1 { color: rgb(0, 0, 255); }\n</style>\n<h1>제목</h1>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "choices": [
+    "빨간색",
+    "파란색",
+    "초록색",
+    "검은색"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"파란색\"이에요. rgb(0, 0, 255) 는 빨강 0, 초록 0, 파랑 255 라서 파란색입니다."
+ },
+ {
+  "id": "html-17-3-parsons-1",
+  "type": "parsons",
+  "title": "RGB 색상 순서 맞추기 1",
+  "description": "style 요소 안에서 p 의 글자색을 rgb(255, 87, 51) 로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "fragments": [
+    "}",
+    "<style>",
+    "  color: rgb(255, 87, 51);",
+    "</style>",
+    "p {"
+   ],
+   "answer_order": [
+    1,
+    4,
+    2,
+    0,
+    3
+   ]
+  },
+  "explanation": "rgb() 색상은 color 같은 색 속성의 값으로 씁니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   color: rgb(255, 87, 51);\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-17-3-parsons-2",
+  "type": "parsons",
+  "title": "RGB 색상 순서 맞추기 2",
+  "description": "h1 글자색을 rgb(0, 0, 255) 로 하는 규칙을 먼저, p 글자색을 rgb(255, 0, 0) 으로 하는 규칙을 다음에 쓰고, 제목 \"메뉴\" 와 문단 \"품절\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "fragments": [
+    "<p>품절</p>",
+    "p { color: rgb(255, 0, 0); }",
+    "<style>",
+    "<h1>메뉴</h1>",
+    "h1 { color: rgb(0, 0, 255); }",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    4,
+    1,
+    5,
+    3,
+    0
+   ]
+  },
+  "explanation": "rgb() 의 세 값 중 어느 값이 큰지에 따라 빨강, 초록, 파랑 쪽 색이 됩니다.\n\n올바른 순서:\n1) <style>\n2) h1 { color: rgb(0, 0, 255); }\n3) p { color: rgb(255, 0, 0); }\n4) </style>\n5) <h1>메뉴</h1>\n6) <p>품절</p>"
+ },
+ {
+  "id": "html-17-3-parsons-3",
+  "type": "parsons",
+  "title": "RGB 색상 순서 맞추기 3",
+  "description": ".tag 규칙에 배경색 rgb(255, 87, 51) 을 먼저, 글자색 rgb(255, 255, 255) 를 다음에 쓰고, 그 아래 class=\"tag\" 인 p \"신메뉴\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "fragments": [
+    "  color: rgb(255, 255, 255);",
+    "</style>",
+    ".tag {",
+    "<p class=\"tag\">신메뉴</p>",
+    "}",
+    "<style>",
+    "  background-color: rgb(255, 87, 51);"
+   ],
+   "answer_order": [
+    5,
+    2,
+    6,
+    0,
+    4,
+    1,
+    3
+   ]
+  },
+  "explanation": "rgb(255, 255, 255) 는 세 값이 모두 가장 커서 흰색이고, rgb() 는 배경색에도 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .tag {\n3)   background-color: rgb(255, 87, 51);\n4)   color: rgb(255, 255, 255);\n5) }\n6) </style>\n7) <p class=\"tag\">신메뉴</p>"
+ },
+ {
+  "id": "html-17-3-blank-1",
+  "type": "blank",
+  "title": "rgb 함수 빈칸",
+  "description": "p 의 글자색이 빨강 255, 초록 87, 파랑 51 인 색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { color: {{1}}255, 87, 51); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "rgb("
+     ],
+     "hint": "빨강·초록·파랑 값을 받는 색 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"rgb(\"예요. rgb 뒤에 바로 괄호를 열고 빨강, 초록, 파랑 값을 차례로 씁니다."
+ },
+ {
+  "id": "html-17-3-short-2",
+  "type": "short",
+  "title": "빨간 글자 찾기",
+  "description": "다음 코드를 브라우저로 열면 빨간 글자로 보이는 문단의 내용은 무엇일까요? 내용 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.a { color: rgb(0, 0, 255); }\n.b { color: rgb(255, 0, 0); }\n</style>\n<p class=\"a\">하나</p>\n<p class=\"b\">둘</p>",
+   "answer": [
+    "둘"
+   ]
+  },
+  "explanation": "정답은 \"둘\"이에요. rgb() 는 빨강, 초록, 파랑 순서라서 첫 값만 255 인 rgb(255, 0, 0) 이 빨간색입니다."
+ },
+ {
+  "id": "html-17-3-short-3",
+  "type": "short",
+  "title": "가장 진한 빨강 값 쓰기",
+  "description": "rgb() 에서 쓸 수 있는 가장 큰 값을 써서 가장 진한 빨간색이 되도록 빈칸(___)에 숫자를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "p { color: rgb(___, 0, 0); }",
+   "answer": [
+    "255"
+   ]
+  },
+  "explanation": "정답은 \"255\"예요. rgb() 의 각 값은 0 부터 255 까지이고, 255 가 그 색을 가장 많이 섞은 값입니다."
+ },
+ {
+  "id": "html-17-3-code-1",
+  "type": "code",
+  "title": "RGB 색상으로 글자색 지정",
+  "description": "style 요소 안에서 p 의 글자색(color)을 rgb(255, 87, 51) 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-3",
+  "content": {
+   "starter_code": "<!-- style 요소를 만들고 p 의 글자색을 rgb(255, 87, 51) 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[\\s;])?color\\s*:\\s*rgb\\(\\s*255\\s*,\\s*87\\s*,\\s*51\\s*\\)",
+     "flags": "i",
+     "message": "p { color: rgb(255, 87, 51); } 처럼 rgb() 색상을 써요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\np {\n  color: rgb(255, 87, 51);\n}\n</style>\n<p>주황빛 글자</p>"
+  },
+  "explanation": "rgb() 는 빨강, 초록, 파랑 값을 0~255 로 받아 색을 만듭니다.\n\n모범 답안:\n<style>\np {\n  color: rgb(255, 87, 51);\n}\n</style>\n<p>주황빛 글자</p>"
+ },
+ {
+  "id": "html-17-4-mcq-1",
+  "type": "mcq",
+  "title": "RGBA 개념",
+  "description": "rgba(0, 0, 0, 0.5) 에서 마지막 값 0.5 는 무엇을 뜻할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "choices": [
+    "글자 크기",
+    "밝기(0~255)",
+    "투명도(0 은 완전 투명, 1 은 불투명)",
+    "회전 각도"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"투명도(0 은 완전 투명, 1 은 불투명)\"예요. rgba 의 네 번째 값은 0~1 사이의 투명도이고, 0.5 는 반쯤 비치는 색입니다."
+ },
+ {
+  "id": "html-17-4-mcq-2",
+  "type": "mcq",
+  "title": "RGBA 올바른 코드",
+  "description": "div 의 배경을 반쯤 비치는(50% 투명한) 검은색으로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "choices": [
+    "<style>\ndiv { background: rgba(0, 0, 0, 0.5); }\n</style>",
+    "<style>\ndiv { background: rgba(0, 0, 0, 1); }\n</style>",
+    "<style>\ndiv { color: rgba(0, 0, 0, 0.5); }\n</style>",
+    "<style>\ndiv { background: rgba(0, 0, 0, 0); }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 투명도 1 은 완전히 불투명하고 0 은 완전히 투명합니다. color 에 쓰면 배경이 아니라 글자가 반투명해집니다."
+ },
+ {
+  "id": "html-17-4-mcq-3",
+  "type": "mcq",
+  "title": "RGBA 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"상자\" 의 배경은 어떻게 보일까요?\n<style>\ndiv { background: rgba(255, 0, 0, 0); }\n</style>\n<div>상자</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "choices": [
+    "진한 빨간 배경으로 보인다",
+    "연하게 비치는 빨간 배경으로 보인다",
+    "글자까지 사라져 아무것도 보이지 않는다",
+    "배경이 완전히 투명해서 빨간색이 보이지 않는다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"배경이 완전히 투명해서 빨간색이 보이지 않는다\"예요. 투명도가 0 이면 배경색이 전혀 보이지 않고, 글자는 그대로 보입니다."
+ },
+ {
+  "id": "html-17-4-parsons-1",
+  "type": "parsons",
+  "title": "RGBA 순서 맞추기 1",
+  "description": "style 요소 안에서 div 의 배경을 rgba(0, 0, 0, 0.5) 로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "fragments": [
+    "div { background: rgba(0, 0, 0, 0.5); }",
+    "</style>",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "rgba() 는 빨강, 초록, 파랑 다음에 투명도를 하나 더 받습니다.\n\n올바른 순서:\n1) <style>\n2) div { background: rgba(0, 0, 0, 0.5); }\n3) </style>"
+ },
+ {
+  "id": "html-17-4-parsons-2",
+  "type": "parsons",
+  "title": "RGBA 순서 맞추기 2",
+  "description": ".overlay 규칙에 반투명 검은 배경 rgba(0, 0, 0, 0.5) 를 여러 줄로 쓰고, 그 아래 class=\"overlay\" 인 div \"반투명 상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "fragments": [
+    "</style>",
+    "  background: rgba(0, 0, 0, 0.5);",
+    "<div class=\"overlay\">반투명 상자</div>",
+    ".overlay {",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    4,
+    3,
+    1,
+    5,
+    0,
+    2
+   ]
+  },
+  "explanation": "투명도 0.5 인 배경은 뒤쪽이 반쯤 비쳐 보입니다.\n\n올바른 순서:\n1) <style>\n2) .overlay {\n3)   background: rgba(0, 0, 0, 0.5);\n4) }\n5) </style>\n6) <div class=\"overlay\">반투명 상자</div>"
+ },
+ {
+  "id": "html-17-4-parsons-3",
+  "type": "parsons",
+  "title": "RGBA 순서 맞추기 3",
+  "description": "body 배경을 yellow 로 하는 규칙을 먼저 쓰고, 이어서 .box 규칙에 배경 rgba(0, 0, 255, 0.3) 을 먼저, 글자색 rgb(255, 255, 255) 를 다음에 쓴 뒤, class=\"box\" 인 div \"비치는 상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "fragments": [
+    "  color: rgb(255, 255, 255);",
+    "<style>",
+    "}",
+    "body { background-color: yellow; }",
+    "<div class=\"box\">비치는 상자</div>",
+    "  background: rgba(0, 0, 255, 0.3);",
+    "</style>",
+    ".box {"
+   ],
+   "answer_order": [
+    1,
+    3,
+    7,
+    5,
+    0,
+    2,
+    6,
+    4
+   ]
+  },
+  "explanation": "rgba 배경은 투명도만큼 뒤쪽(여기서는 노란 페이지 배경)이 비쳐 보입니다.\n\n올바른 순서:\n1) <style>\n2) body { background-color: yellow; }\n3) .box {\n4)   background: rgba(0, 0, 255, 0.3);\n5)   color: rgb(255, 255, 255);\n6) }\n7) </style>\n8) <div class=\"box\">비치는 상자</div>"
+ },
+ {
+  "id": "html-17-4-blank-1",
+  "type": "blank",
+  "title": "rgba 함수 빈칸",
+  "description": "div 의 배경이 투명도 0.5 인 반투명 검은색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { background: {{1}}0, 0, 0, 0.5); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "rgba("
+     ],
+     "hint": "투명도까지 받는 색 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"rgba(\"예요. rgba 는 빨강, 초록, 파랑에 투명도를 더한 네 값을 받습니다."
+ },
+ {
+  "id": "html-17-4-short-2",
+  "type": "short",
+  "title": "더 진한 상자 찾기",
+  "description": "다음 코드를 브라우저로 열면 파란 배경이 더 진하게(덜 비치게) 보이는 상자의 글자는 무엇일까요? 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.a { background: rgba(0, 0, 255, 0.2); }\n.b { background: rgba(0, 0, 255, 0.9); }\n</style>\n<div class=\"a\">하나</div>\n<div class=\"b\">둘</div>",
+   "answer": [
+    "둘"
+   ]
+  },
+  "explanation": "정답은 \"둘\"이에요. 투명도 값이 1 에 가까울수록 덜 비쳐서 진하게 보이므로 0.9 인 .b 상자가 더 진합니다."
+ },
+ {
+  "id": "html-17-4-short-3",
+  "type": "short",
+  "title": "불투명 값 쓰기",
+  "description": "배경이 전혀 비치지 않는(완전히 불투명한) 검은색이 되도록 투명도 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "div { background: rgba(0, 0, 0, ___); }",
+   "answer": [
+    "1",
+    "1.0",
+    "100%"
+   ]
+  },
+  "explanation": "정답은 \"1\"이에요. rgba 의 투명도는 0~1 이고, 1 이면 완전히 불투명합니다."
+ },
+ {
+  "id": "html-17-4-code-1",
+  "type": "code",
+  "title": "rgba 로 반투명 배경 만들기",
+  "description": "style 요소 안에서 div 의 배경(background)을 rgba(0, 0, 0, 0.5) 로 지정하고, 그 아래 div 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-4",
+  "content": {
+   "starter_code": "<!-- div 의 배경을 rgba(0, 0, 0, 0.5) 로 지정하고 div 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*rgba\\(\\s*0\\s*,\\s*0\\s*,\\s*0\\s*,\\s*(0?\\.50*|50%)\\s*\\)",
+     "flags": "i",
+     "message": "div { background: rgba(0, 0, 0, 0.5); } 처럼 투명도 0.5 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>",
+     "flags": "i",
+     "message": "<div> 요소를 만들어요"
+    }
+   ],
+   "solution": "<style>\ndiv {\n  background: rgba(0, 0, 0, 0.5);\n}\n</style>\n<div>반투명 상자</div>"
+  },
+  "explanation": "rgba() 의 마지막 값은 투명도예요. 0.5 로 지정하면 배경이 반쯤 비쳐 보입니다.\n\n모범 답안:\n<style>\ndiv {\n  background: rgba(0, 0, 0, 0.5);\n}\n</style>\n<div>반투명 상자</div>"
+ },
+ {
+  "id": "html-17-5-mcq-1",
+  "type": "mcq",
+  "title": "색상 표현 방식 개념",
+  "description": "다음 색 표기 중 투명도까지 함께 지정하는 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "choices": [
+    "red",
+    "#ff0000",
+    "rgba(255, 0, 0, 0.5)",
+    "rgb(255, 0, 0)"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"rgba(255, 0, 0, 0.5)\"예요. 색 이름, HEX, rgb() 는 색만 정하고, rgba() 는 마지막 값으로 투명도까지 정합니다."
+ },
+ {
+  "id": "html-17-5-mcq-2",
+  "type": "mcq",
+  "title": "색상 표현 방식 올바른 코드",
+  "description": "h1 글자색은 #333, p 글자색은 rgb(0, 0, 255), div 배경은 rgba(0, 0, 0, 0.2) 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "choices": [
+    "<style>\nh1 { color: 333; }\np { color: rgb(0, 0, 255); }\ndiv { background: rgba(0, 0, 0, 0.2); }\n</style>",
+    "<style>\nh1 { color: #333; }\np { color: rgb(0, 0, 255; }\ndiv { background: rgba(0, 0, 0, 0.2); }\n</style>",
+    "<style>\nh1 { color: #333; }\np { color: rgb(0, 0, 255); }\ndiv { background: (0, 0, 0, 0.2); }\n</style>",
+    "<style>\nh1 { color: #333; }\np { color: rgb(0, 0, 255); }\ndiv { background: rgba(0, 0, 0, 0.2); }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. HEX 는 # 으로 시작하고, rgb() 와 rgba() 는 함수 이름 뒤 괄호를 열고 닫아야 합니다."
+ },
+ {
+  "id": "html-17-5-mcq-3",
+  "type": "mcq",
+  "title": "색상 표현 방식 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\nh1 { color: #ff0000; }\np { color: rgb(0, 0, 255); }\n</style>\n<h1>제목</h1>\n<p>본문</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "choices": [
+    "\"제목\" 은 빨간색, \"본문\" 은 파란색",
+    "\"제목\" 은 파란색, \"본문\" 은 빨간색",
+    "둘 다 빨간색",
+    "둘 다 검은색"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"'제목' 은 빨간색, '본문' 은 파란색\"이에요. #ff0000 은 빨강만 가장 큰 빨간색이고, rgb(0, 0, 255) 는 파랑만 가장 큰 파란색입니다."
+ },
+ {
+  "id": "html-17-5-parsons-1",
+  "type": "parsons",
+  "title": "색상 표현 방식 순서 맞추기 1",
+  "description": "style 요소 안에 h1 규칙(#333)을 먼저, p 규칙(rgb(0, 0, 255))을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "fragments": [
+    "p { color: rgb(0, 0, 255); }",
+    "</style>",
+    "h1 { color: #333; }",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "같은 style 요소 안에 HEX 와 rgb() 를 섞어서 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { color: #333; }\n3) p { color: rgb(0, 0, 255); }\n4) </style>"
+ },
+ {
+  "id": "html-17-5-parsons-2",
+  "type": "parsons",
+  "title": "색상 표현 방식 순서 맞추기 2",
+  "description": "h1(#333), p(rgb(0, 0, 255)), div(rgba(0, 0, 0, 0.2) 배경) 규칙을 이 순서대로 쓰고, 그 아래 제목 \"메뉴\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "fragments": [
+    "div { background: rgba(0, 0, 0, 0.2); }",
+    "<h1>메뉴</h1>",
+    "<style>",
+    "p { color: rgb(0, 0, 255); }",
+    "</style>",
+    "h1 { color: #333; }"
+   ],
+   "answer_order": [
+    2,
+    5,
+    3,
+    0,
+    4,
+    1
+   ]
+  },
+  "explanation": "HEX, rgb(), rgba() 는 모두 색 값이라 color 와 background 어디에나 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { color: #333; }\n3) p { color: rgb(0, 0, 255); }\n4) div { background: rgba(0, 0, 0, 0.2); }\n5) </style>\n6) <h1>메뉴</h1>"
+ },
+ {
+  "id": "html-17-5-parsons-3",
+  "type": "parsons",
+  "title": "색상 표현 방식 순서 맞추기 3",
+  "description": "h1 규칙(#333)을 먼저 쓰고, div 규칙에 배경 rgba(0, 0, 0, 0.2) 를 먼저, 글자색 rgb(0, 0, 255) 를 다음에 쓴 뒤, 제목 \"공지\" 와 div \"안내 상자\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "fragments": [
+    "  color: rgb(0, 0, 255);",
+    "<div>안내 상자</div>",
+    "h1 { color: #333; }",
+    "}",
+    "<style>",
+    "  background: rgba(0, 0, 0, 0.2);",
+    "<h1>공지</h1>",
+    "div {",
+    "</style>"
+   ],
+   "answer_order": [
+    4,
+    2,
+    7,
+    5,
+    0,
+    3,
+    8,
+    6,
+    1
+   ]
+  },
+  "explanation": "한 규칙 안에서도 배경은 rgba(), 글자색은 rgb() 처럼 서로 다른 표기를 섞어 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { color: #333; }\n3) div {\n4)   background: rgba(0, 0, 0, 0.2);\n5)   color: rgb(0, 0, 255);\n6) }\n7) </style>\n8) <h1>공지</h1>\n9) <div>안내 상자</div>"
+ },
+ {
+  "id": "html-17-5-blank-1",
+  "type": "blank",
+  "title": "HEX 기호 빈칸",
+  "description": "h1 의 글자색이 HEX 색상 333 이 되도록 빈칸에 들어갈 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 { color: {{1}}333; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "#"
+     ],
+     "hint": "HEX 색상 맨 앞 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"#\"이에요. HEX 색상은 # 뒤에 16진수 값을 씁니다. #333 은 #333333 을 줄여 쓴 어두운 회색입니다."
+ },
+ {
+  "id": "html-17-5-blank-2",
+  "type": "blank",
+  "title": "rgb 함수 빈칸",
+  "description": "p 의 글자색이 빨강 0, 초록 0, 파랑 255 인 파란색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { color: {{1}}0, 0, 255); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "rgb("
+     ],
+     "hint": "빨강·초록·파랑 세 값을 받는 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"rgb(\"예요. rgb() 는 빨강, 초록, 파랑 값을 0~255 로 받습니다."
+ },
+ {
+  "id": "html-17-5-blank-3",
+  "type": "blank",
+  "title": "rgba 함수 빈칸",
+  "description": "div 의 배경이 투명도 0.2 인 연한 검은색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { background: {{1}}0, 0, 0, 0.2); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "rgba("
+     ],
+     "hint": "투명도까지 네 값을 받는 함수와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"rgba(\"예요. rgba() 의 네 번째 값이 투명도이고, 0.2 는 많이 비치는 연한 색입니다."
+ },
+ {
+  "id": "html-17-5-code-1",
+  "type": "code",
+  "title": "HEX, RGB, RGBA 모두 쓰기",
+  "description": "style 요소 안에서 h1 의 글자색(color)을 #333, p 의 글자색을 rgb(0, 0, 255), div 의 배경(background)을 rgba(0, 0, 0, 0.2) 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-17-5",
+  "content": {
+   "starter_code": "<!-- h1 은 HEX, p 는 rgb(), div 배경은 rgba() 로 색을 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[\\s;])?color\\s*:\\s*#333(333)?\\b",
+     "flags": "i",
+     "message": "h1 { color: #333; } 처럼 h1 에 HEX 색상을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[\\s;])?color\\s*:\\s*rgb\\(\\s*0\\s*,\\s*0\\s*,\\s*255\\s*\\)",
+     "flags": "i",
+     "message": "p { color: rgb(0, 0, 255); } 처럼 p 에 rgb() 색상을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*rgba\\(\\s*0\\s*,\\s*0\\s*,\\s*0\\s*,\\s*0?\\.20*\\s*\\)",
+     "flags": "i",
+     "message": "div { background: rgba(0, 0, 0, 0.2); } 처럼 div 배경에 rgba() 를 써요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\nh1 { color: #333; }\np { color: rgb(0, 0, 255); }\ndiv { background: rgba(0, 0, 0, 0.2); }\n</style>\n<h1>제목</h1>\n<p>파란 본문</p>\n<div>반투명 상자</div>"
+  },
+  "explanation": "HEX(#), rgb(), rgba() 는 모두 색을 나타내는 방법이고, rgba() 만 투명도를 함께 정합니다.\n\n모범 답안:\n<style>\nh1 { color: #333; }\np { color: rgb(0, 0, 255); }\ndiv { background: rgba(0, 0, 0, 0.2); }\n</style>\n<h1>제목</h1>\n<p>파란 본문</p>\n<div>반투명 상자</div>"
+ },
+ {
+  "id": "html-18-1-mcq-1",
+  "type": "mcq",
+  "title": "글꼴 설정 개념",
+  "description": "카페 메뉴 제목에 font-family: Georgia; 를 지정했어요. font-family 는 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "choices": [
+    "글자의 크기",
+    "글꼴(서체)의 종류",
+    "글자의 색",
+    "줄과 줄 사이 간격"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"글꼴(서체)의 종류\"예요. font-family 는 어떤 글꼴로 보일지 정하고, 글자 크기는 font-size 가 정합니다."
+ },
+ {
+  "id": "html-18-1-mcq-2",
+  "type": "mcq",
+  "title": "글꼴 설정 올바른 코드",
+  "description": "h1 의 글꼴을 Georgia, 글자 크기를 32px 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "choices": [
+    "<style>\nh1 { font-family: Georgia; font-size: 32; }\n</style>",
+    "<style>\nh1 { font: Georgia; size: 32px; }\n</style>",
+    "<style>\nh1 { font-family: Georgia; font-size: 32px; }\n</style>",
+    "<style>\nh1 { font-family: Georgia, font-size: 32px; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 선언은 세미콜론(;)으로 나누고, 글자 크기에는 px 같은 단위를 붙여야 합니다. 단위 없는 32 는 무시됩니다."
+ },
+ {
+  "id": "html-18-1-mcq-3",
+  "type": "mcq",
+  "title": "글꼴 설정 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\nh1 { font-size: 32px; }\np { font-size: 16px; }\n</style>\n<h1>카페 메뉴</h1>\n<p>아메리카노</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "choices": [
+    "두 글자 크기가 같다",
+    "\"아메리카노\" 가 \"카페 메뉴\" 보다 크다",
+    "\"아메리카노\" 는 화면에 보이지 않는다",
+    "\"카페 메뉴\" 가 \"아메리카노\" 보다 두 배 크다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"'카페 메뉴' 가 '아메리카노' 보다 두 배 크다\"예요. h1 은 32px, p 는 16px 로 지정했으므로 제목 글자가 두 배 큽니다."
+ },
+ {
+  "id": "html-18-1-parsons-1",
+  "type": "parsons",
+  "title": "글꼴 설정 순서 맞추기 1",
+  "description": "h1 의 글꼴을 Georgia 로 지정한 뒤, 그 아래 제목 \"카페 메뉴\" 를 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "fragments": [
+    "<h1>카페 메뉴</h1>",
+    "h1 { font-family: Georgia; }",
+    "</style>",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "font-family 에 글꼴 이름을 쓰면 그 글꼴로 글자가 보입니다.\n\n올바른 순서:\n1) <style>\n2) h1 { font-family: Georgia; }\n3) </style>\n4) <h1>카페 메뉴</h1>"
+ },
+ {
+  "id": "html-18-1-parsons-2",
+  "type": "parsons",
+  "title": "글꼴 설정 순서 맞추기 2",
+  "description": "p 규칙에 글꼴 Georgia 를 먼저, 글자 크기 16px 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "fragments": [
+    "  font-size: 16px;",
+    "</style>",
+    "p {",
+    "}",
+    "<style>",
+    "  font-family: Georgia;"
+   ],
+   "answer_order": [
+    4,
+    2,
+    5,
+    0,
+    3,
+    1
+   ]
+  },
+  "explanation": "한 규칙 안에 font-family 와 font-size 를 함께 써서 글꼴과 크기를 같이 정할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   font-family: Georgia;\n4)   font-size: 16px;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-18-1-parsons-3",
+  "type": "parsons",
+  "title": "글꼴 설정 순서 맞추기 3",
+  "description": "h1 규칙(글꼴 Georgia 먼저, 크기 32px 다음)을 쓰고, 이어서 p 크기를 16px 로 하는 규칙을 쓴 뒤, 제목 \"카페 메뉴\" 와 문단 \"아메리카노 4,000원\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "fragments": [
+    "p { font-size: 16px; }",
+    "  font-size: 32px;",
+    "<h1>카페 메뉴</h1>",
+    "</style>",
+    "h1 {",
+    "<p>아메리카노 4,000원</p>",
+    "<style>",
+    "  font-family: Georgia;",
+    "}"
+   ],
+   "answer_order": [
+    6,
+    4,
+    7,
+    1,
+    8,
+    0,
+    3,
+    2,
+    5
+   ]
+  },
+  "explanation": "제목은 크게, 본문은 작게 크기를 나누면 메뉴판이 읽기 쉬워집니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   font-family: Georgia;\n4)   font-size: 32px;\n5) }\n6) p { font-size: 16px; }\n7) </style>\n8) <h1>카페 메뉴</h1>\n9) <p>아메리카노 4,000원</p>"
+ },
+ {
+  "id": "html-18-1-blank-1",
+  "type": "blank",
+  "title": "글꼴 속성 빈칸",
+  "description": "h1 의 글꼴이 Georgia 가 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 { {{1}}: Georgia; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-family"
+     ],
+     "hint": "글꼴 종류를 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"font-family\"예요. font-family 는 글꼴(서체)의 종류를 정하는 속성입니다."
+ },
+ {
+  "id": "html-18-1-blank-2",
+  "type": "blank",
+  "title": "글자 크기 빈칸",
+  "description": "p 의 글자 크기가 16px 이 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { {{1}}: 16px; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-size"
+     ],
+     "hint": "글자 크기를 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"font-size\"예요. font-size 는 글자 크기를 정하는 속성입니다."
+ },
+ {
+  "id": "html-18-1-short-3",
+  "type": "short",
+  "title": "픽셀 단위 쓰기",
+  "description": "글자 크기를 16 픽셀로 정하려고 해요. 숫자 16 뒤에 붙일 단위를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "p { font-size: 16___; }",
+   "answer": [
+    "px"
+   ]
+  },
+  "explanation": "정답은 \"px\"예요. px 는 픽셀 단위이고, font-size 값에는 이런 단위를 붙여야 합니다."
+ },
+ {
+  "id": "html-18-1-code-1",
+  "type": "code",
+  "title": "제목과 본문 글꼴 지정",
+  "description": "style 요소 안에서 h1 의 글꼴(font-family)을 Georgia, 글자 크기(font-size)를 32px 로 지정하고, p 의 글자 크기를 16px 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-1",
+  "content": {
+   "starter_code": "<!-- h1 의 글꼴과 크기, p 의 크기를 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{[^}]*\\bfont-family\\s*:\\s*[\"']?georgia\\b",
+     "flags": "i",
+     "message": "h1 { font-family: Georgia; } 처럼 h1 의 글꼴을 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{[^}]*\\bfont-size\\s*:\\s*32px\\b",
+     "flags": "i",
+     "message": "h1 의 글자 크기를 font-size: 32px 로 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{[^}]*\\bfont-size\\s*:\\s*16px\\b",
+     "flags": "i",
+     "message": "p { font-size: 16px; } 처럼 p 의 글자 크기를 지정해요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\nh1 {\n  font-family: Georgia;\n  font-size: 32px;\n}\np {\n  font-size: 16px;\n}\n</style>\n<h1>카페 메뉴</h1>\n<p>아메리카노 4,000원</p>"
+  },
+  "explanation": "font-family 는 글꼴의 종류를, font-size 는 글자 크기를 정합니다. 크기에는 px 같은 단위를 붙입니다.\n\n모범 답안:\n<style>\nh1 {\n  font-family: Georgia;\n  font-size: 32px;\n}\np {\n  font-size: 16px;\n}\n</style>\n<h1>카페 메뉴</h1>\n<p>아메리카노 4,000원</p>"
+ },
+ {
+  "id": "html-18-2-mcq-1",
+  "type": "mcq",
+  "title": "클래스로 스타일 나누기 개념",
+  "description": "메뉴 이름과 가격이 모두 p 요소인데, 이름에는 class=\"name\", 가격에는 class=\"price\" 를 붙였어요. 이렇게 클래스를 나누는 이유는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "choices": [
+    "클래스를 붙이면 글자가 자동으로 굵어져서",
+    "태그 선택자로는 글자색을 바꿀 수 없어서",
+    "같은 p 요소라도 클래스마다 다른 스타일을 줄 수 있어서",
+    "클래스는 한 페이지에 하나만 쓸 수 있어서"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"같은 p 요소라도 클래스마다 다른 스타일을 줄 수 있어서\"예요. .name, .price 처럼 클래스 선택자를 쓰면 같은 태그도 역할별로 모양을 나눌 수 있습니다."
+ },
+ {
+  "id": "html-18-2-mcq-2",
+  "type": "mcq",
+  "title": "클래스로 스타일 나누기 올바른 코드",
+  "description": "class=\"price\" 인 요소의 글자색을 brown 으로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "choices": [
+    "<style>\n.price { color: brown; }\n</style>",
+    "<style>\nprice { color: brown; }\n</style>",
+    "<style>\n#price { color: brown; }\n</style>",
+    "<style>\n.price { color brown; }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 클래스 선택자는 이름 앞에 점(.)을 붙이고, 속성과 값 사이에는 콜론(:)을 씁니다. # 은 id 선택자입니다."
+ },
+ {
+  "id": "html-18-2-mcq-3",
+  "type": "mcq",
+  "title": "클래스로 스타일 나누기 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n.name { font-weight: bold; }\n.price { color: brown; }\n</style>\n<p class=\"name\">라떼</p>\n<p class=\"price\">4,500원</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "choices": [
+    "\"라떼\" 는 갈색 글자, \"4,500원\" 은 굵은 글자",
+    "\"라떼\" 는 굵은 글자, \"4,500원\" 은 갈색 글자",
+    "둘 다 굵은 갈색 글자",
+    "둘 다 보통 검은 글자"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"'라떼' 는 굵은 글자, '4,500원' 은 갈색 글자\"예요. .name 규칙은 class=\"name\" 인 문단만, .price 규칙은 class=\"price\" 인 문단만 고릅니다."
+ },
+ {
+  "id": "html-18-2-parsons-1",
+  "type": "parsons",
+  "title": "클래스로 스타일 나누기 순서 맞추기 1",
+  "description": "style 요소 안에서 .name 규칙으로 글자를 굵게(font-weight: bold) 만들도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "fragments": [
+    "  font-weight: bold;",
+    "<style>",
+    "}",
+    ".name {",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2,
+    4
+   ]
+  },
+  "explanation": "font-weight: bold 는 글자를 굵게 만드는 선언입니다.\n\n올바른 순서:\n1) <style>\n2) .name {\n3)   font-weight: bold;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-18-2-parsons-2",
+  "type": "parsons",
+  "title": "클래스로 스타일 나누기 순서 맞추기 2",
+  "description": ".name 규칙(굵게)을 먼저, .price 규칙(brown 글자)을 다음에 쓰고, 메뉴 이름 \"아메리카노\" 와 가격 \"4,000원\" 문단을 차례로 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "fragments": [
+    "<p class=\"price\">4,000원</p>",
+    ".price { color: brown; }",
+    "</style>",
+    "<p class=\"name\">아메리카노</p>",
+    "<style>",
+    ".name { font-weight: bold; }"
+   ],
+   "answer_order": [
+    4,
+    5,
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "explanation": "CSS 의 클래스 선택자는 HTML 에서 같은 class 이름을 붙인 요소에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) .name { font-weight: bold; }\n3) .price { color: brown; }\n4) </style>\n5) <p class=\"name\">아메리카노</p>\n6) <p class=\"price\">4,000원</p>"
+ },
+ {
+  "id": "html-18-2-parsons-3",
+  "type": "parsons",
+  "title": "클래스로 스타일 나누기 순서 맞추기 3",
+  "description": ".name 규칙을 여러 줄로(굵게 먼저, 글자 크기 20px 다음) 쓰고, 이어서 .price 규칙(brown 글자)을 쓴 뒤, 이름 \"카페라떼\" 와 가격 \"4,500원\" 문단을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "fragments": [
+    ".price { color: brown; }",
+    "  font-size: 20px;",
+    "<p class=\"price\">4,500원</p>",
+    "<style>",
+    ".name {",
+    "}",
+    "  font-weight: bold;",
+    "</style>",
+    "<p class=\"name\">카페라떼</p>"
+   ],
+   "answer_order": [
+    3,
+    4,
+    6,
+    1,
+    5,
+    0,
+    7,
+    8,
+    2
+   ]
+  },
+  "explanation": "역할별로 클래스를 나누면 메뉴 이름은 크고 굵게, 가격은 색으로 따로 꾸밀 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .name {\n3)   font-weight: bold;\n4)   font-size: 20px;\n5) }\n6) .price { color: brown; }\n7) </style>\n8) <p class=\"name\">카페라떼</p>\n9) <p class=\"price\">4,500원</p>"
+ },
+ {
+  "id": "html-18-2-blank-1",
+  "type": "blank",
+  "title": "name 클래스 선택자 빈칸",
+  "description": "class=\"name\" 인 메뉴 이름이 굵게 보이도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { font-weight: bold; }\n</style>\n<p class=\"name\">라떼</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".name"
+     ],
+     "hint": "점과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \".name\"이에요. class=\"name\" 인 요소는 점(.)을 붙인 .name 선택자로 고릅니다."
+ },
+ {
+  "id": "html-18-2-blank-2",
+  "type": "blank",
+  "title": "price 클래스 선택자 빈칸",
+  "description": "class=\"price\" 인 가격이 brown 색으로 보이도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { color: brown; }\n</style>\n<p class=\"price\">4,500원</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".price"
+     ],
+     "hint": "점과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \".price\"예요. 클래스 이름 price 앞에 점(.)을 붙여 선택자로 씁니다."
+ },
+ {
+  "id": "html-18-2-short-3",
+  "type": "short",
+  "title": "굵기 속성 이름 쓰기",
+  "description": "메뉴 이름을 굵게 만들려고 해요. 글자 굵기를 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "caseSensitive": false,
+  "content": {
+   "code": ".name {\n  ___: bold;\n}",
+   "answer": [
+    "font-weight"
+   ]
+  },
+  "explanation": "정답은 \"font-weight\"예요. font-weight 는 글자 굵기를 정하고, bold 는 굵은 글자입니다."
+ },
+ {
+  "id": "html-18-2-code-1",
+  "type": "code",
+  "title": "메뉴 이름과 가격 꾸미기",
+  "description": "style 요소 안에서 .name 은 font-weight: bold, .price 는 color: brown 으로 지정하세요. 그리고 메뉴 이름 p 에는 class=\"name\", 가격 p 에는 class=\"price\" 를 붙이세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-2",
+  "content": {
+   "starter_code": "<!-- .name 과 .price 규칙을 만들고, 이름과 가격 p 에 class 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.name\\s*\\{[^}]*\\bfont-weight\\s*:\\s*(bold|700)\\b",
+     "flags": "i",
+     "message": ".name { font-weight: bold; } 규칙을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.price\\s*\\{([^}]*[\\s;])?color\\s*:\\s*brown\\b",
+     "flags": "i",
+     "message": ".price { color: brown; } 규칙을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<p\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?name[\"'\\s>]",
+     "flags": "i",
+     "message": "메뉴 이름 p 에 class=\"name\" 을 붙여요"
+    },
+    {
+     "pattern": "<p\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?price[\"'\\s>]",
+     "flags": "i",
+     "message": "가격 p 에 class=\"price\" 를 붙여요"
+    }
+   ],
+   "solution": "<style>\n.name {\n  font-weight: bold;\n}\n.price {\n  color: brown;\n}\n</style>\n<p class=\"name\">카페라떼</p>\n<p class=\"price\">4,500원</p>"
+  },
+  "explanation": "같은 p 요소라도 클래스를 나누면 .name 과 .price 처럼 역할별로 다른 스타일을 줄 수 있습니다.\n\n모범 답안:\n<style>\n.name {\n  font-weight: bold;\n}\n.price {\n  color: brown;\n}\n</style>\n<p class=\"name\">카페라떼</p>\n<p class=\"price\">4,500원</p>"
+ },
+ {
+  "id": "html-18-3-mcq-1",
+  "type": "mcq",
+  "title": "페이지 색 정하기 개념",
+  "description": "body 에 background-color 와 color 를 지정하면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "choices": [
+    "body 안의 첫 문단에만 색이 적용된다",
+    "페이지 전체 배경색과 페이지 글자들의 기본 색이 정해진다",
+    "제목(h1)에는 글자색이 적용되지 않는다",
+    "글자 크기가 바뀐다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"페이지 전체 배경색과 페이지 글자들의 기본 색이 정해진다\"예요. body 는 페이지 내용 전체를 감싸므로 배경이 페이지 전체에 칠해지고, color 는 안쪽 요소들에게 물려줘서 기본 글자색이 됩니다."
+ },
+ {
+  "id": "html-18-3-mcq-2",
+  "type": "mcq",
+  "title": "페이지 색 정하기 올바른 코드",
+  "description": "body 의 배경색을 #fff8f0, 글자색을 #3b2a20 으로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "choices": [
+    "<style>\nbody {\n  background-color: #fff8f0;\n  font-color: #3b2a20;\n}\n</style>",
+    "<style>\nbody {\n  background-color: fff8f0;\n  color: 3b2a20;\n}\n</style>",
+    "<style>\nbody {\n  color: #fff8f0;\n  background-color: #3b2a20;\n}\n</style>",
+    "<style>\nbody {\n  background-color: #fff8f0;\n  color: #3b2a20;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 글자색 속성은 font-color 가 아니라 color 이고, HEX 색상은 # 을 붙여야 합니다. 세 번째 코드는 배경색과 글자색이 서로 바뀌었습니다."
+ },
+ {
+  "id": "html-18-3-mcq-3",
+  "type": "mcq",
+  "title": "페이지 색 정하기 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\nbody {\n  background-color: #fff8f0;\n  color: #3b2a20;\n}\n</style>\n<h1>오늘의 커피</h1>\n<p>에티오피아 원두</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "choices": [
+    "페이지 전체가 연한 크림색 배경이고, 제목과 문단 모두 진한 갈색 글자다",
+    "페이지 전체가 연한 크림색 배경이고, 문단만 진한 갈색이며 제목은 검은색이다",
+    "제목과 문단 뒤에만 크림색이 칠해지고 나머지 페이지는 흰색이다",
+    "페이지 전체가 진한 갈색 배경이고, 글자는 크림색이다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"페이지 전체가 연한 크림색 배경이고, 제목과 문단 모두 진한 갈색 글자다\"예요. body 의 배경은 페이지 전체에 칠해지고, body 의 color 는 안에 있는 h1 과 p 에도 물려집니다."
+ },
+ {
+  "id": "html-18-3-parsons-1",
+  "type": "parsons",
+  "title": "페이지 색 정하기 순서 맞추기 1",
+  "description": "body 규칙에 배경색 #fff8f0 을 먼저, 글자색 #3b2a20 을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "fragments": [
+    "  color: #3b2a20;",
+    "}",
+    "body {",
+    "  background-color: #fff8f0;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "한 규칙 안에 배경색과 글자색을 함께 써서 페이지의 기본 색을 정합니다.\n\n올바른 순서:\n1) body {\n2)   background-color: #fff8f0;\n3)   color: #3b2a20;\n4) }"
+ },
+ {
+  "id": "html-18-3-parsons-2",
+  "type": "parsons",
+  "title": "페이지 색 정하기 순서 맞추기 2",
+  "description": "body 배경을 #fff8f0 으로 하는 규칙을 먼저, h1 글자색을 #3b2a20 으로 하는 규칙을 다음에 쓰고, 그 아래 제목 \"오늘의 커피\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "fragments": [
+    "h1 { color: #3b2a20; }",
+    "</style>",
+    "<h1>오늘의 커피</h1>",
+    "<style>",
+    "body { background-color: #fff8f0; }"
+   ],
+   "answer_order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ]
+  },
+  "explanation": "body 로 페이지 배경을, h1 로 제목 글자색을 따로 정할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) body { background-color: #fff8f0; }\n3) h1 { color: #3b2a20; }\n4) </style>\n5) <h1>오늘의 커피</h1>"
+ },
+ {
+  "id": "html-18-3-parsons-3",
+  "type": "parsons",
+  "title": "페이지 색 정하기 순서 맞추기 3",
+  "description": "body 규칙(배경색 #fff8f0 먼저, 글자색 #3b2a20 다음)을 쓰고, 이어서 .price 규칙(brown 글자)을 쓴 뒤, 제목 \"오늘의 커피\" 와 class=\"price\" 인 문단 \"5,000원\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "fragments": [
+    "<p class=\"price\">5,000원</p>",
+    "  background-color: #fff8f0;",
+    ".price { color: brown; }",
+    "<style>",
+    "}",
+    "<h1>오늘의 커피</h1>",
+    "body {",
+    "</style>",
+    "  color: #3b2a20;"
+   ],
+   "answer_order": [
+    3,
+    6,
+    1,
+    8,
+    4,
+    2,
+    7,
+    5,
+    0
+   ]
+  },
+  "explanation": "body 로 페이지 전체 분위기를 정하고, 가격처럼 따로 강조할 부분은 클래스로 다른 색을 줍니다.\n\n올바른 순서:\n1) <style>\n2) body {\n3)   background-color: #fff8f0;\n4)   color: #3b2a20;\n5) }\n6) .price { color: brown; }\n7) </style>\n8) <h1>오늘의 커피</h1>\n9) <p class=\"price\">5,000원</p>"
+ },
+ {
+  "id": "html-18-3-blank-1",
+  "type": "blank",
+  "title": "배경색 속성 빈칸",
+  "description": "페이지 전체 배경이 #fff8f0 이 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbody {\n  {{1}}: #fff8f0;\n  color: #3b2a20;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "background-color",
+      "background"
+     ],
+     "hint": "배경색을 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"background-color\"예요. body 에 background-color 를 주면 페이지 전체 배경색이 바뀝니다."
+ },
+ {
+  "id": "html-18-3-blank-2",
+  "type": "blank",
+  "title": "글자색 속성 빈칸",
+  "description": "페이지 글자들의 기본 색이 #3b2a20 이 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbody {\n  background-color: #fff8f0;\n  {{1}}: #3b2a20;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color"
+     ],
+     "hint": "글자색을 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"color\"예요. color 는 글자색을 정하고, body 에 주면 안쪽 요소들의 기본 글자색이 됩니다."
+ },
+ {
+  "id": "html-18-3-short-3",
+  "type": "short",
+  "title": "페이지 전체 선택자 쓰기",
+  "description": "페이지 전체의 배경색과 기본 글자색을 한 번에 정하려고 해요. 페이지 내용 전체를 감싸는 요소의 선택자를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "___ {\n  background-color: #fff8f0;\n  color: #3b2a20;\n}",
+   "answer": [
+    "body",
+    "html"
+   ]
+  },
+  "explanation": "정답은 \"body\"예요. body 는 화면에 보이는 내용 전체를 감싸는 요소라서 페이지 전체 색을 정할 때 씁니다."
+ },
+ {
+  "id": "html-18-3-code-1",
+  "type": "code",
+  "title": "페이지 배경색과 글자색 지정",
+  "description": "style 요소 안에서 body 의 배경색(background-color)을 #fff8f0, 글자색(color)을 #3b2a20 으로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-18-3",
+  "content": {
+   "starter_code": "<!-- body 의 배경색과 글자색을 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])body\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#fff8f0\\b",
+     "flags": "i",
+     "message": "body 에 background-color: #fff8f0; 을 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])body\\s*\\{([^}]*[\\s;])?color\\s*:\\s*#3b2a20\\b",
+     "flags": "i",
+     "message": "body 에 color: #3b2a20; 을 지정해요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\nbody {\n  background-color: #fff8f0;\n  color: #3b2a20;\n}\n</style>\n<h1>오늘의 커피</h1>\n<p>에티오피아 원두</p>"
+  },
+  "explanation": "body 의 background-color 는 페이지 전체 배경을, color 는 페이지 글자들의 기본 색을 정합니다.\n\n모범 답안:\n<style>\nbody {\n  background-color: #fff8f0;\n  color: #3b2a20;\n}\n</style>\n<h1>오늘의 커피</h1>\n<p>에티오피아 원두</p>"
+ },
+ {
+  "id": "html-19-1-mcq-1",
+  "type": "mcq",
+  "title": "박스 모델 개념",
+  "description": "박스 모델에서 요소를 이루는 네 부분을 안쪽부터 바깥쪽 순서로 바르게 적은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "choices": [
+    "margin → border → padding → content",
+    "content → border → padding → margin",
+    "content → padding → border → margin",
+    "padding → content → margin → border"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"content → padding → border → margin\"이에요. 가운데 내용(content)을 안쪽 여백(padding)이 감싸고, 그 바깥에 테두리(border), 가장 바깥에 바깥 여백(margin)이 있습니다."
+ },
+ {
+  "id": "html-19-1-mcq-2",
+  "type": "mcq",
+  "title": "박스 모델 올바른 코드",
+  "description": "style 요소 안에 박스 모델 순서를 CSS 주석으로 적고 div 에 테두리를 준 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "choices": [
+    "<style>\n// content > padding > border > margin\ndiv { border: 1px solid black; }\n</style>",
+    "<style>\n/* content > padding > border > margin */\ndiv { border: 1px solid black; }\n</style>",
+    "<style>\n<!-- content > padding > border > margin -->\ndiv { border: 1px solid black; }\n</style>",
+    "<style>\n/* content > padding > border > margin\ndiv { border: 1px solid black; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. CSS 주석은 /* 로 열고 */ 로 닫습니다. // 나 <!-- --> 는 CSS 주석이 아니고, */ 로 닫지 않으면 아래 규칙까지 주석이 되어 버립니다."
+ },
+ {
+  "id": "html-19-1-mcq-3",
+  "type": "mcq",
+  "title": "박스 모델 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n/* div { border: 1px solid red; } */\np { border: 1px solid black; }\n</style>\n<div>하나</div>\n<p>둘</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "choices": [
+    "\"하나\" 만 빨간 테두리가 있다",
+    "\"하나\" 와 \"둘\" 모두 테두리가 있다",
+    "\"하나\" 와 \"둘\" 모두 테두리가 없다",
+    "\"둘\" 만 검은 테두리가 있다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"'둘' 만 검은 테두리가 있다\"예요. /* */ 안에 있는 div 규칙은 주석이라 적용되지 않고, p 규칙만 적용됩니다."
+ },
+ {
+  "id": "html-19-1-parsons-1",
+  "type": "parsons",
+  "title": "박스 모델 순서 맞추기 1",
+  "description": "style 요소 안에 박스 모델 순서 주석을 먼저, div 테두리 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "fragments": [
+    "div { border: 1px solid black; }",
+    "<style>",
+    "</style>",
+    "/* content > padding > border > margin */"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "CSS 주석은 /* */ 사이에 쓰고, 브라우저는 주석을 무시합니다.\n\n올바른 순서:\n1) <style>\n2) /* content > padding > border > margin */\n3) div { border: 1px solid black; }\n4) </style>"
+ },
+ {
+  "id": "html-19-1-parsons-2",
+  "type": "parsons",
+  "title": "박스 모델 순서 맞추기 2",
+  "description": "여러 줄 CSS 주석으로 박스 모델 순서를 적은 뒤 div 테두리 규칙을 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "fragments": [
+    "*/",
+    "div { border: 1px solid black; }",
+    "/*",
+    "</style>",
+    "  content > padding > border > margin",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    2,
+    4,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "CSS 주석은 /* 와 */ 사이라면 여러 줄에 걸쳐 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) /*\n3)   content > padding > border > margin\n4) */\n5) div { border: 1px solid black; }\n6) </style>"
+ },
+ {
+  "id": "html-19-1-parsons-3",
+  "type": "parsons",
+  "title": "박스 모델 순서 맞추기 3",
+  "description": "박스 모델 순서 주석을 먼저 쓰고, div 테두리 규칙을 여러 줄로 쓴 뒤, 그 아래 div \"상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "fragments": [
+    "  border: 1px solid black;",
+    "<div>상자</div>",
+    "</style>",
+    "div {",
+    "<style>",
+    "}",
+    "/* content > padding > border > margin */"
+   ],
+   "answer_order": [
+    4,
+    6,
+    3,
+    0,
+    5,
+    2,
+    1
+   ]
+  },
+  "explanation": "border 는 박스 모델에서 padding 과 margin 사이에 있는 테두리를 그립니다.\n\n올바른 순서:\n1) <style>\n2) /* content > padding > border > margin */\n3) div {\n4)   border: 1px solid black;\n5) }\n6) </style>\n7) <div>상자</div>"
+ },
+ {
+  "id": "html-19-1-blank-1",
+  "type": "blank",
+  "title": "CSS 주석 빈칸",
+  "description": "박스 모델 순서가 CSS 주석이 되도록 빈칸에 주석을 여는 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} content > padding > border > margin */\ndiv { border: 1px solid black; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "/*"
+     ],
+     "hint": "CSS 주석을 여는 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"/*\"예요. CSS 주석은 /* 로 열고 */ 로 닫습니다."
+ },
+ {
+  "id": "html-19-1-blank-2",
+  "type": "blank",
+  "title": "테두리 속성 빈칸",
+  "description": "div 에 1px 두께의 검은 실선 테두리가 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { {{1}}: 1px solid black; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border"
+     ],
+     "hint": "테두리를 그리는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"border\"예요. border 는 박스 모델에서 padding 바깥, margin 안쪽에 테두리를 그립니다."
+ },
+ {
+  "id": "html-19-1-short-3",
+  "type": "short",
+  "title": "CSS 주석 닫는 기호 쓰기",
+  "description": "CSS 주석을 끝내는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "/* content > padding > border > margin ___\ndiv { border: 1px solid black; }",
+   "answer": [
+    "*/"
+   ]
+  },
+  "explanation": "정답은 \"*/\"예요. CSS 주석은 /* 로 시작해서 */ 로 끝나야 하고, 닫지 않으면 아래 코드까지 주석이 됩니다."
+ },
+ {
+  "id": "html-19-1-code-1",
+  "type": "code",
+  "title": "박스 모델 주석과 테두리",
+  "description": "style 요소 안에 박스 모델의 네 부분 content, padding, border, margin 을 안쪽부터 차례로 CSS 주석(/* */)으로 쓰고, div 에 border: 1px solid black 을 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-1",
+  "content": {
+   "starter_code": "<!-- style 요소 안에 박스 모델 순서를 CSS 주석으로 쓰고 div 에 테두리를 주세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "/\\*\\s*\\*/",
+     "message": "style 안에 /* */ 로 CSS 주석을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "content[\\s\\S]*padding[\\s\\S]*border[\\s\\S]*margin",
+     "flags": "i",
+     "message": "주석에 content, padding, border, margin 을 안쪽부터 차례로 써요",
+     "in": "comment"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{[^}]*\\bborder\\s*:(?=[^;}]*\\b1px\\b)(?=[^;}]*\\bsolid\\b)(?=[^;}]*\\bblack\\b)",
+     "flags": "i",
+     "message": "div { border: 1px solid black; } 처럼 div 에 테두리를 줘요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\n/* content > padding > border > margin */\ndiv {\n  border: 1px solid black;\n}\n</style>\n<div>상자</div>"
+  },
+  "explanation": "모든 요소는 안쪽부터 content, padding, border, margin 으로 이루어진 상자입니다. CSS 주석은 /* */ 로 씁니다.\n\n모범 답안:\n<style>\n/* content > padding > border > margin */\ndiv {\n  border: 1px solid black;\n}\n</style>\n<div>상자</div>"
+ },
+ {
+  "id": "html-19-2-mcq-1",
+  "type": "mcq",
+  "title": "패딩 개념",
+  "description": "padding 은 어느 부분의 여백일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "choices": [
+    "테두리 바깥쪽의 여백",
+    "내용과 테두리 사이의 안쪽 여백",
+    "글자와 글자 사이의 간격",
+    "줄과 줄 사이의 간격"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"내용과 테두리 사이의 안쪽 여백\"이에요. padding 을 주면 내용이 테두리에서 그만큼 떨어지고, 테두리 바깥 여백은 margin 이 정합니다."
+ },
+ {
+  "id": "html-19-2-mcq-2",
+  "type": "mcq",
+  "title": "패딩 올바른 코드",
+  "description": "div 에 16px 의 안쪽 여백을 주는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "choices": [
+    "<style>\ndiv { padding: 16; }\n</style>",
+    "<style>\ndiv { padding 16px; }\n</style>",
+    "<style>\ndiv { padding-all: 16px; }\n</style>",
+    "<style>\ndiv { padding: 16px; }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 속성 이름 padding 뒤에 콜론(:)을 쓰고, 값에는 px 같은 단위를 붙여야 합니다."
+ },
+ {
+  "id": "html-19-2-mcq-3",
+  "type": "mcq",
+  "title": "패딩 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\ndiv {\n  border: 1px solid black;\n  padding: 20px;\n}\n</style>\n<div>안녕</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "choices": [
+    "테두리와 \"안녕\" 글자 사이에 20px 의 빈 공간이 생긴다",
+    "테두리 바깥쪽에 20px 의 빈 공간이 생긴다",
+    "\"안녕\" 의 글자 크기가 20px 이 된다",
+    "테두리 두께가 20px 이 된다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"테두리와 '안녕' 글자 사이에 20px 의 빈 공간이 생긴다\"예요. padding 은 내용과 테두리 사이의 안쪽 여백이라 테두리 안쪽이 넓어집니다."
+ },
+ {
+  "id": "html-19-2-parsons-1",
+  "type": "parsons",
+  "title": "패딩 순서 맞추기 1",
+  "description": "style 요소 안에서 div 에 16px 안쪽 여백을 주도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "div { padding: 16px; }",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "padding 에 값을 주면 내용과 테두리 사이가 그만큼 벌어집니다.\n\n올바른 순서:\n1) <style>\n2) div { padding: 16px; }\n3) </style>"
+ },
+ {
+  "id": "html-19-2-parsons-2",
+  "type": "parsons",
+  "title": "패딩 순서 맞추기 2",
+  "description": "div 규칙에 테두리 1px solid black 을 먼저, 안쪽 여백 16px 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "fragments": [
+    "  padding: 16px;",
+    "<style>",
+    "}",
+    "div {",
+    "</style>",
+    "  border: 1px solid black;"
+   ],
+   "answer_order": [
+    1,
+    3,
+    5,
+    0,
+    2,
+    4
+   ]
+  },
+  "explanation": "테두리가 있으면 padding 으로 생긴 안쪽 여백이 눈에 잘 보입니다.\n\n올바른 순서:\n1) <style>\n2) div {\n3)   border: 1px solid black;\n4)   padding: 16px;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-19-2-parsons-3",
+  "type": "parsons",
+  "title": "패딩 순서 맞추기 3",
+  "description": ".card 규칙에 테두리(1px solid gray), 안쪽 여백(16px), 배경색(lightyellow)을 이 순서로 쓰고, 그 아래 class=\"card\" 인 div \"오늘의 메뉴\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "fragments": [
+    "  background-color: lightyellow;",
+    "<div class=\"card\">오늘의 메뉴</div>",
+    ".card {",
+    "  padding: 16px;",
+    "</style>",
+    "}",
+    "<style>",
+    "  border: 1px solid gray;"
+   ],
+   "answer_order": [
+    6,
+    2,
+    7,
+    3,
+    0,
+    5,
+    4,
+    1
+   ]
+  },
+  "explanation": "padding 영역에도 배경색이 칠해지므로, 안쪽 여백을 주면 색칠된 카드가 넉넉해 보입니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   border: 1px solid gray;\n4)   padding: 16px;\n5)   background-color: lightyellow;\n6) }\n7) </style>\n8) <div class=\"card\">오늘의 메뉴</div>"
+ },
+ {
+  "id": "html-19-2-blank-1",
+  "type": "blank",
+  "title": "패딩 빈칸",
+  "description": "div 의 내용과 테두리 사이에 16px 여백이 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { {{1}}: 16px; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "padding"
+     ],
+     "hint": "안쪽 여백을 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"padding\"이에요. padding 은 내용과 테두리 사이의 안쪽 여백입니다."
+ },
+ {
+  "id": "html-19-2-short-2",
+  "type": "short",
+  "title": "안쪽 여백 크기",
+  "description": "다음 코드를 브라우저로 열면 div 의 테두리와 글자 사이 안쪽 여백은 몇 px 일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\ndiv {\n  border: 2px solid black;\n  padding: 12px;\n  font-size: 20px;\n}\n</style>\n<div>메뉴</div>",
+   "answer": [
+    "12",
+    "12px"
+   ]
+  },
+  "explanation": "정답은 \"12\"예요. 내용과 테두리 사이의 안쪽 여백은 padding 으로 정하므로 12px 입니다. 2px 는 테두리 두께, 20px 는 글자 크기입니다."
+ },
+ {
+  "id": "html-19-2-short-3",
+  "type": "short",
+  "title": "패딩 속성 이름 쓰기",
+  "description": "p 의 테두리와 글자 사이를 8px 띄우려고 해요. 안쪽 여백을 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "p {\n  border: 1px solid gray;\n  ___: 8px;\n}",
+   "answer": [
+    "padding"
+   ]
+  },
+  "explanation": "정답은 \"padding\"이에요. padding 은 내용과 테두리 사이의 안쪽 여백을 정합니다."
+ },
+ {
+  "id": "html-19-2-code-1",
+  "type": "code",
+  "title": "div 에 안쪽 여백 주기",
+  "description": "style 요소 안에서 div 의 안쪽 여백(padding)을 16px 로 지정하고, 그 아래 div 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-2",
+  "content": {
+   "starter_code": "<!-- div 에 padding 16px 를 주고 div 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{[^}]*\\bpadding\\s*:\\s*16px\\b",
+     "flags": "i",
+     "message": "div { padding: 16px; } 처럼 안쪽 여백을 줘요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>",
+     "flags": "i",
+     "message": "<div> 요소를 만들어요"
+    }
+   ],
+   "solution": "<style>\ndiv {\n  border: 1px solid black;\n  padding: 16px;\n}\n</style>\n<div>안쪽 여백이 있는 상자</div>"
+  },
+  "explanation": "padding 은 내용과 테두리 사이의 안쪽 여백이에요. 값이 클수록 내용이 테두리에서 멀어집니다.\n\n모범 답안:\n<style>\ndiv {\n  border: 1px solid black;\n  padding: 16px;\n}\n</style>\n<div>안쪽 여백이 있는 상자</div>"
+ },
+ {
+  "id": "html-19-3-mcq-1",
+  "type": "mcq",
+  "title": "마진 개념",
+  "description": "margin 은 어느 부분의 여백일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "choices": [
+    "내용과 테두리 사이의 여백",
+    "글자와 글자 사이의 간격",
+    "테두리 바깥쪽의 여백",
+    "테두리 선의 두께"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"테두리 바깥쪽의 여백\"이에요. margin 은 요소와 바깥 다른 요소 사이를 띄우고, 테두리 안쪽 여백은 padding 이 정합니다."
+ },
+ {
+  "id": "html-19-3-mcq-2",
+  "type": "mcq",
+  "title": "마진 올바른 코드",
+  "description": "div 에 20px 의 바깥 여백을 주는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "choices": [
+    "<style>\ndiv { margin: 20 px; }\n</style>",
+    "<style>\ndiv { margin: 20px; }\n</style>",
+    "<style>\ndiv { margin = 20px; }\n</style>",
+    "<style>\ndiv { marign: 20px; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 숫자와 단위는 20px 처럼 붙여 쓰고, 속성과 값 사이에는 콜론(:)을 씁니다. 속성 이름 철자가 틀리면 무시됩니다."
+ },
+ {
+  "id": "html-19-3-mcq-3",
+  "type": "mcq",
+  "title": "마진 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\ndiv {\n  border: 1px solid black;\n  margin: 30px;\n}\n</style>\n<div>상자</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "choices": [
+    "테두리와 \"상자\" 글자 사이가 30px 벌어진다",
+    "테두리 두께가 30px 이 된다",
+    "\"상자\" 의 글자 크기가 30px 이 된다",
+    "테두리 바깥쪽에 30px 빈 공간이 생겨 상자가 주변에서 떨어진다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"테두리 바깥쪽에 30px 빈 공간이 생겨 상자가 주변에서 떨어진다\"예요. margin 은 테두리 바깥 여백이라 테두리 안쪽(글자와 테두리 사이)은 그대로입니다."
+ },
+ {
+  "id": "html-19-3-parsons-1",
+  "type": "parsons",
+  "title": "마진 순서 맞추기 1",
+  "description": "style 요소 안에서 div 에 20px 바깥 여백을 주도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "fragments": [
+    "  margin: 20px;",
+    "}",
+    "</style>",
+    "<style>",
+    "div {"
+   ],
+   "answer_order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ]
+  },
+  "explanation": "margin 에 값을 주면 테두리 바깥쪽에 그만큼 빈 공간이 생깁니다.\n\n올바른 순서:\n1) <style>\n2) div {\n3)   margin: 20px;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-19-3-parsons-2",
+  "type": "parsons",
+  "title": "마진 순서 맞추기 2",
+  "description": "div 규칙에 테두리 1px solid black 을 먼저, 바깥 여백 20px 를 다음에 한 줄로 쓰고, 그 아래 div \"첫째\" 와 \"둘째\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "fragments": [
+    "<div>둘째</div>",
+    "</style>",
+    "div { border: 1px solid black; margin: 20px; }",
+    "<div>첫째</div>",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    2,
+    1,
+    3,
+    0
+   ]
+  },
+  "explanation": "margin 은 요소 바깥을 띄우므로 상자와 상자 사이에 빈 공간이 생깁니다.\n\n올바른 순서:\n1) <style>\n2) div { border: 1px solid black; margin: 20px; }\n3) </style>\n4) <div>첫째</div>\n5) <div>둘째</div>"
+ },
+ {
+  "id": "html-19-3-parsons-3",
+  "type": "parsons",
+  "title": "마진 순서 맞추기 3",
+  "description": ".box 규칙에 테두리(1px solid gray), 안쪽 여백(10px), 바깥 여백(20px)을 이 순서로 쓰고, 그 아래 class=\"box\" 인 div \"공지\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "fragments": [
+    "  margin: 20px;",
+    "<style>",
+    "  border: 1px solid gray;",
+    "}",
+    "<div class=\"box\">공지</div>",
+    ".box {",
+    "  padding: 10px;",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    5,
+    2,
+    6,
+    0,
+    3,
+    7,
+    4
+   ]
+  },
+  "explanation": "padding 은 테두리 안쪽, margin 은 테두리 바깥쪽 여백입니다. 둘을 함께 쓰면 안팎의 간격을 따로 정할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .box {\n3)   border: 1px solid gray;\n4)   padding: 10px;\n5)   margin: 20px;\n6) }\n7) </style>\n8) <div class=\"box\">공지</div>"
+ },
+ {
+  "id": "html-19-3-blank-1",
+  "type": "blank",
+  "title": "마진 빈칸",
+  "description": "div 의 테두리 바깥에 20px 여백이 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { {{1}}: 20px; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "margin"
+     ],
+     "hint": "바깥 여백을 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"margin\"이에요. margin 은 테두리 바깥의 여백입니다."
+ },
+ {
+  "id": "html-19-3-short-2",
+  "type": "short",
+  "title": "바깥 여백 크기",
+  "description": "다음 코드를 브라우저로 열면 div 의 테두리 바깥 여백은 몇 px 일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\ndiv {\n  border: 1px solid black;\n  padding: 8px;\n  margin: 24px;\n}\n</style>\n<div>상자</div>",
+   "answer": [
+    "24",
+    "24px"
+   ]
+  },
+  "explanation": "정답은 \"24\"예요. 테두리 바깥 여백은 margin 이므로 24px 이고, 8px 는 테두리 안쪽 여백(padding)입니다."
+ },
+ {
+  "id": "html-19-3-short-3",
+  "type": "short",
+  "title": "마진 속성 이름 쓰기",
+  "description": "div 의 테두리 바깥쪽에 20px 여백을 주려고 해요. 바깥 여백을 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "div {\n  border: 1px solid black;\n  ___: 20px;\n}",
+   "answer": [
+    "margin"
+   ]
+  },
+  "explanation": "정답은 \"margin\"이에요. margin 은 테두리 바깥 여백을, padding 은 테두리 안쪽 여백을 정합니다."
+ },
+ {
+  "id": "html-19-3-code-1",
+  "type": "code",
+  "title": "div 에 바깥 여백 주기",
+  "description": "style 요소 안에서 div 의 바깥 여백(margin)을 20px 로 지정하고, 그 아래 div 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-3",
+  "content": {
+   "starter_code": "<!-- div 에 margin 20px 를 주고 div 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{[^}]*\\bmargin\\s*:\\s*20px\\b",
+     "flags": "i",
+     "message": "div { margin: 20px; } 처럼 바깥 여백을 줘요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>",
+     "flags": "i",
+     "message": "<div> 요소를 만들어요"
+    }
+   ],
+   "solution": "<style>\ndiv {\n  border: 1px solid black;\n  margin: 20px;\n}\n</style>\n<div>바깥 여백이 있는 상자</div>"
+  },
+  "explanation": "margin 은 테두리 바깥의 여백이에요. 요소와 주변 요소 사이를 띄울 때 씁니다.\n\n모범 답안:\n<style>\ndiv {\n  border: 1px solid black;\n  margin: 20px;\n}\n</style>\n<div>바깥 여백이 있는 상자</div>"
+ },
+ {
+  "id": "html-19-4-mcq-1",
+  "type": "mcq",
+  "title": "테두리 개념",
+  "description": "border: 2px solid #333; 에서 세 값은 차례로 무엇을 뜻할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "choices": [
+    "색, 두께, 선 스타일",
+    "가로, 세로, 색",
+    "안쪽 여백, 바깥 여백, 색",
+    "두께, 선 스타일, 색"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"두께, 선 스타일, 색\"이에요. 2px 는 선의 두께, solid 는 실선이라는 선 스타일, #333 은 선의 색입니다."
+ },
+ {
+  "id": "html-19-4-mcq-2",
+  "type": "mcq",
+  "title": "테두리 올바른 코드",
+  "description": "div 에 2px 두께의 #333 색 실선 테두리를 주는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "choices": [
+    "<style>\ndiv { border: 2px, solid, #333; }\n</style>",
+    "<style>\ndiv { border: 2px solid #333; }\n</style>",
+    "<style>\ndiv { border: 2px #333; }\n</style>",
+    "<style>\ndiv { border: 2px solid 333; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. border 의 값은 쉼표 없이 띄어쓰기로 나누고, HEX 색에는 # 을 붙입니다. solid 같은 선 스타일을 빼면 선이 그려지지 않습니다."
+ },
+ {
+  "id": "html-19-4-mcq-3",
+  "type": "mcq",
+  "title": "테두리 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n.a { border: 2px solid blue; }\n.b { border: 2px blue; }\n</style>\n<p class=\"a\">하나</p>\n<p class=\"b\">둘</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "choices": [
+    "\"하나\" 만 파란 테두리가 보인다",
+    "\"둘\" 만 파란 테두리가 보인다",
+    "\"하나\" 와 \"둘\" 모두 파란 테두리가 보인다",
+    "\"하나\" 와 \"둘\" 모두 테두리가 보이지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"'하나' 만 파란 테두리가 보인다\"예요. .b 에는 선 스타일(solid)이 빠져 있어서 기본값인 '선 없음'이 되어 테두리가 그려지지 않습니다."
+ },
+ {
+  "id": "html-19-4-parsons-1",
+  "type": "parsons",
+  "title": "테두리 순서 맞추기 1",
+  "description": "div 에 border: 2px solid #333 을 지정한 뒤, 그 아래 div \"테두리 상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "fragments": [
+    "<div>테두리 상자</div>",
+    "</style>",
+    "<style>",
+    "div { border: 2px solid #333; }"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0
+   ]
+  },
+  "explanation": "border 에 두께, 선 스타일, 색을 차례로 쓰면 테두리가 그려집니다.\n\n올바른 순서:\n1) <style>\n2) div { border: 2px solid #333; }\n3) </style>\n4) <div>테두리 상자</div>"
+ },
+ {
+  "id": "html-19-4-parsons-2",
+  "type": "parsons",
+  "title": "테두리 순서 맞추기 2",
+  "description": "div 규칙에 테두리 2px solid #333 을 먼저, 안쪽 여백 10px 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "fragments": [
+    "}",
+    "  padding: 10px;",
+    "<style>",
+    "  border: 2px solid #333;",
+    "div {",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    1,
+    0,
+    5
+   ]
+  },
+  "explanation": "테두리와 안쪽 여백을 함께 주면 글자가 테두리에 붙지 않아 보기 좋습니다.\n\n올바른 순서:\n1) <style>\n2) div {\n3)   border: 2px solid #333;\n4)   padding: 10px;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-19-4-parsons-3",
+  "type": "parsons",
+  "title": "테두리 순서 맞추기 3",
+  "description": "h1 에 1px solid gray 테두리를 주는 규칙을 먼저 쓰고, .card 규칙에 2px solid #333 테두리를 여러 줄로 쓴 뒤, 제목 \"메뉴\" 와 class=\"card\" 인 div \"라떼\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "fragments": [
+    "  border: 2px solid #333;",
+    "<h1>메뉴</h1>",
+    "</style>",
+    ".card {",
+    "h1 { border: 1px solid gray; }",
+    "<div class=\"card\">라떼</div>",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    6,
+    4,
+    3,
+    0,
+    7,
+    2,
+    1,
+    5
+   ]
+  },
+  "explanation": "요소마다 border 값을 다르게 주어 테두리의 두께와 색을 따로 정할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { border: 1px solid gray; }\n3) .card {\n4)   border: 2px solid #333;\n5) }\n6) </style>\n7) <h1>메뉴</h1>\n8) <div class=\"card\">라떼</div>"
+ },
+ {
+  "id": "html-19-4-blank-1",
+  "type": "blank",
+  "title": "테두리 속성 빈칸",
+  "description": "div 에 2px 두께의 #333 색 실선 테두리가 생기도록 빈칸에 속성 이름과 콜론을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { {{1}} 2px solid #333; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border:",
+      "border :"
+     ],
+     "hint": "테두리 속성 이름과 콜론"
+    }
+   ]
+  },
+  "explanation": "정답은 \"border:\"예요. border 속성 이름 뒤에 콜론을 쓰고 두께, 선 스타일, 색을 차례로 씁니다."
+ },
+ {
+  "id": "html-19-4-blank-2",
+  "type": "blank",
+  "title": "실선 스타일 빈칸",
+  "description": "테두리가 이어진 실선으로 그려지도록 빈칸에 선 스타일을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { border: 2px {{1}} #333; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "solid"
+     ],
+     "hint": "실선을 뜻하는 선 스타일"
+    }
+   ]
+  },
+  "explanation": "정답은 \"solid\"예요. solid 는 이어진 실선이고, 선 스타일을 빼면 테두리가 그려지지 않습니다."
+ },
+ {
+  "id": "html-19-4-short-3",
+  "type": "short",
+  "title": "테두리 두께 쓰기",
+  "description": "div 에 4 픽셀 두께의 검은 실선 테두리를 주려고 해요. 두께 값을 단위까지 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "div { border: ___ solid black; }",
+   "answer": [
+    "4px"
+   ]
+  },
+  "explanation": "정답은 \"4px\"예요. border 의 첫 번째 값은 선의 두께이고, 숫자 뒤에 px 단위를 붙입니다."
+ },
+ {
+  "id": "html-19-4-code-1",
+  "type": "code",
+  "title": "div 에 테두리 주기",
+  "description": "style 요소 안에서 div 에 border: 2px solid #333 을 지정하고, 그 아래 div 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-4",
+  "content": {
+   "starter_code": "<!-- div 에 2px 두께의 #333 색 실선 테두리를 주고 div 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{[^}]*\\bborder\\s*:(?=[^;}]*\\b2px\\b)(?=[^;}]*\\bsolid\\b)(?=[^;}]*#333\\b)",
+     "flags": "i",
+     "message": "div { border: 2px solid #333; } 처럼 두께, 선 스타일, 색을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>",
+     "flags": "i",
+     "message": "<div> 요소를 만들어요"
+    }
+   ],
+   "solution": "<style>\ndiv {\n  border: 2px solid #333;\n}\n</style>\n<div>테두리 상자</div>"
+  },
+  "explanation": "border 는 두께, 선 스타일, 색을 한 번에 정합니다. 선 스타일(solid)이 없으면 테두리가 보이지 않습니다.\n\n모범 답안:\n<style>\ndiv {\n  border: 2px solid #333;\n}\n</style>\n<div>테두리 상자</div>"
+ },
+ {
+  "id": "html-19-5-mcq-1",
+  "type": "mcq",
+  "title": "너비와 높이 개념",
+  "description": "기본 상태에서 div 에 width 와 height 를 지정하면 무엇의 크기가 정해질까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "choices": [
+    "내용(content) 영역의 가로·세로 크기",
+    "바깥 여백(margin)까지 포함한 전체 크기",
+    "글자의 크기",
+    "브라우저 화면 전체의 크기"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"내용(content) 영역의 가로·세로 크기\"예요. width, height 는 콘텐츠 영역의 크기이고, padding 과 border 는 그 바깥에 더해집니다."
+ },
+ {
+  "id": "html-19-5-mcq-2",
+  "type": "mcq",
+  "title": "너비와 높이 올바른 코드",
+  "description": "div 의 가로를 300px, 세로를 200px 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "choices": [
+    "<style>\ndiv { width: 300px, height: 200px; }\n</style>",
+    "<style>\ndiv { size: 300px 200px; }\n</style>",
+    "<style>\ndiv { width: 300px; height: 200px; }\n</style>",
+    "<style>\ndiv { width: 300; height: 200; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 가로는 width, 세로는 height 로 따로 쓰고, 선언 사이는 세미콜론(;)으로 나누며 값에는 px 단위를 붙입니다."
+ },
+ {
+  "id": "html-19-5-mcq-3",
+  "type": "mcq",
+  "title": "너비와 높이 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 div 의 테두리까지 포함한 가로 길이는 몇 px 일까요?\n<style>\ndiv {\n  width: 100px;\n  padding: 10px;\n  border: 5px solid black;\n}\n</style>\n<div>상자</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "choices": [
+    "100px",
+    "110px",
+    "115px",
+    "130px"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"130px\"이에요. width 100px 는 내용 영역의 크기이고, 양쪽 padding 10px × 2 와 양쪽 border 5px × 2 가 더해져 100 + 20 + 10 = 130px 입니다."
+ },
+ {
+  "id": "html-19-5-parsons-1",
+  "type": "parsons",
+  "title": "너비와 높이 순서 맞추기 1",
+  "description": "div 규칙에 가로 300px 를 먼저, 세로 200px 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "fragments": [
+    "  height: 200px;",
+    "}",
+    "div {",
+    "  width: 300px;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "width 는 가로, height 는 세로 크기를 정합니다.\n\n올바른 순서:\n1) div {\n2)   width: 300px;\n3)   height: 200px;\n4) }"
+ },
+ {
+  "id": "html-19-5-parsons-2",
+  "type": "parsons",
+  "title": "너비와 높이 순서 맞추기 2",
+  "description": "div 에 가로 300px, 세로 200px 를 한 줄 규칙으로 지정하고, 그 아래 div \"사진 자리\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<div>사진 자리</div>",
+    "div { width: 300px; height: 200px; }",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "크기를 정한 div 는 내용이 적어도 지정한 가로·세로만큼 자리를 차지합니다.\n\n올바른 순서:\n1) <style>\n2) div { width: 300px; height: 200px; }\n3) </style>\n4) <div>사진 자리</div>"
+ },
+ {
+  "id": "html-19-5-parsons-3",
+  "type": "parsons",
+  "title": "너비와 높이 순서 맞추기 3",
+  "description": ".banner 규칙에 가로 300px, 세로 200px, 배경색 lightblue 를 이 순서로 쓰고, 그 아래 class=\"banner\" 인 div \"할인 행사\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "fragments": [
+    "  background-color: lightblue;",
+    ".banner {",
+    "<style>",
+    "  height: 200px;",
+    "<div class=\"banner\">할인 행사</div>",
+    "}",
+    "  width: 300px;",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    1,
+    6,
+    3,
+    0,
+    5,
+    7,
+    4
+   ]
+  },
+  "explanation": "배경색을 함께 주면 width, height 로 정한 상자의 크기가 눈에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .banner {\n3)   width: 300px;\n4)   height: 200px;\n5)   background-color: lightblue;\n6) }\n7) </style>\n8) <div class=\"banner\">할인 행사</div>"
+ },
+ {
+  "id": "html-19-5-blank-1",
+  "type": "blank",
+  "title": "너비 빈칸",
+  "description": "div 의 가로 크기가 300px 이 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { {{1}}: 300px; height: 200px; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "width"
+     ],
+     "hint": "가로 크기를 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"width\"예요. width 는 콘텐츠 영역의 가로 크기를 정합니다."
+ },
+ {
+  "id": "html-19-5-blank-2",
+  "type": "blank",
+  "title": "높이 빈칸",
+  "description": "div 의 세로 크기가 200px 이 되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv { width: 300px; {{1}}: 200px; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "height"
+     ],
+     "hint": "세로 크기를 정하는 속성 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"height\"예요. height 는 콘텐츠 영역의 세로 크기를 정합니다."
+ },
+ {
+  "id": "html-19-5-short-3",
+  "type": "short",
+  "title": "가로 크기 속성 이름 쓰기",
+  "description": "배너의 가로 크기를 600px 로 정하려고 해요. 가로 크기를 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "caseSensitive": false,
+  "content": {
+   "code": ".banner {\n  ___: 600px;\n  height: 100px;\n}",
+   "answer": [
+    "width"
+   ]
+  },
+  "explanation": "정답은 \"width\"예요. 가로는 width, 세로는 height 로 정합니다."
+ },
+ {
+  "id": "html-19-5-code-1",
+  "type": "code",
+  "title": "div 크기 지정",
+  "description": "style 요소 안에서 div 의 가로(width)를 300px, 세로(height)를 200px 로 지정하고, 그 아래 div 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-5",
+  "content": {
+   "starter_code": "<!-- div 의 width 와 height 를 지정하고 div 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{([^}]*[\\s;])?width\\s*:\\s*300px\\b",
+     "flags": "i",
+     "message": "div 에 width: 300px; 를 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s*\\{([^}]*[\\s;])?height\\s*:\\s*200px\\b",
+     "flags": "i",
+     "message": "div 에 height: 200px; 를 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>",
+     "flags": "i",
+     "message": "<div> 요소를 만들어요"
+    }
+   ],
+   "solution": "<style>\ndiv {\n  width: 300px;\n  height: 200px;\n  background-color: lightblue;\n}\n</style>\n<div>상자</div>"
+  },
+  "explanation": "width 와 height 는 콘텐츠 영역의 가로·세로 크기를 정합니다.\n\n모범 답안:\n<style>\ndiv {\n  width: 300px;\n  height: 200px;\n  background-color: lightblue;\n}\n</style>\n<div>상자</div>"
+ },
+ {
+  "id": "html-19-6-mcq-1",
+  "type": "mcq",
+  "title": "박스 모델 속성 개념",
+  "description": "박스 모델 속성과 그 뜻을 바르게 짝지은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "choices": [
+    "margin - 내용과 테두리 사이의 여백",
+    "padding - 내용과 테두리 사이의 여백",
+    "border - 테두리 바깥쪽의 여백",
+    "width - 바깥 여백까지 포함한 전체 너비"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"padding - 내용과 테두리 사이의 여백\"이에요. margin 은 테두리 바깥 여백, border 는 테두리, width 는 내용 영역의 가로 크기입니다."
+ },
+ {
+  "id": "html-19-6-mcq-2",
+  "type": "mcq",
+  "title": "박스 모델 속성 올바른 코드",
+  "description": ".box 에 가로 200px, 안쪽 여백 10px, 바깥 여백 10px, 1px 두께의 gray 실선 테두리를 모두 제대로 적용하는 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "choices": [
+    "<style>\n.box {\n  width: 200px;\n  padding 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}\n</style>",
+    "<style>\n.box {\n  width: 200px;\n  padding: 10px;\n  margin: 10px;\n  border: 1px gray;\n}\n</style>",
+    "<style>\n.box {\n  width: 200;\n  padding: 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}\n</style>",
+    "<style>\n.box {\n  width: 200px;\n  padding: 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 첫 번째는 padding 뒤 콜론(:)이 빠졌고, 두 번째는 선 스타일(solid)이 없어 테두리가 그려지지 않으며, 세 번째는 width 값에 단위가 없어 무시됩니다."
+ },
+ {
+  "id": "html-19-6-mcq-3",
+  "type": "mcq",
+  "title": "박스 모델 속성 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 .box 의 테두리까지 포함한 가로 길이(바깥 여백 제외)는 몇 px 일까요?\n<style>\n.box {\n  width: 200px;\n  padding: 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}\n</style>\n<div class=\"box\">상자</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "choices": [
+    "200px",
+    "222px",
+    "220px",
+    "242px"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"222px\"이에요. 내용 200px 에 양쪽 padding 10px × 2, 양쪽 border 1px × 2 를 더하면 222px 이고, margin 은 테두리 바깥이라 포함되지 않습니다."
+ },
+ {
+  "id": "html-19-6-parsons-1",
+  "type": "parsons",
+  "title": "박스 모델 속성 순서 맞추기 1",
+  "description": ".box 규칙에 가로 200px 를 먼저, 안쪽 여백 10px 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "fragments": [
+    "  padding: 10px;",
+    ".box {",
+    "}",
+    "  width: 200px;"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "한 규칙 안에 박스 모델 속성을 여러 개 함께 쓸 수 있습니다.\n\n올바른 순서:\n1) .box {\n2)   width: 200px;\n3)   padding: 10px;\n4) }"
+ },
+ {
+  "id": "html-19-6-parsons-2",
+  "type": "parsons",
+  "title": "박스 모델 속성 순서 맞추기 2",
+  "description": ".box 규칙에 가로 200px, 테두리 1px solid gray 를 이 순서로 쓰고, 그 아래 class=\"box\" 인 div \"카드\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "fragments": [
+    "<div class=\"box\">카드</div>",
+    "  border: 1px solid gray;",
+    "</style>",
+    ".box {",
+    "<style>",
+    "}",
+    "  width: 200px;"
+   ],
+   "answer_order": [
+    4,
+    3,
+    6,
+    1,
+    5,
+    2,
+    0
+   ]
+  },
+  "explanation": "width 로 가로 크기를 정하고 border 로 테두리를 그리면 카드 모양 상자가 됩니다.\n\n올바른 순서:\n1) <style>\n2) .box {\n3)   width: 200px;\n4)   border: 1px solid gray;\n5) }\n6) </style>\n7) <div class=\"box\">카드</div>"
+ },
+ {
+  "id": "html-19-6-parsons-3",
+  "type": "parsons",
+  "title": "박스 모델 속성 순서 맞추기 3",
+  "description": ".box 규칙에 width 200px, padding 10px, margin 10px, border 1px solid gray 를 이 순서로 쓰고, 그 아래 class=\"box\" 인 div \"상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "fragments": [
+    "  margin: 10px;",
+    "<style>",
+    "  border: 1px solid gray;",
+    "<div class=\"box\">상자</div>",
+    "  width: 200px;",
+    "}",
+    ".box {",
+    "</style>",
+    "  padding: 10px;"
+   ],
+   "answer_order": [
+    1,
+    6,
+    4,
+    8,
+    0,
+    2,
+    5,
+    7,
+    3
+   ]
+  },
+  "explanation": "width 는 내용 크기, padding 은 안쪽 여백, border 는 테두리, margin 은 바깥 여백으로 박스 모델의 각 부분을 정합니다.\n\n올바른 순서:\n1) <style>\n2) .box {\n3)   width: 200px;\n4)   padding: 10px;\n5)   margin: 10px;\n6)   border: 1px solid gray;\n7) }\n8) </style>\n9) <div class=\"box\">상자</div>"
+ },
+ {
+  "id": "html-19-6-blank-1",
+  "type": "blank",
+  "title": "안쪽 여백 빈칸",
+  "description": ".box 의 내용과 테두리 사이에 10px 여백이 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "caseSensitive": false,
+  "content": {
+   "template": ".box {\n  width: 200px;\n  {{1}}: 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "padding"
+     ],
+     "hint": "안쪽 여백 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"padding\"이에요. padding 은 내용과 테두리 사이의 안쪽 여백입니다."
+ },
+ {
+  "id": "html-19-6-blank-2",
+  "type": "blank",
+  "title": "바깥 여백 빈칸",
+  "description": ".box 의 테두리 바깥에 10px 여백이 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "caseSensitive": false,
+  "content": {
+   "template": ".box {\n  width: 200px;\n  padding: 10px;\n  {{1}}: 10px;\n  border: 1px solid gray;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "margin"
+     ],
+     "hint": "바깥 여백 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"margin\"이에요. margin 은 테두리 바깥의 여백입니다."
+ },
+ {
+  "id": "html-19-6-blank-3",
+  "type": "blank",
+  "title": "테두리 빈칸",
+  "description": ".box 에 1px 두께의 gray 실선 테두리가 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "caseSensitive": false,
+  "content": {
+   "template": ".box {\n  width: 200px;\n  padding: 10px;\n  margin: 10px;\n  {{1}}: 1px solid gray;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border"
+     ],
+     "hint": "테두리 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"border\"예요. border 는 두께, 선 스타일, 색으로 테두리를 그립니다."
+ },
+ {
+  "id": "html-19-6-code-1",
+  "type": "code",
+  "title": "박스 모델 속성 모두 쓰기",
+  "description": "style 요소 안에서 .box 에 width: 200px, padding: 10px, margin: 10px, border: 1px solid gray 를 지정하고, 그 아래 class=\"box\" 인 div 를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-19-6",
+  "content": {
+   "starter_code": "<!-- .box 규칙에 width, padding, margin, border 를 쓰고 div 에 class 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.box\\s*\\{([^}]*[\\s;])?width\\s*:\\s*200px\\b",
+     "flags": "i",
+     "message": ".box 에 width: 200px; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.box\\s*\\{[^}]*\\bpadding\\s*:\\s*10px\\b",
+     "flags": "i",
+     "message": ".box 에 padding: 10px; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.box\\s*\\{[^}]*\\bmargin\\s*:\\s*10px\\b",
+     "flags": "i",
+     "message": ".box 에 margin: 10px; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.box\\s*\\{[^}]*\\bborder\\s*:(?=[^;}]*\\b1px\\b)(?=[^;}]*\\bsolid\\b)(?=[^;}]*\\bgray\\b)",
+     "flags": "i",
+     "message": ".box 에 border: 1px solid gray; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?box[\"'\\s>]",
+     "flags": "i",
+     "message": "div 에 class=\"box\" 를 붙여요"
+    }
+   ],
+   "solution": "<style>\n.box {\n  width: 200px;\n  padding: 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}\n</style>\n<div class=\"box\">상자</div>"
+  },
+  "explanation": "박스 모델 속성을 함께 쓰면 내용 크기(width), 안쪽 여백(padding), 테두리(border), 바깥 여백(margin)을 한 번에 정할 수 있습니다.\n\n모범 답안:\n<style>\n.box {\n  width: 200px;\n  padding: 10px;\n  margin: 10px;\n  border: 1px solid gray;\n}\n</style>\n<div class=\"box\">상자</div>"
+ },
+ {
+  "id": "html-20-1-mcq-1",
+  "type": "mcq",
+  "title": "박스 크기 설정 개념",
+  "description": "box-sizing: border-box 를 지정하면 width 는 어떻게 계산될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "choices": [
+    "width 에 margin 까지 포함해서 계산한다",
+    "padding 과 border 를 width 바깥에 더해서 계산한다",
+    "padding 과 border 를 width 안에 포함해서 계산한다",
+    "width 를 무시하고 내용 길이에 맞춘다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"padding 과 border 를 width 안에 포함해서 계산한다\"예요. border-box 에서는 width 가 테두리까지 포함한 상자 전체의 가로 길이가 됩니다. margin 은 포함되지 않습니다."
+ },
+ {
+  "id": "html-20-1-mcq-2",
+  "type": "mcq",
+  "title": "박스 크기 설정 올바른 코드",
+  "description": "페이지의 모든 요소에 box-sizing: border-box 를 적용하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "choices": [
+    "<style>\n* { box-sizing: border; }\n</style>",
+    "<style>\n* { box-sizing: border-box; }\n</style>",
+    "<style>\n* { border-box: box-sizing; }\n</style>",
+    "<style>\nall { box-sizing: border-box; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 모든 요소는 * 선택자로 고르고, 속성 이름 box-sizing 뒤에 값 border-box 를 씁니다. all 은 그런 이름의 태그를 고르는 선택자라 모든 요소를 고르지 않습니다."
+ },
+ {
+  "id": "html-20-1-mcq-3",
+  "type": "mcq",
+  "title": "박스 크기 설정 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 .box 의 테두리까지 포함한 가로 길이는 몇 px 일까요?\n<style>\n.box {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}\n</style>\n<div class=\"box\">상자</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "choices": [
+    "250px",
+    "240px",
+    "210px",
+    "200px"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"200px\"이에요. border-box 는 padding 과 border 를 width 안에 포함하므로 테두리까지 합친 가로 길이가 width 그대로 200px 입니다. 대신 내용 영역이 200 - 40 - 10 = 150px 로 줄어듭니다."
+ },
+ {
+  "id": "html-20-1-parsons-1",
+  "type": "parsons",
+  "title": "박스 크기 설정 순서 맞추기 1",
+  "description": "style 요소 안에서 모든 요소(*)에 box-sizing: border-box 를 여러 줄로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "fragments": [
+    "}",
+    "* {",
+    "</style>",
+    "  box-sizing: border-box;",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "* 는 모든 요소를 고르는 선택자라서, 페이지 전체에 border-box 를 한 번에 적용할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) * {\n3)   box-sizing: border-box;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-20-1-parsons-2",
+  "type": "parsons",
+  "title": "박스 크기 설정 순서 맞추기 2",
+  "description": ".card 규칙에 box-sizing: border-box, width: 300px, padding: 16px 를 이 순서로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "fragments": [
+    "  padding: 16px;",
+    ".card {",
+    "</style>",
+    "  width: 300px;",
+    "}",
+    "<style>",
+    "  box-sizing: border-box;"
+   ],
+   "answer_order": [
+    5,
+    1,
+    6,
+    3,
+    0,
+    4,
+    2
+   ]
+  },
+  "explanation": "border-box 를 쓰면 padding 을 줘도 .card 의 전체 가로 길이는 300px 그대로입니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   box-sizing: border-box;\n4)   width: 300px;\n5)   padding: 16px;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-20-1-parsons-3",
+  "type": "parsons",
+  "title": "박스 크기 설정 순서 맞추기 3",
+  "description": "모든 요소에 border-box 를 주는 한 줄 규칙을 먼저 쓰고, .box 규칙에 width 200px, padding 20px, border 5px solid black 을 이 순서로 쓴 뒤, class=\"box\" 인 div \"200px 상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "fragments": [
+    "  border: 5px solid black;",
+    "<div class=\"box\">200px 상자</div>",
+    ".box {",
+    "<style>",
+    "  padding: 20px;",
+    "}",
+    "* { box-sizing: border-box; }",
+    "</style>",
+    "  width: 200px;"
+   ],
+   "answer_order": [
+    3,
+    6,
+    2,
+    8,
+    4,
+    0,
+    5,
+    7,
+    1
+   ]
+  },
+  "explanation": "border-box 가 적용된 상자는 padding 과 border 를 더해도 테두리까지의 가로 길이가 width 와 같습니다.\n\n올바른 순서:\n1) <style>\n2) * { box-sizing: border-box; }\n3) .box {\n4)   width: 200px;\n5)   padding: 20px;\n6)   border: 5px solid black;\n7) }\n8) </style>\n9) <div class=\"box\">200px 상자</div>"
+ },
+ {
+  "id": "html-20-1-blank-1",
+  "type": "blank",
+  "title": "box-sizing 빈칸",
+  "description": "모든 요소의 크기 계산 방식을 border-box 로 바꾸도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n* { {{1}}: border-box; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "box-sizing"
+     ],
+     "hint": "상자 크기 계산 방식을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"box-sizing\"이에요. box-sizing 은 width 와 height 를 어떤 기준으로 계산할지 정합니다."
+ },
+ {
+  "id": "html-20-1-blank-2",
+  "type": "blank",
+  "title": "border-box 빈칸",
+  "description": "padding 과 border 를 width 안에 포함해 계산하도록 빈칸에 값을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n* { box-sizing: {{1}}; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border-box"
+     ],
+     "hint": "테두리까지 포함하는 값"
+    }
+   ]
+  },
+  "explanation": "정답은 \"border-box\"예요. border-box 는 padding 과 border 를 width 안에 포함해서 계산합니다."
+ },
+ {
+  "id": "html-20-1-short-3",
+  "type": "short",
+  "title": "전체 선택자 쓰기",
+  "description": "페이지의 모든 요소에 border-box 를 적용하려고 해요. 모든 요소를 고르는 선택자 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "___ { box-sizing: border-box; }",
+   "answer": [
+    "*"
+   ]
+  },
+  "explanation": "정답은 \"*\"예요. * 는 모든 요소를 고르는 전체 선택자입니다."
+ },
+ {
+  "id": "html-20-1-code-1",
+  "type": "code",
+  "title": "모든 요소에 border-box 적용",
+  "description": "style 요소 안에서 모든 요소(* 선택자)에 box-sizing: border-box 를 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-1",
+  "content": {
+   "starter_code": "<!-- 모든 요소에 box-sizing: border-box 를 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\*[^{}]*\\{[^}]*\\bbox-sizing\\s*:\\s*border-box\\b",
+     "flags": "i",
+     "message": "* { box-sizing: border-box; } 처럼 모든 요소에 지정해요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\n* {\n  box-sizing: border-box;\n}\n</style>\n<div>상자</div>"
+  },
+  "explanation": "box-sizing: border-box 를 주면 padding 과 border 가 width 안에 포함되어 상자 크기를 계산하기 쉬워집니다.\n\n모범 답안:\n<style>\n* {\n  box-sizing: border-box;\n}\n</style>\n<div>상자</div>"
+ },
+ {
+  "id": "html-20-2-mcq-1",
+  "type": "mcq",
+  "title": "테두리 반경 개념",
+  "description": "border-radius 속성은 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "choices": [
+    "테두리 선의 두께",
+    "모서리의 둥근 정도",
+    "상자의 바깥 여백",
+    "테두리 선의 색"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"모서리의 둥근 정도\"예요. border-radius 값이 클수록 모서리가 더 둥글게 깎입니다."
+ },
+ {
+  "id": "html-20-2-mcq-2",
+  "type": "mcq",
+  "title": "테두리 반경 올바른 코드",
+  "description": ".card 의 모서리를 12px 만큼 둥글게 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "choices": [
+    "<style>\n.card { border-round: 12px; }\n</style>",
+    "<style>\n.card { radius: 12px; }\n</style>",
+    "<style>\n.card { border-radius: 12; }\n</style>",
+    "<style>\n.card { border-radius: 12px; }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 속성 이름은 border-radius 이고, 값에는 px 단위를 붙여야 합니다. 단위가 없으면 무시됩니다."
+ },
+ {
+  "id": "html-20-2-mcq-3",
+  "type": "mcq",
+  "title": "테두리 반경 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떤 모양이 보일까요?\n<style>\n.circle {\n  width: 100px;\n  height: 100px;\n  background-color: orange;\n  border-radius: 50px;\n}\n</style>\n<div class=\"circle\"></div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "choices": [
+    "주황색 원",
+    "주황색 정사각형",
+    "모서리만 살짝 둥근 주황색 사각형",
+    "아무것도 보이지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"주황색 원\"이에요. 가로·세로 100px 인 정사각형에 그 절반인 50px 만큼 모서리를 둥글게 하면 네 모서리가 이어져 원이 됩니다."
+ },
+ {
+  "id": "html-20-2-parsons-1",
+  "type": "parsons",
+  "title": "테두리 반경 순서 맞추기 1",
+  "description": "style 요소 안에서 .card 의 모서리를 12px 둥글게 하는 규칙을 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    ".card { border-radius: 12px; }",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "border-radius 에 길이를 주면 그만큼 모서리가 둥글어집니다.\n\n올바른 순서:\n1) <style>\n2) .card { border-radius: 12px; }\n3) </style>"
+ },
+ {
+  "id": "html-20-2-parsons-2",
+  "type": "parsons",
+  "title": "테두리 반경 순서 맞추기 2",
+  "description": ".card 규칙에 테두리 1px solid gray 를 먼저, 모서리 둥글기 12px 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "fragments": [
+    "  border-radius: 12px;",
+    "<style>",
+    ".card {",
+    "</style>",
+    "  border: 1px solid gray;",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    2,
+    4,
+    0,
+    5,
+    3
+   ]
+  },
+  "explanation": "테두리나 배경색이 있어야 둥글게 깎인 모서리가 눈에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   border: 1px solid gray;\n4)   border-radius: 12px;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-20-2-parsons-3",
+  "type": "parsons",
+  "title": "테두리 반경 순서 맞추기 3",
+  "description": ".card 규칙에 배경색 lightyellow, 안쪽 여백 16px, 모서리 둥글기 12px 를 이 순서로 쓰고, 그 아래 class=\"card\" 인 div \"쿠폰\" 을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "fragments": [
+    "  padding: 16px;",
+    "<div class=\"card\">쿠폰</div>",
+    "}",
+    "<style>",
+    "  border-radius: 12px;",
+    ".card {",
+    "</style>",
+    "  background-color: lightyellow;"
+   ],
+   "answer_order": [
+    3,
+    5,
+    7,
+    0,
+    4,
+    2,
+    6,
+    1
+   ]
+  },
+  "explanation": "배경색이 있는 상자에 border-radius 를 주면 배경도 둥근 모서리 모양으로 칠해집니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   background-color: lightyellow;\n4)   padding: 16px;\n5)   border-radius: 12px;\n6) }\n7) </style>\n8) <div class=\"card\">쿠폰</div>"
+ },
+ {
+  "id": "html-20-2-blank-1",
+  "type": "blank",
+  "title": "테두리 반경 빈칸",
+  "description": ".card 의 모서리가 12px 만큼 둥글어지도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.card {\n  border: 1px solid gray;\n  {{1}}: 12px;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border-radius"
+     ],
+     "hint": "모서리 둥글기를 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"border-radius\"예요. border-radius 는 모서리의 둥근 정도를 정합니다."
+ },
+ {
+  "id": "html-20-2-short-2",
+  "type": "short",
+  "title": "둥근 상자 찾기",
+  "description": "다음 코드를 브라우저로 열면 모서리가 둥글게 보이는 상자의 글자는 무엇일까요? 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.a { background-color: lightblue; border-radius: 10; }\n.b { background-color: lightblue; border-radius: 10px; }\n</style>\n<div class=\"a\">하나</div>\n<div class=\"b\">둘</div>",
+   "answer": [
+    "둘"
+   ]
+  },
+  "explanation": "정답은 \"둘\"이에요. .a 의 border-radius: 10 은 단위가 없어 무시되고, 단위를 붙인 .b 만 모서리가 둥글어집니다."
+ },
+ {
+  "id": "html-20-2-short-3",
+  "type": "short",
+  "title": "테두리 반경 속성 이름 쓰기",
+  "description": "카드의 모서리를 8px 만큼 둥글게 하려고 해요. 모서리 둥글기를 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "caseSensitive": false,
+  "content": {
+   "code": ".card {\n  background-color: white;\n  ___: 8px;\n}",
+   "answer": [
+    "border-radius"
+   ]
+  },
+  "explanation": "정답은 \"border-radius\"예요. border-radius 는 모서리를 둥글게 깎는 속성입니다."
+ },
+ {
+  "id": "html-20-2-code-1",
+  "type": "code",
+  "title": "카드 모서리 둥글게",
+  "description": "style 요소 안에서 .card 에 border: 1px solid gray 와 border-radius: 12px 를 지정하고, 그 아래 class=\"card\" 인 div 를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "content": {
+   "starter_code": "<!-- .card 에 테두리와 border-radius 를 주고 div 에 class 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\bborder-radius\\s*:\\s*12px\\b",
+     "flags": "i",
+     "message": ".card { border-radius: 12px; } 처럼 모서리를 둥글게 해요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\b(border|background(-color)?)\\s*:",
+     "flags": "i",
+     "message": "둥근 모서리가 보이도록 .card 에 border 나 배경색을 줘요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?card[\"'\\s>]",
+     "flags": "i",
+     "message": "div 에 class=\"card\" 를 붙여요"
+    }
+   ],
+   "solution": "<style>\n.card {\n  border: 1px solid gray;\n  border-radius: 12px;\n}\n</style>\n<div class=\"card\">둥근 카드</div>"
+  },
+  "explanation": "border-radius 는 모서리의 둥근 정도를 정해요. 테두리나 배경이 있어야 둥근 모서리가 눈에 보입니다.\n\n모범 답안:\n<style>\n.card {\n  border: 1px solid gray;\n  border-radius: 12px;\n}\n</style>\n<div class=\"card\">둥근 카드</div>"
+ },
+ {
+  "id": "html-20-3-mcq-1",
+  "type": "mcq",
+  "title": "오버플로 개념",
+  "description": "overflow 속성은 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "choices": [
+    "상자의 바깥 여백 크기",
+    "글자가 넘칠 때 글자 크기를 줄이는 비율",
+    "상자의 테두리 모양",
+    "내용이 상자를 넘칠 때 처리하는 방식"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"내용이 상자를 넘칠 때 처리하는 방식\"이에요. 예를 들어 overflow: auto 는 내용이 넘칠 때 상자 안에 스크롤바를 만듭니다."
+ },
+ {
+  "id": "html-20-3-mcq-2",
+  "type": "mcq",
+  "title": "오버플로 올바른 코드",
+  "description": ".box 의 높이를 100px 로 고정하고, 내용이 넘치면 상자 안에서 스크롤해 볼 수 있게 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "choices": [
+    "<style>\n.box { overflow: auto; }\n</style>",
+    "<style>\n.box { height: 100px; overflow: auto; }\n</style>",
+    "<style>\n.box { height: 100px; overflow = auto; }\n</style>",
+    "<style>\n.box { height: 100px; over-flow: auto; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 높이를 정하지 않으면 상자가 내용만큼 늘어나서 넘칠 일이 없습니다. 속성 이름은 overflow 이고 값 앞에는 콜론(:)을 씁니다."
+ },
+ {
+  "id": "html-20-3-mcq-3",
+  "type": "mcq",
+  "title": "오버플로 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n.box {\n  height: 50px;\n  overflow: auto;\n  border: 1px solid black;\n}\n</style>\n<div class=\"box\">\n  <p>첫째 줄</p>\n  <p>둘째 줄</p>\n  <p>셋째 줄</p>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "choices": [
+    "넘친 글이 상자 테두리 밖으로 흘러나와 보인다",
+    "상자 높이가 내용에 맞춰 늘어난다",
+    "상자 높이는 그대로이고, 상자 안에 스크롤바가 생겨 나머지를 볼 수 있다",
+    "넘친 글은 잘려서 사라지고 볼 방법이 없다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"상자 높이는 그대로이고, 상자 안에 스크롤바가 생겨 나머지를 볼 수 있다\"예요. 문단 세 개가 50px 보다 높아 넘치므로 overflow: auto 가 스크롤바를 만듭니다."
+ },
+ {
+  "id": "html-20-3-parsons-1",
+  "type": "parsons",
+  "title": "오버플로 순서 맞추기 1",
+  "description": "style 요소 안에서 .box 의 높이를 100px 로, overflow 를 auto 로 지정하는 한 줄 규칙을 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "fragments": [
+    ".box { height: 100px; overflow: auto; }",
+    "</style>",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "높이를 고정하고 overflow: auto 를 주면 넘치는 내용을 스크롤로 볼 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .box { height: 100px; overflow: auto; }\n3) </style>"
+ },
+ {
+  "id": "html-20-3-parsons-2",
+  "type": "parsons",
+  "title": "오버플로 순서 맞추기 2",
+  "description": ".box 규칙에 height 100px 를 먼저, overflow auto 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "fragments": [
+    "  overflow: auto;",
+    "</style>",
+    "}",
+    "  height: 100px;",
+    ".box {",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    4,
+    3,
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "overflow 는 높이(height)가 정해진 상자에서 내용이 넘칠 때 효과가 나타납니다.\n\n올바른 순서:\n1) <style>\n2) .box {\n3)   height: 100px;\n4)   overflow: auto;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-20-3-parsons-3",
+  "type": "parsons",
+  "title": "오버플로 순서 맞추기 3",
+  "description": ".box 의 높이 100px, overflow auto 를 한 줄 규칙으로 쓰고, 그 아래 class=\"box\" 인 div 를 열어 문단 \"공지 1\", \"공지 2\", \"공지 3\" 을 차례로 넣은 뒤 div 를 닫도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "fragments": [
+    "  <p>공지 2</p>",
+    "</div>",
+    "<style>",
+    "  <p>공지 3</p>",
+    "<div class=\"box\">",
+    ".box { height: 100px; overflow: auto; }",
+    "  <p>공지 1</p>",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    5,
+    7,
+    4,
+    6,
+    0,
+    3,
+    1
+   ]
+  },
+  "explanation": "문단이 많아 100px 를 넘으면 .box 안에 스크롤바가 생기고, 상자 크기는 그대로 유지됩니다.\n\n올바른 순서:\n1) <style>\n2) .box { height: 100px; overflow: auto; }\n3) </style>\n4) <div class=\"box\">\n5)   <p>공지 1</p>\n6)   <p>공지 2</p>\n7)   <p>공지 3</p>\n8) </div>"
+ },
+ {
+  "id": "html-20-3-blank-1",
+  "type": "blank",
+  "title": "오버플로 빈칸",
+  "description": "높이 100px 인 .box 에서 넘치는 내용을 스크롤로 볼 수 있도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.box { height: 100px; {{1}}: auto; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "overflow"
+     ],
+     "hint": "넘치는 내용의 처리 방식을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"overflow\"예요. overflow: auto 는 내용이 넘칠 때 스크롤바를 만듭니다."
+ },
+ {
+  "id": "html-20-3-short-2",
+  "type": "short",
+  "title": "스크롤 상자 높이",
+  "description": "다음 코드를 브라우저로 열면 .box 의 테두리 안쪽 높이는 몇 px 로 보일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.box {\n  height: 100px;\n  overflow: auto;\n  border: 1px solid black;\n}\n</style>\n<div class=\"box\">\n  <p>메뉴 1</p>\n  <p>메뉴 2</p>\n  <p>메뉴 3</p>\n  <p>메뉴 4</p>\n  <p>메뉴 5</p>\n</div>",
+   "answer": [
+    "100",
+    "100px"
+   ]
+  },
+  "explanation": "정답은 \"100\"이에요. height 로 높이를 100px 로 고정했으므로 내용이 많아도 상자는 늘어나지 않고, 넘친 부분은 스크롤해서 봅니다."
+ },
+ {
+  "id": "html-20-3-short-3",
+  "type": "short",
+  "title": "overflow 값 쓰기",
+  "description": "내용이 넘칠 때만 스크롤바가 생기도록 overflow 의 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "caseSensitive": false,
+  "content": {
+   "code": ".box {\n  height: 100px;\n  overflow: ___;\n}",
+   "answer": [
+    "auto"
+   ]
+  },
+  "explanation": "정답은 \"auto\"예요. overflow: auto 는 내용이 넘칠 때만 스크롤바를 보여 줍니다."
+ },
+ {
+  "id": "html-20-3-code-1",
+  "type": "code",
+  "title": "넘치는 내용 스크롤로 보기",
+  "description": "style 요소 안에서 .box 에 height: 100px 와 overflow: auto 를 지정하고, 그 아래 class=\"box\" 인 div 를 만들어 안에 문단을 여러 개 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-3",
+  "content": {
+   "starter_code": "<!-- .box 에 height 와 overflow 를 지정하고 div 안에 문단을 여러 개 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.box\\s*\\{([^}]*[\\s;])?height\\s*:\\s*100px\\b",
+     "flags": "i",
+     "message": ".box 에 height: 100px; 를 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.box\\s*\\{[^}]*\\boverflow(-y)?\\s*:\\s*auto\\b",
+     "flags": "i",
+     "message": ".box 에 overflow: auto; 를 지정해요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?box[\"'\\s>]",
+     "flags": "i",
+     "message": "div 에 class=\"box\" 를 붙여요"
+    }
+   ],
+   "solution": "<style>\n.box {\n  height: 100px;\n  overflow: auto;\n  border: 1px solid black;\n}\n</style>\n<div class=\"box\">\n  <p>공지 1</p>\n  <p>공지 2</p>\n  <p>공지 3</p>\n  <p>공지 4</p>\n</div>"
+  },
+  "explanation": "height 로 높이를 고정하고 overflow: auto 를 주면, 넘치는 내용은 상자 안에서 스크롤해 볼 수 있습니다.\n\n모범 답안:\n<style>\n.box {\n  height: 100px;\n  overflow: auto;\n  border: 1px solid black;\n}\n</style>\n<div class=\"box\">\n  <p>공지 1</p>\n  <p>공지 2</p>\n  <p>공지 3</p>\n  <p>공지 4</p>\n</div>"
+ },
+ {
+  "id": "html-20-4-mcq-1",
+  "type": "mcq",
+  "title": "박스 그림자 개념",
+  "description": "box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); 에서 8px 는 무엇을 뜻할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "choices": [
+    "그림자가 가로로 밀린 거리",
+    "그림자가 세로로 밀린 거리",
+    "그림자의 흐림(번짐) 정도",
+    "그림자의 투명도"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"그림자의 흐림(번짐) 정도\"예요. box-shadow 는 x(가로), y(세로), 흐림, 색 순서로 쓰므로 0 은 가로, 2px 는 세로, 8px 는 흐림입니다."
+ },
+ {
+  "id": "html-20-4-mcq-2",
+  "type": "mcq",
+  "title": "박스 그림자 올바른 코드",
+  "description": ".card 에 아래로 2px 밀리고 8px 흐린 반투명 검은 그림자를 주는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "choices": [
+    "<style>\n.card { box-shadow: 0, 2px, 8px, rgba(0, 0, 0, 0.2); }\n</style>",
+    "<style>\n.card { shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }\n</style>",
+    "<style>\n.card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }\n</style>",
+    "<style>\n.card { box-shadow: 0 2 8 rgba(0, 0, 0, 0.2); }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. box-shadow 의 값들은 쉼표 없이 띄어쓰기로 나누고, 0 이 아닌 길이에는 px 단위를 붙입니다."
+ },
+ {
+  "id": "html-20-4-mcq-3",
+  "type": "mcq",
+  "title": "박스 그림자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 그림자는 어떻게 보일까요?\n<style>\n.card {\n  width: 100px;\n  border: 1px solid black;\n  box-shadow: 10px 10px 0 gray;\n}\n</style>\n<div class=\"card\">카드</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "choices": [
+    "상자의 왼쪽 위로 흐릿하게 번진 회색 그림자",
+    "상자의 오른쪽 아래로 10px 밀린, 번지지 않은 또렷한 회색 그림자",
+    "상자 전체가 회색으로 칠해진다",
+    "\"카드\" 글자에만 회색 그림자가 생긴다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"상자의 오른쪽 아래로 10px 밀린, 번지지 않은 또렷한 회색 그림자\"예요. x 10px 는 오른쪽, y 10px 는 아래쪽으로 밀고, 흐림이 0 이라 경계가 또렷합니다."
+ },
+ {
+  "id": "html-20-4-parsons-1",
+  "type": "parsons",
+  "title": "박스 그림자 순서 맞추기 1",
+  "description": "style 요소 안에서 .card 에 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) 를 주는 규칙을 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "</style>",
+    ".card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "box-shadow 는 x, y, 흐림, 색 순서로 값을 씁니다.\n\n올바른 순서:\n1) <style>\n2) .card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }\n3) </style>"
+ },
+ {
+  "id": "html-20-4-parsons-2",
+  "type": "parsons",
+  "title": "박스 그림자 순서 맞추기 2",
+  "description": ".card 규칙에 안쪽 여백 16px 를 먼저, 그림자 0 2px 8px rgba(0, 0, 0, 0.2) 를 다음에 여러 줄로 쓰고, 그 아래 class=\"card\" 인 div \"추천 메뉴\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "fragments": [
+    "  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);",
+    "}",
+    "<div class=\"card\">추천 메뉴</div>",
+    "<style>",
+    ".card {",
+    "</style>",
+    "  padding: 16px;"
+   ],
+   "answer_order": [
+    3,
+    4,
+    6,
+    0,
+    1,
+    5,
+    2
+   ]
+  },
+  "explanation": "rgba 로 반투명한 그림자 색을 쓰면 자연스러운 그림자가 됩니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   padding: 16px;\n4)   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);\n5) }\n6) </style>\n7) <div class=\"card\">추천 메뉴</div>"
+ },
+ {
+  "id": "html-20-4-parsons-3",
+  "type": "parsons",
+  "title": "박스 그림자 순서 맞추기 3",
+  "description": ".card 규칙에 width 200px, padding 16px, border-radius 8px, box-shadow 0 2px 8px rgba(0, 0, 0, 0.2) 를 이 순서로 쓰고, 그 아래 class=\"card\" 인 div \"오늘의 디저트\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "fragments": [
+    "  border-radius: 8px;",
+    "<div class=\"card\">오늘의 디저트</div>",
+    "  width: 200px;",
+    "</style>",
+    "  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);",
+    ".card {",
+    "  padding: 16px;",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    7,
+    5,
+    2,
+    6,
+    0,
+    4,
+    8,
+    3,
+    1
+   ]
+  },
+  "explanation": "그림자는 상자 모양을 따라가므로 border-radius 로 둥근 상자에 주면 그림자 모서리도 둥글어집니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   width: 200px;\n4)   padding: 16px;\n5)   border-radius: 8px;\n6)   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);\n7) }\n8) </style>\n9) <div class=\"card\">오늘의 디저트</div>"
+ },
+ {
+  "id": "html-20-4-blank-1",
+  "type": "blank",
+  "title": "박스 그림자 빈칸",
+  "description": ".card 에 그림자가 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.card { {{1}}: 0 2px 8px rgba(0, 0, 0, 0.2); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "box-shadow"
+     ],
+     "hint": "상자에 그림자를 만드는 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"box-shadow\"예요. box-shadow 는 x, y, 흐림, 색 값으로 상자에 그림자를 만듭니다."
+ },
+ {
+  "id": "html-20-4-short-2",
+  "type": "short",
+  "title": "그림자 세로 거리",
+  "description": "다음 코드를 브라우저로 열면 그림자는 상자보다 아래쪽으로 몇 px 밀려 보일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.card {\n  border: 1px solid black;\n  box-shadow: 4px 6px 10px gray;\n}\n</style>\n<div class=\"card\">카드</div>",
+   "answer": [
+    "6",
+    "6px"
+   ]
+  },
+  "explanation": "정답은 \"6\"이에요. box-shadow 의 값은 x, y, 흐림, 색 순서라서 두 번째 값 6px 가 아래쪽으로 밀린 거리입니다. 4px 는 오른쪽, 10px 는 흐림입니다."
+ },
+ {
+  "id": "html-20-4-short-3",
+  "type": "short",
+  "title": "그림자 속성 이름 쓰기",
+  "description": "버튼에 오른쪽 아래로 4px 밀린 회색 그림자를 주려고 해요. 상자에 그림자를 만드는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "caseSensitive": false,
+  "content": {
+   "code": ".button {\n  ___: 4px 4px 0 gray;\n}",
+   "answer": [
+    "box-shadow"
+   ]
+  },
+  "explanation": "정답은 \"box-shadow\"예요. box-shadow 는 상자 바깥에 그림자를 그립니다."
+ },
+ {
+  "id": "html-20-4-code-1",
+  "type": "code",
+  "title": "카드에 그림자 추가",
+  "description": "style 요소 안에서 .card 에 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) 를 지정하고, 그 아래 class=\"card\" 인 div 를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-4",
+  "content": {
+   "starter_code": "<!-- .card 에 box-shadow 를 지정하고 div 에 class 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\bbox-shadow\\s*:\\s*0(px)?\\s+2px\\s+8px\\s+rgba\\(\\s*0\\s*,\\s*0\\s*,\\s*0\\s*,\\s*0?\\.20*\\s*\\)",
+     "flags": "i",
+     "message": ".card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); } 처럼 그림자를 줘요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?card[\"'\\s>]",
+     "flags": "i",
+     "message": "div 에 class=\"card\" 를 붙여요"
+    }
+   ],
+   "solution": "<style>\n.card {\n  padding: 16px;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);\n}\n</style>\n<div class=\"card\">그림자 카드</div>"
+  },
+  "explanation": "box-shadow 는 x, y, 흐림, 색 순서로 값을 써서 상자에 그림자를 만듭니다.\n\n모범 답안:\n<style>\n.card {\n  padding: 16px;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);\n}\n</style>\n<div class=\"card\">그림자 카드</div>"
+ },
+ {
+  "id": "html-20-5-mcq-1",
+  "type": "mcq",
+  "title": "박스 꾸미기 속성 개념",
+  "description": "박스 꾸미기 속성과 그 역할을 바르게 짝지은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "choices": [
+    "border-radius - 테두리 선의 두께를 정한다",
+    "box-sizing - 그림자의 크기를 정한다",
+    "box-shadow - 모서리를 둥글게 만든다",
+    "box-shadow - 상자에 그림자를 만든다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"box-shadow - 상자에 그림자를 만든다\"예요. border-radius 는 모서리를 둥글게, box-sizing 은 width 계산 방식을 정합니다."
+ },
+ {
+  "id": "html-20-5-mcq-2",
+  "type": "mcq",
+  "title": "박스 꾸미기 속성 올바른 코드",
+  "description": ".card 에 border-box 크기 계산, 8px 둥근 모서리, 0 1px 4px rgba(0, 0, 0, 0.2) 그림자를 모두 제대로 적용하는 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "choices": [
+    "<style>\n.card {\n  box-sizing: border-box;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}\n</style>",
+    "<style>\n.card {\n  box-sizing: border;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}\n</style>",
+    "<style>\n.card {\n  box-sizing: border-box;\n  border-radius: 8;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}\n</style>",
+    "<style>\n.card {\n  box-sizing: border-box;\n  border-radius: 8px;\n  box-shadow: 0, 1px, 4px, rgba(0, 0, 0, 0.2);\n}\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. box-sizing 의 값은 border-box 이고, border-radius 에는 px 단위가 필요하며, box-shadow 의 값은 쉼표 없이 띄어쓰기로 나눕니다."
+ },
+ {
+  "id": "html-20-5-mcq-3",
+  "type": "mcq",
+  "title": "박스 꾸미기 속성 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 .card 의 테두리까지 포함한 가로 길이는 몇 px 일까요?\n<style>\n.card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n  border: 1px solid #ddd;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}\n</style>\n<div class=\"card\">카드</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "choices": [
+    "342px",
+    "340px",
+    "300px",
+    "258px"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"300px\"이에요. border-box 는 padding 과 border 를 width 안에 포함하므로 테두리까지의 가로 길이가 300px 입니다. 둥근 모서리와 그림자는 상자 크기 계산에 영향을 주지 않습니다."
+ },
+ {
+  "id": "html-20-5-parsons-1",
+  "type": "parsons",
+  "title": "박스 꾸미기 속성 순서 맞추기 1",
+  "description": ".card 규칙에 box-sizing: border-box 를 먼저, border-radius: 8px 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "fragments": [
+    "  border-radius: 8px;",
+    "}",
+    "  box-sizing: border-box;",
+    ".card {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "한 규칙 안에 박스 꾸미기 속성을 여러 개 함께 쓸 수 있습니다.\n\n올바른 순서:\n1) .card {\n2)   box-sizing: border-box;\n3)   border-radius: 8px;\n4) }"
+ },
+ {
+  "id": "html-20-5-parsons-2",
+  "type": "parsons",
+  "title": "박스 꾸미기 속성 순서 맞추기 2",
+  "description": ".card 규칙에 border-radius 8px 를 먼저, box-shadow 0 1px 4px rgba(0, 0, 0, 0.2) 를 다음에 쓰고, 그 아래 class=\"card\" 인 div \"라떼\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "fragments": [
+    "</style>",
+    "  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);",
+    "<div class=\"card\">라떼</div>",
+    ".card {",
+    "<style>",
+    "  border-radius: 8px;",
+    "}"
+   ],
+   "answer_order": [
+    4,
+    3,
+    5,
+    1,
+    6,
+    0,
+    2
+   ]
+  },
+  "explanation": "둥근 모서리와 그림자를 함께 주면 카드 모양의 상자가 됩니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   border-radius: 8px;\n4)   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n5) }\n6) </style>\n7) <div class=\"card\">라떼</div>"
+ },
+ {
+  "id": "html-20-5-parsons-3",
+  "type": "parsons",
+  "title": "박스 꾸미기 속성 순서 맞추기 3",
+  "description": ".card 규칙에 box-sizing border-box, width 300px, border-radius 8px, box-shadow 0 1px 4px rgba(0, 0, 0, 0.2) 를 이 순서로 쓰고, 그 아래 class=\"card\" 인 div \"오늘의 메뉴\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "fragments": [
+    "  width: 300px;",
+    "}",
+    "<style>",
+    "  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);",
+    "<div class=\"card\">오늘의 메뉴</div>",
+    ".card {",
+    "  border-radius: 8px;",
+    "</style>",
+    "  box-sizing: border-box;"
+   ],
+   "answer_order": [
+    2,
+    5,
+    8,
+    0,
+    6,
+    3,
+    1,
+    7,
+    4
+   ]
+  },
+  "explanation": "box-sizing 으로 크기 계산을 쉽게 하고, border-radius 와 box-shadow 로 카드를 꾸밉니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   box-sizing: border-box;\n4)   width: 300px;\n5)   border-radius: 8px;\n6)   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n7) }\n8) </style>\n9) <div class=\"card\">오늘의 메뉴</div>"
+ },
+ {
+  "id": "html-20-5-blank-1",
+  "type": "blank",
+  "title": "box-sizing 빈칸",
+  "description": ".card 의 width 에 padding 과 border 가 포함되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "caseSensitive": false,
+  "content": {
+   "template": ".card {\n  {{1}}: border-box;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "box-sizing"
+     ],
+     "hint": "크기 계산 방식을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"box-sizing\"이에요. box-sizing: border-box 는 padding 과 border 를 width 안에 포함합니다."
+ },
+ {
+  "id": "html-20-5-blank-2",
+  "type": "blank",
+  "title": "border-radius 빈칸",
+  "description": ".card 의 모서리가 8px 만큼 둥글어지도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "caseSensitive": false,
+  "content": {
+   "template": ".card {\n  box-sizing: border-box;\n  {{1}}: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border-radius"
+     ],
+     "hint": "모서리 둥글기 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"border-radius\"예요. border-radius 는 모서리의 둥근 정도를 정합니다."
+ },
+ {
+  "id": "html-20-5-blank-3",
+  "type": "blank",
+  "title": "box-shadow 빈칸",
+  "description": ".card 에 그림자가 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "caseSensitive": false,
+  "content": {
+   "template": ".card {\n  box-sizing: border-box;\n  border-radius: 8px;\n  {{1}}: 0 1px 4px rgba(0, 0, 0, 0.2);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "box-shadow"
+     ],
+     "hint": "그림자 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"box-shadow\"예요. box-shadow 는 x, y, 흐림, 색 값으로 그림자를 만듭니다."
+ },
+ {
+  "id": "html-20-5-code-1",
+  "type": "code",
+  "title": "꾸민 카드 만들기",
+  "description": "style 요소 안에서 .card 에 box-sizing: border-box, border-radius: 8px, box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) 를 지정하고, 그 아래 class=\"card\" 인 div 를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-5",
+  "content": {
+   "starter_code": "<!-- .card 에 box-sizing, border-radius, box-shadow 를 지정하고 div 에 class 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\bbox-sizing\\s*:\\s*border-box\\b",
+     "flags": "i",
+     "message": ".card 에 box-sizing: border-box; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\bborder-radius\\s*:\\s*8px\\b",
+     "flags": "i",
+     "message": ".card 에 border-radius: 8px; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\bbox-shadow\\s*:\\s*0(px)?\\s+1px\\s+4px\\s+rgba\\(\\s*0\\s*,\\s*0\\s*,\\s*0\\s*,\\s*0?\\.20*\\s*\\)",
+     "flags": "i",
+     "message": ".card 에 box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?card[\"'\\s>]",
+     "flags": "i",
+     "message": "div 에 class=\"card\" 를 붙여요"
+    }
+   ],
+   "solution": "<style>\n.card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 16px;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}\n</style>\n<div class=\"card\">오늘의 메뉴</div>"
+  },
+  "explanation": "box-sizing 은 크기 계산 방식을, border-radius 는 모서리 둥글기를, box-shadow 는 그림자를 정합니다. 셋을 함께 쓰면 깔끔한 카드가 됩니다.\n\n모범 답안:\n<style>\n.card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 16px;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);\n}\n</style>\n<div class=\"card\">오늘의 메뉴</div>"
+ },
+ {
+  "id": "html-21-1-mcq-1",
+  "type": "mcq",
+  "title": "Flex Box 개념",
+  "description": "부모 요소에 display: flex 를 주면 그 자식 요소들은 어떻게 배치될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "choices": [
+    "세로로 한 줄에 하나씩 쌓인다",
+    "가로로 한 줄에 나란히 놓인다",
+    "모두 같은 자리에 겹쳐 놓인다",
+    "화면에서 사라진다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"가로로 한 줄에 나란히 놓인다\"예요. display: flex 를 준 부모는 유연한 박스(flex 컨테이너)가 되고, 자식들은 기본으로 가로 한 줄에 배치됩니다."
+ },
+ {
+  "id": "html-21-1-mcq-2",
+  "type": "mcq",
+  "title": "Flex Box 올바른 코드",
+  "description": ".row 의 자식들을 가로 한 줄로 배치하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "choices": [
+    "<style>\n.row { flex: display; }\n</style>",
+    "<style>\n.row { display: flexbox; }\n</style>",
+    "<style>\n.row { display = flex; }\n</style>",
+    "<style>\n.row { display: flex; }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 속성 이름은 display, 값은 flex 이고 둘 사이에는 콜론(:)을 씁니다. flexbox 는 display 의 값이 아닙니다."
+ },
+ {
+  "id": "html-21-1-mcq-3",
+  "type": "mcq",
+  "title": "Flex Box 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 A, B, C 는 어떻게 보일까요?\n<style>\n.row { display: flex; }\n</style>\n<div class=\"row\">\n  <div>A</div>\n  <div>B</div>\n  <div>C</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "choices": [
+    "A, B, C 가 위에서 아래로 한 줄씩 쌓인다",
+    "A, B, C 가 왼쪽부터 가로로 나란히 놓인다",
+    "A, B, C 가 화면 가운데에 모인다",
+    "C, B, A 순서로 가로로 놓인다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"A, B, C 가 왼쪽부터 가로로 나란히 놓인다\"예요. 원래 div 는 한 줄씩 쌓이지만, 부모가 flex 컨테이너가 되면 자식들이 HTML 순서대로 가로 한 줄에 놓입니다."
+ },
+ {
+  "id": "html-21-1-parsons-1",
+  "type": "parsons",
+  "title": "Flex Box 순서 맞추기 1",
+  "description": "style 요소 안에서 .row 에 display: flex 를 여러 줄로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "fragments": [
+    "  display: flex;",
+    "</style>",
+    ".row {",
+    "}",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    2,
+    0,
+    3,
+    1
+   ]
+  },
+  "explanation": "display: flex 는 자식들을 배치할 부모 요소에 줍니다.\n\n올바른 순서:\n1) <style>\n2) .row {\n3)   display: flex;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-21-1-parsons-2",
+  "type": "parsons",
+  "title": "Flex Box 순서 맞추기 2",
+  "description": ".row 에 display: flex 를 주는 한 줄 규칙을 쓰고, 그 아래 class=\"row\" 인 div 안에 자식 div \"A\" 와 \"B\" 를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "fragments": [
+    "  <div>B</div>",
+    "<div class=\"row\">",
+    "</style>",
+    "<style>",
+    "</div>",
+    ".row { display: flex; }",
+    "  <div>A</div>"
+   ],
+   "answer_order": [
+    3,
+    5,
+    2,
+    1,
+    6,
+    0,
+    4
+   ]
+  },
+  "explanation": "flex 컨테이너(.row) 안에 들어 있는 자식 요소들이 가로로 나란히 배치됩니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; }\n3) </style>\n4) <div class=\"row\">\n5)   <div>A</div>\n6)   <div>B</div>\n7) </div>"
+ },
+ {
+  "id": "html-21-1-parsons-3",
+  "type": "parsons",
+  "title": "Flex Box 순서 맞추기 3",
+  "description": ".row 규칙(display: flex)을 먼저, .item 규칙(border: 1px solid gray)을 다음에 쓰고, class=\"row\" 인 div 안에 class=\"item\" 인 div \"홈\", \"메뉴\", \"연락처\" 를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "fragments": [
+    "  <div class=\"item\">메뉴</div>",
+    ".item { border: 1px solid gray; }",
+    "</div>",
+    "<style>",
+    "  <div class=\"item\">연락처</div>",
+    ".row { display: flex; }",
+    "<div class=\"row\">",
+    "</style>",
+    "  <div class=\"item\">홈</div>"
+   ],
+   "answer_order": [
+    3,
+    5,
+    1,
+    7,
+    6,
+    8,
+    0,
+    4,
+    2
+   ]
+  },
+  "explanation": "부모 .row 가 flex 컨테이너가 되어 테두리를 가진 자식 .item 들이 가로 메뉴처럼 나란히 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; }\n3) .item { border: 1px solid gray; }\n4) </style>\n5) <div class=\"row\">\n6)   <div class=\"item\">홈</div>\n7)   <div class=\"item\">메뉴</div>\n8)   <div class=\"item\">연락처</div>\n9) </div>"
+ },
+ {
+  "id": "html-21-1-blank-1",
+  "type": "blank",
+  "title": "display flex 빈칸",
+  "description": ".row 의 자식들이 가로 한 줄로 배치되도록 빈칸에 속성과 값을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.row { {{1}}; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: flex",
+      "display:flex",
+      "display : flex"
+     ],
+     "hint": "flex 컨테이너를 만드는 속성과 값"
+    }
+   ]
+  },
+  "explanation": "정답은 \"display: flex\"예요. display: flex 를 주면 요소가 flex 컨테이너가 되어 자식들이 한 줄로 배치됩니다."
+ },
+ {
+  "id": "html-21-1-short-2",
+  "type": "short",
+  "title": "flex 줄 수",
+  "description": "다음 코드를 브라우저로 열면 커피, 차, 주스는 모두 몇 줄에 걸쳐 보일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.menu { display: flex; }\n</style>\n<div class=\"menu\">\n  <div>커피</div>\n  <div>차</div>\n  <div>주스</div>\n</div>",
+   "answer": [
+    "1",
+    "1줄",
+    "한 줄"
+   ]
+  },
+  "explanation": "정답은 \"1\"이에요. 부모 .menu 가 flex 컨테이너라서 원래 한 줄씩 쌓이던 div 세 개가 가로 한 줄에 나란히 놓입니다."
+ },
+ {
+  "id": "html-21-1-short-3",
+  "type": "short",
+  "title": "display 값 쓰기",
+  "description": ".row 의 자식들을 가로 한 줄로 배치하려고 해요. display 에 들어갈 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "caseSensitive": false,
+  "content": {
+   "code": ".row {\n  display: ___;\n}",
+   "answer": [
+    "flex"
+   ]
+  },
+  "explanation": "정답은 \"flex\"예요. display: flex 는 요소를 flex 컨테이너로 만들어 자식들을 한 줄로 배치합니다."
+ },
+ {
+  "id": "html-21-1-code-1",
+  "type": "code",
+  "title": "자식들을 가로로 배치",
+  "description": "style 요소 안에서 .row 에 display: flex 를 지정하고, class=\"row\" 인 div 안에 자식 요소(div 등)를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-1",
+  "content": {
+   "starter_code": "<!-- .row 에 display: flex 를 주고, row 안에 자식 요소를 두 개 이상 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.row\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "flags": "i",
+     "message": ".row { display: flex; } 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?row[\"'\\s>][\\s\\S]*<(div|p|span|a|button)\\b[\\s\\S]*<(div|p|span|a|button)\\b",
+     "flags": "i",
+     "message": "class=\"row\" 인 div 안에 자식 요소를 두 개 이상 넣어요"
+    }
+   ],
+   "solution": "<style>\n.row {\n  display: flex;\n}\n</style>\n<div class=\"row\">\n  <div>A</div>\n  <div>B</div>\n  <div>C</div>\n</div>"
+  },
+  "explanation": "display: flex 를 준 부모는 flex 컨테이너가 되고, 그 자식들이 가로 한 줄로 나란히 배치됩니다.\n\n모범 답안:\n<style>\n.row {\n  display: flex;\n}\n</style>\n<div class=\"row\">\n  <div>A</div>\n  <div>B</div>\n  <div>C</div>\n</div>"
+ },
+ {
+  "id": "html-21-2-mcq-1",
+  "type": "mcq",
+  "title": "Flex 방향 개념",
+  "description": "flex 컨테이너에 flex-direction: column 을 주면 자식들은 어떻게 배치될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "choices": [
+    "위에서 아래로 세로로 배치된다",
+    "왼쪽에서 오른쪽으로 가로로 배치된다",
+    "오른쪽에서 왼쪽으로 가로로 배치된다",
+    "모두 한 자리에 겹쳐 배치된다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"위에서 아래로 세로로 배치된다\"예요. flex-direction 은 배치 방향을 정하며 row 는 가로, column 은 세로입니다."
+ },
+ {
+  "id": "html-21-2-mcq-2",
+  "type": "mcq",
+  "title": "Flex 방향 올바른 코드",
+  "description": "flex 컨테이너 .col 의 자식들을 세로 방향으로 배치하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "choices": [
+    "<style>\n.col {\n  display: flex;\n  flex-direction: row;\n}\n</style>",
+    "<style>\n.col {\n  display: flex;\n  direction: column;\n}\n</style>",
+    "<style>\n.col {\n  display: flex;\n  flex-direction: column;\n}\n</style>",
+    "<style>\n.col {\n  display: flex;\n  flex-direction: vertical;\n}\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 배치 방향은 flex-direction 으로 정하고, 세로는 column 입니다. row 는 가로 방향이고 vertical 은 쓸 수 없는 값입니다."
+ },
+ {
+  "id": "html-21-2-mcq-3",
+  "type": "mcq",
+  "title": "Flex 방향 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 A, B, C 는 어떻게 보일까요?\n<style>\n.col {\n  display: flex;\n  flex-direction: column;\n}\n</style>\n<div class=\"col\">\n  <span>A</span>\n  <span>B</span>\n  <span>C</span>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "choices": [
+    "A, B, C 가 가로 한 줄에 나란히 보인다",
+    "C, B, A 순서로 위에서 아래로 쌓인다",
+    "A, B, C 가 화면 가운데에 가로로 모인다",
+    "A, B, C 가 위에서 아래로 한 줄씩 쌓인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"A, B, C 가 위에서 아래로 한 줄씩 쌓인다\"예요. span 은 원래 한 줄에 이어지지만, flex-direction: column 인 flex 컨테이너 안에서는 HTML 순서대로 세로로 배치됩니다."
+ },
+ {
+  "id": "html-21-2-parsons-1",
+  "type": "parsons",
+  "title": "Flex 방향 순서 맞추기 1",
+  "description": ".col 규칙에 display: flex 를 먼저, flex-direction: column 을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "fragments": [
+    "  flex-direction: column;",
+    ".col {",
+    "}",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "flex-direction 은 display: flex 를 준 flex 컨테이너에서 배치 방향을 정합니다.\n\n올바른 순서:\n1) .col {\n2)   display: flex;\n3)   flex-direction: column;\n4) }"
+ },
+ {
+  "id": "html-21-2-parsons-2",
+  "type": "parsons",
+  "title": "Flex 방향 순서 맞추기 2",
+  "description": ".col 에 display: flex 와 flex-direction: column 을 주는 한 줄 규칙을 쓰고, class=\"col\" 인 div 안에 span \"위\" 와 \"아래\" 를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "fragments": [
+    "</div>",
+    "  <span>아래</span>",
+    ".col { display: flex; flex-direction: column; }",
+    "<style>",
+    "<div class=\"col\">",
+    "</style>",
+    "  <span>위</span>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    5,
+    4,
+    6,
+    1,
+    0
+   ]
+  },
+  "explanation": "column 방향에서는 먼저 쓴 자식이 위에, 나중에 쓴 자식이 아래에 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .col { display: flex; flex-direction: column; }\n3) </style>\n4) <div class=\"col\">\n5)   <span>위</span>\n6)   <span>아래</span>\n7) </div>"
+ },
+ {
+  "id": "html-21-2-parsons-3",
+  "type": "parsons",
+  "title": "Flex 방향 순서 맞추기 3",
+  "description": ".row 한 줄 규칙(display: flex; flex-direction: row;)을 먼저 쓰고, .col 규칙을 여러 줄로(display 먼저, flex-direction 다음) 쓴 뒤, 가로 묶음 div.row 와 세로 묶음 div.col 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "fragments": [
+    "  flex-direction: column;",
+    "<div class=\"col\"><span>C</span><span>D</span></div>",
+    ".row { display: flex; flex-direction: row; }",
+    "</style>",
+    "  display: flex;",
+    "<style>",
+    "}",
+    "<div class=\"row\"><span>A</span><span>B</span></div>",
+    ".col {"
+   ],
+   "answer_order": [
+    5,
+    2,
+    8,
+    4,
+    0,
+    6,
+    3,
+    7,
+    1
+   ]
+  },
+  "explanation": "flex-direction 이 row 이면 가로로, column 이면 세로로 자식이 배치됩니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; flex-direction: row; }\n3) .col {\n4)   display: flex;\n5)   flex-direction: column;\n6) }\n7) </style>\n8) <div class=\"row\"><span>A</span><span>B</span></div>\n9) <div class=\"col\"><span>C</span><span>D</span></div>"
+ },
+ {
+  "id": "html-21-2-blank-1",
+  "type": "blank",
+  "title": "flex-direction 빈칸",
+  "description": ".col 의 자식들이 세로 방향으로 배치되도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.col {\n  display: flex;\n  {{1}}: column;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "flex-direction"
+     ],
+     "hint": "flex 배치 방향을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"flex-direction\"이에요. flex-direction 은 row(가로)나 column(세로)으로 배치 방향을 정합니다."
+ },
+ {
+  "id": "html-21-2-short-2",
+  "type": "short",
+  "title": "세로 배치 줄 수",
+  "description": "다음 코드를 브라우저로 열면 메뉴 이름들은 모두 몇 줄에 걸쳐 보일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.menu {\n  display: flex;\n  flex-direction: column;\n}\n</style>\n<div class=\"menu\">\n  <span>커피</span>\n  <span>차</span>\n  <span>주스</span>\n  <span>디저트</span>\n</div>",
+   "answer": [
+    "4",
+    "4줄"
+   ]
+  },
+  "explanation": "정답은 \"4\"예요. flex-direction: column 이라서 span 네 개가 한 줄에 하나씩 세로로 쌓입니다."
+ },
+ {
+  "id": "html-21-2-short-3",
+  "type": "short",
+  "title": "세로 방향 값 쓰기",
+  "description": "flex 컨테이너의 자식들을 세로로 배치하려고 해요. flex-direction 에 들어갈 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "caseSensitive": false,
+  "content": {
+   "code": ".col {\n  display: flex;\n  flex-direction: ___;\n}",
+   "answer": [
+    "column"
+   ]
+  },
+  "explanation": "정답은 \"column\"이에요. flex-direction 의 값 column 은 세로, row 는 가로 방향입니다."
+ },
+ {
+  "id": "html-21-2-code-1",
+  "type": "code",
+  "title": "자식들을 세로로 배치",
+  "description": "style 요소 안에서 .col 에 display: flex 와 flex-direction: column 을 지정하고, class=\"col\" 인 div 안에 자식 요소를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-2",
+  "content": {
+   "starter_code": "<!-- .col 에 display 와 flex-direction 을 지정하고, col 안에 자식 요소를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.col\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "flags": "i",
+     "message": ".col 에 display: flex; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.col\\s*\\{[^}]*\\bflex-direction\\s*:\\s*column\\b",
+     "flags": "i",
+     "message": ".col 에 flex-direction: column; 을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?col[\"'\\s>][\\s\\S]*<(div|p|span|a|button)\\b[\\s\\S]*<(div|p|span|a|button)\\b",
+     "flags": "i",
+     "message": "class=\"col\" 인 div 안에 자식 요소를 두 개 이상 넣어요"
+    }
+   ],
+   "solution": "<style>\n.col {\n  display: flex;\n  flex-direction: column;\n}\n</style>\n<div class=\"col\">\n  <span>첫째</span>\n  <span>둘째</span>\n</div>"
+  },
+  "explanation": "flex-direction 은 flex 컨테이너의 배치 방향을 정해요. column 은 세로, row 는 가로입니다.\n\n모범 답안:\n<style>\n.col {\n  display: flex;\n  flex-direction: column;\n}\n</style>\n<div class=\"col\">\n  <span>첫째</span>\n  <span>둘째</span>\n</div>"
+ },
+ {
+  "id": "html-21-3-mcq-1",
+  "type": "mcq",
+  "title": "콘텐츠 정렬 개념",
+  "description": "flex 컨테이너의 justify-content 속성은 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "choices": [
+    "자식 요소들의 글자 굵기",
+    "자식 요소들의 테두리 모양",
+    "주축(배치 방향)을 따라 자식들을 어떻게 정렬할지",
+    "자식 요소들의 크기"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"주축(배치 방향)을 따라 자식들을 어떻게 정렬할지\"예요. 기본 방향(row)에서는 가로 방향 정렬이 되며, center 는 가운데, space-between 은 양 끝에 맞춰 고르게 벌립니다."
+ },
+ {
+  "id": "html-21-3-mcq-2",
+  "type": "mcq",
+  "title": "콘텐츠 정렬 올바른 코드",
+  "description": "flex 컨테이너 .row 의 자식들을 가로 방향 가운데로 모으는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "choices": [
+    "<style>\n.row {\n  display: flex;\n  justify-content: center;\n}\n</style>",
+    "<style>\n.row {\n  display: flex;\n  justify-content: middle;\n}\n</style>",
+    "<style>\n.row {\n  display: flex;\n  justify: center;\n}\n</style>",
+    "<style>\n.row {\n  display: flex;\n  text-align: center;\n}\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. flex 자식들의 주축 정렬은 justify-content 로 하고, 가운데 값은 center 입니다. text-align 은 글자 정렬이라 flex 자식들의 자리를 옮기지 않습니다."
+ },
+ {
+  "id": "html-21-3-mcq-3",
+  "type": "mcq",
+  "title": "콘텐츠 정렬 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 A, B, C 는 어떻게 보일까요?\n<style>\n.row {\n  display: flex;\n  justify-content: space-between;\n}\n</style>\n<div class=\"row\">\n  <span>A</span>\n  <span>B</span>\n  <span>C</span>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "choices": [
+    "A, B, C 가 모두 왼쪽에 붙어 있다",
+    "A, B, C 가 모두 가운데에 모여 있다",
+    "A, B, C 가 모두 오른쪽 끝에 붙어 있다",
+    "A 는 왼쪽 끝, C 는 오른쪽 끝에 있고 B 는 그 사이에 같은 간격으로 놓인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"A 는 왼쪽 끝, C 는 오른쪽 끝에 있고 B 는 그 사이에 같은 간격으로 놓인다\"예요. space-between 은 첫 자식과 마지막 자식을 양 끝에 붙이고 남은 공간을 자식들 사이에 똑같이 나눕니다."
+ },
+ {
+  "id": "html-21-3-parsons-1",
+  "type": "parsons",
+  "title": "콘텐츠 정렬 순서 맞추기 1",
+  "description": ".row 규칙에 display: flex 를 먼저, justify-content: center 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "fragments": [
+    "  justify-content: center;",
+    "}",
+    "  display: flex;",
+    ".row {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "justify-content 는 display: flex 를 준 flex 컨테이너에서 자식들을 정렬합니다.\n\n올바른 순서:\n1) .row {\n2)   display: flex;\n3)   justify-content: center;\n4) }"
+ },
+ {
+  "id": "html-21-3-parsons-2",
+  "type": "parsons",
+  "title": "콘텐츠 정렬 순서 맞추기 2",
+  "description": ".row 에 display: flex 와 justify-content: center 를 주는 한 줄 규칙을 쓰고, class=\"row\" 인 div 안에 span \"가운데\" 를 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "fragments": [
+    "<div class=\"row\">",
+    "</style>",
+    "  <span>가운데</span>",
+    ".row { display: flex; justify-content: center; }",
+    "</div>",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    3,
+    1,
+    0,
+    2,
+    4
+   ]
+  },
+  "explanation": "justify-content: center 를 주면 자식이 가로 방향 가운데에 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; justify-content: center; }\n3) </style>\n4) <div class=\"row\">\n5)   <span>가운데</span>\n6) </div>"
+ },
+ {
+  "id": "html-21-3-parsons-3",
+  "type": "parsons",
+  "title": "콘텐츠 정렬 순서 맞추기 3",
+  "description": ".nav 에 display: flex 와 justify-content: space-between 을 주는 한 줄 규칙을 쓰고, class=\"nav\" 인 div 안에 span \"로고\", \"메뉴\", \"로그인\" 을 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "fragments": [
+    "  <span>로그인</span>",
+    "<style>",
+    "</div>",
+    "  <span>로고</span>",
+    ".nav { display: flex; justify-content: space-between; }",
+    "<div class=\"nav\">",
+    "</style>",
+    "  <span>메뉴</span>"
+   ],
+   "answer_order": [
+    1,
+    4,
+    6,
+    5,
+    3,
+    7,
+    0,
+    2
+   ]
+  },
+  "explanation": "space-between 은 메뉴바처럼 로고는 왼쪽 끝, 로그인은 오른쪽 끝에 두고 싶을 때 자주 씁니다.\n\n올바른 순서:\n1) <style>\n2) .nav { display: flex; justify-content: space-between; }\n3) </style>\n4) <div class=\"nav\">\n5)   <span>로고</span>\n6)   <span>메뉴</span>\n7)   <span>로그인</span>\n8) </div>"
+ },
+ {
+  "id": "html-21-3-blank-1",
+  "type": "blank",
+  "title": "justify-content 빈칸",
+  "description": ".row 의 자식들이 주축(가로) 방향 가운데로 모이도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.row {\n  display: flex;\n  {{1}}: center;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "justify-content"
+     ],
+     "hint": "주축 방향 정렬 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"justify-content\"예요. justify-content 는 flex 자식들을 주축 방향으로 정렬합니다."
+ },
+ {
+  "id": "html-21-3-short-2",
+  "type": "short",
+  "title": "오른쪽 끝 항목",
+  "description": "다음 코드를 브라우저로 열면 오른쪽 끝에 붙어 보이는 글자는 무엇일까요? 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.nav {\n  display: flex;\n  justify-content: space-between;\n}\n</style>\n<div class=\"nav\">\n  <span>홈</span>\n  <span>메뉴</span>\n  <span>로그인</span>\n</div>",
+   "answer": [
+    "로그인"
+   ]
+  },
+  "explanation": "정답은 \"로그인\"이에요. space-between 은 첫 자식(홈)을 왼쪽 끝, 마지막 자식(로그인)을 오른쪽 끝에 놓고 메뉴는 그 사이에 둡니다."
+ },
+ {
+  "id": "html-21-3-short-3",
+  "type": "short",
+  "title": "가운데 정렬 값 쓰기",
+  "description": "flex 자식들을 가로 방향 가운데로 모으려고 해요. justify-content 에 들어갈 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "caseSensitive": false,
+  "content": {
+   "code": ".row {\n  display: flex;\n  justify-content: ___;\n}",
+   "answer": [
+    "center"
+   ]
+  },
+  "explanation": "정답은 \"center\"예요. justify-content: center 는 자식들을 주축 방향 가운데에 모읍니다."
+ },
+ {
+  "id": "html-21-3-code-1",
+  "type": "code",
+  "title": "자식들을 가운데 정렬",
+  "description": "style 요소 안에서 .row 에 display: flex 와 justify-content: center 를 지정하고, class=\"row\" 인 div 안에 자식 요소를 하나 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-3",
+  "content": {
+   "starter_code": "<!-- .row 에 display 와 justify-content 를 지정하고, row 안에 자식 요소를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.row\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "flags": "i",
+     "message": ".row 에 display: flex; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.row\\s*\\{[^}]*\\bjustify-content\\s*:\\s*center\\b",
+     "flags": "i",
+     "message": ".row 에 justify-content: center; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?row[\"'\\s>][\\s\\S]*<(div|p|span|a|button)\\b",
+     "flags": "i",
+     "message": "class=\"row\" 인 div 안에 자식 요소를 넣어요"
+    }
+   ],
+   "solution": "<style>\n.row {\n  display: flex;\n  justify-content: center;\n}\n</style>\n<div class=\"row\">\n  <span>가운데</span>\n</div>"
+  },
+  "explanation": "justify-content 는 flex 자식들을 주축 방향으로 정렬해요. center 는 가운데, space-between 은 양 끝에 맞춰 고르게 벌립니다.\n\n모범 답안:\n<style>\n.row {\n  display: flex;\n  justify-content: center;\n}\n</style>\n<div class=\"row\">\n  <span>가운데</span>\n</div>"
+ },
+ {
+  "id": "html-21-4-mcq-1",
+  "type": "mcq",
+  "title": "항목 정렬 개념",
+  "description": "가로 방향(row) flex 컨테이너에서 align-items 는 자식들을 어느 방향으로 정렬할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "choices": [
+    "가로 방향(주축)",
+    "세로 방향(교차축)",
+    "자식들의 순서를 거꾸로 바꾸는 방향",
+    "글자가 쓰이는 방향"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"세로 방향(교차축)\"이에요. align-items 는 주축과 수직인 교차축 방향 정렬이라, 가로 배치에서는 세로 위치를 정합니다. 가로 정렬은 justify-content 가 맡습니다."
+ },
+ {
+  "id": "html-21-4-mcq-2",
+  "type": "mcq",
+  "title": "항목 정렬 올바른 코드",
+  "description": "높이가 200px 인 flex 컨테이너 .row 에서 자식들을 세로 방향 가운데에 놓는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "choices": [
+    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  justify-content: center;\n}\n</style>",
+    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  align-items: middle;\n}\n</style>",
+    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  vertical-align: middle;\n}\n</style>",
+    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  align-items: center;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 가로 배치에서 세로 가운데 정렬은 align-items: center 입니다. justify-content 는 가로 방향을 정렬하고, middle 은 align-items 의 값이 아닙니다."
+ },
+ {
+  "id": "html-21-4-mcq-3",
+  "type": "mcq",
+  "title": "항목 정렬 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"가\" 와 \"나\" 는 상자 안 어디에 보일까요?\n<style>\n.row {\n  display: flex;\n  height: 100px;\n  border: 1px solid black;\n  align-items: center;\n}\n</style>\n<div class=\"row\">\n  <span>가</span>\n  <span>나</span>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "choices": [
+    "상자 왼쪽에 가로로 나란히, 세로로는 상자 가운데 높이에",
+    "상자 왼쪽 위에 가로로 나란히",
+    "상자의 정가운데(가로·세로 모두 가운데)에",
+    "상자 오른쪽 아래에 세로로 쌓여서"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"상자 왼쪽에 가로로 나란히, 세로로는 상자 가운데 높이에\"예요. align-items: center 는 세로(교차축)만 가운데로 맞추고, 가로 정렬은 그대로 왼쪽부터입니다."
+ },
+ {
+  "id": "html-21-4-parsons-1",
+  "type": "parsons",
+  "title": "항목 정렬 순서 맞추기 1",
+  "description": ".row 규칙에 display: flex 를 먼저, align-items: center 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "fragments": [
+    "}",
+    "  align-items: center;",
+    ".row {",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0
+   ]
+  },
+  "explanation": "align-items 는 flex 컨테이너에 주는 정렬 속성입니다.\n\n올바른 순서:\n1) .row {\n2)   display: flex;\n3)   align-items: center;\n4) }"
+ },
+ {
+  "id": "html-21-4-parsons-2",
+  "type": "parsons",
+  "title": "항목 정렬 순서 맞추기 2",
+  "description": ".row 에 display: flex, height: 100px, align-items: center 를 주는 한 줄 규칙을 쓰고, class=\"row\" 인 div 안에 span \"로고\" 와 \"메뉴\" 를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "fragments": [
+    "  <span>메뉴</span>",
+    "<style>",
+    ".row { display: flex; height: 100px; align-items: center; }",
+    "</div>",
+    "<div class=\"row\">",
+    "  <span>로고</span>",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    2,
+    6,
+    4,
+    5,
+    0,
+    3
+   ]
+  },
+  "explanation": "컨테이너에 높이가 있어야 세로 가운데 정렬이 눈에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; height: 100px; align-items: center; }\n3) </style>\n4) <div class=\"row\">\n5)   <span>로고</span>\n6)   <span>메뉴</span>\n7) </div>"
+ },
+ {
+  "id": "html-21-4-parsons-3",
+  "type": "parsons",
+  "title": "항목 정렬 순서 맞추기 3",
+  "description": ".row 규칙에 display: flex, height: 100px, border: 1px solid gray, align-items: center 를 이 순서로 쓰고, 그 아래 class=\"row\" 인 div 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "fragments": [
+    "  align-items: center;",
+    "<div class=\"row\"><span>세로 가운데</span></div>",
+    "  height: 100px;",
+    "<style>",
+    "}",
+    "  display: flex;",
+    ".row {",
+    "</style>",
+    "  border: 1px solid gray;"
+   ],
+   "answer_order": [
+    3,
+    6,
+    5,
+    2,
+    8,
+    0,
+    4,
+    7,
+    1
+   ]
+  },
+  "explanation": "테두리와 높이가 있는 상자에 align-items: center 를 주면 자식이 상자의 세로 가운데에 놓이는 것을 확인할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .row {\n3)   display: flex;\n4)   height: 100px;\n5)   border: 1px solid gray;\n6)   align-items: center;\n7) }\n8) </style>\n9) <div class=\"row\"><span>세로 가운데</span></div>"
+ },
+ {
+  "id": "html-21-4-blank-1",
+  "type": "blank",
+  "title": "align-items 빈칸",
+  "description": "높이가 있는 .row 의 자식들이 세로 가운데에 놓이도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.row {\n  display: flex;\n  height: 100px;\n  {{1}}: center;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "align-items"
+     ],
+     "hint": "교차축 방향 정렬 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"align-items\"예요. align-items 는 flex 자식들을 교차축(가로 배치에서는 세로) 방향으로 정렬합니다."
+ },
+ {
+  "id": "html-21-4-short-2",
+  "type": "short",
+  "title": "세로 가운데 위치",
+  "description": "다음 코드를 브라우저로 열면 .item 의 위쪽 끝은 .row 의 위쪽 끝에서 몇 px 아래에 있을까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.row {\n  display: flex;\n  height: 100px;\n  align-items: center;\n}\n.item {\n  height: 20px;\n}\n</style>\n<div class=\"row\">\n  <div class=\"item\">A</div>\n</div>",
+   "answer": [
+    "40",
+    "40px"
+   ]
+  },
+  "explanation": "정답은 \"40\"이에요. 높이 100px 상자에 20px 짜리 자식을 세로 가운데에 놓으면 위아래에 (100 - 20) ÷ 2 = 40px 씩 남습니다."
+ },
+ {
+  "id": "html-21-4-short-3",
+  "type": "short",
+  "title": "세로 가운데 값 쓰기",
+  "description": "높이 100px 인 flex 컨테이너에서 자식들을 세로 가운데에 놓으려고 해요. align-items 에 들어갈 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "caseSensitive": false,
+  "content": {
+   "code": ".row {\n  display: flex;\n  height: 100px;\n  align-items: ___;\n}",
+   "answer": [
+    "center"
+   ]
+  },
+  "explanation": "정답은 \"center\"예요. align-items: center 는 자식들을 교차축 방향 가운데에 놓습니다."
+ },
+ {
+  "id": "html-21-4-code-1",
+  "type": "code",
+  "title": "자식들을 세로 가운데 정렬",
+  "description": "style 요소 안에서 .row 에 display: flex, height: 100px, align-items: center 를 지정하고, class=\"row\" 인 div 안에 자식 요소를 하나 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "content": {
+   "starter_code": "<!-- .row 에 display, height, align-items 를 지정하고, row 안에 자식 요소를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.row\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "flags": "i",
+     "message": ".row 에 display: flex; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.row\\s*\\{([^}]*[\\s;])?height\\s*:\\s*\\d",
+     "flags": "i",
+     "message": "세로 정렬이 보이도록 .row 에 height: 100px; 처럼 높이를 줘요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.row\\s*\\{[^}]*\\balign-items\\s*:\\s*center\\b",
+     "flags": "i",
+     "message": ".row 에 align-items: center; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?row[\"'\\s>][\\s\\S]*<(div|p|span|a|button)\\b",
+     "flags": "i",
+     "message": "class=\"row\" 인 div 안에 자식 요소를 넣어요"
+    }
+   ],
+   "solution": "<style>\n.row {\n  display: flex;\n  height: 100px;\n  align-items: center;\n}\n</style>\n<div class=\"row\">\n  <span>로고</span>\n  <span>메뉴</span>\n</div>"
+  },
+  "explanation": "align-items 는 교차축 방향 정렬이에요. 가로 배치에서는 세로 위치를 정하므로, 컨테이너에 높이가 있어야 가운데 정렬이 보입니다.\n\n모범 답안:\n<style>\n.row {\n  display: flex;\n  height: 100px;\n  align-items: center;\n}\n</style>\n<div class=\"row\">\n  <span>로고</span>\n  <span>메뉴</span>\n</div>"
+ },
+ {
+  "id": "html-21-5-mcq-1",
+  "type": "mcq",
+  "title": "완벽한 중앙 정렬 개념",
+  "description": "높이가 있는 flex 컨테이너에 justify-content: center 와 align-items: center 를 함께 주면 자식은 어디에 놓일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "choices": [
+    "가로로만 가운데, 세로로는 위쪽",
+    "세로로만 가운데, 가로로는 왼쪽",
+    "가로·세로 모두 정가운데",
+    "컨테이너를 가득 채우도록 늘어난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"가로·세로 모두 정가운데\"예요. justify-content 는 주축(가로), align-items 는 교차축(세로)을 맡으므로 둘 다 center 이면 정가운데에 놓입니다."
+ },
+ {
+  "id": "html-21-5-mcq-2",
+  "type": "mcq",
+  "title": "완벽한 중앙 정렬 올바른 코드",
+  "description": "높이 200px 인 .center 의 자식을 가로·세로 정가운데에 놓는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "choices": [
+    "<style>\n.center {\n  height: 200px;\n  justify-content: center;\n  align-items: center;\n}\n</style>",
+    "<style>\n.center {\n  display: flex;\n  height: 200px;\n  justify-content: center;\n  align-items: center;\n}\n</style>",
+    "<style>\n.center {\n  display: flex;\n  height: 200px;\n  justify-content: middle;\n  align-items: middle;\n}\n</style>",
+    "<style>\n.center {\n  display: flex;\n  height: 200px;\n  text-align: center;\n  vertical-align: middle;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. justify-content 와 align-items 는 display: flex 인 컨테이너에서만 자식을 정렬하고, 가운데 값은 center 입니다."
+ },
+ {
+  "id": "html-21-5-mcq-3",
+  "type": "mcq",
+  "title": "완벽한 중앙 정렬 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"로그인\" 은 상자 안 어디에 보일까요?\n<style>\n.center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n  border: 1px solid black;\n}\n</style>\n<div class=\"center\">\n  <span>로그인</span>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "choices": [
+    "상자의 왼쪽 위",
+    "상자의 가로 가운데, 위쪽",
+    "상자의 세로 가운데, 왼쪽",
+    "상자의 정가운데"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"상자의 정가운데\"예요. justify-content: center 가 가로 가운데로, align-items: center 가 세로 가운데로 옮겨 줍니다."
+ },
+ {
+  "id": "html-21-5-parsons-1",
+  "type": "parsons",
+  "title": "완벽한 중앙 정렬 순서 맞추기 1",
+  "description": ".center 규칙에 display: flex, justify-content: center, align-items: center 를 이 순서로 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "fragments": [
+    "  align-items: center;",
+    ".center {",
+    "}",
+    "  justify-content: center;",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "flex 컨테이너에 두 정렬 속성을 모두 center 로 주면 자식이 정가운데에 놓입니다.\n\n올바른 순서:\n1) .center {\n2)   display: flex;\n3)   justify-content: center;\n4)   align-items: center;\n5) }"
+ },
+ {
+  "id": "html-21-5-parsons-2",
+  "type": "parsons",
+  "title": "완벽한 중앙 정렬 순서 맞추기 2",
+  "description": ".center 에 display, justify-content, align-items, height 를 모두 주는 한 줄 규칙을 쓰고, class=\"center\" 인 div 안에 span \"가운데\" 를 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "fragments": [
+    "  <span>가운데</span>",
+    "</style>",
+    ".center { display: flex; justify-content: center; align-items: center; height: 200px; }",
+    "</div>",
+    "<style>",
+    "<div class=\"center\">"
+   ],
+   "answer_order": [
+    4,
+    2,
+    1,
+    5,
+    0,
+    3
+   ]
+  },
+  "explanation": "컨테이너에 높이가 있어야 세로 가운데 정렬까지 눈에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .center { display: flex; justify-content: center; align-items: center; height: 200px; }\n3) </style>\n4) <div class=\"center\">\n5)   <span>가운데</span>\n6) </div>"
+ },
+ {
+  "id": "html-21-5-parsons-3",
+  "type": "parsons",
+  "title": "완벽한 중앙 정렬 순서 맞추기 3",
+  "description": ".center 규칙에 display: flex, justify-content: center, align-items: center, height: 100vh 를 이 순서로 쓰고, 그 아래 class=\"center\" 인 div 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "fragments": [
+    "  height: 100vh;",
+    "</style>",
+    "  justify-content: center;",
+    "<div class=\"center\"><p>로그인</p></div>",
+    ".center {",
+    "}",
+    "<style>",
+    "  align-items: center;",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    6,
+    4,
+    8,
+    2,
+    7,
+    0,
+    5,
+    1,
+    3
+   ]
+  },
+  "explanation": "height: 100vh 는 화면 높이 전체라서, 이 상자 안의 자식은 화면 정가운데에 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .center {\n3)   display: flex;\n4)   justify-content: center;\n5)   align-items: center;\n6)   height: 100vh;\n7) }\n8) </style>\n9) <div class=\"center\"><p>로그인</p></div>"
+ },
+ {
+  "id": "html-21-5-blank-1",
+  "type": "blank",
+  "title": "가로 가운데 빈칸",
+  "description": "자식이 가로(주축) 방향 가운데에 오도록 빈칸에 속성과 값을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.center {\n  display: flex;\n  {{1}};\n  align-items: center;\n  height: 100vh;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "justify-content: center",
+      "justify-content:center",
+      "justify-content : center"
+     ],
+     "hint": "주축 정렬 속성과 가운데 값"
+    }
+   ]
+  },
+  "explanation": "정답은 \"justify-content: center\"예요. justify-content 는 주축(가로) 방향 정렬이고, center 는 가운데입니다."
+ },
+ {
+  "id": "html-21-5-blank-2",
+  "type": "blank",
+  "title": "세로 가운데 빈칸",
+  "description": "자식이 세로(교차축) 방향 가운데에 오도록 빈칸에 속성과 값을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.center {\n  display: flex;\n  justify-content: center;\n  {{1}};\n  height: 100vh;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "align-items: center",
+      "align-items:center",
+      "align-items : center"
+     ],
+     "hint": "교차축 정렬 속성과 가운데 값"
+    }
+   ]
+  },
+  "explanation": "정답은 \"align-items: center\"예요. align-items 는 교차축(세로) 방향 정렬이고, center 는 가운데입니다."
+ },
+ {
+  "id": "html-21-5-short-3",
+  "type": "short",
+  "title": "display 값 쓰기",
+  "description": "justify-content 와 align-items 가 동작하려면 부모가 flex 컨테이너여야 해요. display 에 들어갈 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "caseSensitive": false,
+  "content": {
+   "code": ".center {\n  display: ___;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}",
+   "answer": [
+    "flex"
+   ]
+  },
+  "explanation": "정답은 \"flex\"예요. display: flex 를 주어야 justify-content 와 align-items 로 자식을 정렬할 수 있습니다."
+ },
+ {
+  "id": "html-21-5-code-1",
+  "type": "code",
+  "title": "자식을 정가운데에 놓기",
+  "description": "style 요소 안에서 .center 에 display: flex, justify-content: center, align-items: center, height: 200px 를 지정하고, class=\"center\" 인 div 안에 자식 요소를 하나 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-5",
+  "content": {
+   "starter_code": "<!-- .center 에 flex 와 두 정렬 속성, 높이를 지정하고 center 안에 자식 요소를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.center\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "flags": "i",
+     "message": ".center 에 display: flex; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.center\\s*\\{[^}]*\\bjustify-content\\s*:\\s*center\\b",
+     "flags": "i",
+     "message": ".center 에 justify-content: center; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.center\\s*\\{[^}]*\\balign-items\\s*:\\s*center\\b",
+     "flags": "i",
+     "message": ".center 에 align-items: center; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.center\\s*\\{([^}]*[\\s;])?height\\s*:\\s*\\d",
+     "flags": "i",
+     "message": "세로 가운데가 보이도록 .center 에 height: 200px; 처럼 높이를 줘요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?center[\"'\\s>][\\s\\S]*<(div|p|span|a|button|h[1-6])\\b",
+     "flags": "i",
+     "message": "class=\"center\" 인 div 안에 자식 요소를 넣어요"
+    }
+   ],
+   "solution": "<style>\n.center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}\n</style>\n<div class=\"center\">\n  <p>정가운데</p>\n</div>"
+  },
+  "explanation": "justify-content: center 는 가로, align-items: center 는 세로 가운데 정렬이에요. 둘을 함께 쓰면 자식이 정가운데에 놓입니다.\n\n모범 답안:\n<style>\n.center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}\n</style>\n<div class=\"center\">\n  <p>정가운데</p>\n</div>"
+ },
+ {
+  "id": "html-21-6-mcq-1",
+  "type": "mcq",
+  "title": "Flexbox 종합 개념",
+  "description": "flex 컨테이너 속성과 그 역할을 바르게 짝지은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "choices": [
+    "flex-direction - 자식 요소 사이의 간격",
+    "justify-content - 배치 방향(가로/세로)",
+    "gap - 자식 요소 사이의 간격",
+    "display: flex - 자식들을 항상 세로로만 쌓는다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"gap - 자식 요소 사이의 간격\"이에요. flex-direction 은 배치 방향, justify-content 는 주축 정렬, display: flex 는 flex 컨테이너를 만듭니다."
+ },
+ {
+  "id": "html-21-6-mcq-2",
+  "type": "mcq",
+  "title": "Flexbox 종합 올바른 코드",
+  "description": ".nav 를 가로 방향 flex 컨테이너로 만들고, 자식들을 양 끝에 맞춰 벌리며 12px 간격을 주는 코드 중 모두 제대로 적용되는 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "choices": [
+    "<style>\n.nav {\n  display: flex;\n  flex-direction: horizontal;\n  justify-content: space-between;\n  gap: 12px;\n}\n</style>",
+    "<style>\n.nav {\n  display: flex;\n  flex-direction: row;\n  justify-content: space between;\n  gap: 12px;\n}\n</style>",
+    "<style>\n.nav {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  gap: 12;\n}\n</style>",
+    "<style>\n.nav {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  gap: 12px;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 가로 방향 값은 row 이고, space-between 은 하이픈(-)으로 이어 쓰며, gap 값에는 px 단위가 필요합니다."
+ },
+ {
+  "id": "html-21-6-mcq-3",
+  "type": "mcq",
+  "title": "Flexbox 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 A, B, C 는 어떻게 보일까요?\n<style>\n.list {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n</style>\n<div class=\"list\">\n  <div>A</div>\n  <div>B</div>\n  <div>C</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "choices": [
+    "가로 한 줄에 10px 간격으로 놓인다",
+    "위에서 아래로 10px 간격을 두고 쌓인다",
+    "위에서 아래로 간격 없이 붙어서 쌓인다",
+    "가로 한 줄에서 양 끝으로 벌어진다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"위에서 아래로 10px 간격을 두고 쌓인다\"예요. flex-direction: column 이라 세로로 배치되고, gap: 10px 가 자식들 사이에 10px 간격을 만듭니다."
+ },
+ {
+  "id": "html-21-6-parsons-1",
+  "type": "parsons",
+  "title": "Flexbox 종합 순서 맞추기 1",
+  "description": ".nav 규칙에 display: flex 를 먼저, gap: 12px 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "fragments": [
+    "  gap: 12px;",
+    "}",
+    ".nav {",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "gap 은 flex 컨테이너의 자식들 사이 간격을 정합니다.\n\n올바른 순서:\n1) .nav {\n2)   display: flex;\n3)   gap: 12px;\n4) }"
+ },
+ {
+  "id": "html-21-6-parsons-2",
+  "type": "parsons",
+  "title": "Flexbox 종합 순서 맞추기 2",
+  "description": ".nav 규칙에 display: flex, justify-content: space-between, gap: 12px 를 이 순서로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "fragments": [
+    "  justify-content: space-between;",
+    "</style>",
+    "  gap: 12px;",
+    "<style>",
+    "}",
+    "  display: flex;",
+    ".nav {"
+   ],
+   "answer_order": [
+    3,
+    6,
+    5,
+    0,
+    2,
+    4,
+    1
+   ]
+  },
+  "explanation": "정렬(justify-content)과 간격(gap)을 함께 쓰면 메뉴바의 배치를 쉽게 다듬을 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .nav {\n3)   display: flex;\n4)   justify-content: space-between;\n5)   gap: 12px;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-21-6-parsons-3",
+  "type": "parsons",
+  "title": "Flexbox 종합 순서 맞추기 3",
+  "description": ".nav 규칙에 display: flex, flex-direction: row, justify-content: space-between, gap: 12px 를 이 순서로 쓰고, 그 아래 class=\"nav\" 인 div 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "fragments": [
+    "  gap: 12px;",
+    "<div class=\"nav\"><span>홈</span><span>메뉴</span></div>",
+    "  flex-direction: row;",
+    ".nav {",
+    "</style>",
+    "  justify-content: space-between;",
+    "<style>",
+    "}",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    6,
+    3,
+    8,
+    2,
+    5,
+    0,
+    7,
+    4,
+    1
+   ]
+  },
+  "explanation": "display 로 flex 컨테이너를 만들고, flex-direction 으로 방향, justify-content 로 정렬, gap 으로 간격을 정합니다.\n\n올바른 순서:\n1) <style>\n2) .nav {\n3)   display: flex;\n4)   flex-direction: row;\n5)   justify-content: space-between;\n6)   gap: 12px;\n7) }\n8) </style>\n9) <div class=\"nav\"><span>홈</span><span>메뉴</span></div>"
+ },
+ {
+  "id": "html-21-6-blank-1",
+  "type": "blank",
+  "title": "display flex 빈칸",
+  "description": ".nav 가 flex 컨테이너가 되도록 빈칸에 속성과 값을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "caseSensitive": false,
+  "content": {
+   "template": ".nav {\n  {{1}};\n  flex-direction: row;\n  justify-content: space-between;\n  gap: 12px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: flex",
+      "display:flex",
+      "display : flex"
+     ],
+     "hint": "flex 컨테이너를 만드는 속성과 값"
+    }
+   ]
+  },
+  "explanation": "정답은 \"display: flex\"예요. display: flex 를 주어야 나머지 flex 속성들이 동작합니다."
+ },
+ {
+  "id": "html-21-6-blank-2",
+  "type": "blank",
+  "title": "justify-content 빈칸",
+  "description": ".nav 의 자식들이 양 끝에 맞춰 고르게 벌어지도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "caseSensitive": false,
+  "content": {
+   "template": ".nav {\n  display: flex;\n  flex-direction: row;\n  {{1}}: space-between;\n  gap: 12px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "justify-content"
+     ],
+     "hint": "주축 방향 정렬 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"justify-content\"예요. justify-content: space-between 은 첫 자식과 마지막 자식을 양 끝에 놓고 사이를 고르게 벌립니다."
+ },
+ {
+  "id": "html-21-6-blank-3",
+  "type": "blank",
+  "title": "gap 빈칸",
+  "description": ".nav 의 자식들 사이에 12px 간격이 생기도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "caseSensitive": false,
+  "content": {
+   "template": ".nav {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  {{1}}: 12px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "gap",
+      "column-gap"
+     ],
+     "hint": "자식 사이 간격 속성"
+    }
+   ]
+  },
+  "explanation": "정답은 \"gap\"이에요. gap 은 flex 자식들 사이의 간격을 정합니다."
+ },
+ {
+  "id": "html-21-6-code-1",
+  "type": "code",
+  "title": "flex 메뉴바 만들기",
+  "description": "style 요소 안에서 .nav 에 display: flex, flex-direction: row, justify-content: space-between, gap: 12px 를 지정하고, class=\"nav\" 인 div 안에 자식 요소를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-6",
+  "content": {
+   "starter_code": "<!-- .nav 에 flex 방향, 정렬, 간격을 지정하고 nav 안에 자식 요소를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "\\.nav\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "flags": "i",
+     "message": ".nav 에 display: flex; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.nav\\s*\\{[^}]*\\bflex-direction\\s*:\\s*row\\b",
+     "flags": "i",
+     "message": ".nav 에 flex-direction: row; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.nav\\s*\\{[^}]*\\bjustify-content\\s*:\\s*space-between\\b",
+     "flags": "i",
+     "message": ".nav 에 justify-content: space-between; 을 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "\\.nav\\s*\\{([^}]*[\\s;])?gap\\s*:\\s*12px\\b",
+     "flags": "i",
+     "message": ".nav 에 gap: 12px; 를 써요",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?nav[\"'\\s>][\\s\\S]*<(div|p|span|a|button)\\b[\\s\\S]*<(div|p|span|a|button)\\b",
+     "flags": "i",
+     "message": "class=\"nav\" 인 div 안에 자식 요소를 두 개 이상 넣어요"
+    }
+   ],
+   "solution": "<style>\n.nav {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  gap: 12px;\n}\n</style>\n<div class=\"nav\">\n  <span>홈</span>\n  <span>메뉴</span>\n  <span>로그인</span>\n</div>"
+  },
+  "explanation": "flex 컨테이너에서 flex-direction 은 방향, justify-content 는 주축 정렬, gap 은 자식 사이 간격을 정합니다.\n\n모범 답안:\n<style>\n.nav {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  gap: 12px;\n}\n</style>\n<div class=\"nav\">\n  <span>홈</span>\n  <span>메뉴</span>\n  <span>로그인</span>\n</div>"
+ }
+]

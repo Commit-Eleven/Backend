@@ -1,0 +1,6428 @@
+[
+ {
+  "id": "html-27-1-mcq-1",
+  "type": "mcq",
+  "title": "조합 선택자 개념",
+  "description": "조합 선택자는 무엇을 기준으로 스타일을 줄 대상을 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "choices": [
+    "요소 사이의 관계(포함, 인접 등)",
+    "요소 안 글자의 개수",
+    "요소에 이미 적용된 색",
+    "요소가 문서에 나온 횟수"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"요소 사이의 관계(포함, 인접 등)\"예요. 조합 선택자는 어떤 요소 안에 있는지, 바로 옆에 있는지 같은 관계로 대상을 고릅니다."
+ },
+ {
+  "id": "html-27-1-mcq-2",
+  "type": "mcq",
+  "title": "조합 선택자 올바른 코드",
+  "description": "div 안에 있는 p 의 글자색만 빨간색으로 바꾸는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "choices": [
+    "<style>\ndivp { color: red; }\n</style>",
+    "<style>\ndiv, p { color: red; }\n</style>",
+    "<style>\ndiv p { color: red; }\n</style>",
+    "<style>\ndiv { p: red; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. div 와 p 를 공백으로 이으면 div 안에 있는 p 를 고릅니다. div, p 는 모든 div 와 모든 p 를 함께 고르는 그룹 선택자예요."
+ },
+ {
+  "id": "html-27-1-mcq-3",
+  "type": "mcq",
+  "title": "조합 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 빨간색 글자로 보이는 것은 무엇일까요?\n<style>\n/* 요소 관계로 선택 */\ndiv p { color: red; }\n</style>\n<div>\n  <p>하나</p>\n</div>\n<p>둘</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "choices": [
+    "\"둘\" 만",
+    "\"하나\" 만",
+    "\"하나\" 와 \"둘\" 모두",
+    "주석 글자 \"요소 관계로 선택\""
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"하나\" 만이에요. div p 는 div 안에 있는 p 만 고르므로 div 밖의 \"둘\" 은 그대로예요. CSS 주석은 화면에 보이지 않습니다."
+ },
+ {
+  "id": "html-27-1-parsons-1",
+  "type": "parsons",
+  "title": "조합 선택자 순서 맞추기 1",
+  "description": "style 요소 안에 주석을 먼저 쓰고, 그 아래 div 안의 p 를 빨간색으로 만드는 규칙을 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "fragments": [
+    "<style>",
+    "</style>",
+    "/* 요소 관계로 선택 */",
+    "div p { color: red; }"
+   ],
+   "answer_order": [
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  "explanation": "CSS 주석과 규칙은 모두 <style> 과 </style> 사이에 씁니다. div p 는 div 안의 p 를 고릅니다.\n\n올바른 순서:\n1) <style>\n2) /* 요소 관계로 선택 */\n3) div p { color: red; }\n4) </style>"
+ },
+ {
+  "id": "html-27-1-parsons-2",
+  "type": "parsons",
+  "title": "조합 선택자 순서 맞추기 2",
+  "description": "div 안의 p 를 빨간색으로 만드는 규칙을 여러 줄로 쓰고, 그 아래 div 안에 문단을 하나 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<div><p>안쪽 문단</p></div>",
+    "<style>",
+    "}",
+    "div p {",
+    "  color: red;"
+   ],
+   "answer_order": [
+    2,
+    4,
+    5,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "선택자 div p 다음에 { 를 열고 선언을 쓴 뒤 } 로 닫습니다. 아래의 div 안 p 에 규칙이 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) div p {\n3)   color: red;\n4) }\n5) </style>\n6) <div><p>안쪽 문단</p></div>"
+ },
+ {
+  "id": "html-27-1-parsons-3",
+  "type": "parsons",
+  "title": "조합 선택자 순서 맞추기 3",
+  "description": "주석과 div p 규칙을 쓴 뒤, div 안의 문단 \"안쪽 문단\" 을 두고 마지막에 div 밖의 문단 \"바깥 문단\" 을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "fragments": [
+    "div p { color: red; }",
+    "  <p>안쪽 문단</p>",
+    "/* div 안의 p 만 */",
+    "<p>바깥 문단</p>",
+    "<style>",
+    "<div>",
+    "</div>",
+    "</style>"
+   ],
+   "answer_order": [
+    4,
+    2,
+    0,
+    7,
+    5,
+    1,
+    6,
+    3
+   ]
+  },
+  "explanation": "div p 규칙은 div 안에 있는 \"안쪽 문단\" 에만 적용되고, div 밖의 \"바깥 문단\" 은 영향을 받지 않습니다.\n\n올바른 순서:\n1) <style>\n2) /* div 안의 p 만 */\n3) div p { color: red; }\n4) </style>\n5) <div>\n6)   <p>안쪽 문단</p>\n7) </div>\n8) <p>바깥 문단</p>"
+ },
+ {
+  "id": "html-27-1-blank-1",
+  "type": "blank",
+  "title": "CSS 주석 빈칸",
+  "description": "style 요소 안에 CSS 주석을 쓰려고 해요. 주석을 여는 기호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} 요소 관계로 선택 */\ndiv p { color: red; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "/*"
+     ],
+     "hint": "CSS 주석을 여는 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"/*\"예요. CSS 주석은 /* 로 열고 */ 로 닫으며, 화면에는 보이지 않습니다."
+ },
+ {
+  "id": "html-27-1-blank-2",
+  "type": "blank",
+  "title": "조합 선택자 빈칸",
+  "description": "div 안에 있는 p 의 글자색을 빨간색으로 바꾸도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n/* 요소 관계로 선택 */\n{{1}} { color: red; }\n</style>\n<div><p>빨간 문단</p></div>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "div p"
+     ],
+     "hint": "div 와 p 를 공백으로 이은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"div p\"예요. 두 선택자를 공백으로 이으면 앞 요소 안에 있는 뒤 요소를 고릅니다."
+ },
+ {
+  "id": "html-27-1-short-3",
+  "type": "short",
+  "title": "CSS 주석 닫는 기호 쓰기",
+  "description": "CSS 주석이 제대로 닫히도록, 주석을 닫는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n/* 요소 관계로 선택 ___\ndiv p { color: red; }\n</style>",
+   "answer": [
+    "*/"
+   ]
+  },
+  "explanation": "정답은 \"*/\"예요. CSS 주석은 /* 로 열고 */ 로 닫습니다. 닫지 않으면 아래 규칙까지 주석이 되어 버려요."
+ },
+ {
+  "id": "html-27-1-code-1",
+  "type": "code",
+  "title": "조합 선택자 주석과 사용 예",
+  "description": "style 요소 안에 조합 선택자를 설명하는 CSS 주석(예: /* 요소 관계로 선택 */, \"관계\" 라는 말을 넣어서)을 쓰고, div p 선택자로 div 안의 p 글자색을 red 로 지정하세요. 그리고 div 안에 p 를 하나 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-1",
+  "content": {
+   "starter_code": "<!-- style 요소에 CSS 주석과 규칙을 쓰고, div 안에 p 를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "관계",
+     "message": "/* 요소 관계로 선택 */ 처럼 \"관계\" 를 넣어 조합 선택자를 설명하는 주석을 써요",
+     "in": "comment"
+    },
+    {
+     "pattern": "/\\*\\s*\\*/",
+     "message": "style 요소 안에 /* */ 로 CSS 주석을 써요 (<!-- --> 가 아니에요)",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s+p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "div p { color: red; } 로 div 안의 p 글자색을 red 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*>[\\s\\S]*<p\\b[\\s\\S]*</div>",
+     "message": "div 요소 안에 p 요소를 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n/* 요소 관계로 선택 */\ndiv p {\n  color: red;\n}\n</style>\n<div>\n  <p>빨간 문단</p>\n</div>\n<p>보통 문단</p>"
+  },
+  "explanation": "조합 선택자는 요소 사이의 관계로 대상을 고릅니다. div p 는 div 안에 있는 p 에만 스타일을 줍니다.\n\n모범 답안:\n<style>\n/* 요소 관계로 선택 */\ndiv p {\n  color: red;\n}\n</style>\n<div>\n  <p>빨간 문단</p>\n</div>\n<p>보통 문단</p>"
+ },
+ {
+  "id": "html-27-2-mcq-1",
+  "type": "mcq",
+  "title": "자손 선택자 개념",
+  "description": "div p 처럼 두 선택자를 공백으로 이은 선택자는 무엇을 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "choices": [
+    "div 안에 있는 모든 p (깊이 상관없이)",
+    "div 바로 아래 자식인 p 만",
+    "div 바로 다음에 오는 p 하나",
+    "모든 div 와 모든 p"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"div 안에 있는 모든 p (깊이 상관없이)\"예요. 공백으로 이은 자손 선택자는 자식뿐 아니라 손자, 그 아래까지 모든 자손을 고릅니다."
+ },
+ {
+  "id": "html-27-2-mcq-2",
+  "type": "mcq",
+  "title": "자손 선택자 올바른 코드",
+  "description": "section 안에 있는 모든 span 의 글자색을 blue 로 바꾸는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "choices": [
+    "sectionspan { color: blue; }",
+    "section, span { color: blue; }",
+    "section.span { color: blue; }",
+    "section span { color: blue; }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 자손 선택자는 두 선택자 사이에 공백을 둡니다. 붙여 쓰면 다른 선택자가 되고, 쉼표는 둘을 따로따로 고르는 그룹 선택자예요."
+ },
+ {
+  "id": "html-27-2-mcq-3",
+  "type": "mcq",
+  "title": "자손 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 파란색 글자로 보이는 것은 무엇일까요?\n<style>\ndiv p { color: blue; }\n</style>\n<div>\n  <p>하나</p>\n  <section>\n    <p>둘</p>\n  </section>\n</div>\n<p>셋</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "choices": [
+    "\"하나\" 만",
+    "\"하나\" 와 \"둘\"",
+    "\"셋\" 만",
+    "세 문단 모두"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"하나\" 와 \"둘\"이에요. \"둘\" 은 section 안에 있지만 여전히 div 의 자손이라 div p 에 포함됩니다. div 밖의 \"셋\" 은 해당되지 않아요."
+ },
+ {
+  "id": "html-27-2-parsons-1",
+  "type": "parsons",
+  "title": "자손 선택자 순서 맞추기 1",
+  "description": "div 안의 모든 p 글자색을 blue 로 지정하는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "fragments": [
+    "}",
+    "div p {",
+    "  color: blue;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "선택자 div p 를 쓰고 { } 안에 선언을 넣습니다. div 안의 모든 p 가 파란색이 됩니다.\n\n올바른 순서:\n1) div p {\n2)   color: blue;\n3) }"
+ },
+ {
+  "id": "html-27-2-parsons-2",
+  "type": "parsons",
+  "title": "자손 선택자 순서 맞추기 2",
+  "description": "div p 규칙을 style 에 쓰고, 그 아래 div 안에 파란색으로 보일 문단을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<div>",
+    "  <p>파란 문단</p>",
+    "</div>",
+    "div p { color: blue; }",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    4,
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "explanation": "규칙은 style 안에 쓰고, 적용될 p 는 div 안에 둡니다.\n\n올바른 순서:\n1) <style>\n2) div p { color: blue; }\n3) </style>\n4) <div>\n5)   <p>파란 문단</p>\n6) </div>"
+ },
+ {
+  "id": "html-27-2-parsons-3",
+  "type": "parsons",
+  "title": "자손 선택자 순서 맞추기 3",
+  "description": "article p 규칙을 쓰고, article 안의 section 안에 \"깊은 문단\" 을 두도록 조각을 놓으세요. 이 문단도 파란색이 됩니다.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "fragments": [
+    "article p { color: blue; }",
+    "    <p>깊은 문단</p>",
+    "</article>",
+    "  </section>",
+    "  <section>",
+    "<style>",
+    "<article>",
+    "</style>"
+   ],
+   "answer_order": [
+    5,
+    0,
+    7,
+    6,
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  "explanation": "자손 선택자는 깊이를 따지지 않아서, section 을 한 번 더 거친 p 도 article p 에 포함됩니다.\n\n올바른 순서:\n1) <style>\n2) article p { color: blue; }\n3) </style>\n4) <article>\n5)   <section>\n6)     <p>깊은 문단</p>\n7)   </section>\n8) </article>"
+ },
+ {
+  "id": "html-27-2-blank-1",
+  "type": "blank",
+  "title": "자손 선택자 빈칸",
+  "description": "div 안의 모든 p 글자색이 파란색이 되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { color: blue; }\n</style>\n<div><p>파란 문단</p></div>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "div p"
+     ],
+     "hint": "div 와 p 를 공백으로 이은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"div p\"예요. 공백으로 이은 선택자는 앞 요소 안의 모든 자손을 고릅니다."
+ },
+ {
+  "id": "html-27-2-short-2",
+  "type": "short",
+  "title": "파란 문단 개수",
+  "description": "다음 코드를 브라우저로 열면 파란색 글자로 보이는 문단은 몇 개일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\ndiv p { color: blue; }\n</style>\n<div>\n  <p>A</p>\n  <section><p>B</p></section>\n</div>\n<p>C</p>\n<div><p>D</p></div>",
+   "answer": [
+    "3",
+    "3개"
+   ]
+  },
+  "explanation": "정답은 \"3\"이에요. A, B, D 는 모두 div 안에 있는 p 라서 파란색이고, div 밖의 C 만 그대로예요."
+ },
+ {
+  "id": "html-27-2-short-3",
+  "type": "short",
+  "title": "자손 선택자 요소 이름 쓰기",
+  "description": "nav 안에 있는 모든 a 요소의 글자색을 green 으로 바꾸려고 해요. 빈칸(___)에 들어갈 요소 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nnav ___ { color: green; }\n</style>\n<nav><a href=\"#\">홈</a></nav>",
+   "answer": [
+    "a"
+   ]
+  },
+  "explanation": "정답은 \"a\"예요. nav a 처럼 공백으로 이으면 nav 안의 모든 a 를 고릅니다."
+ },
+ {
+  "id": "html-27-2-code-1",
+  "type": "code",
+  "title": "div 안의 모든 p 선택",
+  "description": "style 요소에서 자손 선택자 div p 로 div 안의 모든 p 글자색을 blue 로 지정하고, div 안에 p 요소를 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-2",
+  "content": {
+   "starter_code": "<!-- div p 규칙을 쓰고, div 안에 p 를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s+p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*blue\\b",
+     "message": "div p { color: blue; } 로 div 안의 p 글자색을 blue 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*>[\\s\\S]*<p\\b[\\s\\S]*</div>",
+     "message": "div 요소 안에 p 요소를 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\ndiv p {\n  color: blue;\n}\n</style>\n<div>\n  <p>파란 문단</p>\n  <section>\n    <p>이것도 파란 문단</p>\n  </section>\n</div>"
+  },
+  "explanation": "공백으로 이은 자손 선택자는 자식, 손자 등 깊이와 상관없이 안에 있는 모든 요소를 고릅니다.\n\n모범 답안:\n<style>\ndiv p {\n  color: blue;\n}\n</style>\n<div>\n  <p>파란 문단</p>\n  <section>\n    <p>이것도 파란 문단</p>\n  </section>\n</div>"
+ },
+ {
+  "id": "html-27-3-mcq-1",
+  "type": "mcq",
+  "title": "자식 선택자 개념",
+  "description": "ul > li 처럼 > 로 이은 선택자는 무엇을 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "choices": [
+    "ul 안의 모든 깊이의 li",
+    "ul 바로 다음에 오는 형제 li",
+    "ul 바로 아래 자식인 li",
+    "모든 ul 과 모든 li"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"ul 바로 아래 자식인 li\"예요. > 는 한 단계 아래의 자식만 고르고, 그보다 깊은 자손은 고르지 않습니다."
+ },
+ {
+  "id": "html-27-3-mcq-2",
+  "type": "mcq",
+  "title": "자식 선택자 올바른 코드",
+  "description": "ul 의 바로 아래 li 만 골라 글머리 기호를 없애는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "choices": [
+    "ul > li { list-style: none; }",
+    "ul < li { list-style: none; }",
+    "li > ul { list-style: none; }",
+    "ul > li { list-style = none; }"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 부모 > 자식 순서로 쓰고, 선언은 속성: 값; 형태입니다. li > ul 은 li 의 자식인 ul 을 고르게 돼요."
+ },
+ {
+  "id": "html-27-3-mcq-3",
+  "type": "mcq",
+  "title": "자식 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 빨간색 글자로 보이는 것은 무엇일까요?\n<style>\ndiv > p { color: red; }\n</style>\n<div>\n  <p>하나</p>\n  <section>\n    <p>둘</p>\n  </section>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "choices": [
+    "\"하나\" 와 \"둘\" 모두",
+    "\"둘\" 만",
+    "둘 다 검은색",
+    "\"하나\" 만"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"하나\" 만이에요. \"하나\" 는 div 의 바로 아래 자식이지만, \"둘\" 은 section 의 자식(div 의 손자)이라 div > p 에 해당하지 않아요."
+ },
+ {
+  "id": "html-27-3-parsons-1",
+  "type": "parsons",
+  "title": "자식 선택자 순서 맞추기 1",
+  "description": "ul 바로 아래 li 의 글머리 기호를 없애는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "fragments": [
+    "ul > li {",
+    "}",
+    "  list-style: none;"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "부모 > 자식 형태의 선택자를 쓰고, { } 안에 list-style: none; 을 넣습니다.\n\n올바른 순서:\n1) ul > li {\n2)   list-style: none;\n3) }"
+ },
+ {
+  "id": "html-27-3-parsons-2",
+  "type": "parsons",
+  "title": "자식 선택자 순서 맞추기 2",
+  "description": "style 요소 안에 ul > li 규칙을 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "fragments": [
+    "<style>",
+    "}",
+    "  list-style: none;",
+    "ul > li {",
+    "</style>"
+   ],
+   "answer_order": [
+    0,
+    3,
+    2,
+    1,
+    4
+   ]
+  },
+  "explanation": "CSS 규칙은 <style> 과 </style> 사이에 쓰고, 선택자 다음 { 를 열어 선언을 쓴 뒤 } 로 닫습니다.\n\n올바른 순서:\n1) <style>\n2) ul > li {\n3)   list-style: none;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-27-3-parsons-3",
+  "type": "parsons",
+  "title": "자식 선택자 순서 맞추기 3",
+  "description": "ul > li 규칙을 쓴 뒤, 글머리 기호 없이 \"홈\", \"소개\" 가 차례로 보이는 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "fragments": [
+    "</ul>",
+    "ul > li { list-style: none; }",
+    "</style>",
+    "<style>",
+    "  <li>소개</li>",
+    "<ul>",
+    "  <li>홈</li>"
+   ],
+   "answer_order": [
+    3,
+    1,
+    2,
+    5,
+    6,
+    4,
+    0
+   ]
+  },
+  "explanation": "li 는 ul 의 바로 아래 자식이므로 ul > li 규칙을 받아 글머리 기호가 사라집니다.\n\n올바른 순서:\n1) <style>\n2) ul > li { list-style: none; }\n3) </style>\n4) <ul>\n5)   <li>홈</li>\n6)   <li>소개</li>\n7) </ul>"
+ },
+ {
+  "id": "html-27-3-blank-1",
+  "type": "blank",
+  "title": "자식 선택자 빈칸",
+  "description": "ul 의 바로 아래 li 만 골라 글머리 기호를 없애도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { list-style: none; }\n</style>\n<ul>\n  <li>사과</li>\n</ul>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "ul > li",
+      "ul>li",
+      "ul >li",
+      "ul> li"
+     ],
+     "hint": "부모와 자식 사이에 > 를 넣은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"ul > li\"예요. > 로 이으면 ul 바로 아래 자식인 li 만 고릅니다."
+ },
+ {
+  "id": "html-27-3-short-2",
+  "type": "short",
+  "title": "글머리 기호가 남는 항목",
+  "description": "다음 코드를 브라우저로 열면 글머리 기호(점이나 번호)가 붙어 보이는 항목은 무엇일까요? 항목 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nul > li { list-style: none; }\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n</ul>\n<ol>\n  <li>하나</li>\n</ol>",
+   "answer": [
+    "하나"
+   ]
+  },
+  "explanation": "정답은 \"하나\"예요. ul > li 는 ul 의 자식인 li 만 고르므로, ol 의 자식인 \"하나\" 는 번호 \"1.\" 이 그대로 보입니다."
+ },
+ {
+  "id": "html-27-3-short-3",
+  "type": "short",
+  "title": "자식 선택자 기호 쓰기",
+  "description": "ul 의 바로 아래 자식 li 만 고르도록 빈칸(___)에 들어갈 기호를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nul ___ li { list-style: none; }\n</style>",
+   "answer": [
+    ">"
+   ]
+  },
+  "explanation": "정답은 \">\"예요. > 는 바로 아래 자식만 고르는 자식 선택자 기호입니다."
+ },
+ {
+  "id": "html-27-3-code-1",
+  "type": "code",
+  "title": "ul 바로 아래 li 선택",
+  "description": "style 요소에서 자식 선택자 ul > li 로 ul 바로 아래 li 의 글머리 기호를 없애고(list-style: none), ul 안에 li 를 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-3",
+  "content": {
+   "starter_code": "<!-- ul > li 규칙을 쓰고, ul 안에 li 를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])ul\\s*>\\s*li\\s*\\{([^}]*[;\\s])?list-style(-type)?\\s*:\\s*none\\b",
+     "message": "ul > li { list-style: none; } 로 ul 바로 아래 li 를 골라요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<ul\\b[^>]*>\\s*<li\\b[\\s\\S]*</ul>",
+     "message": "ul 요소 바로 안에 li 요소를 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nul > li {\n  list-style: none;\n}\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n</ul>"
+  },
+  "explanation": "> 로 이은 자식 선택자는 바로 한 단계 아래의 자식만 고릅니다.\n\n모범 답안:\n<style>\nul > li {\n  list-style: none;\n}\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n</ul>"
+ },
+ {
+  "id": "html-27-4-mcq-1",
+  "type": "mcq",
+  "title": "인접 형제 선택자 개념",
+  "description": "h2 + p 처럼 + 로 이은 선택자는 무엇을 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "choices": [
+    "h2 뒤에 오는 모든 형제 p",
+    "h2 바로 다음에 오는 형제 p 하나",
+    "h2 안에 있는 p",
+    "모든 h2 와 모든 p"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"h2 바로 다음에 오는 형제 p 하나\"예요. + 는 같은 부모 아래에서 바로 다음에 붙어 오는 형제 하나만 고릅니다."
+ },
+ {
+  "id": "html-27-4-mcq-2",
+  "type": "mcq",
+  "title": "인접 형제 선택자 올바른 코드",
+  "description": "h2 바로 다음에 오는 p 만 굵게 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "choices": [
+    "h2 - p { font-weight: bold; }",
+    "p + h2 { font-weight: bold; }",
+    "h2 + p { bold: font-weight; }",
+    "h2 + p { font-weight: bold; }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 앞 요소 + 뒤 요소 순서로 쓰고, 선언은 속성: 값 순서입니다. p + h2 는 p 바로 다음의 h2 를 고르게 돼요."
+ },
+ {
+  "id": "html-27-4-mcq-3",
+  "type": "mcq",
+  "title": "인접 형제 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 두 문단 중 굵게 보이는 것은 무엇일까요?\n<style>\nh2 + p { font-weight: bold; }\n</style>\n<h2>제목</h2>\n<p>하나</p>\n<p>둘</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "choices": [
+    "\"하나\" 만 굵게",
+    "\"둘\" 만 굵게",
+    "\"하나\" 와 \"둘\" 모두 굵게",
+    "둘 다 보통 굵기"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"하나\" 만 굵게 보인다는 것이에요. h2 + p 는 h2 바로 다음의 p 하나만 고르므로 \"둘\" 은 보통 굵기입니다."
+ },
+ {
+  "id": "html-27-4-parsons-1",
+  "type": "parsons",
+  "title": "인접 형제 선택자 순서 맞추기 1",
+  "description": "h2 바로 다음 p 를 굵게 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "fragments": [
+    "}",
+    "  font-weight: bold;",
+    "h2 + p {"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "앞 요소 + 뒤 요소 형태로 선택자를 쓰고 { } 안에 선언을 넣습니다.\n\n올바른 순서:\n1) h2 + p {\n2)   font-weight: bold;\n3) }"
+ },
+ {
+  "id": "html-27-4-parsons-2",
+  "type": "parsons",
+  "title": "인접 형제 선택자 순서 맞추기 2",
+  "description": "h2 + p 규칙을 쓴 뒤, 제목 \"공지\" 와 그 바로 아래 굵게 보일 문단을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "fragments": [
+    "<h2>공지</h2>",
+    "h2 + p { font-weight: bold; }",
+    "<p>굵은 첫 문단</p>",
+    "</style>",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "p 가 h2 바로 다음에 와야 h2 + p 규칙을 받아 굵게 보입니다.\n\n올바른 순서:\n1) <style>\n2) h2 + p { font-weight: bold; }\n3) </style>\n4) <h2>공지</h2>\n5) <p>굵은 첫 문단</p>"
+ },
+ {
+  "id": "html-27-4-parsons-3",
+  "type": "parsons",
+  "title": "인접 형제 선택자 순서 맞추기 3",
+  "description": "h2 + p 규칙을 쓴 뒤, 제목 \"공지\", 굵게 보일 문단 \"첫 줄\", 보통 굵기 문단 \"둘째 줄\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "<p>첫 줄</p>",
+    "h2 + p { font-weight: bold; }",
+    "</style>",
+    "<h2>공지</h2>",
+    "<p>둘째 줄</p>"
+   ],
+   "answer_order": [
+    0,
+    2,
+    3,
+    4,
+    1,
+    5
+   ]
+  },
+  "explanation": "h2 바로 다음의 \"첫 줄\" 만 굵게 되고, 그 뒤의 \"둘째 줄\" 은 h2 와 바로 붙어 있지 않아 보통 굵기입니다.\n\n올바른 순서:\n1) <style>\n2) h2 + p { font-weight: bold; }\n3) </style>\n4) <h2>공지</h2>\n5) <p>첫 줄</p>\n6) <p>둘째 줄</p>"
+ },
+ {
+  "id": "html-27-4-blank-1",
+  "type": "blank",
+  "title": "인접 형제 선택자 빈칸",
+  "description": "h2 바로 다음의 p 만 굵게 보이도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { font-weight: bold; }\n</style>\n<h2>제목</h2>\n<p>굵은 문단</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "h2 + p",
+      "h2+p",
+      "h2 +p",
+      "h2+ p"
+     ],
+     "hint": "h2 와 p 사이에 + 를 넣은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"h2 + p\"예요. + 로 이으면 h2 바로 다음에 오는 형제 p 하나를 고릅니다."
+ },
+ {
+  "id": "html-27-4-short-2",
+  "type": "short",
+  "title": "빨간 문단 고르기",
+  "description": "다음 코드를 브라우저로 열면 빨간색 글자로 보이는 문단은 무엇일까요? 문단 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh2 + p { color: red; }\n</style>\n<p>가</p>\n<h2>제목</h2>\n<p>나</p>\n<p>다</p>",
+   "answer": [
+    "나"
+   ]
+  },
+  "explanation": "정답은 \"나\"예요. h2 + p 는 h2 바로 다음에 오는 p 하나만 고릅니다. \"가\" 는 h2 앞에 있고, \"다\" 는 h2 와 바로 붙어 있지 않아요."
+ },
+ {
+  "id": "html-27-4-short-3",
+  "type": "short",
+  "title": "인접 형제 선택자 기호 쓰기",
+  "description": "h2 바로 다음에 오는 p 하나만 고르도록 빈칸(___)에 들어갈 기호를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh2 ___ p { font-weight: bold; }\n</style>",
+   "answer": [
+    "+"
+   ]
+  },
+  "explanation": "정답은 \"+\"예요. + 는 바로 다음 형제 하나를 고르는 인접 형제 선택자 기호입니다."
+ },
+ {
+  "id": "html-27-4-code-1",
+  "type": "code",
+  "title": "h2 바로 다음 p 선택",
+  "description": "style 요소에서 인접 형제 선택자 h2 + p 로 h2 바로 다음 p 를 굵게(font-weight: bold) 만들고, h2 와 그 바로 뒤에 p 를 두세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-4",
+  "content": {
+   "starter_code": "<!-- h2 + p 규칙을 쓰고, h2 바로 뒤에 p 를 두세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])h2\\s*\\+\\s*p\\s*\\{([^}]*[;\\s])?font-weight\\s*:\\s*(bold|[6-9]00)\\b",
+     "message": "h2 + p { font-weight: bold; } 로 h2 바로 다음 p 를 굵게 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<h2\\b[^>]*>[\\s\\S]*?</h2>\\s*<p\\b",
+     "message": "h2 요소 바로 뒤에 p 요소를 둬요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh2 + p {\n  font-weight: bold;\n}\n</style>\n<h2>공지</h2>\n<p>굵은 문단</p>\n<p>보통 문단</p>"
+  },
+  "explanation": "+ 로 이은 인접 형제 선택자는 같은 부모 아래에서 바로 다음에 오는 형제 하나만 고릅니다.\n\n모범 답안:\n<style>\nh2 + p {\n  font-weight: bold;\n}\n</style>\n<h2>공지</h2>\n<p>굵은 문단</p>\n<p>보통 문단</p>"
+ },
+ {
+  "id": "html-27-5-mcq-1",
+  "type": "mcq",
+  "title": "일반 형제 선택자 개념",
+  "description": "h2 ~ p 처럼 ~ 로 이은 선택자는 무엇을 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "choices": [
+    "h2 바로 다음 p 하나",
+    "h2 앞에 있는 모든 p",
+    "h2 뒤에 오는 모든 형제 p",
+    "h2 안에 있는 모든 p"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"h2 뒤에 오는 모든 형제 p\"예요. ~ 는 바로 붙어 있지 않아도, 같은 부모 아래에서 뒤에 오는 형제를 모두 고릅니다."
+ },
+ {
+  "id": "html-27-5-mcq-2",
+  "type": "mcq",
+  "title": "일반 형제 선택자 올바른 코드",
+  "description": "h2 뒤에 오는 모든 형제 p 를 회색으로 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "choices": [
+    "h2 ~ p { color: gray; }",
+    "h2 + p { color: gray; }",
+    "p ~ h2 { color: gray; }",
+    "h2 - p { color: gray; }"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. ~ 는 뒤에 오는 모든 형제를 고릅니다. + 는 바로 다음 하나만 고르고, p ~ h2 는 p 뒤의 h2 를 고르게 돼요."
+ },
+ {
+  "id": "html-27-5-mcq-3",
+  "type": "mcq",
+  "title": "일반 형제 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 회색 글자로 보이는 문단은 무엇일까요?\n<style>\nh2 ~ p { color: gray; }\n</style>\n<p>가</p>\n<h2>제목</h2>\n<p>나</p>\n<div>상자</div>\n<p>다</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "choices": [
+    "\"나\" 만",
+    "\"가\", \"나\", \"다\" 모두",
+    "\"가\" 만",
+    "\"나\" 와 \"다\""
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"나\" 와 \"다\"예요. ~ 는 h2 뒤에 오는 형제 p 를 사이에 다른 요소가 있어도 모두 고릅니다. h2 앞의 \"가\" 는 해당되지 않아요."
+ },
+ {
+  "id": "html-27-5-parsons-1",
+  "type": "parsons",
+  "title": "일반 형제 선택자 순서 맞추기 1",
+  "description": "h2 뒤의 모든 형제 p 를 회색으로 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "fragments": [
+    "  color: gray;",
+    "h2 ~ p {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "앞 요소 ~ 뒤 요소 형태로 선택자를 쓰고 { } 안에 선언을 넣습니다.\n\n올바른 순서:\n1) h2 ~ p {\n2)   color: gray;\n3) }"
+ },
+ {
+  "id": "html-27-5-parsons-2",
+  "type": "parsons",
+  "title": "일반 형제 선택자 순서 맞추기 2",
+  "description": "h2 ~ p 규칙을 쓴 뒤, 제목 \"메모\" 와 회색으로 보일 문단 \"회색 하나\", \"회색 둘\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "fragments": [
+    "<style>",
+    "</style>",
+    "h2 ~ p { color: gray; }",
+    "<h2>메모</h2>",
+    "<p>회색 둘</p>",
+    "<p>회색 하나</p>"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1,
+    3,
+    5,
+    4
+   ]
+  },
+  "explanation": "h2 뒤에 오는 형제 p 는 모두 h2 ~ p 규칙을 받습니다.\n\n올바른 순서:\n1) <style>\n2) h2 ~ p { color: gray; }\n3) </style>\n4) <h2>메모</h2>\n5) <p>회색 하나</p>\n6) <p>회색 둘</p>"
+ },
+ {
+  "id": "html-27-5-parsons-3",
+  "type": "parsons",
+  "title": "일반 형제 선택자 순서 맞추기 3",
+  "description": "h2 ~ p 규칙을 쓴 뒤, 문단 \"검은 문단\", 제목 \"메모\", 문단 \"회색 하나\", div \"구분\", 문단 \"회색 둘\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "fragments": [
+    "h2 ~ p { color: gray; }",
+    "</style>",
+    "<p>회색 하나</p>",
+    "<div>구분</div>",
+    "<p>회색 둘</p>",
+    "<style>",
+    "<h2>메모</h2>",
+    "<p>검은 문단</p>"
+   ],
+   "answer_order": [
+    5,
+    0,
+    1,
+    7,
+    6,
+    2,
+    3,
+    4
+   ]
+  },
+  "explanation": "h2 앞의 \"검은 문단\" 은 그대로이고, h2 뒤의 p 는 사이에 div 가 있어도 모두 회색이 됩니다.\n\n올바른 순서:\n1) <style>\n2) h2 ~ p { color: gray; }\n3) </style>\n4) <p>검은 문단</p>\n5) <h2>메모</h2>\n6) <p>회색 하나</p>\n7) <div>구분</div>\n8) <p>회색 둘</p>"
+ },
+ {
+  "id": "html-27-5-blank-1",
+  "type": "blank",
+  "title": "일반 형제 선택자 빈칸",
+  "description": "h2 뒤에 오는 모든 형제 p 가 회색이 되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { color: gray; }\n</style>\n<h2>제목</h2>\n<p>회색 하나</p>\n<p>회색 둘</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "h2 ~ p",
+      "h2~p",
+      "h2 ~p",
+      "h2~ p"
+     ],
+     "hint": "h2 와 p 사이에 ~ 를 넣은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"h2 ~ p\"예요. ~ 로 이으면 h2 뒤에 오는 모든 형제 p 를 고릅니다."
+ },
+ {
+  "id": "html-27-5-short-2",
+  "type": "short",
+  "title": "회색 문단 개수",
+  "description": "다음 코드를 브라우저로 열면 회색 글자로 보이는 문단은 몇 개일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh2 ~ p { color: gray; }\n</style>\n<p>A</p>\n<h2>제목</h2>\n<p>B</p>\n<p>C</p>\n<div><p>D</p></div>",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. h2 뒤의 형제인 B, C 만 회색이에요. A 는 h2 앞에 있고, D 는 div 안에 있어 h2 의 형제가 아닙니다."
+ },
+ {
+  "id": "html-27-5-short-3",
+  "type": "short",
+  "title": "일반 형제 선택자 기호 쓰기",
+  "description": "h2 뒤에 오는 모든 형제 p 를 고르도록 빈칸(___)에 들어갈 기호를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh2 ___ p { color: gray; }\n</style>",
+   "answer": [
+    "~"
+   ]
+  },
+  "explanation": "정답은 \"~\"예요. ~ 는 뒤에 오는 모든 형제를 고르는 일반 형제 선택자 기호입니다."
+ },
+ {
+  "id": "html-27-5-code-1",
+  "type": "code",
+  "title": "h2 뒤의 모든 p 선택",
+  "description": "style 요소에서 일반 형제 선택자 h2 ~ p 로 h2 뒤에 오는 모든 형제 p 의 글자색을 gray 로 지정하고, h2 뒤에 p 를 두 개 이상 두세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-5",
+  "content": {
+   "starter_code": "<!-- h2 ~ p 규칙을 쓰고, h2 뒤에 p 를 두 개 이상 두세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])h2\\s*~\\s*p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*gr[ae]y\\b",
+     "message": "h2 ~ p { color: gray; } 로 h2 뒤의 모든 p 를 회색으로 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<h2\\b[^>]*>[\\s\\S]*?</h2>[\\s\\S]*<p\\b[\\s\\S]*<p\\b",
+     "message": "h2 요소 뒤에 p 요소를 두 개 이상 둬요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh2 ~ p {\n  color: gray;\n}\n</style>\n<h2>메모</h2>\n<p>회색 하나</p>\n<p>회색 둘</p>"
+  },
+  "explanation": "~ 로 이은 일반 형제 선택자는 같은 부모 아래에서 뒤에 오는 형제를 모두 고릅니다.\n\n모범 답안:\n<style>\nh2 ~ p {\n  color: gray;\n}\n</style>\n<h2>메모</h2>\n<p>회색 하나</p>\n<p>회색 둘</p>"
+ },
+ {
+  "id": "html-27-6-mcq-1",
+  "type": "mcq",
+  "title": "조합 선택자 종합 개념",
+  "description": "조합 선택자와 고르는 대상이 바르게 짝지어진 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "choices": [
+    "ul > li — ul 안의 모든 깊이의 li",
+    "h2 + p — h2 뒤에 오는 모든 p",
+    "div p — div 안에 있는 모든 p",
+    "h2 ~ p — h2 바로 다음 p 하나"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"div p — div 안에 있는 모든 p\"예요. > 는 바로 아래 자식만, + 는 바로 다음 형제 하나만, ~ 는 뒤의 모든 형제를 고릅니다."
+ },
+ {
+  "id": "html-27-6-mcq-2",
+  "type": "mcq",
+  "title": "조합 선택자 종합 올바른 코드",
+  "description": "div 안의 모든 p 는 빨간색, ul 바로 아래의 li 만 파란색으로 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "choices": [
+    "div > p { color: red; }\nul li { color: blue; }",
+    "div p { color: red; }\nul > li { color: blue; }",
+    "div + p { color: red; }\nul ~ li { color: blue; }",
+    "div, p { color: red; }\nul, li { color: blue; }"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 모든 자손은 공백(div p), 바로 아래 자식은 >(ul > li) 로 고릅니다."
+ },
+ {
+  "id": "html-27-6-mcq-3",
+  "type": "mcq",
+  "title": "조합 선택자 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"가\" 와 \"나\" 는 각각 무슨 색일까요?\n<style>\ndiv p { color: red; }\nh2 + p { color: green; }\n</style>\n<h2>제목</h2>\n<p>가</p>\n<div>\n  <p>나</p>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "choices": [
+    "가: 빨강, 나: 초록",
+    "둘 다 빨강",
+    "둘 다 초록",
+    "가: 초록, 나: 빨강"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"가: 초록, 나: 빨강\"이에요. \"가\" 는 h2 바로 다음 p 라서 초록, \"나\" 는 div 안의 p 라서 빨강입니다."
+ },
+ {
+  "id": "html-27-6-parsons-1",
+  "type": "parsons",
+  "title": "조합 선택자 종합 순서 맞추기 1",
+  "description": "style 요소 안에 div p 규칙을 먼저, ul > li 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<style>",
+    "ul > li { color: blue; }",
+    "div p { color: red; }"
+   ],
+   "answer_order": [
+    1,
+    3,
+    2,
+    0
+   ]
+  },
+  "explanation": "여러 규칙도 모두 <style> 과 </style> 사이에 씁니다.\n\n올바른 순서:\n1) <style>\n2) div p { color: red; }\n3) ul > li { color: blue; }\n4) </style>"
+ },
+ {
+  "id": "html-27-6-parsons-2",
+  "type": "parsons",
+  "title": "조합 선택자 종합 순서 맞추기 2",
+  "description": "style 요소 안에 자손(div p), 자식(ul > li), 인접 형제(h2 + p) 규칙을 이 순서대로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "fragments": [
+    "</style>",
+    "ul > li { color: blue; }",
+    "<style>",
+    "div p { color: red; }",
+    "h2 + p { color: green; }"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    4,
+    0
+   ]
+  },
+  "explanation": "공백은 자손, > 는 자식, + 는 바로 다음 형제를 고르는 조합 기호입니다.\n\n올바른 순서:\n1) <style>\n2) div p { color: red; }\n3) ul > li { color: blue; }\n4) h2 + p { color: green; }\n5) </style>"
+ },
+ {
+  "id": "html-27-6-parsons-3",
+  "type": "parsons",
+  "title": "조합 선택자 종합 순서 맞추기 3",
+  "description": "ul > li 와 h2 + p 규칙을 차례로 쓴 뒤, 제목 \"할 일\", 초록 문단, 파란 항목이 든 목록을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "fragments": [
+    "<h2>할 일</h2>",
+    "<p>초록 문단</p>",
+    "</ul>",
+    "<style>",
+    "<ul>",
+    "h2 + p { color: green; }",
+    "ul > li { color: blue; }",
+    "</style>",
+    "  <li>파란 항목</li>"
+   ],
+   "answer_order": [
+    3,
+    6,
+    5,
+    7,
+    0,
+    1,
+    4,
+    8,
+    2
+   ]
+  },
+  "explanation": "h2 바로 다음의 p 는 초록색, ul 바로 아래의 li 는 파란색이 됩니다.\n\n올바른 순서:\n1) <style>\n2) ul > li { color: blue; }\n3) h2 + p { color: green; }\n4) </style>\n5) <h2>할 일</h2>\n6) <p>초록 문단</p>\n7) <ul>\n8)   <li>파란 항목</li>\n9) </ul>"
+ },
+ {
+  "id": "html-27-6-blank-1",
+  "type": "blank",
+  "title": "자손 선택자 빈칸",
+  "description": "div 안의 모든 p 가 빨간색이 되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { color: red; }\nul > li { color: blue; }\nh2 + p { color: green; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "div p"
+     ],
+     "hint": "div 와 p 를 공백으로 이은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"div p\"예요. 공백으로 이은 자손 선택자는 div 안의 모든 p 를 고릅니다."
+ },
+ {
+  "id": "html-27-6-blank-2",
+  "type": "blank",
+  "title": "자식 선택자 빈칸",
+  "description": "ul 바로 아래의 li 만 파란색이 되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv p { color: red; }\n{{1}} { color: blue; }\nh2 + p { color: green; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "ul > li",
+      "ul>li",
+      "ul >li",
+      "ul> li"
+     ],
+     "hint": "ul 과 li 사이에 > 를 넣은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"ul > li\"예요. > 로 이은 자식 선택자는 바로 아래 자식만 고릅니다."
+ },
+ {
+  "id": "html-27-6-blank-3",
+  "type": "blank",
+  "title": "인접 형제 선택자 빈칸",
+  "description": "h2 바로 다음의 p 만 초록색이 되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ndiv p { color: red; }\nul > li { color: blue; }\n{{1}} { color: green; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "h2 + p",
+      "h2+p",
+      "h2 +p",
+      "h2+ p"
+     ],
+     "hint": "h2 와 p 사이에 + 를 넣은 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"h2 + p\"예요. + 로 이은 인접 형제 선택자는 바로 다음 형제 하나만 고릅니다."
+ },
+ {
+  "id": "html-27-6-code-1",
+  "type": "code",
+  "title": "자손·자식·인접 형제 선택자 모두 쓰기",
+  "description": "style 요소 안에 div p { color: red; }, ul > li { color: blue; }, h2 + p { color: green; } 세 규칙을 모두 쓰세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-27-6",
+  "content": {
+   "starter_code": "<!-- style 요소에 자손, 자식, 인접 형제 선택자 규칙을 쓰세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])div\\s+p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "div p { color: red; } 로 div 안의 모든 p 를 빨간색으로 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])ul\\s*>\\s*li\\s*\\{([^}]*[;\\s])?color\\s*:\\s*blue\\b",
+     "message": "ul > li { color: blue; } 로 ul 바로 아래 li 를 파란색으로 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h2\\s*\\+\\s*p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*green\\b",
+     "message": "h2 + p { color: green; } 로 h2 바로 다음 p 를 초록색으로 해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\ndiv p { color: red; }\nul > li { color: blue; }\nh2 + p { color: green; }\n</style>\n<h2>할 일</h2>\n<p>초록 문단</p>\n<div>\n  <p>빨간 문단</p>\n</div>\n<ul>\n  <li>파란 항목</li>\n</ul>"
+  },
+  "explanation": "공백(자손), >(자식), +(인접 형제)로 요소 사이의 관계에 맞는 대상을 골라 스타일을 줍니다.\n\n모범 답안:\n<style>\ndiv p { color: red; }\nul > li { color: blue; }\nh2 + p { color: green; }\n</style>\n<h2>할 일</h2>\n<p>초록 문단</p>\n<div>\n  <p>빨간 문단</p>\n</div>\n<ul>\n  <li>파란 항목</li>\n</ul>"
+ },
+ {
+  "id": "html-28-1-mcq-1",
+  "type": "mcq",
+  "title": "가상 클래스 개념",
+  "description": ":hover 같은 가상 클래스는 무엇을 선택할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "choices": [
+    "class 속성이 붙은 요소",
+    "요소의 특정 상태 (예: 마우스가 올라간 상태)",
+    "문서에 새로 만들어지는 요소",
+    "id 가 같은 요소"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"요소의 특정 상태 (예: 마우스가 올라간 상태)\"예요. 가상 클래스는 선택자:상태 형태로 써서, 요소가 그 상태일 때만 스타일을 줍니다."
+ },
+ {
+  "id": "html-28-1-mcq-2",
+  "type": "mcq",
+  "title": "가상 클래스 올바른 코드",
+  "description": "링크(a)에 마우스를 올렸을 때 글자색을 red 로 바꾸는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "choices": [
+    "a.hover { color: red; }",
+    "a hover { color: red; }",
+    "hover:a { color: red; }",
+    "a:hover { color: red; }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 가상 클래스는 선택자 바로 뒤에 콜론(:)과 상태 이름을 붙여 씁니다. a.hover 는 class=\"hover\" 인 a 를 고르게 돼요."
+ },
+ {
+  "id": "html-28-1-mcq-3",
+  "type": "mcq",
+  "title": "가상 클래스 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 링크 위에 마우스를 올리면 어떻게 될까요?\n<style>\na:hover { color: red; }\n</style>\n<a href=\"#\">홈</a>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "choices": [
+    "링크 글자가 빨간색으로 바뀐다",
+    "처음부터 빨간색으로 보이고 변화가 없다",
+    "링크가 사라진다",
+    "페이지 배경이 빨간색이 된다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"링크 글자가 빨간색으로 바뀐다\"예요. a:hover 규칙은 마우스가 링크 위에 있는 동안에만 적용됩니다."
+ },
+ {
+  "id": "html-28-1-parsons-1",
+  "type": "parsons",
+  "title": "가상 클래스 순서 맞추기 1",
+  "description": "링크에 마우스를 올리면 글자색이 red 가 되는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "fragments": [
+    "}",
+    "a:hover {",
+    "  color: red;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "선택자 뒤에 :hover 를 붙이고 { } 안에 상태일 때의 스타일을 씁니다.\n\n올바른 순서:\n1) a:hover {\n2)   color: red;\n3) }"
+ },
+ {
+  "id": "html-28-1-parsons-2",
+  "type": "parsons",
+  "title": "가상 클래스 순서 맞추기 2",
+  "description": "style 요소 안에 a:hover 규칙을 여러 줄로 쓰고, 그 아래 링크 \"홈\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "fragments": [
+    "a:hover {",
+    "  color: red;",
+    "<a href=\"#\">홈</a>",
+    "</style>",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    4,
+    0,
+    1,
+    5,
+    3,
+    2
+   ]
+  },
+  "explanation": "a:hover 규칙은 아래 링크에 마우스를 올렸을 때 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) a:hover {\n3)   color: red;\n4) }\n5) </style>\n6) <a href=\"#\">홈</a>"
+ },
+ {
+  "id": "html-28-1-parsons-3",
+  "type": "parsons",
+  "title": "가상 클래스 순서 맞추기 3",
+  "description": "링크의 기본 글자색 blue 규칙을 먼저, 마우스를 올렸을 때 red 규칙을 다음에 쓰고, nav 안에 링크 \"홈\" 을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "fragments": [
+    "<nav>",
+    "</style>",
+    "a:hover { color: red; }",
+    "</nav>",
+    "<style>",
+    "a { color: blue; }",
+    "  <a href=\"#\">홈</a>"
+   ],
+   "answer_order": [
+    4,
+    5,
+    2,
+    1,
+    0,
+    6,
+    3
+   ]
+  },
+  "explanation": "평소에는 a 규칙(파란색), 마우스가 올라가 있는 동안에는 a:hover 규칙(빨간색)이 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) a { color: blue; }\n3) a:hover { color: red; }\n4) </style>\n5) <nav>\n6)   <a href=\"#\">홈</a>\n7) </nav>"
+ },
+ {
+  "id": "html-28-1-blank-1",
+  "type": "blank",
+  "title": "가상 클래스 빈칸",
+  "description": "링크에 마우스를 올렸을 때만 글자색이 빨간색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\na{{1}} { color: red; }\n</style>\n<a href=\"#\">홈</a>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":hover"
+     ],
+     "hint": "콜론과 마우스가 올라간 상태 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":hover\"예요. 선택자 뒤에 :hover 를 붙이면 마우스가 올라간 상태일 때만 스타일이 적용됩니다."
+ },
+ {
+  "id": "html-28-1-short-2",
+  "type": "short",
+  "title": "마우스를 올린 링크 색",
+  "description": "다음 코드를 브라우저로 열고 링크 위에 마우스를 올리면 링크 글자는 무슨 색일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\na { color: green; }\na:hover { color: orange; }\n</style>\n<a href=\"#\">홈</a>",
+   "answer": [
+    "orange"
+   ]
+  },
+  "explanation": "정답은 \"orange\"예요. 평소에는 green 이지만, 마우스가 올라가 있는 동안에는 a:hover 규칙이 적용되어 orange 가 됩니다."
+ },
+ {
+  "id": "html-28-1-short-3",
+  "type": "short",
+  "title": "가상 클래스 기호 쓰기",
+  "description": "가상 클래스를 붙일 때 선택자와 상태 이름 사이에 쓰는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\na___hover { color: red; }\n</style>",
+   "answer": [
+    ":"
+   ]
+  },
+  "explanation": "정답은 \":\"예요. 가상 클래스는 선택자:상태 형태로, 콜론 하나를 사이에 둡니다."
+ },
+ {
+  "id": "html-28-1-code-1",
+  "type": "code",
+  "title": ":hover 가상 클래스 사용",
+  "description": "style 요소에서 a:hover 로 링크에 마우스를 올리면 글자색이 red 가 되게 하고, a 링크를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-1",
+  "content": {
+   "starter_code": "<!-- a:hover 규칙을 쓰고, 링크를 하나 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])a:hover\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "a:hover { color: red; } 로 마우스를 올린 링크를 빨간색으로 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<a\\b[^>]*>[\\s\\S]*?</a>",
+     "message": "<a> 링크 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\na:hover {\n  color: red;\n}\n</style>\n<a href=\"#\">홈</a>"
+  },
+  "explanation": "가상 클래스는 선택자:상태 형태로 쓰며, :hover 는 마우스가 올라가 있는 동안에만 적용됩니다.\n\n모범 답안:\n<style>\na:hover {\n  color: red;\n}\n</style>\n<a href=\"#\">홈</a>"
+ },
+ {
+  "id": "html-28-2-mcq-1",
+  "type": "mcq",
+  "title": ":hover 개념",
+  "description": ":hover 는 요소가 어떤 상태일 때를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "choices": [
+    "입력칸에 커서가 들어간 상태",
+    "마우스 버튼을 누르고 있는 동안",
+    "마우스가 요소 위에 올라간 상태",
+    "페이지를 처음 연 상태"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"마우스가 요소 위에 올라간 상태\"예요. 마우스가 요소 위에 있는 동안만 :hover 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-28-2-mcq-2",
+  "type": "mcq",
+  "title": "호버 효과 올바른 코드",
+  "description": "버튼에 마우스를 올리면 배경색이 navy 가 되게 하는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "choices": [
+    "button:hover { background: navy; }",
+    "button:hover { color: navy; }",
+    "button-hover { background: navy; }",
+    "button { hover: navy; }"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 배경색은 background 로 정하고, 상태는 선택자 뒤에 :hover 로 붙입니다. color 는 글자색이에요."
+ },
+ {
+  "id": "html-28-2-mcq-3",
+  "type": "mcq",
+  "title": "호버 효과 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 버튼 위에 마우스를 올렸다가 다시 밖으로 빼면 버튼 배경은 어떻게 될까요?\n<style>\nbutton { background: white; }\nbutton:hover { background: navy; color: white; }\n</style>\n<button>확인</button>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "choices": [
+    "계속 navy 로 남는다",
+    "투명해진다",
+    "버튼이 사라진다",
+    "다시 white 로 돌아온다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"다시 white 로 돌아온다\"예요. :hover 는 마우스가 올라가 있는 동안만 적용되는 상태라서, 마우스를 빼면 원래 규칙으로 돌아옵니다."
+ },
+ {
+  "id": "html-28-2-parsons-1",
+  "type": "parsons",
+  "title": "호버 효과 순서 맞추기 1",
+  "description": "버튼에 마우스를 올리면 배경이 navy 가 되는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "fragments": [
+    "}",
+    "  background: navy;",
+    "button:hover {"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "button:hover 선택자 다음 { } 안에 background 를 씁니다.\n\n올바른 순서:\n1) button:hover {\n2)   background: navy;\n3) }"
+ },
+ {
+  "id": "html-28-2-parsons-2",
+  "type": "parsons",
+  "title": "호버 효과 순서 맞추기 2",
+  "description": "style 요소 안에 button:hover 규칙을 여러 줄로 쓰고, 그 아래 버튼 \"확인\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "fragments": [
+    "button:hover {",
+    "  background: navy;",
+    "}",
+    "</style>",
+    "<style>",
+    "<button>확인</button>"
+   ],
+   "answer_order": [
+    4,
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "explanation": "규칙을 style 에 쓰면 아래 버튼에 마우스를 올렸을 때 배경이 바뀝니다.\n\n올바른 순서:\n1) <style>\n2) button:hover {\n3)   background: navy;\n4) }\n5) </style>\n6) <button>확인</button>"
+ },
+ {
+  "id": "html-28-2-parsons-3",
+  "type": "parsons",
+  "title": "호버 효과 순서 맞추기 3",
+  "description": "버튼의 기본 배경 white 규칙을 먼저, 마우스를 올렸을 때 navy 규칙을 다음에 쓰고, 버튼 \"저장\", \"취소\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<button>저장</button>",
+    "button { background: white; }",
+    "<style>",
+    "button:hover { background: navy; }",
+    "<button>취소</button>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    4,
+    0,
+    1,
+    5
+   ]
+  },
+  "explanation": "두 버튼 모두 평소에는 white, 마우스가 올라간 버튼만 navy 배경이 됩니다.\n\n올바른 순서:\n1) <style>\n2) button { background: white; }\n3) button:hover { background: navy; }\n4) </style>\n5) <button>저장</button>\n6) <button>취소</button>"
+ },
+ {
+  "id": "html-28-2-blank-1",
+  "type": "blank",
+  "title": "호버 선택자 빈칸",
+  "description": "버튼에 마우스를 올리면 배경이 navy 가 되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} { background: navy; }\n</style>\n<button>확인</button>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "button:hover"
+     ],
+     "hint": "button 과 마우스가 올라간 상태"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"button:hover\"예요. button 뒤에 :hover 를 붙여 마우스가 올라간 버튼을 고릅니다."
+ },
+ {
+  "id": "html-28-2-short-2",
+  "type": "short",
+  "title": "마우스를 올린 버튼 배경색",
+  "description": "다음 코드를 브라우저로 열고 버튼 위에 마우스를 올리면 버튼 배경은 무슨 색일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nbutton { background: gray; }\nbutton:hover { background: navy; }\np:hover { background: yellow; }\n</style>\n<button>확인</button>\n<p>문단</p>",
+   "answer": [
+    "navy"
+   ]
+  },
+  "explanation": "정답은 \"navy\"예요. 버튼에 마우스가 올라가면 button:hover 규칙이 적용됩니다. p:hover 는 문단에 마우스를 올렸을 때만 적용돼요."
+ },
+ {
+  "id": "html-28-2-short-3",
+  "type": "short",
+  "title": "호버 상태 이름 쓰기",
+  "description": "마우스가 올라간 상태를 고르도록 빈칸(___)에 들어갈 가상 클래스 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nbutton:___ { background: navy; }\n</style>",
+   "answer": [
+    "hover"
+   ]
+  },
+  "explanation": "정답은 \"hover\"예요. :hover 는 마우스가 요소 위에 올라간 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-2-code-1",
+  "type": "code",
+  "title": "버튼 호버 배경색 바꾸기",
+  "description": "style 요소에서 button:hover 로 버튼에 마우스를 올리면 배경(background)이 navy 가 되게 하고, button 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-2",
+  "content": {
+   "starter_code": "<!-- button:hover 규칙을 쓰고, 버튼을 하나 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])button:hover\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*navy\\b",
+     "message": "button:hover { background: navy; } 로 마우스를 올린 버튼의 배경을 navy 로 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*>[\\s\\S]*?</button>",
+     "message": "<button> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nbutton:hover {\n  background: navy;\n  color: white;\n}\n</style>\n<button>확인</button>"
+  },
+  "explanation": ":hover 는 마우스가 올라가 있는 동안만 적용되므로, 버튼 위에 마우스를 올렸을 때만 배경이 바뀝니다.\n\n모범 답안:\n<style>\nbutton:hover {\n  background: navy;\n  color: white;\n}\n</style>\n<button>확인</button>"
+ },
+ {
+  "id": "html-28-3-mcq-1",
+  "type": "mcq",
+  "title": ":focus 개념",
+  "description": ":focus 는 요소가 어떤 상태일 때를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "choices": [
+    "마우스가 위에 올라가 있기만 한 상태",
+    "마우스 버튼을 누르고 있는 동안",
+    "한 번 방문한 링크",
+    "키보드나 클릭으로 선택되어 입력을 받을 수 있는 상태"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"키보드나 클릭으로 선택되어 입력을 받을 수 있는 상태\"예요. 입력칸을 클릭하거나 Tab 키로 이동해 커서가 들어가면 :focus 상태가 됩니다."
+ },
+ {
+  "id": "html-28-3-mcq-2",
+  "type": "mcq",
+  "title": "포커스 효과 올바른 코드",
+  "description": "입력칸이 선택되었을 때 테두리 색을 blue 로 바꾸는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "choices": [
+    "input.focus { border-color: blue; }",
+    "input:focus { border-color: blue; }",
+    "focus:input { border-color: blue; }",
+    "input:focus { border-color = blue; }"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 선택자 뒤에 :focus 를 붙이고, 선언은 속성: 값; 형태로 씁니다."
+ },
+ {
+  "id": "html-28-3-mcq-3",
+  "type": "mcq",
+  "title": "포커스 효과 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 입력칸을 클릭해 커서가 들어가면 어떻게 될까요?\n<style>\ninput:focus { border-color: blue; }\n</style>\n<input type=\"text\">",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "choices": [
+    "입력칸 테두리가 파란색이 된다",
+    "입력한 글자가 파란색이 된다",
+    "입력칸이 사라진다",
+    "아무 변화가 없다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"입력칸 테두리가 파란색이 된다\"예요. 입력칸이 선택된 동안 input:focus 규칙이 적용되어 border-color 가 blue 가 됩니다."
+ },
+ {
+  "id": "html-28-3-parsons-1",
+  "type": "parsons",
+  "title": "포커스 효과 순서 맞추기 1",
+  "description": "입력칸이 선택되면 테두리 색이 blue 가 되는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  border-color: blue;",
+    "input:focus {"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "input:focus 선택자 다음 { } 안에 border-color 를 씁니다.\n\n올바른 순서:\n1) input:focus {\n2)   border-color: blue;\n3) }"
+ },
+ {
+  "id": "html-28-3-parsons-2",
+  "type": "parsons",
+  "title": "포커스 효과 순서 맞추기 2",
+  "description": "style 요소 안에 input:focus 규칙을 여러 줄로 쓰고, 그 아래 글자 입력칸을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "fragments": [
+    "  border-color: blue;",
+    "<style>",
+    "<input type=\"text\">",
+    "}",
+    "</style>",
+    "input:focus {"
+   ],
+   "answer_order": [
+    1,
+    5,
+    0,
+    3,
+    4,
+    2
+   ]
+  },
+  "explanation": "규칙을 style 에 쓰면 아래 입력칸을 클릭했을 때 테두리가 파랗게 바뀝니다.\n\n올바른 순서:\n1) <style>\n2) input:focus {\n3)   border-color: blue;\n4) }\n5) </style>\n6) <input type=\"text\">"
+ },
+ {
+  "id": "html-28-3-parsons-3",
+  "type": "parsons",
+  "title": "포커스 효과 순서 맞추기 3",
+  "description": "입력칸의 기본 테두리 규칙을 먼저, :focus 규칙을 다음에 쓰고, form 안에 label \"이름\" 과 입력칸을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "fragments": [
+    "</style>",
+    "</form>",
+    "<form>",
+    "<style>",
+    "input { border: 2px solid gray; }",
+    "  <input id=\"name\" type=\"text\">",
+    "  <label for=\"name\">이름</label>",
+    "input:focus { border-color: blue; }"
+   ],
+   "answer_order": [
+    3,
+    4,
+    7,
+    0,
+    2,
+    6,
+    5,
+    1
+   ]
+  },
+  "explanation": "평소에는 회색 테두리이고, 입력칸이 선택된 동안만 input:focus 규칙으로 테두리가 파란색이 됩니다.\n\n올바른 순서:\n1) <style>\n2) input { border: 2px solid gray; }\n3) input:focus { border-color: blue; }\n4) </style>\n5) <form>\n6)   <label for=\"name\">이름</label>\n7)   <input id=\"name\" type=\"text\">\n8) </form>"
+ },
+ {
+  "id": "html-28-3-blank-1",
+  "type": "blank",
+  "title": "포커스 가상 클래스 빈칸",
+  "description": "입력칸이 선택되었을 때만 테두리가 파란색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ninput{{1}} { border-color: blue; }\n</style>\n<input type=\"text\">",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":focus"
+     ],
+     "hint": "콜론과 선택된 상태 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":focus\"예요. :focus 는 키보드나 클릭으로 선택된 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-3-short-2",
+  "type": "short",
+  "title": "선택된 입력칸 배경색",
+  "description": "다음 코드를 브라우저로 열고 입력칸을 클릭한 뒤 마우스를 입력칸 밖으로 빼요. 이때 입력칸 배경은 무슨 색일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\ninput { background: white; }\ninput:hover { background: lightgray; }\ninput:focus { background: lightyellow; }\n</style>\n<input type=\"text\">",
+   "answer": [
+    "lightyellow"
+   ]
+  },
+  "explanation": "정답은 \"lightyellow\"예요. 마우스를 빼서 :hover 는 풀렸지만, 클릭으로 선택된 :focus 상태는 계속 남아 있습니다."
+ },
+ {
+  "id": "html-28-3-short-3",
+  "type": "short",
+  "title": "포커스 상태 이름 쓰기",
+  "description": "입력칸이 선택된 상태를 고르도록 빈칸(___)에 들어갈 가상 클래스 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\ninput:___ { border-color: blue; }\n</style>",
+   "answer": [
+    "focus"
+   ]
+  },
+  "explanation": "정답은 \"focus\"예요. :focus 는 키보드나 클릭으로 선택된 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-3-code-1",
+  "type": "code",
+  "title": "입력칸 포커스 테두리",
+  "description": "style 요소에서 input:focus 로 입력칸이 선택되면 테두리 색(border-color)이 blue 가 되게 하고, input 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-3",
+  "content": {
+   "starter_code": "<!-- input:focus 규칙을 쓰고, 입력칸을 하나 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])input:focus\\s*\\{([^}]*[;\\s])?border(-color)?\\s*:\\s*[^;}]*\\bblue\\b",
+     "message": "input:focus { border-color: blue; } 로 선택된 입력칸의 테두리를 파랗게 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<input\\b[^>]*>",
+     "message": "<input> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\ninput:focus {\n  border-color: blue;\n}\n</style>\n<input type=\"text\">"
+  },
+  "explanation": ":focus 는 키보드나 클릭으로 선택되어 입력을 받을 수 있는 동안 적용됩니다.\n\n모범 답안:\n<style>\ninput:focus {\n  border-color: blue;\n}\n</style>\n<input type=\"text\">"
+ },
+ {
+  "id": "html-28-4-mcq-1",
+  "type": "mcq",
+  "title": ":active 개념",
+  "description": ":active 는 요소가 어떤 상태일 때를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "choices": [
+    "마우스를 올리기만 했을 때",
+    "마우스 버튼으로 누르고 있는 동안",
+    "한 번 클릭한 뒤 계속",
+    "입력칸에 글자를 쓰는 동안"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"마우스 버튼으로 누르고 있는 동안\"이에요. 버튼을 누르는 순간부터 손을 뗄 때까지만 :active 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-28-4-mcq-2",
+  "type": "mcq",
+  "title": "액티브 스타일 올바른 코드",
+  "description": "버튼을 누르고 있는 동안 크기를 0.95 배로 줄이는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "choices": [
+    "button:hover { transform: scale(0.95); }",
+    "button:active { transform: 0.95; }",
+    "button:active { transform: scale(0.95); }",
+    "button:press { transform: scale(0.95); }"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 누르는 동안은 :active 로 고르고, 크기 조절은 transform: scale(배율) 로 씁니다. :press 라는 가상 클래스는 없어요."
+ },
+ {
+  "id": "html-28-4-mcq-3",
+  "type": "mcq",
+  "title": "액티브 스타일 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 버튼을 누르고 있다가 손을 떼면 버튼 크기는 어떻게 될까요?\n<style>\nbutton:active { transform: scale(0.95); }\n</style>\n<button>누르기</button>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "choices": [
+    "원래 크기로 돌아온다",
+    "작아진 채로 남는다",
+    "두 배로 커진다",
+    "버튼이 사라진다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"원래 크기로 돌아온다\"예요. :active 는 누르고 있는 동안만 적용되므로, 손을 떼면 scale(0.95) 가 풀립니다."
+ },
+ {
+  "id": "html-28-4-parsons-1",
+  "type": "parsons",
+  "title": "액티브 스타일 순서 맞추기 1",
+  "description": "버튼을 누르는 동안 조금 작아지는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "fragments": [
+    "  transform: scale(0.95);",
+    "}",
+    "button:active {"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "button:active 선택자 다음 { } 안에 transform 을 씁니다.\n\n올바른 순서:\n1) button:active {\n2)   transform: scale(0.95);\n3) }"
+ },
+ {
+  "id": "html-28-4-parsons-2",
+  "type": "parsons",
+  "title": "액티브 스타일 순서 맞추기 2",
+  "description": "style 요소 안에 button:active 규칙을 여러 줄로 쓰고, 그 아래 버튼 \"누르기\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "fragments": [
+    "  transform: scale(0.95);",
+    "button:active {",
+    "}",
+    "<button>누르기</button>",
+    "<style>",
+    "</style>"
+   ],
+   "answer_order": [
+    4,
+    1,
+    0,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "규칙을 style 에 쓰면 아래 버튼을 누르는 동안 버튼이 살짝 작아집니다.\n\n올바른 순서:\n1) <style>\n2) button:active {\n3)   transform: scale(0.95);\n4) }\n5) </style>\n6) <button>누르기</button>"
+ },
+ {
+  "id": "html-28-4-parsons-3",
+  "type": "parsons",
+  "title": "액티브 스타일 순서 맞추기 3",
+  "description": "버튼 기본 규칙(padding), :hover 규칙, :active 규칙을 이 순서대로 쓰고, 그 아래 버튼 \"보내기\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "fragments": [
+    "<button>보내기</button>",
+    "button { padding: 8px; }",
+    "button:hover { background: lightblue; }",
+    "<style>",
+    "</style>",
+    "button:active { transform: scale(0.95); }"
+   ],
+   "answer_order": [
+    3,
+    1,
+    2,
+    5,
+    4,
+    0
+   ]
+  },
+  "explanation": "마우스를 올리면 :hover 로 배경이 바뀌고, 누르는 동안에는 :active 로 버튼이 작아집니다.\n\n올바른 순서:\n1) <style>\n2) button { padding: 8px; }\n3) button:hover { background: lightblue; }\n4) button:active { transform: scale(0.95); }\n5) </style>\n6) <button>보내기</button>"
+ },
+ {
+  "id": "html-28-4-blank-1",
+  "type": "blank",
+  "title": "액티브 가상 클래스 빈칸",
+  "description": "버튼을 누르고 있는 동안에만 작아지도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbutton{{1}} { transform: scale(0.95); }\n</style>\n<button>누르기</button>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":active"
+     ],
+     "hint": "콜론과 누르고 있는 상태 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":active\"예요. :active 는 마우스 버튼으로 누르고 있는 동안을 고릅니다."
+ },
+ {
+  "id": "html-28-4-short-2",
+  "type": "short",
+  "title": "누르는 동안의 배경색",
+  "description": "다음 코드를 브라우저로 열고 버튼 위에서 마우스 버튼을 누르고 있어요. 이때 버튼 배경은 무슨 색일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nbutton:hover { background: yellow; }\nbutton:active { background: orange; }\n</style>\n<button>누르기</button>",
+   "answer": [
+    "orange"
+   ]
+  },
+  "explanation": "정답은 \"orange\"예요. 누르는 동안은 :hover 와 :active 가 둘 다 해당하는데, 같은 우선순위라 나중에 쓴 button:active 규칙이 이깁니다."
+ },
+ {
+  "id": "html-28-4-short-3",
+  "type": "short",
+  "title": "액티브 상태 이름 쓰기",
+  "description": "버튼을 누르고 있는 상태를 고르도록 빈칸(___)에 들어갈 가상 클래스 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nbutton:___ { transform: scale(0.95); }\n</style>",
+   "answer": [
+    "active"
+   ]
+  },
+  "explanation": "정답은 \"active\"예요. :active 는 누르고 있는 동안의 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-4-code-1",
+  "type": "code",
+  "title": "누르는 동안 버튼 줄이기",
+  "description": "style 요소에서 button:active 로 버튼을 누르고 있는 동안 transform: scale(0.95) 로 조금 작아지게 하고, button 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-4",
+  "content": {
+   "starter_code": "<!-- button:active 규칙을 쓰고, 버튼을 하나 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])button:active\\s*\\{([^}]*[;\\s])?transform\\s*:\\s*scale\\(\\s*0?\\.\\d+\\s*\\)",
+     "message": "button:active { transform: scale(0.95); } 로 누르는 동안 버튼을 작게 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*>[\\s\\S]*?</button>",
+     "message": "<button> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nbutton:active {\n  transform: scale(0.95);\n}\n</style>\n<button>누르기</button>"
+  },
+  "explanation": ":active 는 마우스 버튼을 누르고 있는 동안만 적용되어, 눌리는 느낌을 줄 때 씁니다.\n\n모범 답안:\n<style>\nbutton:active {\n  transform: scale(0.95);\n}\n</style>\n<button>누르기</button>"
+ },
+ {
+  "id": "html-28-5-mcq-1",
+  "type": "mcq",
+  "title": "상태 선택자 종합 개념",
+  "description": "가상 클래스와 상태가 바르게 짝지어진 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "choices": [
+    ":focus — 마우스 버튼을 누르고 있는 동안",
+    ":active — 입력칸이 선택된 상태",
+    ":hover — 마우스가 요소 위에 올라간 상태",
+    ":hover — 키보드로 선택된 상태"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \":hover — 마우스가 요소 위에 올라간 상태\"예요. :focus 는 선택되어 입력을 받는 상태, :active 는 누르고 있는 동안입니다."
+ },
+ {
+  "id": "html-28-5-mcq-2",
+  "type": "mcq",
+  "title": "상태 선택자 종합 올바른 코드",
+  "description": "입력칸이 선택되면 2px 파란 실선 외곽선(outline)이 보이게 하는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "choices": [
+    "input:focus { outline: 2px solid blue; }",
+    "input:hover { outline: 2px solid blue; }",
+    "input:focus { outline: 2px, solid, blue; }",
+    "input focus { outline: 2px solid blue; }"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 선택된 상태는 :focus 로 고르고, outline 값은 쉼표 없이 공백으로 나열합니다. input focus 는 input 안의 focus 요소를 고르는 자손 선택자가 돼요."
+ },
+ {
+  "id": "html-28-5-mcq-3",
+  "type": "mcq",
+  "title": "상태 선택자 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 버튼 위에 마우스를 올리기만 하면(누르지 않음) 버튼은 어떻게 보일까요?\n<style>\nbutton:hover { background: #333; color: white; }\nbutton:active { opacity: .8; }\n</style>\n<button>확인</button>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "choices": [
+    "조금 투명해지기만 한다",
+    "아무 변화가 없다",
+    "어두운 배경에 조금 투명해진다",
+    "어두운 회색 배경에 흰 글자가 된다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"어두운 회색 배경에 흰 글자가 된다\"예요. 마우스를 올리기만 하면 :hover 만 적용되고, opacity 는 누르고 있는 동안(:active)에만 적용됩니다."
+ },
+ {
+  "id": "html-28-5-parsons-1",
+  "type": "parsons",
+  "title": "상태 선택자 종합 순서 맞추기 1",
+  "description": "style 요소 안에 button:hover 규칙을 먼저, button:active 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "fragments": [
+    "button:hover { background: #333; }",
+    "<style>",
+    "button:active { opacity: .8; }",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "explanation": "상태마다 선택자:상태 형태의 규칙을 따로 씁니다.\n\n올바른 순서:\n1) <style>\n2) button:hover { background: #333; }\n3) button:active { opacity: .8; }\n4) </style>"
+ },
+ {
+  "id": "html-28-5-parsons-2",
+  "type": "parsons",
+  "title": "상태 선택자 종합 순서 맞추기 2",
+  "description": "style 요소 안에 :hover, :focus, :active 규칙을 이 순서대로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "fragments": [
+    "button:active { opacity: .8; }",
+    "button:hover { background: #333; }",
+    "</style>",
+    "input:focus { outline: 2px solid blue; }",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": ":hover 는 마우스가 올라갔을 때, :focus 는 선택되었을 때, :active 는 누르는 동안 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) button:hover { background: #333; }\n3) input:focus { outline: 2px solid blue; }\n4) button:active { opacity: .8; }\n5) </style>"
+ },
+ {
+  "id": "html-28-5-parsons-3",
+  "type": "parsons",
+  "title": "상태 선택자 종합 순서 맞추기 3",
+  "description": ":focus, :hover, :active 규칙을 이 순서대로 쓰고, 그 아래 글자 입력칸과 버튼 \"검색\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<style>",
+    "button:active { opacity: .8; }",
+    "<button>검색</button>",
+    "<input type=\"text\">",
+    "button:hover { background: #333; }",
+    "input:focus { outline: 2px solid blue; }"
+   ],
+   "answer_order": [
+    1,
+    6,
+    5,
+    2,
+    0,
+    4,
+    3
+   ]
+  },
+  "explanation": "입력칸은 선택되면 파란 외곽선이, 버튼은 마우스를 올리면 어두운 배경이, 누르면 살짝 투명해집니다.\n\n올바른 순서:\n1) <style>\n2) input:focus { outline: 2px solid blue; }\n3) button:hover { background: #333; }\n4) button:active { opacity: .8; }\n5) </style>\n6) <input type=\"text\">\n7) <button>검색</button>"
+ },
+ {
+  "id": "html-28-5-blank-1",
+  "type": "blank",
+  "title": ":hover 빈칸",
+  "description": "버튼에 마우스를 올리면 배경이 #333 이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbutton{{1}} { background: #333; }\ninput:focus { outline: 2px solid blue; }\nbutton:active { opacity: .8; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":hover"
+     ],
+     "hint": "마우스가 올라간 상태"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":hover\"예요. :hover 는 마우스가 요소 위에 올라간 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-5-blank-2",
+  "type": "blank",
+  "title": ":focus 빈칸",
+  "description": "입력칸이 선택되면 파란 외곽선이 보이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbutton:hover { background: #333; }\ninput{{1}} { outline: 2px solid blue; }\nbutton:active { opacity: .8; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":focus"
+     ],
+     "hint": "선택되어 입력을 받는 상태"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":focus\"예요. :focus 는 키보드나 클릭으로 선택된 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-5-blank-3",
+  "type": "blank",
+  "title": ":active 빈칸",
+  "description": "버튼을 누르고 있는 동안 살짝 투명해지도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbutton:hover { background: #333; }\ninput:focus { outline: 2px solid blue; }\nbutton{{1}} { opacity: .8; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":active"
+     ],
+     "hint": "누르고 있는 동안의 상태"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":active\"예요. :active 는 누르고 있는 동안의 상태를 고릅니다."
+ },
+ {
+  "id": "html-28-5-code-1",
+  "type": "code",
+  "title": ":hover, :focus, :active 모두 쓰기",
+  "description": "style 요소에 :hover, :focus, :active 를 각각 쓴 규칙을 하나씩 만드세요 (예: button:hover { background: #333; }, input:focus { outline: 2px solid blue; }, button:active { opacity: .8; }). 그리고 input 과 button 요소를 하나씩 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-28-5",
+  "content": {
+   "starter_code": "<!-- :hover, :focus, :active 규칙을 쓰고, 입력칸과 버튼을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": ":hover\\s*\\{\\s*[a-z-]+\\s*:\\s*[^;}\\s]",
+     "message": ":hover 규칙을 만들고 { } 안에 스타일을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": ":focus\\s*\\{\\s*[a-z-]+\\s*:\\s*[^;}\\s]",
+     "message": ":focus 규칙을 만들고 { } 안에 스타일을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": ":active\\s*\\{\\s*[a-z-]+\\s*:\\s*[^;}\\s]",
+     "message": ":active 규칙을 만들고 { } 안에 스타일을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<input\\b[^>]*>",
+     "message": "<input> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*>[\\s\\S]*?</button>",
+     "message": "<button> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nbutton:hover { background: #333; color: white; }\ninput:focus { outline: 2px solid blue; }\nbutton:active { opacity: .8; }\n</style>\n<input type=\"text\">\n<button>검색</button>"
+  },
+  "explanation": ":hover 는 마우스가 올라갔을 때, :focus 는 선택되었을 때, :active 는 누르는 동안 적용되는 상태 선택자입니다.\n\n모범 답안:\n<style>\nbutton:hover { background: #333; color: white; }\ninput:focus { outline: 2px solid blue; }\nbutton:active { opacity: .8; }\n</style>\n<input type=\"text\">\n<button>검색</button>"
+ },
+ {
+  "id": "html-29-1-mcq-1",
+  "type": "mcq",
+  "title": "구조적 가상 클래스 개념",
+  "description": "구조적 가상 클래스는 무엇을 기준으로 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "choices": [
+    "마우스가 올라간 상태",
+    "형제들 사이에서의 위치 (첫째, 마지막, n번째)",
+    "요소의 class 이름",
+    "요소 안의 글자 내용"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"형제들 사이에서의 위치 (첫째, 마지막, n번째)\"예요. :first-child, :last-child, :nth-child() 처럼 요소가 형제 중 몇 번째인지로 고릅니다."
+ },
+ {
+  "id": "html-29-1-mcq-2",
+  "type": "mcq",
+  "title": "구조적 가상 클래스 올바른 코드",
+  "description": "목록의 첫 번째 li 만 굵게 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "choices": [
+    "li:first { font-weight: bold; }",
+    "li.first-child { font-weight: bold; }",
+    "first-child:li { font-weight: bold; }",
+    "li:first-child { font-weight: bold; }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 고를 요소 뒤에 :first-child 를 붙입니다. :first 는 이런 용도로 쓸 수 없고, .first-child 는 클래스 선택자가 돼요."
+ },
+ {
+  "id": "html-29-1-mcq-3",
+  "type": "mcq",
+  "title": "구조적 가상 클래스 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 굵게 보이는 항목은 무엇일까요?\n<style>\nli:first-child { font-weight: bold; }\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n  <li>감</li>\n</ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "choices": [
+    "\"사과\" 만",
+    "\"감\" 만",
+    "세 항목 모두",
+    "\"배\" 와 \"감\""
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"사과\" 만이에요. li:first-child 는 형제 li 들 중 첫 번째인 \"사과\" 만 고릅니다."
+ },
+ {
+  "id": "html-29-1-parsons-1",
+  "type": "parsons",
+  "title": "구조적 가상 클래스 순서 맞추기 1",
+  "description": "첫 번째 li 를 굵게 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "fragments": [
+    "  font-weight: bold;",
+    "li:first-child {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "고를 요소 li 뒤에 :first-child 를 붙이고 { } 안에 선언을 씁니다.\n\n올바른 순서:\n1) li:first-child {\n2)   font-weight: bold;\n3) }"
+ },
+ {
+  "id": "html-29-1-parsons-2",
+  "type": "parsons",
+  "title": "구조적 가상 클래스 순서 맞추기 2",
+  "description": "li:first-child 규칙을 쓴 뒤, 굵게 보일 \"사과\" 와 보통 굵기 \"배\" 가 차례로 든 ul 목록을 만들도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "fragments": [
+    "<style>",
+    "<ul>",
+    "</style>",
+    "li:first-child { font-weight: bold; }",
+    "  <li>사과</li>",
+    "</ul>",
+    "  <li>배</li>"
+   ],
+   "answer_order": [
+    0,
+    3,
+    2,
+    1,
+    4,
+    6,
+    5
+   ]
+  },
+  "explanation": "ul 안의 첫 번째 li 인 \"사과\" 만 굵게 보입니다.\n\n올바른 순서:\n1) <style>\n2) li:first-child { font-weight: bold; }\n3) </style>\n4) <ul>\n5)   <li>사과</li>\n6)   <li>배</li>\n7) </ul>"
+ },
+ {
+  "id": "html-29-1-parsons-3",
+  "type": "parsons",
+  "title": "구조적 가상 클래스 순서 맞추기 3",
+  "description": "첫째 li 를 굵게 하는 규칙을 먼저, 마지막 li 를 회색으로 하는 규칙을 다음에 쓰고, \"첫째\", \"둘째\", \"셋째\" 가 차례로 든 ul 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "fragments": [
+    "  <li>셋째</li>",
+    "  <li>둘째</li>",
+    "li:last-child { color: gray; }",
+    "  <li>첫째</li>",
+    "</style>",
+    "<style>",
+    "</ul>",
+    "li:first-child { font-weight: bold; }",
+    "<ul>"
+   ],
+   "answer_order": [
+    5,
+    7,
+    2,
+    4,
+    8,
+    3,
+    1,
+    0,
+    6
+   ]
+  },
+  "explanation": "\"첫째\" 는 :first-child 로 굵게, \"셋째\" 는 :last-child 로 회색이 됩니다. 가운데 \"둘째\" 는 그대로예요.\n\n올바른 순서:\n1) <style>\n2) li:first-child { font-weight: bold; }\n3) li:last-child { color: gray; }\n4) </style>\n5) <ul>\n6)   <li>첫째</li>\n7)   <li>둘째</li>\n8)   <li>셋째</li>\n9) </ul>"
+ },
+ {
+  "id": "html-29-1-blank-1",
+  "type": "blank",
+  "title": "first-child 빈칸",
+  "description": "형제 중 첫 번째 li 만 굵게 보이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nli{{1}} { font-weight: bold; }\n</style>\n<ul>\n  <li>굵은 항목</li>\n  <li>보통 항목</li>\n</ul>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":first-child"
+     ],
+     "hint": "콜론과 첫 번째 자식을 뜻하는 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":first-child\"예요. 형제 중 첫 번째 요소를 고르는 구조적 가상 클래스입니다."
+ },
+ {
+  "id": "html-29-1-short-2",
+  "type": "short",
+  "title": "굵은 항목 개수",
+  "description": "다음 코드를 브라우저로 열면 굵게 보이는 항목은 몇 개일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:first-child { font-weight: bold; }\n</style>\n<ul>\n  <li>A</li>\n  <li>B</li>\n</ul>\n<ol>\n  <li>C</li>\n  <li>D</li>\n</ol>",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. :first-child 는 부모마다 따로 따지므로 ul 의 첫째 A 와 ol 의 첫째 C 가 모두 굵게 보입니다."
+ },
+ {
+  "id": "html-29-1-short-3",
+  "type": "short",
+  "title": "first-child 이름 쓰기",
+  "description": "형제 중 첫 번째 요소를 고르도록 빈칸(___)에 들어갈 가상 클래스 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:___ { font-weight: bold; }\n</style>",
+   "answer": [
+    "first-child"
+   ]
+  },
+  "explanation": "정답은 \"first-child\"예요. :first-child 는 형제 중 첫 번째 요소를 고릅니다."
+ },
+ {
+  "id": "html-29-1-code-1",
+  "type": "code",
+  "title": "구조적 가상 클래스 예시",
+  "description": "style 요소에서 li:first-child 로 목록의 첫 번째 li 를 굵게(font-weight: bold) 만들고, ul 안에 li 를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-1",
+  "content": {
+   "starter_code": "<!-- li:first-child 규칙을 쓰고, ul 목록을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])li:first-child\\s*\\{([^}]*[;\\s])?font-weight\\s*:\\s*(bold|[6-9]00)\\b",
+     "message": "li:first-child { font-weight: bold; } 로 첫 번째 li 를 굵게 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*<li\\b[\\s\\S]*</ul>",
+     "message": "ul 안에 li 를 두 개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nli:first-child {\n  font-weight: bold;\n}\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n</ul>"
+  },
+  "explanation": "구조적 가상 클래스는 요소가 형제 중 몇 번째인지로 대상을 고릅니다.\n\n모범 답안:\n<style>\nli:first-child {\n  font-weight: bold;\n}\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n</ul>"
+ },
+ {
+  "id": "html-29-2-mcq-1",
+  "type": "mcq",
+  "title": ":first-child 개념",
+  "description": "p:first-child 는 어떤 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "choices": [
+    "첫 번째 자식 p 를 가진 부모 요소",
+    "문서 전체에서 첫 번째 p 하나만",
+    "형제들 중 첫 번째 자리에 있는 p",
+    "마우스로 처음 누른 p"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"형제들 중 첫 번째 자리에 있는 p\"예요. :first-child 는 그 요소 자신이 부모의 첫 번째 자식인지를 따지고, 부모마다 하나씩 해당될 수 있습니다."
+ },
+ {
+  "id": "html-29-2-mcq-2",
+  "type": "mcq",
+  "title": ":first-child 올바른 코드",
+  "description": "각 목록의 첫 번째 li 를 빨간색으로 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "choices": [
+    "li:first-child { color: red; }",
+    "ul:first-child { color: red; }",
+    "li:child(1) { color: red; }",
+    "li:first-child() { color: red; }"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. :first-child 는 고르려는 요소(li) 자신에 붙이고 괄호를 쓰지 않습니다. ul:first-child 는 첫 번째 자식인 ul 을 고르게 돼요."
+ },
+ {
+  "id": "html-29-2-mcq-3",
+  "type": "mcq",
+  "title": ":first-child 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 빨간색으로 보이는 문단은 무엇일까요?\n<style>\np:first-child { color: red; }\n</style>\n<div>\n  <h2>제목</h2>\n  <p>하나</p>\n  <p>둘</p>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "choices": [
+    "\"하나\" 만",
+    "\"하나\" 와 \"둘\"",
+    "\"둘\" 만",
+    "빨간 문단이 없다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"빨간 문단이 없다\"예요. div 의 첫 번째 자식은 h2 라서, p 중에는 첫 번째 자식인 것이 없습니다. :first-child 는 같은 종류 중 첫째가 아니라 모든 형제 중 첫째를 봐요."
+ },
+ {
+  "id": "html-29-2-parsons-1",
+  "type": "parsons",
+  "title": ":first-child 순서 맞추기 1",
+  "description": "첫 번째 li 의 글자색을 red 로 지정하는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "fragments": [
+    "  color: red;",
+    "}",
+    "li:first-child {"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "li 뒤에 :first-child 를 붙이고 { } 안에 color 를 씁니다.\n\n올바른 순서:\n1) li:first-child {\n2)   color: red;\n3) }"
+ },
+ {
+  "id": "html-29-2-parsons-2",
+  "type": "parsons",
+  "title": ":first-child 순서 맞추기 2",
+  "description": "li:first-child 규칙을 쓴 뒤, \"1등\", \"2등\" 이 차례로 든 ol 목록을 만들도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "fragments": [
+    "<ol>",
+    "</ol>",
+    "<style>",
+    "  <li>1등</li>",
+    "</style>",
+    "  <li>2등</li>",
+    "li:first-child { color: red; }"
+   ],
+   "answer_order": [
+    2,
+    6,
+    4,
+    0,
+    3,
+    5,
+    1
+   ]
+  },
+  "explanation": "ol 의 첫 번째 li 인 \"1등\" 만 빨간색이 됩니다.\n\n올바른 순서:\n1) <style>\n2) li:first-child { color: red; }\n3) </style>\n4) <ol>\n5)   <li>1등</li>\n6)   <li>2등</li>\n7) </ol>"
+ },
+ {
+  "id": "html-29-2-parsons-3",
+  "type": "parsons",
+  "title": ":first-child 순서 맞추기 3",
+  "description": "li:first-child 규칙을 쓴 뒤, \"사과\" 가 든 ul 목록과 \"하나\" 가 든 ol 목록을 차례로 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "fragments": [
+    "<ul>",
+    "<ol>",
+    "</ul>",
+    "<style>",
+    "</ol>",
+    "li:first-child { color: red; }",
+    "</style>",
+    "  <li>사과</li>",
+    "  <li>하나</li>"
+   ],
+   "answer_order": [
+    3,
+    5,
+    6,
+    0,
+    7,
+    2,
+    1,
+    8,
+    4
+   ]
+  },
+  "explanation": ":first-child 는 부모마다 따로 따지므로 ul 의 \"사과\" 와 ol 의 \"하나\" 가 모두 빨간색이 됩니다.\n\n올바른 순서:\n1) <style>\n2) li:first-child { color: red; }\n3) </style>\n4) <ul>\n5)   <li>사과</li>\n6) </ul>\n7) <ol>\n8)   <li>하나</li>\n9) </ol>"
+ },
+ {
+  "id": "html-29-2-blank-1",
+  "type": "blank",
+  "title": "first-child 빈칸",
+  "description": "형제 중 첫 번째 li 만 빨간색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nli{{1}} { color: red; }\n</style>\n<ul>\n  <li>빨간 항목</li>\n  <li>보통 항목</li>\n</ul>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":first-child"
+     ],
+     "hint": "콜론과 첫 번째 자식을 뜻하는 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":first-child\"예요. 형제 중 첫 번째 요소를 고릅니다."
+ },
+ {
+  "id": "html-29-2-short-2",
+  "type": "short",
+  "title": "빨간 항목 고르기",
+  "description": "다음 코드를 브라우저로 열면 빨간색 글자로 보이는 항목은 무엇일까요? 항목 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:first-child { color: red; }\n</style>\n<ul>\n  <li>봄</li>\n  <li>여름</li>\n  <li>가을</li>\n</ul>",
+   "answer": [
+    "봄"
+   ]
+  },
+  "explanation": "정답은 \"봄\"이에요. li:first-child 는 형제 li 중 첫 번째인 \"봄\" 만 고릅니다."
+ },
+ {
+  "id": "html-29-2-short-3",
+  "type": "short",
+  "title": ":first-child 붙일 요소 쓰기",
+  "description": "목록의 첫 번째 항목만 빨간색으로 만들려고 해요. :first-child 를 붙일 요소 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n___:first-child { color: red; }\n</style>\n<ul>\n  <li>빨간 항목</li>\n  <li>보통 항목</li>\n</ul>",
+   "answer": [
+    "li"
+   ]
+  },
+  "explanation": "정답은 \"li\"예요. :first-child 는 고르려는 요소 자신에 붙입니다. ul 에 붙이면 \"첫 번째 자식인 ul\" 을 고르게 돼요."
+ },
+ {
+  "id": "html-29-2-code-1",
+  "type": "code",
+  "title": ":first-child 사용",
+  "description": "style 요소에서 li:first-child 로 첫 번째 li 의 글자색을 red 로 지정하고, ul 안에 li 를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-2",
+  "content": {
+   "starter_code": "<!-- li:first-child 규칙을 쓰고, ul 목록을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])li:first-child\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "li:first-child { color: red; } 로 첫 번째 li 를 빨간색으로 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*<li\\b[\\s\\S]*</ul>",
+     "message": "ul 안에 li 를 두 개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nli:first-child {\n  color: red;\n}\n</style>\n<ul>\n  <li>봄</li>\n  <li>여름</li>\n</ul>"
+  },
+  "explanation": ":first-child 는 그 요소가 부모의 첫 번째 자식일 때 적용됩니다.\n\n모범 답안:\n<style>\nli:first-child {\n  color: red;\n}\n</style>\n<ul>\n  <li>봄</li>\n  <li>여름</li>\n</ul>"
+ },
+ {
+  "id": "html-29-3-mcq-1",
+  "type": "mcq",
+  "title": ":last-child 개념",
+  "description": ":last-child 는 어떤 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "choices": [
+    "형제들 중 첫 번째 요소",
+    "형제들 중 마지막 요소",
+    "문서의 맨 마지막 줄",
+    "마지막에 마우스를 올린 요소"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"형제들 중 마지막 요소\"예요. :last-child 는 그 요소가 부모의 마지막 자식일 때 적용됩니다."
+ },
+ {
+  "id": "html-29-3-mcq-2",
+  "type": "mcq",
+  "title": ":last-child 올바른 코드",
+  "description": "목록의 마지막 li 의 테두리를 없애는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "choices": [
+    "li:last { border: none; }",
+    "li:end-child { border: none; }",
+    "li:last-child { border = none; }",
+    "li:last-child { border: none; }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 마지막 자식은 :last-child 로 고르고, 선언은 속성: 값; 형태로 씁니다."
+ },
+ {
+  "id": "html-29-3-mcq-3",
+  "type": "mcq",
+  "title": ":last-child 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 아래 테두리(밑줄)가 보이는 항목은 무엇일까요?\n<style>\nli { border-bottom: 1px solid gray; }\nli:last-child { border: none; }\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n  <li>문의</li>\n</ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "choices": [
+    "\"홈\" 과 \"소개\"",
+    "\"문의\" 만",
+    "세 항목 모두",
+    "하나도 없다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"홈\" 과 \"소개\"예요. 모든 li 에 아래 테두리를 준 뒤, 마지막 li 인 \"문의\" 만 :last-child 규칙으로 테두리를 없앴습니다."
+ },
+ {
+  "id": "html-29-3-parsons-1",
+  "type": "parsons",
+  "title": ":last-child 순서 맞추기 1",
+  "description": "마지막 li 의 테두리를 없애는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "fragments": [
+    "}",
+    "li:last-child {",
+    "  border: none;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "li 뒤에 :last-child 를 붙이고 { } 안에 border: none; 을 씁니다.\n\n올바른 순서:\n1) li:last-child {\n2)   border: none;\n3) }"
+ },
+ {
+  "id": "html-29-3-parsons-2",
+  "type": "parsons",
+  "title": ":last-child 순서 맞추기 2",
+  "description": "style 요소 안에 모든 li 에 아래 테두리를 주는 규칙을 먼저, 마지막 li 의 테두리를 없애는 규칙을 여러 줄로 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "fragments": [
+    "li:last-child {",
+    "}",
+    "li { border-bottom: 1px solid gray; }",
+    "  border: none;",
+    "<style>",
+    "</style>"
+   ],
+   "answer_order": [
+    4,
+    2,
+    0,
+    3,
+    1,
+    5
+   ]
+  },
+  "explanation": "먼저 모든 li 에 테두리를 주고, 마지막 li 만 :last-child 로 테두리를 없앱니다.\n\n올바른 순서:\n1) <style>\n2) li { border-bottom: 1px solid gray; }\n3) li:last-child {\n4)   border: none;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-29-3-parsons-3",
+  "type": "parsons",
+  "title": ":last-child 순서 맞추기 3",
+  "description": "모든 li 의 아래 테두리 규칙과 :last-child 규칙을 차례로 쓰고, \"홈\", \"소개\", \"문의\" 가 차례로 든 ul 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "fragments": [
+    "  <li>홈</li>",
+    "  <li>소개</li>",
+    "<ul>",
+    "li { border-bottom: 1px solid gray; }",
+    "</ul>",
+    "<style>",
+    "</style>",
+    "li:last-child { border: none; }",
+    "  <li>문의</li>"
+   ],
+   "answer_order": [
+    5,
+    3,
+    7,
+    6,
+    2,
+    0,
+    1,
+    8,
+    4
+   ]
+  },
+  "explanation": "항목 사이에만 구분선이 생기고, 마지막 \"문의\" 아래에는 선이 없습니다.\n\n올바른 순서:\n1) <style>\n2) li { border-bottom: 1px solid gray; }\n3) li:last-child { border: none; }\n4) </style>\n5) <ul>\n6)   <li>홈</li>\n7)   <li>소개</li>\n8)   <li>문의</li>\n9) </ul>"
+ },
+ {
+  "id": "html-29-3-blank-1",
+  "type": "blank",
+  "title": "last-child 빈칸",
+  "description": "모든 li 에 아래 테두리를 주고, 마지막 li 만 테두리를 없애도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nli { border-bottom: 1px solid gray; }\nli{{1}} { border: none; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":last-child"
+     ],
+     "hint": "콜론과 마지막 자식을 뜻하는 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":last-child\"예요. 형제 중 마지막 요소를 고르는 구조적 가상 클래스입니다."
+ },
+ {
+  "id": "html-29-3-short-2",
+  "type": "short",
+  "title": "빨간 항목 고르기",
+  "description": "다음 코드를 브라우저로 열면 빨간색 글자로 보이는 항목은 무엇일까요? 항목 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:last-child { color: red; }\n</style>\n<ul>\n  <li>월</li>\n  <li>화</li>\n  <li>수</li>\n</ul>",
+   "answer": [
+    "수"
+   ]
+  },
+  "explanation": "정답은 \"수\"예요. li:last-child 는 형제 li 중 마지막인 \"수\" 만 고릅니다."
+ },
+ {
+  "id": "html-29-3-short-3",
+  "type": "short",
+  "title": "last-child 이름 쓰기",
+  "description": "형제 중 마지막 요소를 고르도록 빈칸(___)에 들어갈 가상 클래스 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:___ { border: none; }\n</style>",
+   "answer": [
+    "last-child"
+   ]
+  },
+  "explanation": "정답은 \"last-child\"예요. :last-child 는 형제 중 마지막 요소를 고릅니다."
+ },
+ {
+  "id": "html-29-3-code-1",
+  "type": "code",
+  "title": ":last-child 로 마지막 구분선 없애기",
+  "description": "style 요소에서 모든 li 에 아래 테두리(border-bottom: 1px solid gray)를 주고, li:last-child 로 마지막 li 의 테두리를 없애세요(border: none). ul 안에 li 를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-3",
+  "content": {
+   "starter_code": "<!-- li 아래 테두리 규칙과 li:last-child 규칙을 쓰고, ul 목록을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])li\\s*\\{([^}]*[;\\s])?border(-bottom)?\\s*:\\s*[^;}\\s]",
+     "message": "li { border-bottom: 1px solid gray; } 로 모든 li 에 아래 테두리를 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])li:last-child\\s*\\{([^}]*[;\\s])?border(-bottom)?\\s*:\\s*(none|0(px)?)\\b",
+     "message": "li:last-child { border: none; } 로 마지막 li 의 테두리를 없애요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*<li\\b[\\s\\S]*</ul>",
+     "message": "ul 안에 li 를 두 개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nli {\n  border-bottom: 1px solid gray;\n}\nli:last-child {\n  border: none;\n}\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n  <li>문의</li>\n</ul>"
+  },
+  "explanation": ":last-child 는 부모의 마지막 자식에 적용되어, 마지막 구분선만 없앨 때 자주 씁니다. li 는 원래 테두리가 없으므로 먼저 테두리를 줘야 차이가 보여요.\n\n모범 답안:\n<style>\nli {\n  border-bottom: 1px solid gray;\n}\nli:last-child {\n  border: none;\n}\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n  <li>문의</li>\n</ul>"
+ },
+ {
+  "id": "html-29-4-mcq-1",
+  "type": "mcq",
+  "title": "nth-child 개념",
+  "description": ":nth-child(even) 는 어떤 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "choices": [
+    "형제 중 홀수 번째(1, 3, 5...) 요소",
+    "형제 중 마지막 요소",
+    "형제 중 짝수 번째(2, 4, 6...) 요소",
+    "class 가 even 인 요소"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"형제 중 짝수 번째(2, 4, 6...) 요소\"예요. :nth-child() 괄호 안에 even 은 짝수, odd 는 홀수, 숫자는 그 번째를 뜻합니다."
+ },
+ {
+  "id": "html-29-4-mcq-2",
+  "type": "mcq",
+  "title": "nth-child 올바른 코드",
+  "description": "표의 짝수 번째 행(tr)에 배경 #f2f2f2 를 주는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "choices": [
+    "tr:nth-child[even] { background: #f2f2f2; }",
+    "tr:nth-child(even) { background: #f2f2f2; }",
+    "tr:nth-child(odd) { background: #f2f2f2; }",
+    "tr:nth-child-even { background: #f2f2f2; }"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. :nth-child 뒤에 소괄호 ( ) 로 수식을 넣고, 짝수는 even 입니다. odd 는 홀수 번째를 고르게 돼요."
+ },
+ {
+  "id": "html-29-4-mcq-3",
+  "type": "mcq",
+  "title": "nth-child 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 빨간색으로 보이는 항목은 무엇일까요?\n<style>\nli:nth-child(odd) { color: red; }\n</style>\n<ul>\n  <li>1번</li>\n  <li>2번</li>\n  <li>3번</li>\n  <li>4번</li>\n</ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "choices": [
+    "\"2번\" 과 \"4번\"",
+    "\"1번\" 만",
+    "네 항목 모두",
+    "\"1번\" 과 \"3번\""
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"1번\" 과 \"3번\"이에요. odd 는 홀수 번째이므로 첫째와 셋째 li 가 빨간색이 됩니다."
+ },
+ {
+  "id": "html-29-4-parsons-1",
+  "type": "parsons",
+  "title": "nth-child 순서 맞추기 1",
+  "description": "짝수 번째 행(tr)에 배경을 주는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "fragments": [
+    "}",
+    "tr:nth-child(even) {",
+    "  background: #f2f2f2;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "tr 뒤에 :nth-child(even) 를 붙이고 { } 안에 background 를 씁니다.\n\n올바른 순서:\n1) tr:nth-child(even) {\n2)   background: #f2f2f2;\n3) }"
+ },
+ {
+  "id": "html-29-4-parsons-2",
+  "type": "parsons",
+  "title": "nth-child 순서 맞추기 2",
+  "description": "짝수 행 배경 규칙을 쓴 뒤, \"1행\", \"2행\" 이 차례로 든 표를 만들도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "fragments": [
+    "tr:nth-child(even) { background: #f2f2f2; }",
+    "  <tr><td>1행</td></tr>",
+    "<table>",
+    "<style>",
+    "  <tr><td>2행</td></tr>",
+    "</style>",
+    "</table>"
+   ],
+   "answer_order": [
+    3,
+    0,
+    5,
+    2,
+    1,
+    4,
+    6
+   ]
+  },
+  "explanation": "두 번째 행인 \"2행\" 이 짝수 번째라서 배경이 칠해집니다.\n\n올바른 순서:\n1) <style>\n2) tr:nth-child(even) { background: #f2f2f2; }\n3) </style>\n4) <table>\n5)   <tr><td>1행</td></tr>\n6)   <tr><td>2행</td></tr>\n7) </table>"
+ },
+ {
+  "id": "html-29-4-parsons-3",
+  "type": "parsons",
+  "title": "nth-child 순서 맞추기 3",
+  "description": "홀수 번째 li 에 배경을 주는 규칙을 먼저, 세 번째 li 를 빨간색으로 하는 규칙을 다음에 쓰고, \"하나\", \"둘\", \"셋\" 이 차례로 든 ol 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "fragments": [
+    "</ol>",
+    "  <li>둘</li>",
+    "  <li>하나</li>",
+    "</style>",
+    "<ol>",
+    "li:nth-child(3) { color: red; }",
+    "  <li>셋</li>",
+    "<style>",
+    "li:nth-child(odd) { background: #eee; }"
+   ],
+   "answer_order": [
+    7,
+    8,
+    5,
+    3,
+    4,
+    2,
+    1,
+    6,
+    0
+   ]
+  },
+  "explanation": ":nth-child(odd) 는 홀수 번째, :nth-child(3) 은 정확히 세 번째를 고릅니다. 그래서 \"셋\" 은 배경도 칠해지고 글자도 빨간색이에요.\n\n올바른 순서:\n1) <style>\n2) li:nth-child(odd) { background: #eee; }\n3) li:nth-child(3) { color: red; }\n4) </style>\n5) <ol>\n6)   <li>하나</li>\n7)   <li>둘</li>\n8)   <li>셋</li>\n9) </ol>"
+ },
+ {
+  "id": "html-29-4-blank-1",
+  "type": "blank",
+  "title": "nth-child 빈칸",
+  "description": "짝수 번째 행(tr)에 배경이 칠해지도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\ntr{{1}}even) { background: #f2f2f2; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":nth-child("
+     ],
+     "hint": "n번째 자식을 고르는 가상 클래스와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":nth-child(\"예요. :nth-child( ) 괄호 안에 even, odd, 숫자 같은 수식을 넣어 패턴으로 고릅니다."
+ },
+ {
+  "id": "html-29-4-short-2",
+  "type": "short",
+  "title": "배경이 칠해진 항목 개수",
+  "description": "다음 코드를 브라우저로 열면 배경이 칠해진 항목은 몇 개일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:nth-child(even) { background: #f2f2f2; }\n</style>\n<ul>\n  <li>A</li>\n  <li>B</li>\n  <li>C</li>\n  <li>D</li>\n  <li>E</li>\n</ul>",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. 다섯 항목 중 짝수 번째는 둘째 B 와 넷째 D 두 개입니다."
+ },
+ {
+  "id": "html-29-4-short-3",
+  "type": "short",
+  "title": "홀수 키워드 쓰기",
+  "description": "형제 중 홀수 번째(1, 3, 5...) li 를 고르도록 빈칸(___)에 들어갈 키워드를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nli:nth-child(___) { background: #eee; }\n</style>",
+   "answer": [
+    "odd",
+    "2n+1",
+    "2n + 1"
+   ]
+  },
+  "explanation": "정답은 \"odd\"예요. odd 는 홀수 번째, even 은 짝수 번째를 뜻합니다. 수식 2n+1 로 써도 같아요."
+ },
+ {
+  "id": "html-29-4-code-1",
+  "type": "code",
+  "title": "표의 짝수 행 배경 주기",
+  "description": "style 요소에서 tr:nth-child(even) 로 짝수 번째 행의 배경(background)을 #f2f2f2 로 지정하고, table 안에 tr 를 두 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-4",
+  "content": {
+   "starter_code": "<!-- tr:nth-child(even) 규칙을 쓰고, 표를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])tr:nth-child\\(\\s*(even|2n)\\s*\\)\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "tr:nth-child(even) { background: #f2f2f2; } 로 짝수 행에 배경을 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<table\\b[^>]*>[\\s\\S]*<tr\\b[\\s\\S]*<tr\\b[\\s\\S]*</table>",
+     "message": "table 안에 tr 를 두 개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\ntr:nth-child(even) {\n  background: #f2f2f2;\n}\n</style>\n<table>\n  <tr><td>1행</td></tr>\n  <tr><td>2행</td></tr>\n  <tr><td>3행</td></tr>\n</table>"
+  },
+  "explanation": ":nth-child() 괄호 안에 even(짝수), odd(홀수), 숫자를 넣어 원하는 패턴의 형제를 고릅니다. 표의 줄무늬를 만들 때 자주 씁니다.\n\n모범 답안:\n<style>\ntr:nth-child(even) {\n  background: #f2f2f2;\n}\n</style>\n<table>\n  <tr><td>1행</td></tr>\n  <tr><td>2행</td></tr>\n  <tr><td>3행</td></tr>\n</table>"
+ },
+ {
+  "id": "html-29-5-mcq-1",
+  "type": "mcq",
+  "title": "구조 선택자 종합 개념",
+  "description": "구조 선택자와 고르는 대상이 바르게 짝지어진 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "choices": [
+    "li:last-child — 형제 중 첫 번째 li",
+    "li:nth-child(odd) — 형제 중 홀수 번째 li",
+    "li:first-child — 형제 중 마지막 li",
+    "li:nth-child(2) — 형제 중 짝수 번째 li 전부"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"li:nth-child(odd) — 형제 중 홀수 번째 li\"예요. :first-child 는 첫째, :last-child 는 마지막, :nth-child(2) 는 정확히 둘째 하나만 고릅니다."
+ },
+ {
+  "id": "html-29-5-mcq-2",
+  "type": "mcq",
+  "title": "구조 선택자 종합 올바른 코드",
+  "description": "목록의 첫 번째 li 는 빨간색, 마지막 li 는 파란색으로 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "choices": [
+    "li:first-child { color: blue; }\nli:last-child { color: red; }",
+    "li:first { color: red; }\nli:last { color: blue; }",
+    "li:first-child { color: red; }\nli:last-child { color: blue; }",
+    "ul:first-child { color: red; }\nul:last-child { color: blue; }"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 첫째는 li:first-child, 마지막은 li:last-child 로 고르며, 고를 요소(li) 자신에 붙입니다."
+ },
+ {
+  "id": "html-29-5-mcq-3",
+  "type": "mcq",
+  "title": "구조 선택자 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"다\" 는 어떻게 보일까요?\n<style>\nli:first-child { color: red; }\nli:last-child { color: blue; }\nli:nth-child(odd) { background: #eee; }\n</style>\n<ul>\n  <li>가</li>\n  <li>나</li>\n  <li>다</li>\n</ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "choices": [
+    "파란 글자, 회색(#eee) 배경",
+    "파란 글자, 배경 없음",
+    "빨간 글자, 회색(#eee) 배경",
+    "검은 글자, 배경 없음"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"파란 글자, 회색(#eee) 배경\"이에요. \"다\" 는 마지막 자식이라 파란 글자이고, 세 번째(홀수 번째)라서 배경도 칠해집니다."
+ },
+ {
+  "id": "html-29-5-parsons-1",
+  "type": "parsons",
+  "title": "구조 선택자 종합 순서 맞추기 1",
+  "description": "style 요소 안에 :first-child 규칙을 먼저, :last-child 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "fragments": [
+    "li:last-child { color: blue; }",
+    "li:first-child { color: red; }",
+    "</style>",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "첫째와 마지막 자식에 각각 다른 스타일을 줄 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) li:first-child { color: red; }\n3) li:last-child { color: blue; }\n4) </style>"
+ },
+ {
+  "id": "html-29-5-parsons-2",
+  "type": "parsons",
+  "title": "구조 선택자 종합 순서 맞추기 2",
+  "description": "style 요소 안에 :first-child, :last-child, :nth-child(odd) 규칙을 이 순서대로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "fragments": [
+    "</style>",
+    "li:nth-child(odd) { background: #eee; }",
+    "li:last-child { color: blue; }",
+    "li:first-child { color: red; }",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": ":first-child 는 첫째, :last-child 는 마지막, :nth-child(odd) 는 홀수 번째를 고릅니다.\n\n올바른 순서:\n1) <style>\n2) li:first-child { color: red; }\n3) li:last-child { color: blue; }\n4) li:nth-child(odd) { background: #eee; }\n5) </style>"
+ },
+ {
+  "id": "html-29-5-parsons-3",
+  "type": "parsons",
+  "title": "구조 선택자 종합 순서 맞추기 3",
+  "description": ":first-child, :last-child, :nth-child(odd) 규칙을 이 순서대로 쓰고, \"가\", \"나\" 가 차례로 든 ul 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "fragments": [
+    "</ul>",
+    "li:nth-child(odd) { background: #eee; }",
+    "li:last-child { color: blue; }",
+    "  <li>가</li>",
+    "<style>",
+    "li:first-child { color: red; }",
+    "  <li>나</li>",
+    "</style>",
+    "<ul>"
+   ],
+   "answer_order": [
+    4,
+    5,
+    2,
+    1,
+    7,
+    8,
+    3,
+    6,
+    0
+   ]
+  },
+  "explanation": "\"가\" 는 첫째이자 홀수 번째라 빨간 글자에 배경이 칠해지고, \"나\" 는 마지막이라 파란 글자가 됩니다.\n\n올바른 순서:\n1) <style>\n2) li:first-child { color: red; }\n3) li:last-child { color: blue; }\n4) li:nth-child(odd) { background: #eee; }\n5) </style>\n6) <ul>\n7)   <li>가</li>\n8)   <li>나</li>\n9) </ul>"
+ },
+ {
+  "id": "html-29-5-blank-1",
+  "type": "blank",
+  "title": "first-child 빈칸",
+  "description": "첫 번째 li 가 빨간색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nli{{1}} { color: red; }\nli:last-child { color: blue; }\nli:nth-child(odd) { background: #eee; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":first-child"
+     ],
+     "hint": "첫 번째 자식"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":first-child\"예요. 형제 중 첫 번째 요소를 고릅니다."
+ },
+ {
+  "id": "html-29-5-blank-2",
+  "type": "blank",
+  "title": "last-child 빈칸",
+  "description": "마지막 li 가 파란색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nli:first-child { color: red; }\nli{{1}} { color: blue; }\nli:nth-child(odd) { background: #eee; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":last-child"
+     ],
+     "hint": "마지막 자식"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":last-child\"예요. 형제 중 마지막 요소를 고릅니다."
+ },
+ {
+  "id": "html-29-5-blank-3",
+  "type": "blank",
+  "title": "nth-child 빈칸",
+  "description": "홀수 번째 li 에 배경이 칠해지도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nli:first-child { color: red; }\nli:last-child { color: blue; }\nli{{1}}odd) { background: #eee; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":nth-child("
+     ],
+     "hint": "n번째 자식을 고르는 가상 클래스와 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":nth-child(\"예요. 괄호 안의 odd 는 홀수 번째를 뜻합니다."
+ },
+ {
+  "id": "html-29-5-code-1",
+  "type": "code",
+  "title": ":first-child, :last-child, :nth-child 모두 쓰기",
+  "description": "style 요소에 li:first-child, li:last-child, li:nth-child( ) 규칙을 하나씩 쓰세요 (예: li:first-child { color: red; }, li:last-child { color: blue; }, li:nth-child(odd) { background: #eee; }). 그리고 ul 안에 li 를 세 개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-29-5",
+  "content": {
+   "starter_code": "<!-- 세 가지 구조 선택자 규칙을 쓰고, ul 목록을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "li:first-child\\s*\\{\\s*[a-z-]+\\s*:\\s*[^;}\\s]",
+     "message": "li:first-child 규칙을 만들고 { } 안에 스타일을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "li:last-child\\s*\\{\\s*[a-z-]+\\s*:\\s*[^;}\\s]",
+     "message": "li:last-child 규칙을 만들고 { } 안에 스타일을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "li:nth-child\\(\\s*[^)\\s][^)]*\\)\\s*\\{\\s*[a-z-]+\\s*:\\s*[^;}\\s]",
+     "message": "li:nth-child( ) 규칙을 만들고 { } 안에 스타일을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*<li\\b[\\s\\S]*<li\\b[\\s\\S]*</ul>",
+     "message": "ul 안에 li 를 세 개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nli:first-child { color: red; }\nli:last-child { color: blue; }\nli:nth-child(odd) { background: #eee; }\n</style>\n<ul>\n  <li>가</li>\n  <li>나</li>\n  <li>다</li>\n</ul>"
+  },
+  "explanation": "구조 선택자는 형제 중 위치(첫째, 마지막, n번째)로 대상을 고릅니다. 한 요소가 여러 규칙에 동시에 해당할 수도 있어요.\n\n모범 답안:\n<style>\nli:first-child { color: red; }\nli:last-child { color: blue; }\nli:nth-child(odd) { background: #eee; }\n</style>\n<ul>\n  <li>가</li>\n  <li>나</li>\n  <li>다</li>\n</ul>"
+ },
+ {
+  "id": "html-30-1-mcq-1",
+  "type": "mcq",
+  "title": "서브메뉴 개념",
+  "description": "메뉴 항목에 서브메뉴(하위 목록)를 달려면 어떻게 해야 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "choices": [
+    "</ul> 뒤에 따로 새 ul 을 둔다",
+    "ul 바로 안에 li 없이 ul 을 넣는다",
+    "li 의 class 속성 값에 하위 항목을 적는다",
+    "메뉴 항목 li 안에 새 ul 을 중첩한다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"메뉴 항목 li 안에 새 ul 을 중첩한다\"예요. 하위 목록은 그 목록이 속할 li 안에 넣어야 그 항목의 서브메뉴가 됩니다."
+ },
+ {
+  "id": "html-30-1-mcq-2",
+  "type": "mcq",
+  "title": "서브메뉴 올바른 코드",
+  "description": "Menu 항목 안에 서브메뉴 Sub 를 올바르게 중첩한 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "choices": [
+    "<ul>\n  <li>Menu</li>\n  <ul class=\"sub\">\n    <li>Sub</li>\n  </ul>\n</ul>",
+    "<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>",
+    "<ul>\n  <li>Menu\n    <li class=\"sub\">Sub</li>\n  </li>\n</ul>",
+    "<ul>\n  <li>Menu</li>\n</ul>\n<ul class=\"sub\">\n  <li>Sub</li>\n</ul>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 하위 ul 은 Menu 의 li 안에 들어가고, 하위 ul 이 끝난 뒤에 </li> 로 Menu 항목을 닫습니다. ul 의 바로 아래 자식은 li 여야 해요."
+ },
+ {
+  "id": "html-30-1-mcq-3",
+  "type": "mcq",
+  "title": "서브메뉴 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "choices": [
+    "Menu 아래에 Sub 가 한 단계 더 들여쓰여 보인다",
+    "Menu 와 Sub 가 한 줄에 나란히 보인다",
+    "Sub 는 숨겨져 보이지 않는다",
+    "Menu 만 보이고 Sub 는 오류로 사라진다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"Menu 아래에 Sub 가 한 단계 더 들여쓰여 보인다\"예요. 아직 CSS 가 없으므로 중첩된 목록은 한 단계 더 들여쓴 목록으로 보입니다."
+ },
+ {
+  "id": "html-30-1-parsons-1",
+  "type": "parsons",
+  "title": "서브메뉴 순서 맞추기 1",
+  "description": "Menu 항목 안에 class=\"sub\" 인 하위 목록과 Sub 항목이 들어가도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "fragments": [
+    "  </ul>",
+    "</li>",
+    "  <ul class=\"sub\">",
+    "<li>Menu",
+    "    <li>Sub</li>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    4,
+    0,
+    1
+   ]
+  },
+  "explanation": "하위 ul 을 다 닫은 다음에 바깥 </li> 를 닫아야 서브메뉴가 Menu 항목 안에 들어갑니다.\n\n올바른 순서:\n1) <li>Menu\n2)   <ul class=\"sub\">\n3)     <li>Sub</li>\n4)   </ul>\n5) </li>"
+ },
+ {
+  "id": "html-30-1-parsons-2",
+  "type": "parsons",
+  "title": "서브메뉴 순서 맞추기 2",
+  "description": "바깥 ul 안의 Menu 항목에 서브메뉴 Sub 를 중첩하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "fragments": [
+    "  </li>",
+    "    <ul class=\"sub\"><li>Sub</li></ul>",
+    "  <li>Menu",
+    "<ul>",
+    "</ul>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0,
+    4
+   ]
+  },
+  "explanation": "태그는 연 순서의 반대로 닫습니다. 하위 ul 이 끝난 다음에 Menu 의 </li>, 마지막에 바깥 </ul> 을 닫아요.\n\n올바른 순서:\n1) <ul>\n2)   <li>Menu\n3)     <ul class=\"sub\"><li>Sub</li></ul>\n4)   </li>\n5) </ul>"
+ },
+ {
+  "id": "html-30-1-parsons-3",
+  "type": "parsons",
+  "title": "서브메뉴 순서 맞추기 3",
+  "description": "바깥 ul 안에 들어갈 부분이에요. \"제품\" 항목 안에 서브메뉴 \"노트북\", \"태블릿\" 을 차례로 넣고, 그 다음 최상위 항목 \"고객센터\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "fragments": [
+    "  <li>고객센터</li>",
+    "    </ul>",
+    "      <li>태블릿</li>",
+    "  </li>",
+    "    <ul class=\"sub\">",
+    "      <li>노트북</li>",
+    "  <li>제품"
+   ],
+   "answer_order": [
+    6,
+    4,
+    5,
+    2,
+    1,
+    3,
+    0
+   ]
+  },
+  "explanation": "서브메뉴는 \"제품\" li 안에만 들어가고, \"고객센터\" 는 바깥 ul 의 다른 항목입니다.\n\n올바른 순서:\n1)   <li>제품\n2)     <ul class=\"sub\">\n3)       <li>노트북</li>\n4)       <li>태블릿</li>\n5)     </ul>\n6)   </li>\n7)   <li>고객센터</li>"
+ },
+ {
+  "id": "html-30-1-blank-1",
+  "type": "blank",
+  "title": "하위 ul 여는 태그 빈칸",
+  "description": "Menu 항목 안에 하위 목록을 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<ul>\n  <li>Menu\n    {{1}} class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<ul"
+     ],
+     "hint": "하위 목록을 여는 태그의 앞부분"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<ul\"이에요. li 안에 새 ul 을 열어 하위 목록을 만듭니다."
+ },
+ {
+  "id": "html-30-1-blank-2",
+  "type": "blank",
+  "title": "sub 클래스 빈칸",
+  "description": "하위 목록에 서브메뉴용 클래스 sub 를 붙이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<ul>\n  <li>Menu\n    <ul {{1}}>\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "class=\"sub\"",
+      "class='sub'",
+      "class = \"sub\"",
+      "class=sub"
+     ],
+     "hint": "class 속성과 이름 sub"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'class=\"sub\"'예요. 클래스를 붙여 두면 나중에 CSS 에서 .sub 로 서브메뉴만 골라 꾸밀 수 있습니다."
+ },
+ {
+  "id": "html-30-1-short-3",
+  "type": "short",
+  "title": "메뉴 항목 닫는 태그 쓰기",
+  "description": "서브메뉴를 품은 Menu 항목을 닫도록 빈칸(___)에 닫는 태그를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  ___\n</ul>",
+   "answer": [
+    "</li>"
+   ]
+  },
+  "explanation": "정답은 \"</li>\"예요. 하위 ul 이 Menu 항목 안에 들어가도록, 하위 </ul> 다음에 Menu 의 </li> 를 닫습니다."
+ },
+ {
+  "id": "html-30-1-code-1",
+  "type": "code",
+  "title": "중첩 ul 로 서브메뉴 만들기",
+  "description": "ul 안의 li \"Menu\" 안에 class=\"sub\" 인 ul 을 중첩하고, 그 안에 li \"Sub\" 를 넣어 서브메뉴를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-1",
+  "content": {
+   "starter_code": "<!-- li 안에 class=\"sub\" 인 ul 을 넣어 서브메뉴를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<ul\\b[^>]*>\\s*<li\\b",
+     "message": "바깥 ul 안에 메뉴 항목 li 를 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<li\\b[^>]*>((?!</li>)[\\s\\S])*<ul\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?sub[\\\"'\\s>]",
+     "message": "li 안에 class=\"sub\" 인 ul 을 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<ul\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?sub[\\\"'\\s>][^>]*>\\s*<li\\b",
+     "message": "서브메뉴 ul 안에 li 를 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "</ul>\\s*</li>",
+     "message": "서브메뉴 </ul> 다음에 메뉴 항목 </li> 를 닫아요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>"
+  },
+  "explanation": "메뉴 항목 li 안에 ul 을 중첩하면 그 항목의 서브메뉴가 됩니다. class=\"sub\" 를 붙여 두면 CSS 로 따로 꾸미기 쉬워요.\n\n모범 답안:\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>"
+ },
+ {
+  "id": "html-30-2-mcq-1",
+  "type": "mcq",
+  "title": "서브메뉴 표시 개념",
+  "description": "서브메뉴를 평소엔 숨기고, 메뉴 항목에 마우스를 올리면 보이게 하려면 어떻게 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "choices": [
+    ".sub 에 display: block 을, li:hover .sub 에 display: none 을 준다",
+    ".sub 에 display: none 을, li:hover .sub 에 display: block 을 준다",
+    ".sub 에 color: white 를 준다",
+    "li 에 display: none 을 준다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째예요. display: none 으로 평소에 숨기고, 부모 li 가 :hover 상태일 때 그 안의 .sub 를 display: block 으로 보여 줍니다."
+ },
+ {
+  "id": "html-30-2-mcq-2",
+  "type": "mcq",
+  "title": "서브메뉴 표시 올바른 코드",
+  "description": "부모 li 에 마우스를 올렸을 때 그 안의 .sub 를 보이게 하는 올바른 CSS 코드는 무엇일까요? (.sub 는 평소에 display: none 이에요)",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "choices": [
+    ".sub:hover { display: block; }",
+    "li .sub:hover { display: block; }",
+    "li:hover, .sub { display: block; }",
+    "li:hover .sub { display: block; }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 숨겨진 .sub 에는 마우스를 올릴 수 없으므로, 보이는 부모 li 의 :hover 를 기준으로 그 안의 .sub 를 고릅니다. 쉼표를 쓰면 .sub 가 항상 보이게 돼요."
+ },
+ {
+  "id": "html-30-2-mcq-3",
+  "type": "mcq",
+  "title": "서브메뉴 표시 실행 결과",
+  "description": "다음 코드를 브라우저로 열었을 때, 마우스를 아직 올리지 않은 처음 화면은 어떻게 보일까요?\n<style>\n.sub { display: none; }\nli:hover .sub { display: block; }\n</style>\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "choices": [
+    "Menu 만 보인다",
+    "Menu 와 Sub 가 모두 보인다",
+    "Sub 만 보인다",
+    "아무것도 보이지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"Menu 만 보인다\"예요. .sub 는 display: none 이라 숨겨져 있고, Menu 항목에 마우스를 올려야 li:hover .sub 규칙으로 Sub 가 나타납니다."
+ },
+ {
+  "id": "html-30-2-parsons-1",
+  "type": "parsons",
+  "title": "서브메뉴 표시 순서 맞추기 1",
+  "description": "서브메뉴(.sub)를 평소에 숨기는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "fragments": [
+    "  display: none;",
+    ".sub {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "display: none 은 요소를 화면에서 숨깁니다.\n\n올바른 순서:\n1) .sub {\n2)   display: none;\n3) }"
+ },
+ {
+  "id": "html-30-2-parsons-2",
+  "type": "parsons",
+  "title": "서브메뉴 표시 순서 맞추기 2",
+  "description": "style 요소 안에 .sub 를 숨기는 규칙을 먼저, 마우스를 올린 li 안의 .sub 를 보이는 규칙을 여러 줄로 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "fragments": [
+    ".sub { display: none; }",
+    "</style>",
+    "li:hover .sub {",
+    "<style>",
+    "  display: block;",
+    "}"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    4,
+    5,
+    1
+   ]
+  },
+  "explanation": "평소에는 숨기고, 부모 li 에 마우스가 올라가면 display: block 으로 보여 줍니다.\n\n올바른 순서:\n1) <style>\n2) .sub { display: none; }\n3) li:hover .sub {\n4)   display: block;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-30-2-parsons-3",
+  "type": "parsons",
+  "title": "서브메뉴 표시 순서 맞추기 3",
+  "description": "숨기는 규칙과 보이는 규칙을 차례로 쓰고, Menu 항목 안에 서브메뉴 ul 을 넣은 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "fragments": [
+    ".sub { display: none; }",
+    "<style>",
+    "li:hover .sub { display: block; }",
+    "  </li>",
+    "    <ul class=\"sub\"><li>Sub</li></ul>",
+    "</ul>",
+    "<ul>",
+    "  <li>Menu",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2,
+    8,
+    6,
+    7,
+    4,
+    3,
+    5
+   ]
+  },
+  "explanation": "서브메뉴는 Menu 의 li 안에 있어야 li:hover .sub 규칙으로 나타날 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .sub { display: none; }\n3) li:hover .sub { display: block; }\n4) </style>\n5) <ul>\n6)   <li>Menu\n7)     <ul class=\"sub\"><li>Sub</li></ul>\n8)   </li>\n9) </ul>"
+ },
+ {
+  "id": "html-30-2-blank-1",
+  "type": "blank",
+  "title": "서브메뉴 숨기기 빈칸",
+  "description": "서브메뉴(.sub)를 평소에 숨기도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.sub { {{1}}; }\nli:hover .sub { display: block; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: none",
+      "display:none"
+     ],
+     "hint": "요소를 숨기는 display 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: none\"이에요. display: none 인 요소는 화면에서 사라지고 자리도 차지하지 않습니다."
+ },
+ {
+  "id": "html-30-2-blank-2",
+  "type": "blank",
+  "title": "호버 시 서브메뉴 선택자 빈칸",
+  "description": "마우스가 올라간 li 안의 .sub 를 고르도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.sub { display: none; }\n{{1}} { display: block; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "li:hover .sub"
+     ],
+     "hint": "마우스가 올라간 li 와 그 안의 .sub"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"li:hover .sub\"예요. li:hover 뒤에 공백으로 .sub 를 이어, 마우스가 올라간 li 안에 있는 .sub 를 고릅니다."
+ },
+ {
+  "id": "html-30-2-short-3",
+  "type": "short",
+  "title": "다시 보이게 하는 display 값 쓰기",
+  "description": "마우스를 올렸을 때 서브메뉴가 다시 보이도록 빈칸(___)에 들어갈 display 값을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.sub { display: none; }\nli:hover .sub { display: ___; }\n</style>",
+   "answer": [
+    "block"
+   ]
+  },
+  "explanation": "정답은 \"block\"이에요. display: block 으로 바꾸면 숨겨졌던 ul 이 다시 블록으로 나타납니다."
+ },
+ {
+  "id": "html-30-2-code-1",
+  "type": "code",
+  "title": "평소엔 숨기고 hover 시 보이기",
+  "description": "style 요소에서 .sub 를 display: none 으로 숨기고, li:hover .sub 에 display: block 을 주세요. 그리고 li 안에 class=\"sub\" 인 ul 을 넣어 서브메뉴를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-2",
+  "content": {
+   "starter_code": "<!-- .sub 숨기기와 li:hover .sub 보이기 규칙을 쓰고, 서브메뉴를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.sub\\s*\\{([^}]*[;\\s])?display\\s*:\\s*none\\b",
+     "message": ".sub { display: none; } 로 서브메뉴를 평소에 숨겨요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])li:hover\\s+\\.sub\\s*\\{([^}]*[;\\s])?display\\s*:\\s*block\\b",
+     "message": "li:hover .sub { display: block; } 로 마우스를 올리면 보이게 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<li\\b[^>]*>((?!</li>)[\\s\\S])*<ul\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?sub[\\\"'\\s>]",
+     "message": "li 안에 class=\"sub\" 인 ul 을 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.sub { display: none; }\nli:hover .sub { display: block; }\n</style>\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>"
+  },
+  "explanation": "display: none 으로 숨긴 서브메뉴를, 부모 li 의 :hover 와 자손 선택자를 함께 써서 마우스를 올릴 때만 display: block 으로 보여 줍니다.\n\n모범 답안:\n<style>\n.sub { display: none; }\nli:hover .sub { display: block; }\n</style>\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>"
+ },
+ {
+  "id": "html-30-3-mcq-1",
+  "type": "mcq",
+  "title": "absolute 서브메뉴 개념",
+  "description": "서브메뉴(.sub)에 position: absolute 를 주면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "choices": [
+    "글자색이 바뀐다",
+    "서브메뉴가 항상 숨겨진다",
+    "문서 흐름에서 빠져, 아래 내용을 밀어내지 않고 그 위에 떠서 보인다",
+    "아래 내용을 서브메뉴 높이만큼 더 아래로 밀어낸다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"문서 흐름에서 빠져, 아래 내용을 밀어내지 않고 그 위에 떠서 보인다\"예요. 그래서 드롭다운이 열려도 아래 내용이 들썩이지 않습니다."
+ },
+ {
+  "id": "html-30-3-mcq-2",
+  "type": "mcq",
+  "title": "서브메뉴 스타일 올바른 코드",
+  "description": ".sub 를 띄우고(absolute) 흰 배경과 안쪽 여백 8px 을 주는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "choices": [
+    ".sub {\n  position: float;\n  background: white;\n  padding: 8px;\n}",
+    ".sub {\n  absolute: position;\n  background: white;\n  padding: 8px;\n}",
+    ".sub {\n  position: absolute;\n  background: white;\n  margin: 8px;\n}",
+    ".sub {\n  position: absolute;\n  background: white;\n  padding: 8px;\n}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 띄우기는 position: absolute, 배경은 background, 안쪽 여백은 padding 으로 씁니다. margin 은 바깥 여백이에요."
+ },
+ {
+  "id": "html-30-3-mcq-3",
+  "type": "mcq",
+  "title": "서브메뉴 스타일 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"본문\" 문단의 위치는 어떻게 될까요?\n<style>\n.sub { position: absolute; background: white; padding: 8px; }\n</style>\n<ul>\n  <li>Menu\n    <ul class=\"sub\"><li>Sub</li></ul>\n  </li>\n</ul>\n<p>본문</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "choices": [
+    "\"본문\" 이 서브메뉴 높이만큼 아래로 밀려난다",
+    "\"본문\" 이 서브메뉴에 밀리지 않고 Menu 바로 아래 자리에 온다",
+    "\"본문\" 이 화면에서 사라진다",
+    "\"본문\" 이 서브메뉴 안으로 들어간다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 보기, 서브메뉴에 밀리지 않고 Menu 바로 아래 자리에 온다는 것이에요. absolute 인 서브메뉴는 자리를 차지하지 않고 떠 있으므로 아래 내용이 그대로 올라옵니다."
+ },
+ {
+  "id": "html-30-3-parsons-1",
+  "type": "parsons",
+  "title": "서브메뉴 스타일 순서 맞추기 1",
+  "description": ".sub 규칙 안에 position, background, padding 을 이 순서대로 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "fragments": [
+    ".sub {",
+    "  background: white;",
+    "}",
+    "  padding: 8px;",
+    "  position: absolute;"
+   ],
+   "answer_order": [
+    0,
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  "explanation": "한 규칙의 { } 안에 여러 선언을 줄마다 하나씩 씁니다.\n\n올바른 순서:\n1) .sub {\n2)   position: absolute;\n3)   background: white;\n4)   padding: 8px;\n5) }"
+ },
+ {
+  "id": "html-30-3-parsons-2",
+  "type": "parsons",
+  "title": "서브메뉴 스타일 순서 맞추기 2",
+  "description": "style 요소 안에 부모 li 를 기준으로 삼는 li { position: relative; } 규칙을 먼저 쓰고, .sub 규칙에 position, background 를 이 순서대로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<style>",
+    ".sub {",
+    "}",
+    "  position: absolute;",
+    "li { position: relative; }",
+    "  background: white;"
+   ],
+   "answer_order": [
+    1,
+    5,
+    2,
+    4,
+    6,
+    3,
+    0
+   ]
+  },
+  "explanation": "부모 li 에 position: relative 를 주면 absolute 인 서브메뉴가 그 li 를 기준으로 자리를 잡습니다.\n\n올바른 순서:\n1) <style>\n2) li { position: relative; }\n3) .sub {\n4)   position: absolute;\n5)   background: white;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-30-3-parsons-3",
+  "type": "parsons",
+  "title": "서브메뉴 스타일 순서 맞추기 3",
+  "description": "숨기면서 띄우는 .sub 규칙과 li:hover .sub 규칙을 차례로 쓰고, Menu 항목 안에 서브메뉴를 넣은 목록을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "fragments": [
+    "li:hover .sub { display: block; }",
+    "</ul>",
+    "<style>",
+    "  </li>",
+    "</style>",
+    "<ul>",
+    ".sub { display: none; position: absolute; background: white; padding: 8px; }",
+    "    <ul class=\"sub\"><li>Sub</li></ul>",
+    "  <li>Menu"
+   ],
+   "answer_order": [
+    2,
+    6,
+    0,
+    4,
+    5,
+    8,
+    7,
+    3,
+    1
+   ]
+  },
+  "explanation": "평소엔 숨겨진 서브메뉴가 마우스를 올리면 흰 배경 상자로 떠서 나타나는 드롭다운이 됩니다.\n\n올바른 순서:\n1) <style>\n2) .sub { display: none; position: absolute; background: white; padding: 8px; }\n3) li:hover .sub { display: block; }\n4) </style>\n5) <ul>\n6)   <li>Menu\n7)     <ul class=\"sub\"><li>Sub</li></ul>\n8)   </li>\n9) </ul>"
+ },
+ {
+  "id": "html-30-3-blank-1",
+  "type": "blank",
+  "title": "absolute 빈칸",
+  "description": "서브메뉴가 문서 흐름에서 빠져 떠 있도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.sub {\n  {{1}};\n  background: white;\n  padding: 8px;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "position: absolute",
+      "position:absolute"
+     ],
+     "hint": "위치 지정 방식 속성과 띄우는 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"position: absolute\"예요. absolute 인 요소는 자리를 차지하지 않고 다른 내용 위에 떠서 보입니다."
+ },
+ {
+  "id": "html-30-3-blank-2",
+  "type": "blank",
+  "title": "배경 속성 빈칸",
+  "description": "서브메뉴의 배경을 흰색으로 칠하도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.sub {\n  position: absolute;\n  {{1}}: white;\n  padding: 8px;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "background",
+      "background-color"
+     ],
+     "hint": "배경을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"background\"예요. 떠 있는 서브메뉴는 배경이 없으면 아래 글자와 겹쳐 보이므로 배경색을 줍니다."
+ },
+ {
+  "id": "html-30-3-short-3",
+  "type": "short",
+  "title": "안쪽 여백 속성 이름 쓰기",
+  "description": "서브메뉴 상자 안쪽에 8px 여백을 주도록 빈칸(___)에 속성 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.sub {\n  position: absolute;\n  background: white;\n  ___: 8px;\n}\n</style>",
+   "answer": [
+    "padding"
+   ]
+  },
+  "explanation": "정답은 \"padding\"이에요. padding 은 테두리 안쪽, 내용 둘레의 여백을 정합니다."
+ },
+ {
+  "id": "html-30-3-code-1",
+  "type": "code",
+  "title": "서브메뉴에 위치·배경·패딩 지정",
+  "description": "style 요소에서 .sub 에 position: absolute, background: white, padding: 8px 를 지정하세요. 그리고 li 안에 class=\"sub\" 인 ul 을 넣어 서브메뉴를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-3",
+  "content": {
+   "starter_code": "<!-- .sub 에 위치, 배경, 패딩을 지정하고 서브메뉴를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.sub\\s*\\{([^}]*[;\\s])?position\\s*:\\s*absolute\\b",
+     "message": ".sub 에 position: absolute 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.sub\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*white\\b",
+     "message": ".sub 에 background: white 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.sub\\s*\\{([^}]*[;\\s])?padding\\s*:\\s*8px\\b",
+     "message": ".sub 에 padding: 8px 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<li\\b[^>]*>((?!</li>)[\\s\\S])*<ul\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?sub[\\\"'\\s>]",
+     "message": "li 안에 class=\"sub\" 인 ul 을 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.sub {\n  position: absolute;\n  background: white;\n  padding: 8px;\n}\n</style>\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>"
+  },
+  "explanation": "position: absolute 로 서브메뉴를 띄우고, 배경과 padding 을 주면 아래 내용 위에 깔끔한 상자로 보입니다.\n\n모범 답안:\n<style>\n.sub {\n  position: absolute;\n  background: white;\n  padding: 8px;\n}\n</style>\n<ul>\n  <li>Menu\n    <ul class=\"sub\">\n      <li>Sub</li>\n    </ul>\n  </li>\n</ul>"
+ },
+ {
+  "id": "html-30-4-mcq-1",
+  "type": "mcq",
+  "title": "flex 배치 개념",
+  "description": "nav 안의 메뉴(ul)와 검색창을 가로로 나란히 두려면 부모 nav 에 무엇을 지정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "choices": [
+    "display: none",
+    "position: absolute",
+    "display: flex",
+    "list-style: none"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"display: flex\"예요. 부모에 display: flex 를 주면 자식 요소들이 가로 한 줄로 나란히 놓입니다."
+ },
+ {
+  "id": "html-30-4-mcq-2",
+  "type": "mcq",
+  "title": "입력칸과 버튼 올바른 코드",
+  "description": "nav 안에 글자 입력칸과 Search 버튼을 올바르게 만든 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "choices": [
+    "<nav>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>",
+    "<nav>\n  <input>Search</input>\n</nav>",
+    "<nav>\n  <input type=\"text\">\n  <button>Search\n</nav>",
+    "<nav>\n  <text input>\n  <button>Search</button>\n</nav>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. input 은 닫는 태그가 없는 빈 요소이고, button 은 <button>글자</button> 처럼 열고 닫습니다."
+ },
+ {
+  "id": "html-30-4-mcq-3",
+  "type": "mcq",
+  "title": "flex 배치 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 세 요소는 어떻게 배치될까요?\n<style>\nnav { display: flex; }\n</style>\n<nav>\n  <ul><li>홈</li></ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "choices": [
+    "세 요소가 위에서 아래로 한 줄씩 쌓인다",
+    "입력칸과 버튼만 보이고 메뉴는 숨겨진다",
+    "버튼이 입력칸 안에 들어간다",
+    "메뉴, 입력칸, 버튼이 한 줄에 가로로 나란히 놓인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"메뉴, 입력칸, 버튼이 한 줄에 가로로 나란히 놓인다\"예요. flex 가 없으면 블록인 ul 이 한 줄을 차지하지만, nav 가 flex 가 되면 자식들이 가로로 배치됩니다."
+ },
+ {
+  "id": "html-30-4-parsons-1",
+  "type": "parsons",
+  "title": "입력칸과 버튼 순서 맞추기 1",
+  "description": "nav 안에 글자 입력칸을 먼저, Search 버튼을 다음에 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "fragments": [
+    "  <button>Search</button>",
+    "</nav>",
+    "<nav>",
+    "  <input type=\"text\">"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "input 은 닫는 태그 없이 쓰고, button 은 글자를 감싸 열고 닫습니다.\n\n올바른 순서:\n1) <nav>\n2)   <input type=\"text\">\n3)   <button>Search</button>\n4) </nav>"
+ },
+ {
+  "id": "html-30-4-parsons-2",
+  "type": "parsons",
+  "title": "입력칸과 버튼 순서 맞추기 2",
+  "description": "nav 를 flex 로 만드는 규칙을 쓰고, nav 안에 입력칸과 Search 버튼을 차례로 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "nav { display: flex; }",
+    "<nav>",
+    "</nav>",
+    "</style>",
+    "  <button>Search</button>",
+    "  <input type=\"text\">"
+   ],
+   "answer_order": [
+    0,
+    1,
+    4,
+    2,
+    6,
+    5,
+    3
+   ]
+  },
+  "explanation": "nav 에 display: flex 를 주면 안의 요소들이 가로로 나란히 놓입니다.\n\n올바른 순서:\n1) <style>\n2) nav { display: flex; }\n3) </style>\n4) <nav>\n5)   <input type=\"text\">\n6)   <button>Search</button>\n7) </nav>"
+ },
+ {
+  "id": "html-30-4-parsons-3",
+  "type": "parsons",
+  "title": "입력칸과 버튼 순서 맞추기 3",
+  "description": "nav 를 flex 로 만드는 규칙을 쓰고, nav 안에 메뉴 목록(홈), 입력칸, Search 버튼을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "fragments": [
+    "  <input type=\"text\">",
+    "nav { display: flex; }",
+    "  <ul><li>홈</li></ul>",
+    "</style>",
+    "</nav>",
+    "<nav>",
+    "  <button>Search</button>",
+    "<style>"
+   ],
+   "answer_order": [
+    7,
+    1,
+    3,
+    5,
+    2,
+    0,
+    6,
+    4
+   ]
+  },
+  "explanation": "flex 덕분에 원래 한 줄을 다 차지하는 ul 옆에도 입력칸과 버튼이 나란히 붙습니다.\n\n올바른 순서:\n1) <style>\n2) nav { display: flex; }\n3) </style>\n4) <nav>\n5)   <ul><li>홈</li></ul>\n6)   <input type=\"text\">\n7)   <button>Search</button>\n8) </nav>"
+ },
+ {
+  "id": "html-30-4-blank-1",
+  "type": "blank",
+  "title": "입력칸 태그 빈칸",
+  "description": "nav 안에 글자 입력칸을 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<nav>\n  {{1}} type=\"text\">\n  <button>Search</button>\n</nav>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<input"
+     ],
+     "hint": "입력칸 태그의 앞부분"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<input\"이에요. input 요소는 type=\"text\" 로 글자 입력칸을 만들고 닫는 태그가 없습니다."
+ },
+ {
+  "id": "html-30-4-blank-2",
+  "type": "blank",
+  "title": "버튼 태그 빈칸",
+  "description": "nav 안에 Search 버튼을 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<nav>\n  <input type=\"text\">\n  {{1}}Search</button>\n</nav>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<button>"
+     ],
+     "hint": "버튼을 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<button>\"이에요. 버튼은 <button> 과 </button> 사이에 보일 글자를 씁니다."
+ },
+ {
+  "id": "html-30-4-short-3",
+  "type": "short",
+  "title": "flex 값 쓰기",
+  "description": "nav 안의 메뉴와 검색창이 가로로 나란히 놓이도록 빈칸(___)에 들어갈 display 값을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nnav { display: ___; }\n</style>\n<nav>\n  <ul><li>홈</li></ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>",
+   "answer": [
+    "flex"
+   ]
+  },
+  "explanation": "정답은 \"flex\"예요. 부모에 display: flex 를 주면 자식 요소들이 가로로 나란히 배치됩니다."
+ },
+ {
+  "id": "html-30-4-code-1",
+  "type": "code",
+  "title": "메뉴 옆에 검색창 배치",
+  "description": "nav 안에 메뉴 ul(li 하나 이상), 검색 input(type=\"text\"), button \"Search\" 를 차례로 넣고, style 요소에서 nav 에 display: flex 를 주어 나란히 배치하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-30-4",
+  "content": {
+   "starter_code": "<!-- nav 에 메뉴, 입력칸, 버튼을 넣고 flex 로 나란히 두세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])nav\\s*\\{([^}]*[;\\s])?display\\s*:\\s*flex\\b",
+     "message": "nav { display: flex; } 로 nav 안의 요소를 가로로 나란히 둬요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<nav\\b[^>]*>[\\s\\S]*<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*</ul>[\\s\\S]*<input\\b[^>]*>[\\s\\S]*<button\\b[^>]*>[\\s\\S]*?</button>[\\s\\S]*</nav>",
+     "message": "nav 안에 ul 메뉴, input, button 을 차례로 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nnav { display: flex; }\n</style>\n<nav>\n  <ul>\n    <li>홈</li>\n  </ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>"
+  },
+  "explanation": "부모 nav 에 display: flex 를 주면 메뉴, 입력칸, 버튼이 한 줄에 가로로 놓입니다.\n\n모범 답안:\n<style>\nnav { display: flex; }\n</style>\n<nav>\n  <ul>\n    <li>홈</li>\n  </ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>"
+ },
+ {
+  "id": "html-31-1-mcq-1",
+  "type": "mcq",
+  "title": "그라디언트 개념",
+  "description": "background: linear-gradient(to right, red, blue) 는 어떤 배경을 만들까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "choices": [
+    "왼쪽 절반은 빨강, 오른쪽 절반은 파랑으로 딱 나뉜 배경",
+    "왼쪽 빨강에서 오른쪽 파랑으로 서서히 바뀌는 배경",
+    "빨강과 파랑이 번갈아 나오는 줄무늬 배경",
+    "위쪽 빨강에서 아래쪽 파랑으로 바뀌는 배경"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"왼쪽 빨강에서 오른쪽 파랑으로 서서히 바뀌는 배경\"이에요. linear-gradient(방향, 색1, 색2) 는 방향을 따라 색1 에서 색2 로 부드럽게 변하는 배경을 만듭니다."
+ },
+ {
+  "id": "html-31-1-mcq-2",
+  "type": "mcq",
+  "title": "그라디언트 올바른 코드",
+  "description": ".hero 의 배경을 왼쪽 red 에서 오른쪽 blue 로 변하게 하는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "choices": [
+    ".hero { background: linear-gradient(red to blue); }",
+    ".hero { background: gradient(to right, red, blue); }",
+    ".hero { color: linear-gradient(to right, red, blue); }",
+    ".hero { background: linear-gradient(to right, red, blue); }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 함수 이름은 linear-gradient 이고, 괄호 안에 방향, 색1, 색2 를 쉼표로 나눠 씁니다. 그라디언트는 글자색(color)이 아니라 배경에 씁니다."
+ },
+ {
+  "id": "html-31-1-mcq-3",
+  "type": "mcq",
+  "title": "그라디언트 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 상자의 배경은 어떻게 보일까요?\n<style>\n.hero {\n  height: 100px;\n  background: linear-gradient(to bottom, white, black);\n}\n</style>\n<div class=\"hero\"></div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "choices": [
+    "위는 흰색이고 아래로 갈수록 점점 검게 변한다",
+    "왼쪽은 흰색이고 오른쪽으로 갈수록 검게 변한다",
+    "위 절반은 흰색, 아래 절반은 검은색으로 딱 나뉜다",
+    "회색 한 가지 색으로 칠해진다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"위는 흰색이고 아래로 갈수록 점점 검게 변한다\"예요. to bottom 은 위에서 아래 방향이라, 첫 색 white 에서 시작해 black 으로 서서히 바뀝니다."
+ },
+ {
+  "id": "html-31-1-parsons-1",
+  "type": "parsons",
+  "title": "그라디언트 순서 맞추기 1",
+  "description": ".hero 의 배경을 왼쪽 red 에서 오른쪽 blue 로 바꾸는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "fragments": [
+    ".hero {",
+    "}",
+    "  background: linear-gradient(to right, red, blue);"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "그라디언트는 background 값으로 씁니다.\n\n올바른 순서:\n1) .hero {\n2)   background: linear-gradient(to right, red, blue);\n3) }"
+ },
+ {
+  "id": "html-31-1-parsons-2",
+  "type": "parsons",
+  "title": "그라디언트 순서 맞추기 2",
+  "description": "style 요소 안에 .hero 그라디언트 규칙을 여러 줄로 쓰고, 그 아래 class=\"hero\" 인 div \"환영합니다\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "fragments": [
+    ".hero {",
+    "}",
+    "<div class=\"hero\">환영합니다</div>",
+    "<style>",
+    "</style>",
+    "  background: linear-gradient(to right, red, blue);"
+   ],
+   "answer_order": [
+    3,
+    0,
+    5,
+    1,
+    4,
+    2
+   ]
+  },
+  "explanation": "class=\"hero\" 인 div 에 빨강에서 파랑으로 변하는 배경이 칠해집니다.\n\n올바른 순서:\n1) <style>\n2) .hero {\n3)   background: linear-gradient(to right, red, blue);\n4) }\n5) </style>\n6) <div class=\"hero\">환영합니다</div>"
+ },
+ {
+  "id": "html-31-1-parsons-3",
+  "type": "parsons",
+  "title": "그라디언트 순서 맞추기 3",
+  "description": ".hero 규칙 안에 height, background, color 를 이 순서대로 쓰고, 그 아래 class=\"hero\" 인 div \"환영합니다\" 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "fragments": [
+    ".hero {",
+    "  background: linear-gradient(to right, red, blue);",
+    "}",
+    "<div class=\"hero\">환영합니다</div>",
+    "  height: 200px;",
+    "</style>",
+    "  color: white;",
+    "<style>"
+   ],
+   "answer_order": [
+    7,
+    0,
+    4,
+    1,
+    6,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "높이를 주면 그라디언트가 칠해질 영역이 넓어지고, 흰 글자가 그 위에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .hero {\n3)   height: 200px;\n4)   background: linear-gradient(to right, red, blue);\n5)   color: white;\n6) }\n7) </style>\n8) <div class=\"hero\">환영합니다</div>"
+ },
+ {
+  "id": "html-31-1-blank-1",
+  "type": "blank",
+  "title": "linear-gradient 빈칸",
+  "description": ".hero 의 배경이 왼쪽 red 에서 오른쪽 blue 로 변하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.hero { background: {{1}}to right, red, blue); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "linear-gradient("
+     ],
+     "hint": "선형 그라디언트 함수 이름과 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"linear-gradient(\"예요. linear-gradient(방향, 색1, 색2) 로 색이 변하는 배경을 만듭니다."
+ },
+ {
+  "id": "html-31-1-short-2",
+  "type": "short",
+  "title": "그라디언트 왼쪽 끝 색",
+  "description": "다음 코드를 브라우저로 열면 막대의 왼쪽 끝은 무슨 색일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.bar {\n  height: 40px;\n  background: linear-gradient(to left, green, yellow);\n}\n</style>\n<div class=\"bar\"></div>",
+   "answer": [
+    "yellow"
+   ]
+  },
+  "explanation": "정답은 \"yellow\"예요. to left 는 오른쪽에서 왼쪽으로 가는 방향이라, 오른쪽 끝이 첫 색 green 이고 왼쪽 끝이 마지막 색 yellow 입니다."
+ },
+ {
+  "id": "html-31-1-short-3",
+  "type": "short",
+  "title": "그라디언트 방향 키워드 쓰기",
+  "description": "그라디언트가 오른쪽 방향으로 변하도록 빈칸(___)에 들어갈 키워드를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.hero { background: linear-gradient(___ right, red, blue); }\n</style>",
+   "answer": [
+    "to"
+   ]
+  },
+  "explanation": "정답은 \"to\"예요. 방향은 to right, to bottom 처럼 to 뒤에 향할 쪽을 씁니다."
+ },
+ {
+  "id": "html-31-1-code-1",
+  "type": "code",
+  "title": "linear-gradient 배경 만들기",
+  "description": "style 요소에서 .hero 의 배경(background)을 linear-gradient(to right, red, blue) 로 지정하고, class=\"hero\" 인 div 를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-1",
+  "content": {
+   "starter_code": "<!-- .hero 에 그라디언트 배경을 주고, div 를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.hero\\s*\\{([^}]*[;\\s])?background(-image)?\\s*:\\s*linear-gradient\\([^;}]*,",
+     "message": ".hero { background: linear-gradient(to right, red, blue); } 로 그라디언트 배경을 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?hero[\\\"'\\s>]",
+     "message": "class=\"hero\" 인 div 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.hero {\n  height: 100px;\n  background: linear-gradient(to right, red, blue);\n}\n</style>\n<div class=\"hero\">환영합니다</div>"
+  },
+  "explanation": "linear-gradient(방향, 색1, 색2) 를 background 값으로 쓰면 방향을 따라 색이 부드럽게 변하는 배경이 됩니다.\n\n모범 답안:\n<style>\n.hero {\n  height: 100px;\n  background: linear-gradient(to right, red, blue);\n}\n</style>\n<div class=\"hero\">환영합니다</div>"
+ },
+ {
+  "id": "html-31-2-mcq-1",
+  "type": "mcq",
+  "title": "CSS 필터 개념",
+  "description": "filter 속성으로 할 수 있는 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "choices": [
+    "이미지 파일을 다른 파일로 바꾼다",
+    "요소들을 크기 순서로 정렬한다",
+    "흐리게(blur), 흑백(grayscale), 밝기(brightness) 같은 효과를 준다",
+    "조건에 맞지 않는 요소를 문서에서 지운다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"흐리게(blur), 흑백(grayscale), 밝기(brightness) 같은 효과를 준다\"예요. filter 는 요소가 그려지는 모습에 사진 보정 같은 효과를 입힙니다."
+ },
+ {
+  "id": "html-31-2-mcq-2",
+  "type": "mcq",
+  "title": "CSS 필터 올바른 코드",
+  "description": "이미지를 4px 만큼 흐리게 만드는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "choices": [
+    "img { filter: blur(4px); }",
+    "img { blur: 4px; }",
+    "img { filter: blur 4px; }",
+    "img { filter = blur(4px); }"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. filter 속성의 값으로 blur(흐림 정도) 함수를 괄호와 함께 씁니다."
+ },
+ {
+  "id": "html-31-2-mcq-3",
+  "type": "mcq",
+  "title": "CSS 필터 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 컬러 사진이 어떻게 보일까요?\n<style>\nimg { filter: grayscale(100%); }\n</style>\n<img src=\"photo.jpg\" alt=\"사진\">",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "choices": [
+    "흐릿하게 보인다",
+    "더 밝게 보인다",
+    "화면에서 사라진다",
+    "흑백(회색조) 사진으로 보인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"흑백(회색조) 사진으로 보인다\"예요. grayscale(100%) 는 색을 모두 빼서 회색조로 만듭니다."
+ },
+ {
+  "id": "html-31-2-parsons-1",
+  "type": "parsons",
+  "title": "CSS 필터 순서 맞추기 1",
+  "description": "이미지를 4px 흐리게 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "fragments": [
+    "  filter: blur(4px);",
+    "}",
+    "img {"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "filter 속성에 blur(4px) 를 주면 이미지가 흐려집니다.\n\n올바른 순서:\n1) img {\n2)   filter: blur(4px);\n3) }"
+ },
+ {
+  "id": "html-31-2-parsons-2",
+  "type": "parsons",
+  "title": "CSS 필터 순서 맞추기 2",
+  "description": "style 요소 안에 img 흐림 규칙을 여러 줄로 쓰고, 그 아래 이미지를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "  filter: blur(4px);",
+    "<img src=\"photo.jpg\" alt=\"사진\">",
+    "}",
+    "img {",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    4,
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "규칙을 style 에 쓰면 아래 img 가 흐리게 보입니다.\n\n올바른 순서:\n1) <style>\n2) img {\n3)   filter: blur(4px);\n4) }\n5) </style>\n6) <img src=\"photo.jpg\" alt=\"사진\">"
+ },
+ {
+  "id": "html-31-2-parsons-3",
+  "type": "parsons",
+  "title": "CSS 필터 순서 맞추기 3",
+  "description": "이미지를 흑백으로 만드는 규칙을 먼저, 마우스를 올리면 필터를 없애는 규칙을 다음에 쓰고, figure 안에 이미지와 설명 \"마우스를 올려 보세요\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "fragments": [
+    "<style>",
+    "img { filter: grayscale(100%); }",
+    "<figure>",
+    "  <figcaption>마우스를 올려 보세요</figcaption>",
+    "img:hover { filter: none; }",
+    "</figure>",
+    "  <img src=\"photo.jpg\" alt=\"사진\">",
+    "</style>"
+   ],
+   "answer_order": [
+    0,
+    1,
+    4,
+    7,
+    2,
+    6,
+    3,
+    5
+   ]
+  },
+  "explanation": "평소에는 흑백이고, 마우스를 올리면 filter: none 으로 원래 색이 돌아옵니다.\n\n올바른 순서:\n1) <style>\n2) img { filter: grayscale(100%); }\n3) img:hover { filter: none; }\n4) </style>\n5) <figure>\n6)   <img src=\"photo.jpg\" alt=\"사진\">\n7)   <figcaption>마우스를 올려 보세요</figcaption>\n8) </figure>"
+ },
+ {
+  "id": "html-31-2-blank-1",
+  "type": "blank",
+  "title": "filter 속성 빈칸",
+  "description": "이미지를 4px 흐리게 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nimg { {{1}} blur(4px); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "filter:",
+      "filter :"
+     ],
+     "hint": "효과를 주는 속성 이름과 콜론"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"filter:\"예요. filter 속성에 blur, grayscale, brightness 같은 함수를 값으로 줍니다."
+ },
+ {
+  "id": "html-31-2-short-2",
+  "type": "short",
+  "title": "brightness 결과",
+  "description": "다음 코드를 브라우저로 열면 사진은 원래보다 어떻게 보일까요? \"밝게\" 또는 \"어둡게\" 중 하나로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nimg { filter: brightness(50%); }\n</style>\n<img src=\"photo.jpg\" alt=\"사진\">",
+   "answer": [
+    "어둡게"
+   ]
+  },
+  "explanation": "정답은 \"어둡게\"예요. brightness(100%) 가 원래 밝기이고, 50% 는 그 절반이라 어둡게 보입니다."
+ },
+ {
+  "id": "html-31-2-short-3",
+  "type": "short",
+  "title": "흑백 필터 함수 이름 쓰기",
+  "description": "사진을 흑백으로 만들도록 빈칸(___)에 들어갈 필터 함수 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nimg { filter: ___(100%); }\n</style>",
+   "answer": [
+    "grayscale"
+   ]
+  },
+  "explanation": "정답은 \"grayscale\"예요. grayscale(100%) 는 색을 모두 빼서 흑백으로 만듭니다."
+ },
+ {
+  "id": "html-31-2-code-1",
+  "type": "code",
+  "title": "filter 로 이미지 흐리게",
+  "description": "style 요소에서 img 에 filter: blur(4px) 를 지정해 흐리게 만들고, src 와 alt 가 있는 img 요소를 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-2",
+  "content": {
+   "starter_code": "<!-- img 에 blur 필터를 주고, 이미지를 하나 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])img\\s*\\{([^}]*[;\\s])?filter\\s*:\\s*blur\\(\\s*[\\d.]+[a-z]*\\s*\\)",
+     "message": "img { filter: blur(4px); } 로 이미지를 흐리게 해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<img\\b[^>]*\\ssrc\\s*=",
+     "message": "src 가 있는 <img> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nimg {\n  filter: blur(4px);\n}\n</style>\n<img src=\"photo.jpg\" alt=\"사진\">"
+  },
+  "explanation": "filter 속성에 blur(), grayscale(), brightness() 같은 함수를 주면 요소에 시각 효과가 입혀집니다.\n\n모범 답안:\n<style>\nimg {\n  filter: blur(4px);\n}\n</style>\n<img src=\"photo.jpg\" alt=\"사진\">"
+ },
+ {
+  "id": "html-31-3-mcq-1",
+  "type": "mcq",
+  "title": "트랜스폼 개념",
+  "description": "transform 속성으로 할 수 있는 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "choices": [
+    "요소의 글자를 다른 언어로 바꾼다",
+    "요소를 회전(rotate), 확대·축소(scale), 이동(translate)시킨다",
+    "요소를 다른 태그로 바꾼다",
+    "요소의 색을 시간에 걸쳐 서서히 바꾼다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"요소를 회전(rotate), 확대·축소(scale), 이동(translate)시킨다\"예요. transform 은 요소의 모양과 위치를 변형합니다."
+ },
+ {
+  "id": "html-31-3-mcq-2",
+  "type": "mcq",
+  "title": "트랜스폼 올바른 코드",
+  "description": ".box 를 10도 회전시키는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "choices": [
+    ".box { rotate: transform(10deg); }",
+    ".box { transform: rotate(10); }",
+    ".box { transform: rotate(10deg); }",
+    ".box { transform: rotate 10deg; }"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. transform 값으로 rotate( ) 함수를 쓰고, 각도에는 deg 단위를 붙입니다."
+ },
+ {
+  "id": "html-31-3-mcq-3",
+  "type": "mcq",
+  "title": "트랜스폼 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 상자는 어떻게 보일까요?\n<style>\n.box {\n  width: 100px;\n  background: orange;\n  transform: translateX(50px);\n}\n</style>\n<div class=\"box\">상자</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "choices": [
+    "원래 자리에서 오른쪽으로 50px 옮겨져 보인다",
+    "원래 자리에서 왼쪽으로 50px 옮겨져 보인다",
+    "50도 회전해 보인다",
+    "가로 길이가 50px 늘어나 보인다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"원래 자리에서 오른쪽으로 50px 옮겨져 보인다\"예요. translateX(양수) 는 요소를 오른쪽으로 이동시킵니다."
+ },
+ {
+  "id": "html-31-3-parsons-1",
+  "type": "parsons",
+  "title": "트랜스폼 순서 맞추기 1",
+  "description": ".box 를 10도 회전시키는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "fragments": [
+    "  transform: rotate(10deg);",
+    ".box {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "transform 속성에 rotate(각도) 를 줍니다.\n\n올바른 순서:\n1) .box {\n2)   transform: rotate(10deg);\n3) }"
+ },
+ {
+  "id": "html-31-3-parsons-2",
+  "type": "parsons",
+  "title": "트랜스폼 순서 맞추기 2",
+  "description": ".box 규칙 안에 width 를 먼저, transform 을 다음에 쓰고, 그 아래 class=\"box\" 인 div \"상자\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "fragments": [
+    "<style>",
+    ".box {",
+    "</style>",
+    "  transform: rotate(10deg);",
+    "}",
+    "<div class=\"box\">상자</div>",
+    "  width: 100px;"
+   ],
+   "answer_order": [
+    0,
+    1,
+    6,
+    3,
+    4,
+    2,
+    5
+   ]
+  },
+  "explanation": "class=\"box\" 인 div 가 10도 기울어진 상자로 보입니다.\n\n올바른 순서:\n1) <style>\n2) .box {\n3)   width: 100px;\n4)   transform: rotate(10deg);\n5) }\n6) </style>\n7) <div class=\"box\">상자</div>"
+ },
+ {
+  "id": "html-31-3-parsons-3",
+  "type": "parsons",
+  "title": "트랜스폼 순서 맞추기 3",
+  "description": ".box 기본 규칙을 먼저, 마우스를 올리면 회전하는 .box:hover 규칙을 다음에 쓰고, 상자 div 와 안내 문단 \"상자에 마우스를 올려 보세요\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "fragments": [
+    "<style>",
+    ".box { width: 100px; background: orange; }",
+    ".box:hover { transform: rotate(10deg); }",
+    "<p>상자에 마우스를 올려 보세요</p>",
+    "</style>",
+    "<div class=\"box\">상자</div>"
+   ],
+   "answer_order": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    3
+   ]
+  },
+  "explanation": ":hover 와 함께 쓰면 마우스를 올렸을 때만 상자가 회전합니다.\n\n올바른 순서:\n1) <style>\n2) .box { width: 100px; background: orange; }\n3) .box:hover { transform: rotate(10deg); }\n4) </style>\n5) <div class=\"box\">상자</div>\n6) <p>상자에 마우스를 올려 보세요</p>"
+ },
+ {
+  "id": "html-31-3-blank-1",
+  "type": "blank",
+  "title": "transform 속성 빈칸",
+  "description": ".box 가 10도 회전하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.box { {{1}} rotate(10deg); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "transform:",
+      "transform :"
+     ],
+     "hint": "변형 속성 이름과 콜론"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"transform:\"예요. transform 속성에 rotate, scale, translate 같은 함수를 값으로 줍니다."
+ },
+ {
+  "id": "html-31-3-short-2",
+  "type": "short",
+  "title": "scale 배율",
+  "description": "다음 코드를 브라우저로 열면 상자는 원래 크기의 몇 배로 보일까요? 숫자만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.box {\n  width: 50px;\n  height: 50px;\n  background: orange;\n  transform: scale(2);\n}\n</style>\n<div class=\"box\"></div>",
+   "answer": [
+    "2",
+    "2배"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. scale(2) 는 요소를 가로세로 2배로 확대해 보여 줍니다."
+ },
+ {
+  "id": "html-31-3-short-3",
+  "type": "short",
+  "title": "회전 함수 이름 쓰기",
+  "description": ".box 를 10도 회전시키도록 빈칸(___)에 들어갈 함수 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.box { transform: ___(10deg); }\n</style>",
+   "answer": [
+    "rotate"
+   ]
+  },
+  "explanation": "정답은 \"rotate\"예요. rotate(각도) 는 요소를 그 각도만큼 회전시킵니다."
+ },
+ {
+  "id": "html-31-3-code-1",
+  "type": "code",
+  "title": "transform 으로 요소 회전",
+  "description": "style 요소에서 .box 에 transform: rotate(10deg) 를 지정해 회전시키고, class=\"box\" 인 div 를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-3",
+  "content": {
+   "starter_code": "<!-- .box 를 회전시키는 규칙을 쓰고, div 를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.box\\s*\\{([^}]*[;\\s])?transform\\s*:\\s*rotate\\(\\s*-?[\\d.]+(deg|turn|rad|grad)\\s*\\)",
+     "message": ".box { transform: rotate(10deg); } 로 상자를 회전시켜요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?box[\\\"'\\s>]",
+     "message": "class=\"box\" 인 div 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.box {\n  width: 100px;\n  background: orange;\n  transform: rotate(10deg);\n}\n</style>\n<div class=\"box\">상자</div>"
+  },
+  "explanation": "transform 에 rotate(각도) 를 주면 요소가 그 각도만큼 회전해 보입니다.\n\n모범 답안:\n<style>\n.box {\n  width: 100px;\n  background: orange;\n  transform: rotate(10deg);\n}\n</style>\n<div class=\"box\">상자</div>"
+ },
+ {
+  "id": "html-31-4-mcq-1",
+  "type": "mcq",
+  "title": "트랜지션 개념",
+  "description": "transition 속성은 무엇을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "choices": [
+    "마우스를 올렸을 때의 스타일을 정한다",
+    "요소를 회전시킨다",
+    "요소를 다른 페이지로 이동시킨다",
+    "속성 값이 바뀔 때 정해진 시간에 걸쳐 부드럽게 변하게 한다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"속성 값이 바뀔 때 정해진 시간에 걸쳐 부드럽게 변하게 한다\"예요. 상태를 정하는 것은 :hover 이고, transition 은 그 변화가 일어나는 속도를 정합니다."
+ },
+ {
+  "id": "html-31-4-mcq-2",
+  "type": "mcq",
+  "title": "트랜지션 올바른 코드",
+  "description": "버튼의 background 변화가 0.3초에 걸쳐 부드럽게 일어나도록 하는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "choices": [
+    "button { transition: background 0.3; }",
+    "button { transition: background 0.3s; }",
+    "button { transition = background 0.3s; }",
+    "button { transform: background 0.3s; }"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. transition 값에 바뀔 속성과 시간을 쓰고, 시간에는 s(초) 단위를 붙입니다."
+ },
+ {
+  "id": "html-31-4-mcq-3",
+  "type": "mcq",
+  "title": "트랜지션 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 버튼 위에 마우스를 올리면 배경은 어떻게 바뀔까요?\n<style>\nbutton {\n  background: white;\n  transition: background 2s;\n}\nbutton:hover { background: navy; }\n</style>\n<button>확인</button>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "choices": [
+    "즉시 navy 로 바뀐다",
+    "2초 뒤에 갑자기 navy 로 바뀐다",
+    "2초 동안 흰색에서 navy 로 서서히 바뀐다",
+    "바뀌지 않는다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"2초 동안 흰색에서 navy 로 서서히 바뀐다\"예요. transition: background 2s 때문에 배경 변화가 2초에 걸쳐 부드럽게 일어납니다."
+ },
+ {
+  "id": "html-31-4-parsons-1",
+  "type": "parsons",
+  "title": "트랜지션 순서 맞추기 1",
+  "description": "버튼의 background 변화가 0.3초에 걸쳐 일어나는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "fragments": [
+    "  transition: background 0.3s;",
+    "button {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "transition 에 바뀔 속성과 걸리는 시간을 씁니다.\n\n올바른 순서:\n1) button {\n2)   transition: background 0.3s;\n3) }"
+ },
+ {
+  "id": "html-31-4-parsons-2",
+  "type": "parsons",
+  "title": "트랜지션 순서 맞추기 2",
+  "description": "style 요소 안에 transition 이 있는 button 규칙을 여러 줄로 먼저, button:hover 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "fragments": [
+    "  transition: background 0.3s;",
+    "<style>",
+    "}",
+    "</style>",
+    "button {",
+    "button:hover { background: navy; }"
+   ],
+   "answer_order": [
+    1,
+    4,
+    0,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "transition 은 평소 상태(button)에 써 두면, :hover 로 바뀔 때와 돌아올 때 모두 부드럽게 변합니다.\n\n올바른 순서:\n1) <style>\n2) button {\n3)   transition: background 0.3s;\n4) }\n5) button:hover { background: navy; }\n6) </style>"
+ },
+ {
+  "id": "html-31-4-parsons-3",
+  "type": "parsons",
+  "title": "트랜지션 순서 맞추기 3",
+  "description": "button 규칙 안에 background 를 먼저, transition 을 다음에 쓰고, button:hover 규칙과 버튼 \"확인\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "fragments": [
+    "}",
+    "  background: white;",
+    "  transition: background 0.3s;",
+    "button:hover { background: navy; }",
+    "</style>",
+    "<button>확인</button>",
+    "button {",
+    "<style>"
+   ],
+   "answer_order": [
+    7,
+    6,
+    1,
+    2,
+    0,
+    3,
+    4,
+    5
+   ]
+  },
+  "explanation": "기본 배경 white 에서 hover 배경 navy 로 0.3초 동안 부드럽게 바뀝니다.\n\n올바른 순서:\n1) <style>\n2) button {\n3)   background: white;\n4)   transition: background 0.3s;\n5) }\n6) button:hover { background: navy; }\n7) </style>\n8) <button>확인</button>"
+ },
+ {
+  "id": "html-31-4-blank-1",
+  "type": "blank",
+  "title": "transition 빈칸",
+  "description": "버튼의 배경 변화가 0.3초에 걸쳐 부드럽게 일어나도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbutton {\n  {{1}}: background 0.3s;\n}\nbutton:hover { background: navy; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "transition"
+     ],
+     "hint": "변화를 부드럽게 만드는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"transition\"이에요. transition 은 속성 값이 바뀌는 과정을 시간에 걸쳐 부드럽게 보여 줍니다."
+ },
+ {
+  "id": "html-31-4-blank-2",
+  "type": "blank",
+  "title": ":hover 빈칸",
+  "description": "버튼에 마우스를 올리면 배경이 navy 로 바뀌도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nbutton {\n  transition: background 0.3s;\n}\nbutton{{1}} { background: navy; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":hover"
+     ],
+     "hint": "마우스가 올라간 상태"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":hover\"예요. :hover 로 바뀔 상태를 정하고, transition 이 그 변화를 부드럽게 만듭니다."
+ },
+ {
+  "id": "html-31-4-short-3",
+  "type": "short",
+  "title": "시간 단위 쓰기",
+  "description": "transition 시간이 0.3초가 되도록 빈칸(___)에 들어갈 시간 단위를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nbutton { transition: background 0.3___; }\n</style>",
+   "answer": [
+    "s"
+   ]
+  },
+  "explanation": "정답은 \"s\"예요. CSS 시간은 s(초) 또는 ms(밀리초) 단위를 붙여 씁니다. 0.3s 는 0.3초예요."
+ },
+ {
+  "id": "html-31-4-code-1",
+  "type": "code",
+  "title": "hover 변화를 부드럽게",
+  "description": "style 요소에서 button 에 기본 배경(background: white)과 transition: background 0.3s 를 주고, button:hover 에서 background 를 navy 로 바꾸세요. button 요소도 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-4",
+  "content": {
+   "starter_code": "<!-- button 에 transition 을 주고, :hover 배경을 바꾸세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])button\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "button { background: white; } 처럼 버튼에 기본 배경을 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])button\\s*\\{([^}]*[;\\s])?transition\\s*:\\s*[^;}]*\\d(\\.\\d+)?m?s\\b",
+     "message": "button { transition: background 0.3s; } 처럼 시간을 넣어 transition 을 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])button:hover\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*navy\\b",
+     "message": "button:hover { background: navy; } 로 마우스를 올리면 배경을 바꿔요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*>[\\s\\S]*?</button>",
+     "message": "<button> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nbutton {\n  background: white;\n  transition: background 0.3s;\n}\nbutton:hover {\n  background: navy;\n  color: white;\n}\n</style>\n<button>확인</button>"
+  },
+  "explanation": "transition 을 평소 상태에 써 두면 :hover 로 값이 바뀔 때 정한 시간 동안 부드럽게 변합니다.\n\n모범 답안:\n<style>\nbutton {\n  background: white;\n  transition: background 0.3s;\n}\nbutton:hover {\n  background: navy;\n  color: white;\n}\n</style>\n<button>확인</button>"
+ },
+ {
+  "id": "html-31-5-mcq-1",
+  "type": "mcq",
+  "title": "시각 효과 종합 개념",
+  "description": "속성(함수)과 하는 일이 바르게 짝지어진 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "choices": [
+    "transition — 요소를 회전·확대한다",
+    "linear-gradient — 색이 서서히 변하는 배경을 만든다",
+    "transform — 변화를 시간에 걸쳐 부드럽게 만든다",
+    "filter — 마우스를 올린 상태를 고른다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"linear-gradient — 색이 서서히 변하는 배경을 만든다\"예요. transform 은 변형, transition 은 부드러운 변화, filter 는 흐림·흑백 같은 효과를 맡습니다."
+ },
+ {
+  "id": "html-31-5-mcq-2",
+  "type": "mcq",
+  "title": "시각 효과 종합 올바른 코드",
+  "description": "카드에 마우스를 올리면 0.3초 동안 1.05배로 부드럽게 커지게 하는 올바른 CSS 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "choices": [
+    ".card { transform: transform 0.3s; }\n.card:hover { transition: scale(1.05); }",
+    ".card:hover { transition: transform 0.3s; }\n.card { transform: scale(1.05); }",
+    ".card { transition: transform 0.3s; }\n.card:hover { scale: transform(1.05); }",
+    ".card { transition: transform 0.3s; }\n.card:hover { transform: scale(1.05); }"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 평소 상태에 transition 을 두고, :hover 상태에서 transform: scale(1.05) 로 크기를 바꿉니다."
+ },
+ {
+  "id": "html-31-5-mcq-3",
+  "type": "mcq",
+  "title": "시각 효과 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열었을 때, 마우스를 올리기 전 카드의 배경은 어떻게 보일까요?\n<style>\n.card {\n  height: 100px;\n  background: linear-gradient(red, blue);\n  transition: transform 0.3s;\n}\n.card:hover { transform: scale(1.05); }\n</style>\n<div class=\"card\"></div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "choices": [
+    "위는 빨강이고 아래로 갈수록 파랑으로 변한다",
+    "왼쪽은 빨강이고 오른쪽으로 갈수록 파랑으로 변한다",
+    "보라색 한 가지 색으로 칠해진다",
+    "빨강과 파랑 줄무늬가 번갈아 나온다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"위는 빨강이고 아래로 갈수록 파랑으로 변한다\"예요. 방향을 생략하면 기본값 to bottom 이라 위에서 아래로 색이 바뀝니다."
+ },
+ {
+  "id": "html-31-5-parsons-1",
+  "type": "parsons",
+  "title": "시각 효과 종합 순서 맞추기 1",
+  "description": ".card 규칙 안에 background 그라디언트를 먼저, transition 을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "fragments": [
+    "}",
+    ".card {",
+    "  background: linear-gradient(red, blue);",
+    "  transition: transform 0.3s;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "explanation": "한 규칙 안에 그라디언트 배경과 transition 을 함께 둘 수 있습니다.\n\n올바른 순서:\n1) .card {\n2)   background: linear-gradient(red, blue);\n3)   transition: transform 0.3s;\n4) }"
+ },
+ {
+  "id": "html-31-5-parsons-2",
+  "type": "parsons",
+  "title": "시각 효과 종합 순서 맞추기 2",
+  "description": "style 요소 안에 .card 규칙(background, transition 순서)을 먼저, .card:hover 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "fragments": [
+    ".card {",
+    "  background: linear-gradient(red, blue);",
+    "}",
+    "  transition: transform 0.3s;",
+    "</style>",
+    ".card:hover { transform: scale(1.05); }",
+    "<style>"
+   ],
+   "answer_order": [
+    6,
+    0,
+    1,
+    3,
+    2,
+    5,
+    4
+   ]
+  },
+  "explanation": "마우스를 올리면 transform 이 바뀌고, transition 덕분에 0.3초 동안 부드럽게 커집니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   background: linear-gradient(red, blue);\n4)   transition: transform 0.3s;\n5) }\n6) .card:hover { transform: scale(1.05); }\n7) </style>"
+ },
+ {
+  "id": "html-31-5-parsons-3",
+  "type": "parsons",
+  "title": "시각 효과 종합 순서 맞추기 3",
+  "description": ".card 규칙과 .card:hover 규칙을 차례로 쓰고, class=\"card\" 인 div 안에 제목 \"카드\" 와 문단 \"설명\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "fragments": [
+    "</div>",
+    ".card { background: linear-gradient(red, blue); transition: transform 0.3s; }",
+    "<div class=\"card\">",
+    "  <p>설명</p>",
+    ".card:hover { transform: scale(1.05); }",
+    "<style>",
+    "  <h2>카드</h2>",
+    "</style>"
+   ],
+   "answer_order": [
+    5,
+    1,
+    4,
+    7,
+    2,
+    6,
+    3,
+    0
+   ]
+  },
+  "explanation": "그라디언트 배경의 카드가 마우스를 올리면 부드럽게 커지는 효과가 완성됩니다.\n\n올바른 순서:\n1) <style>\n2) .card { background: linear-gradient(red, blue); transition: transform 0.3s; }\n3) .card:hover { transform: scale(1.05); }\n4) </style>\n5) <div class=\"card\">\n6)   <h2>카드</h2>\n7)   <p>설명</p>\n8) </div>"
+ },
+ {
+  "id": "html-31-5-blank-1",
+  "type": "blank",
+  "title": "linear-gradient 빈칸",
+  "description": "카드 배경이 빨강에서 파랑으로 서서히 변하도록 빈칸에 함수 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.card {\n  background: {{1}}(red, blue);\n  transition: transform 0.3s;\n}\n.card:hover { transform: scale(1.05); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "linear-gradient"
+     ],
+     "hint": "선형 그라디언트 함수 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"linear-gradient\"예요. 색이 한 방향으로 서서히 변하는 배경을 만듭니다."
+ },
+ {
+  "id": "html-31-5-blank-2",
+  "type": "blank",
+  "title": "transition 빈칸",
+  "description": "카드 크기 변화가 0.3초에 걸쳐 부드럽게 일어나도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.card {\n  background: linear-gradient(red, blue);\n  {{1}}: transform 0.3s;\n}\n.card:hover { transform: scale(1.05); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "transition"
+     ],
+     "hint": "변화를 부드럽게 만드는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"transition\"이에요. transform 값이 바뀌는 과정을 0.3초 동안 부드럽게 보여 줍니다."
+ },
+ {
+  "id": "html-31-5-blank-3",
+  "type": "blank",
+  "title": "transform 빈칸",
+  "description": "마우스를 올리면 카드가 1.05배로 커지도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.card {\n  background: linear-gradient(red, blue);\n  transition: transform 0.3s;\n}\n.card:hover { {{1}}: scale(1.05); }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "transform"
+     ],
+     "hint": "요소를 변형하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"transform\"이에요. transform: scale(1.05) 는 요소를 1.05배로 확대합니다."
+ },
+ {
+  "id": "html-31-5-code-1",
+  "type": "code",
+  "title": "그라디언트·변형·트랜지션 모두 쓰기",
+  "description": "style 요소에서 .card 에 linear-gradient 배경과 transition: transform 0.3s 를 주고, .card:hover 에 transform: scale(1.05) 를 주세요. class=\"card\" 인 div 도 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-31-5",
+  "content": {
+   "starter_code": "<!-- .card 에 그라디언트, transition 을 주고 :hover 에서 transform 을 쓰세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.card\\s*\\{([^}]*[;\\s])?background(-image)?\\s*:\\s*linear-gradient\\([^;}]*,",
+     "message": ".card { background: linear-gradient(red, blue); } 로 그라디언트 배경을 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.card\\s*\\{([^}]*[;\\s])?transition\\s*:\\s*[^;}]*\\d(\\.\\d+)?m?s\\b",
+     "message": ".card { transition: transform 0.3s; } 처럼 시간을 넣어 transition 을 줘요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\.card:hover\\s*\\{([^}]*[;\\s])?transform\\s*:\\s*[a-z]+\\(",
+     "message": ".card:hover { transform: scale(1.05); } 로 마우스를 올리면 카드를 변형해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?card[\\\"'\\s>]",
+     "message": "class=\"card\" 인 div 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.card {\n  height: 100px;\n  background: linear-gradient(red, blue);\n  transition: transform 0.3s;\n}\n.card:hover { transform: scale(1.05); }\n</style>\n<div class=\"card\">카드</div>"
+  },
+  "explanation": "그라디언트로 배경을 꾸미고, :hover 에서 transform 을 바꾸며, transition 으로 그 변화를 부드럽게 만듭니다.\n\n모범 답안:\n<style>\n.card {\n  height: 100px;\n  background: linear-gradient(red, blue);\n  transition: transform 0.3s;\n}\n.card:hover { transform: scale(1.05); }\n</style>\n<div class=\"card\">카드</div>"
+ }
+]

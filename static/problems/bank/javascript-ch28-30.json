@@ -1,0 +1,5765 @@
+[
+ {
+  "id": "js-28-1-mcq-1",
+  "type": "mcq",
+  "title": "반환 타입 개념",
+  "description": "function add(a: number, b: number): number 에서 괄호 뒤에 붙은 : number 는 무엇을 뜻할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "choices": [
+    "매개변수 a 의 타입",
+    "함수가 돌려주는 값(반환값)의 타입",
+    "함수 이름 add 의 타입",
+    "함수를 부를 수 있는 횟수"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"함수가 돌려주는 값(반환값)의 타입\"이에요. 매개변수 뒤의 : 타입은 받는 값의 타입이고, 괄호 뒤의 : 타입은 돌려주는 값의 타입입니다."
+ },
+ {
+  "id": "js-28-1-mcq-2",
+  "type": "mcq",
+  "title": "함수 타입 지정 올바른 코드",
+  "description": "두 숫자를 받아 곱을 number 로 돌려주는 함수 multiply 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "choices": [
+    "function multiply(a: number, b: number) number {\n  return a * b;\n}",
+    "function multiply(number a, number b): number {\n  return a * b;\n}",
+    "function multiply(a: number, b: number): number {\n  return a * b;\n}",
+    "function multiply(a: number, b: number): string {\n  return a * b;\n}"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 타입은 이름 뒤에 : 타입 으로 적고, 반환 타입 앞에도 콜론이 필요해요. 숫자끼리 곱한 값은 string 이 아니라 number 입니다."
+ },
+ {
+  "id": "js-28-1-mcq-3",
+  "type": "mcq",
+  "title": "함수 타입 지정 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(3, 4) * 2);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "choices": [
+    "14",
+    "7",
+    "11",
+    "34"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"14\"예요. add(3, 4) 는 number 7 을 돌려주고, 거기에 2 를 곱해서 14 가 됩니다."
+ },
+ {
+  "id": "js-28-1-parsons-1",
+  "type": "parsons",
+  "title": "함수 타입 지정 순서 맞추기 1",
+  "description": "두 숫자를 더해 돌려주는 add 함수를 만들고 add(2, 3) 의 결과를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "fragments": [
+    "}",
+    "console.log(add(2, 3));",
+    "  return a + b;",
+    "function add(a: number, b: number): number {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "매개변수마다 : number 를 붙이고, 괄호 뒤에 : number 로 반환 타입을 적어요.\n\n올바른 순서:\n1) function add(a: number, b: number): number {\n2)   return a + b;\n3) }\n4) console.log(add(2, 3));"
+ },
+ {
+  "id": "js-28-1-parsons-2",
+  "type": "parsons",
+  "title": "함수 타입 지정 순서 맞추기 2",
+  "description": "가로와 세로를 받아 넓이를 계산해 돌려주는 area 함수를 만들고 area(3, 5) 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "fragments": [
+    "}",
+    "  return result;",
+    "console.log(area(3, 5));",
+    "function area(width: number, height: number): number {",
+    "  const result = width * height;"
+   ],
+   "answer_order": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "함수 안에서 계산한 값을 return 으로 돌려주면, 그 값의 타입이 반환 타입과 맞아야 해요.\n\n올바른 순서:\n1) function area(width: number, height: number): number {\n2)   const result = width * height;\n3)   return result;\n4) }\n5) console.log(area(3, 5));"
+ },
+ {
+  "id": "js-28-1-parsons-3",
+  "type": "parsons",
+  "title": "함수 타입 지정 순서 맞추기 3",
+  "description": "가격과 개수를 받아 \"4500원\" 같은 문자열을 돌려주는 totalPrice 함수를 만들고, 결과를 string 변수 message 에 담아 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "fragments": [
+    "const message: string = totalPrice(1500, 3);",
+    "}",
+    "  const total = price * count;",
+    "console.log(message);",
+    "function totalPrice(price: number, count: number): string {",
+    "  return total + \"원\";"
+   ],
+   "answer_order": [
+    4,
+    2,
+    5,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "매개변수는 number 여도 돌려주는 값이 문자열이면 반환 타입은 string 이에요.\n\n올바른 순서:\n1) function totalPrice(price: number, count: number): string {\n2)   const total = price * count;\n3)   return total + \"원\";\n4) }\n5) const message: string = totalPrice(1500, 3);\n6) console.log(message);"
+ },
+ {
+  "id": "js-28-1-blank-1",
+  "type": "blank",
+  "title": "매개변수 타입 빈칸",
+  "description": "매개변수 a 가 숫자 타입이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "template": "function add({{1}}, b: number): number {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "a: number",
+      "a:number",
+      "a : number"
+     ],
+     "hint": "매개변수 이름과 숫자 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"a: number\"예요. 매개변수 이름 뒤에 : number 를 적으면 숫자만 받을 수 있어요."
+ },
+ {
+  "id": "js-28-1-blank-2",
+  "type": "blank",
+  "title": "반환 타입 빈칸",
+  "description": "함수가 숫자를 돌려준다는 것을 나타내도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "template": "function add(a: number, b: number{{1}} {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "): number",
+      "):number",
+      ") : number"
+     ],
+     "hint": "닫는 괄호와 반환 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"): number\"예요. 매개변수 괄호를 닫은 뒤 : number 를 적으면 반환 타입이 number 가 돼요."
+ },
+ {
+  "id": "js-28-1-short-3",
+  "type": "short",
+  "title": "반환 타입 이름 쓰기",
+  "description": "greet 함수는 문자열을 돌려줘요. 빈칸(___)에 알맞은 반환 타입 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "code": "function greet(name: string): ___ {\n  return \"안녕, \" + name;\n}",
+   "answer": [
+    "string"
+   ]
+  },
+  "explanation": "정답은 \"string\"이에요. \"안녕, \" + name 은 문자열이므로 반환 타입은 string 입니다."
+ },
+ {
+  "id": "js-28-1-code-1",
+  "type": "code",
+  "title": "타입이 지정된 add 함수 만들기",
+  "description": "두 수를 더하는 함수 add 를 만드세요. 매개변수 a, b 는 number, 반환 타입도 number 로 지정하고, console.log(add(2, 3)) 으로 결과를 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-1",
+  "content": {
+   "starter_code": "// 타입이 지정된 add 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+add\\s*\\(\\s*a\\s*:\\s*number\\s*,\\s*b\\s*:\\s*number\\s*\\)",
+     "message": "add(a: number, b: number) 처럼 매개변수마다 타입을 붙여요"
+    },
+    {
+     "pattern": "function\\s+add\\s*\\([^)]*\\)\\s*:\\s*number\\s*\\{",
+     "message": "괄호 뒤에 : number 로 반환 타입을 적어요"
+    },
+    {
+     "pattern": "return\\s+(a\\s*\\+\\s*b|b\\s*\\+\\s*a)\\b",
+     "message": "return a + b; 로 두 수의 합을 돌려줘요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*add\\s*\\(\\s*2\\s*,\\s*3\\s*\\)\\s*\\)",
+     "message": "console.log(add(2, 3)) 으로 결과를 출력해요"
+    }
+   ],
+   "solution": "function add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(2, 3));"
+  },
+  "explanation": "매개변수 뒤에 : 타입, 괄호 뒤에 : 반환 타입을 적으면 잘못된 값이 들어오거나 나가는 것을 TypeScript 가 막아 줘요.\n\n모범 답안:\nfunction add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(2, 3));"
+ },
+ {
+  "id": "js-28-2-mcq-1",
+  "type": "mcq",
+  "title": "화살표 함수 타입 개념",
+  "description": "const square = (n: number): number => n * n; 에서 반환 타입은 어디에 적혀 있을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "choices": [
+    "=> 뒤의 n * n",
+    "const 바로 뒤",
+    "화살표 함수에는 반환 타입을 적을 수 없다",
+    "매개변수 괄호 ( ) 뒤, => 앞의 : number"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"매개변수 괄호 ( ) 뒤, => 앞의 : number\"예요. 화살표 함수도 괄호 안에 매개변수 타입을, 괄호 뒤에 반환 타입을 적습니다."
+ },
+ {
+  "id": "js-28-2-mcq-2",
+  "type": "mcq",
+  "title": "화살표 함수 타입 올바른 코드",
+  "description": "문자열 name 을 받아 \"Hi, \" + name 을 돌려주는 화살표 함수 hello 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "choices": [
+    "const hello = (name: string): string => \"Hi, \" + name;",
+    "const hello = (name: string) => : string \"Hi, \" + name;",
+    "const hello = (name): string => \"Hi, \" + name;",
+    "const hello = (name: string): string -> \"Hi, \" + name;"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 반환 타입은 => 앞에 적고, 화살표는 -> 가 아니라 => 예요. strict 모드에서는 매개변수 타입을 빼면 오류가 납니다."
+ },
+ {
+  "id": "js-28-2-mcq-3",
+  "type": "mcq",
+  "title": "화살표 함수 타입 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nconst square = (n: number): number => n * n;\nconst half = (n: number): number => n / 2;\nconsole.log(half(square(4)));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "choices": [
+    "16",
+    "4",
+    "8",
+    "2"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"8\"이에요. square(4) 가 16 을 돌려주고, half(16) 은 16 / 2 인 8 을 돌려줍니다."
+ },
+ {
+  "id": "js-28-2-parsons-1",
+  "type": "parsons",
+  "title": "화살표 함수 타입 순서 맞추기 1",
+  "description": "화살표 함수 square 를 만들고, square(5) 의 결과를 number 변수 result 에 담아 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "fragments": [
+    "const result: number = square(5);",
+    "console.log(result);",
+    "const square = (n: number): number => n * n;"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "화살표 함수도 매개변수 뒤에 : 타입, 괄호 뒤에 : 반환 타입을 적어요.\n\n올바른 순서:\n1) const square = (n: number): number => n * n;\n2) const result: number = square(5);\n3) console.log(result);"
+ },
+ {
+  "id": "js-28-2-parsons-2",
+  "type": "parsons",
+  "title": "화살표 함수 타입 순서 맞추기 2",
+  "description": "두 수의 평균을 돌려주는 화살표 함수 avg 를 중괄호와 return 으로 만들고, avg(4, 8) 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "fragments": [
+    "};",
+    "const avg = (a: number, b: number): number => {",
+    "  const sum = a + b;",
+    "console.log(avg(4, 8));",
+    "  return sum / 2;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    4,
+    0,
+    3
+   ]
+  },
+  "explanation": "화살표 함수 몸통에 중괄호를 쓰면 return 으로 값을 돌려줘야 하고, 끝에 }; 로 문장을 마쳐요.\n\n올바른 순서:\n1) const avg = (a: number, b: number): number => {\n2)   const sum = a + b;\n3)   return sum / 2;\n4) };\n5) console.log(avg(4, 8));"
+ },
+ {
+  "id": "js-28-2-parsons-3",
+  "type": "parsons",
+  "title": "화살표 함수 타입 순서 맞추기 3",
+  "description": "짝수인지 boolean 으로 알려 주는 isEven 을 만들고, num 이 짝수면 \"짝수\", 아니면 \"홀수\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "fragments": [
+    "  console.log(\"짝수\");",
+    "if (isEven(num)) {",
+    "const isEven = (n: number): boolean => n % 2 === 0;",
+    "const num: number = 7;",
+    "} else {",
+    "  console.log(\"홀수\");",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0,
+    4,
+    5,
+    6
+   ]
+  },
+  "explanation": "반환 타입이 boolean 인 함수는 if 문의 조건으로 바로 쓸 수 있어요.\n\n올바른 순서:\n1) const isEven = (n: number): boolean => n % 2 === 0;\n2) const num: number = 7;\n3) if (isEven(num)) {\n4)   console.log(\"짝수\");\n5) } else {\n6)   console.log(\"홀수\");\n7) }"
+ },
+ {
+  "id": "js-28-2-blank-1",
+  "type": "blank",
+  "title": "화살표 함수 타입 빈칸",
+  "description": "square 가 number 를 받아 number 를 돌려주도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "template": "const square = {{1}} => n * n;\nconsole.log(square(3));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "(n: number): number",
+      "(n:number):number",
+      "(n: number):number",
+      "(n:number): number"
+     ],
+     "hint": "괄호 속 매개변수 타입과 괄호 뒤 반환 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"(n: number): number\"예요. 괄호 안에는 매개변수 타입, 괄호 뒤에는 반환 타입을 적어요."
+ },
+ {
+  "id": "js-28-2-blank-2",
+  "type": "blank",
+  "title": "화살표 빈칸",
+  "description": "화살표 함수가 되도록 빈칸에 알맞은 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "template": "const square = (n: number): number {{1}} n * n;\nconsole.log(square(3));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "=>"
+     ],
+     "hint": "등호와 꺾쇠로 된 화살표"
+    }
+   ]
+  },
+  "explanation": "정답은 \"=>\"예요. 반환 타입 뒤에 => 를 쓰고 그 뒤에 돌려줄 값을 적어요."
+ },
+ {
+  "id": "js-28-2-short-3",
+  "type": "short",
+  "title": "매개변수 타입 이름 쓰기",
+  "description": "shout 는 문자열을 받아요. 매개변수 text 의 타입 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "code": "const shout = (text: ___): string => text + \"!\";",
+   "answer": [
+    "string"
+   ]
+  },
+  "explanation": "정답은 \"string\"이에요. 글자를 받는 매개변수의 타입은 string 입니다."
+ },
+ {
+  "id": "js-28-2-code-1",
+  "type": "code",
+  "title": "타입이 지정된 화살표 함수 square",
+  "description": "number 타입 매개변수 n 을 받아 n * n 을 number 로 돌려주는 화살표 함수 square 를 const 로 만들고, console.log(square(4)) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-2",
+  "content": {
+   "starter_code": "// 타입이 지정된 화살표 함수 square 를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "const\\s+square\\s*=\\s*\\(\\s*n\\s*:\\s*number\\s*\\)\\s*:\\s*number\\s*=>",
+     "message": "const square = (n: number): number => 처럼 타입을 붙인 화살표 함수를 만들어요"
+    },
+    {
+     "pattern": "=>\\s*(\\{\\s*return\\s+)?\\(?\\s*(n\\s*\\*\\s*n|n\\s*\\*\\*\\s*2)\\b",
+     "message": "n * n 을 돌려줘요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*square\\s*\\(\\s*4\\s*\\)\\s*\\)",
+     "message": "console.log(square(4)) 로 결과를 출력해요"
+    }
+   ],
+   "solution": "const square = (n: number): number => n * n;\nconsole.log(square(4));"
+  },
+  "explanation": "화살표 함수도 일반 함수처럼 매개변수 타입과 반환 타입을 적을 수 있어요.\n\n모범 답안:\nconst square = (n: number): number => n * n;\nconsole.log(square(4));"
+ },
+ {
+  "id": "js-28-3-mcq-1",
+  "type": "mcq",
+  "title": "void 개념",
+  "description": "함수의 반환 타입을 void 로 적는 것은 무슨 뜻일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "choices": [
+    "함수가 숫자 0 을 돌려준다",
+    "함수를 한 번만 부를 수 있다",
+    "함수가 값을 돌려주지 않는다",
+    "함수가 아무 일도 하지 않는다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"함수가 값을 돌려주지 않는다\"예요. void 함수도 출력 같은 일은 하지만, return 으로 값을 돌려주지는 않아요."
+ },
+ {
+  "id": "js-28-3-mcq-2",
+  "type": "mcq",
+  "title": "void 올바른 코드",
+  "description": "메시지를 출력만 하고 값을 돌려주지 않는 함수 log 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "choices": [
+    "function log(msg: string): void {\n  return msg;\n}",
+    "function log(msg: string): void {\n  console.log(msg);\n}",
+    "function log(msg: string) void {\n  console.log(msg);\n}",
+    "function log(msg: void): string {\n  console.log(msg);\n}"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. void 함수에서 문자열을 return 하면 오류가 나고, 반환 타입 앞에는 콜론이 필요해요. void 는 매개변수가 아니라 반환 타입 자리에 씁니다."
+ },
+ {
+  "id": "js-28-3-mcq-3",
+  "type": "mcq",
+  "title": "void 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction log(msg: string): void {\n  console.log(msg);\n}\nconst result = log(\"안녕\");\nconsole.log(result);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "choices": [
+    "안녕\n안녕",
+    "undefined",
+    "안녕\nvoid",
+    "안녕\nundefined"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"안녕\nundefined\"예요. log(\"안녕\") 이 먼저 안녕 을 출력하고, 돌려주는 값이 없으니 result 에는 undefined 가 들어갑니다."
+ },
+ {
+  "id": "js-28-3-parsons-1",
+  "type": "parsons",
+  "title": "void 순서 맞추기 1",
+  "description": "메시지를 출력만 하는 void 함수 log 를 만들고 log(\"안녕하세요\") 로 부르도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "fragments": [
+    "  console.log(msg);",
+    "}",
+    "log(\"안녕하세요\");",
+    "function log(msg: string): void {"
+   ],
+   "answer_order": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  "explanation": "값을 돌려주지 않고 출력만 하는 함수는 반환 타입을 void 로 적어요.\n\n올바른 순서:\n1) function log(msg: string): void {\n2)   console.log(msg);\n3) }\n4) log(\"안녕하세요\");"
+ },
+ {
+  "id": "js-28-3-parsons-2",
+  "type": "parsons",
+  "title": "void 순서 맞추기 2",
+  "description": "count 개의 \"-\" 로 줄을 만들어 출력하는 void 함수 printLine 을 만들고 printLine(5) 로 부르도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "fragments": [
+    "printLine(5);",
+    "function printLine(count: number): void {",
+    "  console.log(line);",
+    "}",
+    "  const line: string = \"-\".repeat(count);"
+   ],
+   "answer_order": [
+    1,
+    4,
+    2,
+    3,
+    0
+   ]
+  },
+  "explanation": "void 함수 안에서도 변수를 만들고 출력할 수 있어요. 다만 값을 return 하지는 않아요.\n\n올바른 순서:\n1) function printLine(count: number): void {\n2)   const line: string = \"-\".repeat(count);\n3)   console.log(line);\n4) }\n5) printLine(5);"
+ },
+ {
+  "id": "js-28-3-parsons-3",
+  "type": "parsons",
+  "title": "void 순서 맞추기 3",
+  "description": "이름과 점수를 받아 60점 이상이면 합격, 아니면 불합격을 출력하는 void 함수 report 를 만들고 두 번 부르도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "fragments": [
+    "function report(name: string, score: number): void {",
+    "  console.log(name + \": \" + result);",
+    "}",
+    "report(\"지은\", 50);",
+    "  const result: string = score >= 60 ? \"합격\" : \"불합격\";",
+    "report(\"민수\", 75);"
+   ],
+   "answer_order": [
+    0,
+    4,
+    1,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "결과를 화면에 출력만 하고 돌려주지 않으므로 반환 타입은 void 예요.\n\n올바른 순서:\n1) function report(name: string, score: number): void {\n2)   const result: string = score >= 60 ? \"합격\" : \"불합격\";\n3)   console.log(name + \": \" + result);\n4) }\n5) report(\"민수\", 75);\n6) report(\"지은\", 50);"
+ },
+ {
+  "id": "js-28-3-blank-1",
+  "type": "blank",
+  "title": "void 빈칸",
+  "description": "값을 돌려주지 않는 함수가 되도록 빈칸에 반환 타입을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "template": "function log(msg: string){{1}} {\n  console.log(msg);\n}\nlog(\"시작\");",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ": void",
+      ":void"
+     ],
+     "hint": "콜론과 \"값 없음\" 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \": void\"예요. 괄호 뒤에 : void 를 적으면 값을 돌려주지 않는 함수가 돼요."
+ },
+ {
+  "id": "js-28-3-short-2",
+  "type": "short",
+  "title": "void 함수 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "code": "function show(n: number): void {\n  console.log(\"값: \" + n);\n}\nshow(3 * 4);",
+   "answer": [
+    "값: 12"
+   ]
+  },
+  "explanation": "정답은 \"값: 12\"예요. show 는 값을 돌려주지 않고, 안에서 \"값: \" 과 12 를 이어 출력합니다."
+ },
+ {
+  "id": "js-28-3-short-3",
+  "type": "short",
+  "title": "void 쓰기",
+  "description": "sayHi 는 출력만 하고 값을 돌려주지 않아요. 빈칸(___)에 알맞은 반환 타입을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "code": "const sayHi = (name: string): ___ => {\n  console.log(\"Hi, \" + name);\n};",
+   "answer": [
+    "void"
+   ]
+  },
+  "explanation": "정답은 \"void\"예요. 화살표 함수도 값을 돌려주지 않으면 반환 타입을 void 로 적어요."
+ },
+ {
+  "id": "js-28-3-code-1",
+  "type": "code",
+  "title": "void 함수 log 만들기",
+  "description": "문자열 매개변수 msg 를 받아 console.log(msg) 로 출력만 하는 함수 log 를 만들고, 반환 타입을 void 로 지정하세요. 그리고 log(\"안녕\") 으로 함수를 부르세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-3",
+  "content": {
+   "starter_code": "// 반환 타입이 void 인 log 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+log\\s*\\(\\s*msg\\s*:\\s*string\\s*\\)\\s*:\\s*void\\s*\\{",
+     "message": "function log(msg: string): void { 처럼 반환 타입을 void 로 적어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*msg\\s*\\)",
+     "message": "함수 안에서 console.log(msg) 로 출력해요"
+    },
+    {
+     "pattern": "(^|[^.\\w])log\\s*\\(\\s*[\"\\'`]안녕[\"\\'`]\\s*\\)",
+     "in": "source",
+     "message": "log(\"안녕\") 으로 함수를 불러요"
+    }
+   ],
+   "solution": "function log(msg: string): void {\n  console.log(msg);\n}\nlog(\"안녕\");"
+  },
+  "explanation": "값을 돌려주지 않는 함수는 반환 타입을 void 로 적어요. 실수로 값을 return 하면 TypeScript 가 알려 줍니다.\n\n모범 답안:\nfunction log(msg: string): void {\n  console.log(msg);\n}\nlog(\"안녕\");"
+ },
+ {
+  "id": "js-28-4-mcq-1",
+  "type": "mcq",
+  "title": "선택적 매개변수 개념",
+  "description": "매개변수 이름 뒤에 ? 를 붙이면 (title?: string) 어떤 뜻일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "choices": [
+    "그 매개변수는 반드시 넘겨야 한다",
+    "그 매개변수는 숫자만 받을 수 있다",
+    "그 매개변수는 함수 안에서 바꿀 수 없다",
+    "그 매개변수는 함수를 부를 때 생략할 수 있다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"그 매개변수는 함수를 부를 때 생략할 수 있다\"예요. ? 가 붙은 선택적 매개변수를 생략하면 그 값은 undefined 가 됩니다."
+ },
+ {
+  "id": "js-28-4-mcq-2",
+  "type": "mcq",
+  "title": "선택적 매개변수 올바른 코드",
+  "description": "두 번째 매개변수 unit 을 생략할 수 있는 함수 show 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "choices": [
+    "function show(value: number, unit?: string): string {\n  return unit ? value + unit : value + \"\";\n}",
+    "function show(value: number, ?unit: string): string {\n  return unit ? value + unit : value + \"\";\n}",
+    "function show(value: number, unit: string?): string {\n  return unit ? value + unit : value + \"\";\n}",
+    "function show(value?: number, unit: string): string {\n  return unit ? value + unit : value + \"\";\n}"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. ? 는 매개변수 이름 바로 뒤, 콜론 앞에 붙여요. 또 선택적 매개변수 뒤에 꼭 필요한 매개변수가 올 수는 없어요."
+ },
+ {
+  "id": "js-28-4-mcq-3",
+  "type": "mcq",
+  "title": "선택적 매개변수 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction greet(name: string, title?: string): string {\n  return title ? title + \" \" + name : name;\n}\nconsole.log(greet(\"Kim\") + \"/\" + greet(\"Lee\", \"Dr.\"));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "choices": [
+    "Kim undefined/Dr. Lee",
+    "Kim/Dr. Lee",
+    "undefined Kim/Dr. Lee",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"Kim/Dr. Lee\"예요. greet(\"Kim\") 은 title 이 없어서 name 만 돌려주고, greet(\"Lee\", \"Dr.\") 는 \"Dr. Lee\" 를 돌려줍니다."
+ },
+ {
+  "id": "js-28-4-parsons-1",
+  "type": "parsons",
+  "title": "선택적 매개변수 순서 맞추기 1",
+  "description": "title 을 생략할 수 있는 greet 함수를 만들고 greet(\"Kim\") 의 결과를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "fragments": [
+    "console.log(greet(\"Kim\"));",
+    "function greet(name: string, title?: string): string {",
+    "}",
+    "  return title ? title + \" \" + name : name;"
+   ],
+   "answer_order": [
+    1,
+    3,
+    2,
+    0
+   ]
+  },
+  "explanation": "선택적 매개변수 title 은 이름 뒤에 ? 를 붙여 만들고, 값이 있는지 확인한 뒤 사용해요.\n\n올바른 순서:\n1) function greet(name: string, title?: string): string {\n2)   return title ? title + \" \" + name : name;\n3) }\n4) console.log(greet(\"Kim\"));"
+ },
+ {
+  "id": "js-28-4-parsons-2",
+  "type": "parsons",
+  "title": "선택적 매개변수 순서 맞추기 2",
+  "description": "할인액 discount 를 생략할 수 있는 price 함수를 만들고, 할인 없이 한 번, 할인해서 한 번 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "fragments": [
+    "console.log(price(10000, 2000));",
+    "  return amount - off;",
+    "function price(amount: number, discount?: number): number {",
+    "  const off: number = discount ? discount : 0;",
+    "}",
+    "console.log(price(10000));"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    4,
+    5,
+    0
+   ]
+  },
+  "explanation": "선택적 매개변수를 생략하면 undefined 가 되므로, 값이 없을 때 쓸 값(0)을 따로 정해 두면 안전해요.\n\n올바른 순서:\n1) function price(amount: number, discount?: number): number {\n2)   const off: number = discount ? discount : 0;\n3)   return amount - off;\n4) }\n5) console.log(price(10000));\n6) console.log(price(10000, 2000));"
+ },
+ {
+  "id": "js-28-4-parsons-3",
+  "type": "parsons",
+  "title": "선택적 매개변수 순서 맞추기 3",
+  "description": "age 를 생략할 수 있는 화살표 함수 intro 를 만들어, age 가 없으면 \"민수입니다\", 있으면 \"지은 (15살)입니다\" 처럼 돌려주고 두 번 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "fragments": [
+    "};",
+    "  return name + \" (\" + age + \"살)입니다\";",
+    "console.log(intro(\"민수\"));",
+    "  if (age === undefined) {",
+    "  }",
+    "console.log(intro(\"지은\", 15));",
+    "const intro = (name: string, age?: number): string => {",
+    "    return name + \"입니다\";"
+   ],
+   "answer_order": [
+    6,
+    3,
+    7,
+    4,
+    1,
+    0,
+    2,
+    5
+   ]
+  },
+  "explanation": "생략된 선택적 매개변수는 undefined 이므로, === undefined 로 확인해서 다르게 처리할 수 있어요.\n\n올바른 순서:\n1) const intro = (name: string, age?: number): string => {\n2)   if (age === undefined) {\n3)     return name + \"입니다\";\n4)   }\n5)   return name + \" (\" + age + \"살)입니다\";\n6) };\n7) console.log(intro(\"민수\"));\n8) console.log(intro(\"지은\", 15));"
+ },
+ {
+  "id": "js-28-4-blank-1",
+  "type": "blank",
+  "title": "선택적 매개변수 빈칸",
+  "description": "title 을 생략할 수 있는 문자열 매개변수로 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "template": "function greet(name: string, {{1}}): string {\n  return title ? title + \" \" + name : name;\n}\nconsole.log(greet(\"Kim\"));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "title?: string",
+      "title?:string",
+      "title? : string"
+     ],
+     "hint": "매개변수 이름 title, 물음표, 문자열 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"title?: string\"이에요. 이름 바로 뒤에 ? 를 붙이고 그 뒤에 : string 을 적어요."
+ },
+ {
+  "id": "js-28-4-short-2",
+  "type": "short",
+  "title": "선택적 매개변수 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "code": "function info(name: string, age?: number): void {\n  console.log(name, age);\n}\ninfo(\"Kim\");",
+   "answer": [
+    "Kim undefined"
+   ]
+  },
+  "explanation": "정답은 \"Kim undefined\"예요. 선택적 매개변수 age 를 생략하면 그 값은 undefined 가 됩니다."
+ },
+ {
+  "id": "js-28-4-short-3",
+  "type": "short",
+  "title": "물음표 기호 쓰기",
+  "description": "매개변수 nickname 을 생략할 수 있도록 이름 뒤에 붙일 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "code": "function hello(name: string, nickname___: string): string {\n  return nickname ? nickname : name;\n}\nconsole.log(hello(\"Kim\"));",
+   "answer": [
+    "?"
+   ]
+  },
+  "explanation": "정답은 \"?\"예요. 매개변수 이름 뒤에 ? 를 붙이면 함수를 부를 때 그 값을 생략할 수 있어요."
+ },
+ {
+  "id": "js-28-4-code-1",
+  "type": "code",
+  "title": "선택적 매개변수 title 함수",
+  "description": "name(string) 과 선택적 매개변수 title(string) 을 받는 함수 greet 를 만드세요. title 이 있으면 title + \" \" + name 을, 없으면 name 을 돌려주고 반환 타입은 string 으로 지정하세요. 그리고 console.log(greet(\"Kim\")) 과 console.log(greet(\"Kim\", \"Dr.\")) 를 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-4",
+  "content": {
+   "starter_code": "// 선택적 매개변수 title 을 가진 greet 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+greet\\s*\\(\\s*name\\s*:\\s*string\\s*,\\s*title\\s*\\?\\s*:\\s*string\\s*\\)\\s*:\\s*string",
+     "message": "function greet(name: string, title?: string): string 처럼 title 뒤에 ? 를 붙여요"
+    },
+    {
+     "pattern": "\\btitle\\s*\\+",
+     "message": "title 이 있으면 title + \" \" + name 을 돌려줘요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*greet\\s*\\([^,()]*\\)\\s*\\)",
+     "message": "console.log(greet(\"Kim\")) 처럼 title 없이도 불러요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*greet\\s*\\([^,()]*,[^,()]*\\)\\s*\\)",
+     "message": "console.log(greet(\"Kim\", \"Dr.\")) 처럼 title 을 넣어서도 불러요"
+    }
+   ],
+   "solution": "function greet(name: string, title?: string): string {\n  return title ? title + \" \" + name : name;\n}\nconsole.log(greet(\"Kim\"));\nconsole.log(greet(\"Kim\", \"Dr.\"));"
+  },
+  "explanation": "이름 뒤에 ? 를 붙인 매개변수는 생략할 수 있고, 생략하면 undefined 가 들어와요.\n\n모범 답안:\nfunction greet(name: string, title?: string): string {\n  return title ? title + \" \" + name : name;\n}\nconsole.log(greet(\"Kim\"));\nconsole.log(greet(\"Kim\", \"Dr.\"));"
+ },
+ {
+  "id": "js-28-5-mcq-1",
+  "type": "mcq",
+  "title": "기본 매개변수 개념",
+  "description": "function power(base: number, exp: number = 2) 처럼 매개변수에 기본값을 주면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "choices": [
+    "exp 에는 항상 2 만 넣을 수 있다",
+    "exp 를 반드시 넘겨야 한다",
+    "exp 를 생략하면 2 가 들어가고, 생략 가능한 매개변수가 된다",
+    "base 도 자동으로 2 가 된다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"exp 를 생략하면 2 가 들어가고, 생략 가능한 매개변수가 된다\"예요. 기본값이 있는 매개변수는 ? 를 붙이지 않아도 자동으로 선택적 매개변수가 됩니다."
+ },
+ {
+  "id": "js-28-5-mcq-2",
+  "type": "mcq",
+  "title": "기본 매개변수 올바른 코드",
+  "description": "count 를 생략하면 1 이 되도록 기본값을 준 함수 stars 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "choices": [
+    "function stars(count = 1: number): string {\n  return \"*\".repeat(count);\n}",
+    "function stars(count: number == 1): string {\n  return \"*\".repeat(count);\n}",
+    "function stars(count?: number = 1): string {\n  return \"*\".repeat(count);\n}",
+    "function stars(count: number = 1): string {\n  return \"*\".repeat(count);\n}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 기본값은 이름: 타입 = 값 순서로 적고, 대입 기호는 = 하나예요. 기본값이 있으면 이미 생략 가능하므로 ? 와 함께 쓸 수 없어요."
+ },
+ {
+  "id": "js-28-5-mcq-3",
+  "type": "mcq",
+  "title": "기본 매개변수 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction power(base: number, exp: number = 2): number {\n  return base ** exp;\n}\nconsole.log(power(3) + power(2, 3));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "choices": [
+    "17",
+    "13",
+    "98",
+    "오류가 난다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"17\"이에요. power(3) 은 exp 가 기본값 2 라서 3 ** 2 = 9, power(2, 3) 은 2 ** 3 = 8 이고, 둘을 더하면 17 입니다."
+ },
+ {
+  "id": "js-28-5-parsons-1",
+  "type": "parsons",
+  "title": "기본 매개변수 순서 맞추기 1",
+  "description": "exp 의 기본값이 2 인 power 함수를 만들고 power(4) 를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "fragments": [
+    "}",
+    "  return base ** exp;",
+    "function power(base: number, exp: number = 2): number {",
+    "console.log(power(4));"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "매개변수에 = 값 을 붙이면, 함수를 부를 때 그 값을 생략했을 때 기본값이 쓰여요.\n\n올바른 순서:\n1) function power(base: number, exp: number = 2): number {\n2)   return base ** exp;\n3) }\n4) console.log(power(4));"
+ },
+ {
+  "id": "js-28-5-parsons-2",
+  "type": "parsons",
+  "title": "기본 매개변수 순서 맞추기 2",
+  "description": "tag 의 기본값이 \"p\" 인 makeTag 함수로 여는 태그와 닫는 태그를 만들어 text 를 감싸 돌려주고, makeTag(\"안녕\") 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "fragments": [
+    "function makeTag(text: string, tag: string = \"p\"): string {",
+    "}",
+    "console.log(makeTag(\"안녕\"));",
+    "  const close: string = \"</\" + tag + \">\";",
+    "  return open + text + close;",
+    "  const open: string = \"<\" + tag + \">\";"
+   ],
+   "answer_order": [
+    0,
+    5,
+    3,
+    4,
+    1,
+    2
+   ]
+  },
+  "explanation": "tag 를 생략하면 기본값 \"p\" 가 들어가서 <p>안녕</p> 이 만들어져요.\n\n올바른 순서:\n1) function makeTag(text: string, tag: string = \"p\"): string {\n2)   const open: string = \"<\" + tag + \">\";\n3)   const close: string = \"</\" + tag + \">\";\n4)   return open + text + close;\n5) }\n6) console.log(makeTag(\"안녕\"));"
+ },
+ {
+  "id": "js-28-5-parsons-3",
+  "type": "parsons",
+  "title": "기본 매개변수 순서 맞추기 3",
+  "description": "count 기본값 1, fee 기본값 0 인 total 함수를 만들고, 인자를 1개, 2개, 3개 넣어 차례로 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "fragments": [
+    "console.log(total(1000, 3, 2500));",
+    "  return sum + fee;",
+    "function total(price: number, count: number = 1, fee: number = 0): number {",
+    "}",
+    "  const sum: number = price * count;",
+    "console.log(total(1000, 3));",
+    "console.log(total(1000));"
+   ],
+   "answer_order": [
+    2,
+    4,
+    1,
+    3,
+    6,
+    5,
+    0
+   ]
+  },
+  "explanation": "기본값이 있는 매개변수는 뒤에서부터 생략할 수 있고, 넘긴 값이 있으면 기본값 대신 그 값이 쓰여요.\n\n올바른 순서:\n1) function total(price: number, count: number = 1, fee: number = 0): number {\n2)   const sum: number = price * count;\n3)   return sum + fee;\n4) }\n5) console.log(total(1000));\n6) console.log(total(1000, 3));\n7) console.log(total(1000, 3, 2500));"
+ },
+ {
+  "id": "js-28-5-blank-1",
+  "type": "blank",
+  "title": "기본 매개변수 빈칸",
+  "description": "exp 가 number 타입이고, 생략하면 2 가 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "template": "function power(base: number, {{1}}): number {\n  return base ** exp;\n}\nconsole.log(power(5));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "exp: number = 2",
+      "exp: number=2",
+      "exp:number = 2",
+      "exp:number=2"
+     ],
+     "hint": "매개변수 이름, 타입, = 기본값"
+    }
+   ]
+  },
+  "explanation": "정답은 \"exp: number = 2\"예요. 이름: 타입 뒤에 = 2 를 붙이면 생략했을 때 2 가 들어가요."
+ },
+ {
+  "id": "js-28-5-short-2",
+  "type": "short",
+  "title": "기본 매개변수 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "code": "function welcome(name: string = \"손님\"): string {\n  return \"안녕, \" + name;\n}\nconsole.log(welcome());",
+   "answer": [
+    "안녕, 손님"
+   ]
+  },
+  "explanation": "정답은 \"안녕, 손님\"이에요. name 을 생략했기 때문에 기본값 \"손님\" 이 쓰였어요."
+ },
+ {
+  "id": "js-28-5-short-3",
+  "type": "short",
+  "title": "기본값 기호 쓰기",
+  "description": "매개변수 exp 에 기본값 2 를 줄 때 쓰는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "code": "function power(base: number, exp: number ___ 2): number {\n  return base ** exp;\n}",
+   "answer": [
+    "="
+   ]
+  },
+  "explanation": "정답은 \"=\"예요. 매개변수의 타입 뒤에 = 기본값 을 적어요."
+ },
+ {
+  "id": "js-28-5-code-1",
+  "type": "code",
+  "title": "기본값이 있는 power 함수",
+  "description": "base(number) 와 기본값이 2 인 exp(number) 를 받아 base ** exp 를 돌려주는 함수 power 를 만드세요. 반환 타입은 number 로 지정하고, console.log(power(5)) 로 exp 를 생략한 결과를 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-5",
+  "content": {
+   "starter_code": "// 기본값이 있는 매개변수 exp 를 가진 power 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+power\\s*\\(\\s*base\\s*:\\s*number\\s*,\\s*exp\\s*:\\s*number\\s*=\\s*2\\s*\\)\\s*:\\s*number",
+     "message": "function power(base: number, exp: number = 2): number 처럼 exp 에 기본값을 줘요"
+    },
+    {
+     "pattern": "return\\s+(base\\s*\\*\\*\\s*exp|Math\\.pow\\s*\\(\\s*base\\s*,\\s*exp\\s*\\))",
+     "message": "return base ** exp; 로 거듭제곱을 돌려줘요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*power\\s*\\(\\s*5\\s*\\)\\s*\\)",
+     "message": "console.log(power(5)) 처럼 exp 를 생략하고 불러요"
+    }
+   ],
+   "solution": "function power(base: number, exp: number = 2): number {\n  return base ** exp;\n}\nconsole.log(power(5));"
+  },
+  "explanation": "기본값이 있는 매개변수는 자동으로 생략 가능해지고, 생략하면 기본값이 쓰여요.\n\n모범 답안:\nfunction power(base: number, exp: number = 2): number {\n  return base ** exp;\n}\nconsole.log(power(5));"
+ },
+ {
+  "id": "js-28-6-mcq-1",
+  "type": "mcq",
+  "title": "나머지 매개변수 개념",
+  "description": "function sum(...nums: number[]) 처럼 나머지 매개변수에는 어떤 타입을 적을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "choices": [
+    "number 처럼 값 하나의 타입",
+    "number[] 처럼 배열 타입",
+    "나머지 매개변수에는 타입을 적을 수 없다",
+    "string 타입만 쓸 수 있다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"number[] 처럼 배열 타입\"이에요. 나머지 매개변수는 넘어온 값들을 배열로 모으기 때문에 배열 타입으로 지정해요."
+ },
+ {
+  "id": "js-28-6-mcq-2",
+  "type": "mcq",
+  "title": "나머지 매개변수 올바른 코드",
+  "description": "문자열을 몇 개든 받아 하나로 이어 붙이는 함수 joinAll 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "choices": [
+    "function joinAll(...words: string[]): string {\n  return words.join(\"\");\n}",
+    "function joinAll(...words: string): string {\n  return words.join(\"\");\n}",
+    "function joinAll(words...: string[]): string {\n  return words.join(\"\");\n}",
+    "function joinAll(...words: string[], end: string): string {\n  return words.join(\"\");\n}"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 점 세 개는 이름 앞에 붙이고, 타입은 string[] 같은 배열 타입이어야 해요. 나머지 매개변수는 항상 맨 마지막에 와야 합니다."
+ },
+ {
+  "id": "js-28-6-mcq-3",
+  "type": "mcq",
+  "title": "나머지 매개변수 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction sum(...nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0);\n}\nconsole.log(sum(1, 2, 3), sum());",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "choices": [
+    "6 undefined",
+    "1 0",
+    "6 0",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"6 0\"이에요. sum(1, 2, 3) 은 [1, 2, 3] 을 모두 더해 6 이고, sum() 은 빈 배열이라 시작값 0 이 그대로 나와요."
+ },
+ {
+  "id": "js-28-6-parsons-1",
+  "type": "parsons",
+  "title": "나머지 매개변수 순서 맞추기 1",
+  "description": "숫자를 몇 개든 받아 모두 더하는 sum 함수를 만들고 sum(1, 2, 3) 을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "fragments": [
+    "console.log(sum(1, 2, 3));",
+    "function sum(...nums: number[]): number {",
+    "}",
+    "  return nums.reduce((a, n) => a + n, 0);"
+   ],
+   "answer_order": [
+    1,
+    3,
+    2,
+    0
+   ]
+  },
+  "explanation": "나머지 매개변수 ...nums 에는 넘어온 숫자들이 number[] 배열로 모여요.\n\n올바른 순서:\n1) function sum(...nums: number[]): number {\n2)   return nums.reduce((a, n) => a + n, 0);\n3) }\n4) console.log(sum(1, 2, 3));"
+ },
+ {
+  "id": "js-28-6-parsons-2",
+  "type": "parsons",
+  "title": "나머지 매개변수 순서 맞추기 2",
+  "description": "첫 번째 이름 leader 와 나머지 이름들 members 를 받아 \"민수 외 2명\" 처럼 돌려주는 introduce 함수를 만들고 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "fragments": [
+    "function introduce(leader: string, ...members: string[]): string {",
+    "  return leader + \" 외 \" + count + \"명\";",
+    "console.log(introduce(\"민수\", \"지은\", \"하준\"));",
+    "  const count: number = members.length;",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    3,
+    1,
+    4,
+    2
+   ]
+  },
+  "explanation": "보통 매개변수 뒤에 나머지 매개변수를 둘 수 있고, 첫 값을 뺀 나머지가 배열로 모여요.\n\n올바른 순서:\n1) function introduce(leader: string, ...members: string[]): string {\n2)   const count: number = members.length;\n3)   return leader + \" 외 \" + count + \"명\";\n4) }\n5) console.log(introduce(\"민수\", \"지은\", \"하준\"));"
+ },
+ {
+  "id": "js-28-6-parsons-3",
+  "type": "parsons",
+  "title": "나머지 매개변수 순서 맞추기 3",
+  "description": "점수를 몇 개든 받아 평균을 돌려주는 화살표 함수 average 를 만들고, 결과를 number 변수 result 에 담아 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "fragments": [
+    "const average = (...scores: number[]): number => {",
+    "const result: number = average(80, 90, 100);",
+    "};",
+    "console.log(result);",
+    "  const total: number = scores.reduce((a, s) => a + s, 0);",
+    "  return total / scores.length;"
+   ],
+   "answer_order": [
+    0,
+    4,
+    5,
+    2,
+    1,
+    3
+   ]
+  },
+  "explanation": "화살표 함수에도 나머지 매개변수를 쓸 수 있고, 모인 배열의 length 로 개수를 알 수 있어요.\n\n올바른 순서:\n1) const average = (...scores: number[]): number => {\n2)   const total: number = scores.reduce((a, s) => a + s, 0);\n3)   return total / scores.length;\n4) };\n5) const result: number = average(80, 90, 100);\n6) console.log(result);"
+ },
+ {
+  "id": "js-28-6-blank-1",
+  "type": "blank",
+  "title": "나머지 매개변수 빈칸",
+  "description": "숫자를 몇 개든 받는 나머지 매개변수 nums 를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "template": "function sum({{1}}): number {\n  return nums.reduce((a, n) => a + n, 0);\n}\nconsole.log(sum(1, 2, 3));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "...nums: number[]",
+      "...nums:number[]",
+      "...nums : number[]"
+     ],
+     "hint": "점 세 개, 이름 nums, 숫자 배열 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"...nums: number[]\"예요. 이름 앞에 ... 을 붙이고, 타입은 숫자 배열인 number[] 로 적어요."
+ },
+ {
+  "id": "js-28-6-short-2",
+  "type": "short",
+  "title": "나머지 매개변수 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "code": "function count(...items: string[]): number {\n  return items.length;\n}\nconsole.log(count(\"a\", \"b\", \"c\", \"d\"));",
+   "answer": [
+    "4"
+   ]
+  },
+  "explanation": "정답은 \"4\"예요. 넘긴 문자열 4개가 items 배열에 모여서 items.length 는 4 입니다."
+ },
+ {
+  "id": "js-28-6-short-3",
+  "type": "short",
+  "title": "나머지 매개변수 기호 쓰기",
+  "description": "나머지 매개변수를 만들 때 이름 앞에 붙이는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "code": "function sum(___nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0);\n}",
+   "answer": [
+    "..."
+   ]
+  },
+  "explanation": "정답은 \"...\"이에요. 매개변수 이름 앞에 점 세 개를 붙이면 넘어온 값들이 배열로 모여요."
+ },
+ {
+  "id": "js-28-6-code-1",
+  "type": "code",
+  "title": "나머지 매개변수 sum 함수",
+  "description": "숫자를 몇 개든 받는 나머지 매개변수 ...nums: number[] 를 가진 함수 sum 을 만들어, 모두 더한 값을 number 로 돌려주세요. 그리고 console.log(sum(1, 2, 3, 4)) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-6",
+  "content": {
+   "starter_code": "// 나머지 매개변수를 가진 sum 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+sum\\s*\\(\\s*\\.\\.\\.\\s*nums\\s*:\\s*(number\\s*\\[\\s*\\]|Array\\s*<\\s*number\\s*>)\\s*\\)\\s*:\\s*number",
+     "message": "function sum(...nums: number[]): number 처럼 나머지 매개변수에 배열 타입을 붙여요"
+    },
+    {
+     "pattern": "\\bnums\\s*\\.\\s*reduce\\s*\\(|for\\s*\\(\\s*(const|let)\\s+\\w+\\s+of\\s+nums\\s*\\)",
+     "message": "reduce 나 for...of 로 nums 의 값을 모두 더해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*sum\\s*\\(\\s*1\\s*,\\s*2\\s*,\\s*3\\s*,\\s*4\\s*\\)\\s*\\)",
+     "message": "console.log(sum(1, 2, 3, 4)) 로 결과를 출력해요"
+    }
+   ],
+   "solution": "function sum(...nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0);\n}\nconsole.log(sum(1, 2, 3, 4));"
+  },
+  "explanation": "나머지 매개변수는 넘어온 값들을 배열로 모으므로 number[] 같은 배열 타입으로 지정해요.\n\n모범 답안:\nfunction sum(...nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0);\n}\nconsole.log(sum(1, 2, 3, 4));"
+ },
+ {
+  "id": "js-28-7-mcq-1",
+  "type": "mcq",
+  "title": "함수 타입 개념",
+  "description": "type Op = (a: number, b: number) => number; 는 무엇을 정의할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "choices": [
+    "a 와 b 를 더하는 함수",
+    "숫자 두 개를 담는 배열",
+    "숫자 두 개를 받아 숫자를 돌려주는 함수의 모양(타입)",
+    "Op 라는 변수에 저장된 숫자"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"숫자 두 개를 받아 숫자를 돌려주는 함수의 모양(타입)\"이에요. type 으로 함수의 매개변수와 반환 타입을 미리 정해 두고, 여러 함수에 붙여 쓸 수 있어요."
+ },
+ {
+  "id": "js-28-7-mcq-2",
+  "type": "mcq",
+  "title": "함수 타입 올바른 코드",
+  "description": "type Op = (a: number, b: number) => number; 가 있을 때, Op 타입에 맞는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "choices": [
+    "const minus: Op = (a, b) => a + \"원\";",
+    "const minus: Op = (a, b) => a - b;",
+    "const minus: Op = (a: string, b: string) => a + b;",
+    "const minus: Op = (a, b) => { a - b; };"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. Op 는 number 두 개를 받아 number 를 돌려줘야 해요. 문자열을 돌려주거나, 매개변수가 string 이거나, 중괄호 안에서 return 을 빠뜨리면 오류가 나요."
+ },
+ {
+  "id": "js-28-7-mcq-3",
+  "type": "mcq",
+  "title": "함수 타입 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype Op = (a: number, b: number) => number;\nconst plus: Op = (a, b) => a + b;\nconst times: Op = (a, b) => a * b;\nconsole.log(plus(2, 5), times(2, 5));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "choices": [
+    "7 7",
+    "10 7",
+    "25 10",
+    "7 10"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"7 10\"이에요. plus 와 times 는 같은 Op 타입이지만 하는 일이 달라서 plus(2, 5) 는 7, times(2, 5) 는 10 이에요."
+ },
+ {
+  "id": "js-28-7-parsons-1",
+  "type": "parsons",
+  "title": "함수 타입 순서 맞추기 1",
+  "description": "함수 타입 Op 를 만들고, Op 타입의 plus 함수로 plus(1, 2) 를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "fragments": [
+    "console.log(plus(1, 2));",
+    "type Op = (a: number, b: number) => number;",
+    "const plus: Op = (a, b) => a + b;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "함수 타입을 먼저 정의해야 변수에 : Op 로 붙여 쓸 수 있어요.\n\n올바른 순서:\n1) type Op = (a: number, b: number) => number;\n2) const plus: Op = (a, b) => a + b;\n3) console.log(plus(1, 2));"
+ },
+ {
+  "id": "js-28-7-parsons-2",
+  "type": "parsons",
+  "title": "함수 타입 순서 맞추기 2",
+  "description": "문자열을 받아 문자열을 돌려주는 함수 타입 Greeter 를 만들고, Greeter 타입의 hello 와 bye 를 만들어 차례로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "fragments": [
+    "type Greeter = (name: string) => string;",
+    "console.log(bye(\"민수\"));",
+    "const hello: Greeter = (name) => \"안녕, \" + name;",
+    "const bye: Greeter = (name) => \"잘 가, \" + name;",
+    "console.log(hello(\"민수\"));"
+   ],
+   "answer_order": [
+    0,
+    2,
+    3,
+    4,
+    1
+   ]
+  },
+  "explanation": "같은 함수 타입을 여러 함수에 붙이면, 매개변수 타입을 매번 적지 않아도 돼요.\n\n올바른 순서:\n1) type Greeter = (name: string) => string;\n2) const hello: Greeter = (name) => \"안녕, \" + name;\n3) const bye: Greeter = (name) => \"잘 가, \" + name;\n4) console.log(hello(\"민수\"));\n5) console.log(bye(\"민수\"));"
+ },
+ {
+  "id": "js-28-7-parsons-3",
+  "type": "parsons",
+  "title": "함수 타입 순서 맞추기 3",
+  "description": "함수 타입 Op 를 만들고, Op 함수를 매개변수로 받는 calc 함수와 Op 타입의 minus 함수를 만들어 calc(10, 4, minus) 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "fragments": [
+    "  return op(x, y);",
+    "}",
+    "const minus: Op = (a, b) => a - b;",
+    "function calc(x: number, y: number, op: Op): number {",
+    "type Op = (a: number, b: number) => number;",
+    "console.log(calc(10, 4, minus));"
+   ],
+   "answer_order": [
+    4,
+    3,
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  "explanation": "함수 타입은 매개변수의 타입으로도 쓸 수 있어서, 정해진 모양의 함수만 넘겨받을 수 있어요.\n\n올바른 순서:\n1) type Op = (a: number, b: number) => number;\n2) function calc(x: number, y: number, op: Op): number {\n3)   return op(x, y);\n4) }\n5) const minus: Op = (a, b) => a - b;\n6) console.log(calc(10, 4, minus));"
+ },
+ {
+  "id": "js-28-7-blank-1",
+  "type": "blank",
+  "title": "함수 타입 별칭 빈칸",
+  "description": "함수 타입 별칭 Op 를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "template": "{{1}} = (a: number, b: number) => number;\nconst plus: Op = (a, b) => a + b;\nconsole.log(plus(1, 2));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type Op"
+     ],
+     "hint": "type 키워드와 별칭 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type Op\"예요. type 키워드 뒤에 이름을 적고 = 다음에 함수의 모양을 적어요."
+ },
+ {
+  "id": "js-28-7-blank-2",
+  "type": "blank",
+  "title": "함수 타입 반환 빈칸",
+  "description": "Op 가 숫자를 돌려주는 함수 타입이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "template": "type Op = (a: number, b: number) {{1}};\nconst plus: Op = (a, b) => a + b;\nconsole.log(plus(1, 2));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "=> number",
+      "=>number"
+     ],
+     "hint": "화살표와 반환 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"=> number\"예요. 함수 타입에서는 반환 타입을 콜론이 아니라 => 뒤에 적어요."
+ },
+ {
+  "id": "js-28-7-short-3",
+  "type": "short",
+  "title": "함수 타입 반환 타입 쓰기",
+  "description": "Check 는 숫자를 받아 참/거짓을 돌려주는 함수 타입이에요. 빈칸(___)에 알맞은 반환 타입 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "code": "type Check = (n: number) => ___;\nconst isPositive: Check = (n) => n > 0;",
+   "answer": [
+    "boolean"
+   ]
+  },
+  "explanation": "정답은 \"boolean\"이에요. n > 0 같은 비교의 결과는 true 나 false 이므로 반환 타입은 boolean 이에요."
+ },
+ {
+  "id": "js-28-7-code-1",
+  "type": "code",
+  "title": "함수 타입 Op 만들고 쓰기",
+  "description": "숫자 두 개를 받아 숫자를 돌려주는 함수 타입 Op 를 type 으로 만드세요. 그리고 Op 타입의 화살표 함수 plus 를 const 로 만들어 두 수의 합을 돌려주고, console.log(plus(2, 3)) 으로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-7",
+  "content": {
+   "starter_code": "// 함수 타입 Op 를 만들고 plus 에 사용하세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+Op\\s*=\\s*\\(\\s*\\w+\\s*:\\s*number\\s*,\\s*\\w+\\s*:\\s*number\\s*\\)\\s*=>\\s*number",
+     "message": "type Op = (a: number, b: number) => number; 처럼 함수 타입을 만들어요"
+    },
+    {
+     "pattern": "const\\s+plus\\s*:\\s*Op\\s*=",
+     "message": "const plus: Op = 처럼 plus 에 Op 타입을 붙여요"
+    },
+    {
+     "pattern": "plus\\s*:\\s*Op\\s*=\\s*\\(\\s*(\\w+)\\s*(:\\s*number\\s*)?,\\s*(\\w+)\\s*(:\\s*number\\s*)?\\)\\s*=>\\s*(\\{\\s*return\\s+)?(\\1\\s*\\+\\s*\\3|\\3\\s*\\+\\s*\\1)\\b",
+     "message": "(a, b) => a + b 로 두 수의 합을 돌려줘요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*plus\\s*\\(\\s*2\\s*,\\s*3\\s*\\)\\s*\\)",
+     "message": "console.log(plus(2, 3)) 으로 결과를 출력해요"
+    }
+   ],
+   "solution": "type Op = (a: number, b: number) => number;\nconst plus: Op = (a, b) => a + b;\nconsole.log(plus(2, 3));"
+  },
+  "explanation": "함수 타입 별칭을 만들어 두면, 그 타입을 붙인 함수는 매개변수와 반환 타입을 따로 적지 않아도 검사받아요.\n\n모범 답안:\ntype Op = (a: number, b: number) => number;\nconst plus: Op = (a, b) => a + b;\nconsole.log(plus(2, 3));"
+ },
+ {
+  "id": "js-28-8-mcq-1",
+  "type": "mcq",
+  "title": "타입이 지정된 함수 개념",
+  "description": "function average(nums: number[]): number 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "choices": [
+    "숫자 하나를 받아 문자열을 돌려준다",
+    "숫자 배열을 받아 숫자(평균)를 돌려준다",
+    "문자열 배열을 받아 숫자를 돌려준다",
+    "숫자 배열을 받아 아무것도 돌려주지 않는다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"숫자 배열을 받아 숫자(평균)를 돌려준다\"예요. 매개변수 타입 number[] 는 숫자 배열, 괄호 뒤의 number 는 돌려주는 값의 타입이에요."
+ },
+ {
+  "id": "js-28-8-mcq-2",
+  "type": "mcq",
+  "title": "타입이 지정된 함수 올바른 코드",
+  "description": "숫자 배열을 받아 모든 값의 합을 돌려주는 함수 total 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "choices": [
+    "function total(nums: number): number {\n  return nums.reduce((a, n) => a + n, 0);\n}",
+    "function total(nums: number[]): string {\n  return nums.reduce((a, n) => a + n, 0);\n}",
+    "function total(nums: []number): number {\n  return nums.reduce((a, n) => a + n, 0);\n}",
+    "function total(nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0);\n}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 숫자 배열 타입은 number[] 로 적고, 합은 숫자라서 반환 타입도 number 여야 해요. number 하나에는 reduce 가 없어요."
+ },
+ {
+  "id": "js-28-8-mcq-3",
+  "type": "mcq",
+  "title": "타입이 지정된 함수 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction average(nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0) / nums.length;\n}\nconsole.log(average([70, 80, 90]));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "choices": [
+    "80",
+    "240",
+    "3",
+    "70"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"80\"이에요. 70 + 80 + 90 = 240 을 개수 3 으로 나누면 평균 80 이 나와요."
+ },
+ {
+  "id": "js-28-8-parsons-1",
+  "type": "parsons",
+  "title": "평균 함수 순서 맞추기 1",
+  "description": "숫자 배열의 평균을 돌려주는 average 함수를 만들고 average([2, 4, 6]) 을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "fragments": [
+    "console.log(average([2, 4, 6]));",
+    "}",
+    "  return nums.reduce((a, n) => a + n, 0) / nums.length;",
+    "function average(nums: number[]): number {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "숫자 배열은 number[] 로 받고, 합을 개수로 나눈 평균은 number 로 돌려줘요.\n\n올바른 순서:\n1) function average(nums: number[]): number {\n2)   return nums.reduce((a, n) => a + n, 0) / nums.length;\n3) }\n4) console.log(average([2, 4, 6]));"
+ },
+ {
+  "id": "js-28-8-parsons-2",
+  "type": "parsons",
+  "title": "평균 함수 순서 맞추기 2",
+  "description": "빈 배열이면 0 을 돌려주고, 아니면 합계 total 을 구해 평균을 돌려주는 average 함수를 만들고 average([]) 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "fragments": [
+    "  if (nums.length === 0) return 0;",
+    "  const total: number = nums.reduce((a, n) => a + n, 0);",
+    "  return total / nums.length;",
+    "console.log(average([]));",
+    "function average(nums: number[]): number {",
+    "}"
+   ],
+   "answer_order": [
+    4,
+    0,
+    1,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "빈 배열은 0 으로 나누게 되므로 먼저 확인하고, 모든 return 값이 반환 타입 number 와 맞아야 해요.\n\n올바른 순서:\n1) function average(nums: number[]): number {\n2)   if (nums.length === 0) return 0;\n3)   const total: number = nums.reduce((a, n) => a + n, 0);\n4)   return total / nums.length;\n5) }\n6) console.log(average([]));"
+ },
+ {
+  "id": "js-28-8-parsons-3",
+  "type": "parsons",
+  "title": "평균 함수 순서 맞추기 3",
+  "description": "average 함수와 80점 이상이면 \"우수\", 아니면 \"보통\" 을 돌려주는 화살표 함수 grade 를 만들고, 평균 avg 와 등급을 함께 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "fragments": [
+    "  return total / nums.length;",
+    "const avg: number = average([70, 85, 100]);",
+    "  const total: number = nums.reduce((a, n) => a + n, 0);",
+    "function average(nums: number[]): number {",
+    "const grade = (score: number): string => (score >= 80 ? \"우수\" : \"보통\");",
+    "}",
+    "console.log(avg + \"점 \" + grade(avg));"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    5,
+    4,
+    1,
+    6
+   ]
+  },
+  "explanation": "average 가 돌려준 number 를 다시 grade 의 number 매개변수로 넘길 수 있어요. 타입이 맞으면 함수끼리 안전하게 이어 쓸 수 있어요.\n\n올바른 순서:\n1) function average(nums: number[]): number {\n2)   const total: number = nums.reduce((a, n) => a + n, 0);\n3)   return total / nums.length;\n4) }\n5) const grade = (score: number): string => (score >= 80 ? \"우수\" : \"보통\");\n6) const avg: number = average([70, 85, 100]);\n7) console.log(avg + \"점 \" + grade(avg));"
+ },
+ {
+  "id": "js-28-8-blank-1",
+  "type": "blank",
+  "title": "배열 매개변수 빈칸",
+  "description": "매개변수 nums 가 숫자 배열 타입이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "template": "function average({{1}}): number {\n  return nums.reduce((a, n) => a + n, 0) / nums.length;\n}\nconsole.log(average([1, 2, 3]));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "nums: number[]",
+      "nums:number[]",
+      "nums : number[]"
+     ],
+     "hint": "매개변수 이름과 숫자 배열 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"nums: number[]\"예요. 숫자 배열 타입은 number 뒤에 [] 를 붙여 적어요."
+ },
+ {
+  "id": "js-28-8-blank-2",
+  "type": "blank",
+  "title": "반환 타입 빈칸",
+  "description": "평균(숫자)을 돌려준다는 것을 나타내도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "template": "function average(nums: number[]{{1}} {\n  return nums.reduce((a, n) => a + n, 0) / nums.length;\n}\nconsole.log(average([1, 2, 3]));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "): number",
+      "):number",
+      ") : number"
+     ],
+     "hint": "닫는 괄호와 반환 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"): number\"예요. 평균은 숫자이므로 괄호 뒤에 : number 를 적어요."
+ },
+ {
+  "id": "js-28-8-short-3",
+  "type": "short",
+  "title": "배열 길이 속성 쓰기",
+  "description": "평균은 합계를 개수로 나눠 구해요. 배열의 개수를 알려 주는 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "code": "function average(nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0) / nums.___;\n}",
+   "answer": [
+    "length"
+   ]
+  },
+  "explanation": "정답은 \"length\"예요. nums.length 는 배열에 들어 있는 값의 개수예요."
+ },
+ {
+  "id": "js-28-8-code-1",
+  "type": "code",
+  "title": "타입이 지정된 average 함수",
+  "description": "숫자 배열 nums(number[]) 를 받아 평균을 number 로 돌려주는 함수 average 를 만들고, console.log(average([10, 20, 30])) 으로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-28-8",
+  "content": {
+   "starter_code": "// 타입이 지정된 average 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+average\\s*\\(\\s*nums\\s*:\\s*(number\\s*\\[\\s*\\]|Array\\s*<\\s*number\\s*>)\\s*\\)\\s*:\\s*number",
+     "message": "function average(nums: number[]): number 처럼 매개변수와 반환 타입을 적어요"
+    },
+    {
+     "pattern": "\\/\\s*nums\\s*\\.\\s*length\\b",
+     "message": "합계를 nums.length 로 나눠 평균을 구해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*average\\s*\\(\\s*\\[\\s*10\\s*,\\s*20\\s*,\\s*30\\s*\\]\\s*\\)\\s*\\)",
+     "message": "console.log(average([10, 20, 30])) 으로 결과를 출력해요"
+    }
+   ],
+   "solution": "function average(nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0) / nums.length;\n}\nconsole.log(average([10, 20, 30]));"
+  },
+  "explanation": "매개변수와 반환값에 타입을 적어 두면, 숫자 배열이 아닌 값을 넣거나 숫자가 아닌 값을 돌려줄 때 바로 알 수 있어요.\n\n모범 답안:\nfunction average(nums: number[]): number {\n  return nums.reduce((a, n) => a + n, 0) / nums.length;\n}\nconsole.log(average([10, 20, 30]));"
+ },
+ {
+  "id": "js-29-1-mcq-1",
+  "type": "mcq",
+  "title": "타입 별칭 개념",
+  "description": "type UserId = string; 은 어떤 일을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "choices": [
+    "string 타입에 UserId 라는 새 이름(별칭)을 붙인다",
+    "UserId 라는 문자열 변수를 만든다",
+    "string 타입을 더 이상 쓸 수 없게 만든다",
+    "UserId 에 \"string\" 이라는 글자를 저장한다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"string 타입에 UserId 라는 새 이름(별칭)을 붙인다\"예요. type 이름 = 타입 으로 타입에 알아보기 쉬운 이름을 붙일 수 있어요."
+ },
+ {
+  "id": "js-29-1-mcq-2",
+  "type": "mcq",
+  "title": "타입 별칭 올바른 코드",
+  "description": "number 타입에 Score 라는 별칭을 붙이고, 그 타입으로 90 을 저장하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "choices": [
+    "type Score: number;\nconst s: Score = 90;",
+    "let Score = number;\nconst s: Score = 90;",
+    "type Score = number;\nconst s: Score = 90;",
+    "type Score = number;\nconst s: Score = \"90\";"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 타입 별칭은 let 이 아니라 type 으로 만들고, 콜론이 아니라 = 로 이어요. Score 는 number 이므로 문자열 \"90\" 은 넣을 수 없어요."
+ },
+ {
+  "id": "js-29-1-mcq-3",
+  "type": "mcq",
+  "title": "타입 별칭 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype UserId = string;\ntype Age = number;\nconst id: UserId = \"u\" + 1;\nconst age: Age = 20 + 1;\nconsole.log(id, age);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "choices": [
+    "u1 201",
+    "u1 21",
+    "UserId Age",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"u1 21\"이에요. UserId 는 string, Age 는 number 의 다른 이름일 뿐이라 \"u\" + 1 은 \"u1\", 20 + 1 은 21 이에요."
+ },
+ {
+  "id": "js-29-1-parsons-1",
+  "type": "parsons",
+  "title": "타입 별칭 순서 맞추기 1",
+  "description": "string 의 별칭 UserId 를 만들고, UserId 타입 상수 id 를 만들어 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "fragments": [
+    "const id: UserId = \"u1\";",
+    "type UserId = string;",
+    "console.log(id);"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "type 으로 별칭을 만든 다음, 변수 이름 뒤에 : UserId 처럼 붙여 써요.\n\n올바른 순서:\n1) type UserId = string;\n2) const id: UserId = \"u1\";\n3) console.log(id);"
+ },
+ {
+  "id": "js-29-1-parsons-2",
+  "type": "parsons",
+  "title": "타입 별칭 순서 맞추기 2",
+  "description": "UserId, Age 순서로 별칭을 만들고, id, age 순서로 상수를 만든 뒤 \"u7는 15살\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "fragments": [
+    "type UserId = string;",
+    "console.log(id + \"는 \" + age + \"살\");",
+    "type Age = number;",
+    "const id: UserId = \"u7\";",
+    "const age: Age = 15;"
+   ],
+   "answer_order": [
+    0,
+    2,
+    3,
+    4,
+    1
+   ]
+  },
+  "explanation": "별칭을 여러 개 만들어 두면 값이 무엇을 뜻하는지 타입 이름만 보고도 알 수 있어요.\n\n올바른 순서:\n1) type UserId = string;\n2) type Age = number;\n3) const id: UserId = \"u7\";\n4) const age: Age = 15;\n5) console.log(id + \"는 \" + age + \"살\");"
+ },
+ {
+  "id": "js-29-1-parsons-3",
+  "type": "parsons",
+  "title": "타입 별칭 순서 맞추기 3",
+  "description": "Price, Label 순서로 별칭을 만들고, 이름과 가격을 받아 Label 을 돌려주는 tag 함수를 만든 뒤 결과를 result 에 담아 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "fragments": [
+    "  return name + \" - \" + price + \"원\";",
+    "}",
+    "type Label = string;",
+    "console.log(result);",
+    "function tag(name: Label, price: Price): Label {",
+    "const result: Label = tag(\"사과\", 1200);",
+    "type Price = number;"
+   ],
+   "answer_order": [
+    6,
+    2,
+    4,
+    0,
+    1,
+    5,
+    3
+   ]
+  },
+  "explanation": "타입 별칭은 함수의 매개변수 타입과 반환 타입 자리에도 그대로 쓸 수 있어요.\n\n올바른 순서:\n1) type Price = number;\n2) type Label = string;\n3) function tag(name: Label, price: Price): Label {\n4)   return name + \" - \" + price + \"원\";\n5) }\n6) const result: Label = tag(\"사과\", 1200);\n7) console.log(result);"
+ },
+ {
+  "id": "js-29-1-blank-1",
+  "type": "blank",
+  "title": "타입 별칭 빈칸",
+  "description": "string 타입에 UserId 라는 별칭을 붙이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "template": "{{1}} = string;\nconst id: UserId = \"u1\";\nconsole.log(id);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type UserId"
+     ],
+     "hint": "type 키워드와 별칭 이름 UserId"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type UserId\"예요. type 키워드 뒤에 별칭 이름을 적고 = 다음에 원래 타입을 적어요."
+ },
+ {
+  "id": "js-29-1-short-2",
+  "type": "short",
+  "title": "타입 별칭 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "code": "type UserId = string;\nconst id: UserId = \"u1\";\nconsole.log(typeof id);",
+   "answer": [
+    "string"
+   ]
+  },
+  "explanation": "정답은 \"string\"이에요. UserId 는 string 에 붙인 이름일 뿐이라, 실행할 때 값의 타입은 그대로 string 이에요."
+ },
+ {
+  "id": "js-29-1-short-3",
+  "type": "short",
+  "title": "별칭 키워드 쓰기",
+  "description": "타입에 새 이름(별칭)을 붙일 때 쓰는 키워드를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "code": "___ Email = string;\nconst mail: Email = \"a@b.com\";",
+   "answer": [
+    "type"
+   ]
+  },
+  "explanation": "정답은 \"type\"이에요. type 이름 = 타입 으로 타입 별칭을 만들어요."
+ },
+ {
+  "id": "js-29-1-code-1",
+  "type": "code",
+  "title": "UserId 타입 별칭 만들기",
+  "description": "type 으로 string 의 별칭 UserId 를 만드세요. 그리고 UserId 타입 상수 id 에 \"u1\" 을 저장한 뒤 console.log(id) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-1",
+  "content": {
+   "starter_code": "// UserId 타입 별칭을 만들고 사용하세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+UserId\\s*=\\s*string\\b",
+     "message": "type UserId = string; 으로 별칭을 만들어요"
+    },
+    {
+     "pattern": "const\\s+id\\s*:\\s*UserId\\s*=",
+     "message": "const id: UserId = 처럼 별칭을 타입으로 붙여요"
+    },
+    {
+     "pattern": "\\bid\\s*:\\s*UserId\\s*=\\s*[\"\\'`]u1[\"\\'`]",
+     "message": "id 에 \"u1\" 을 저장해요",
+     "in": "source"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*id\\s*\\)",
+     "message": "console.log(id) 로 출력해요"
+    }
+   ],
+   "solution": "type UserId = string;\nconst id: UserId = \"u1\";\nconsole.log(id);"
+  },
+  "explanation": "타입 별칭은 타입에 이름을 붙이는 것이라, 값이 무엇을 뜻하는지 코드에서 더 잘 드러나요.\n\n모범 답안:\ntype UserId = string;\nconst id: UserId = \"u1\";\nconsole.log(id);"
+ },
+ {
+  "id": "js-29-2-mcq-1",
+  "type": "mcq",
+  "title": "유니온 타입 개념",
+  "description": "let value: string | number; 처럼 | 를 쓰면 value 에는 어떤 값을 넣을 수 있을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "choices": [
+    "string 과 number 를 동시에 가진 값만",
+    "string 이거나 number 인 값",
+    "string 만",
+    "아무 타입의 값이나"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"string 이거나 number 인 값\"이에요. | 로 여러 타입을 이으면 그중 하나의 타입 값을 넣을 수 있어요."
+ },
+ {
+  "id": "js-29-2-mcq-2",
+  "type": "mcq",
+  "title": "유니온 타입 올바른 코드",
+  "description": "문자열 또는 boolean 을 담을 수 있는 변수 flag 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "choices": [
+    "let flag: string & boolean = true;",
+    "let flag: string || boolean = true;",
+    "let flag: \"string | boolean\" = true;",
+    "let flag: string | boolean = true;"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 유니온 타입은 | 하나로 이어요. || 는 논리 연산자이고, & 는 두 타입을 동시에 만족해야 해서 다른 뜻이에요. 따옴표로 감싸면 타입이 아니라 문자열 값이 돼요."
+ },
+ {
+  "id": "js-29-2-mcq-3",
+  "type": "mcq",
+  "title": "유니온 타입 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nlet value: string | number = \"a\";\nconsole.log(value);\nvalue = 1;\nconsole.log(value + 1);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "choices": [
+    "a\n2",
+    "a\n11",
+    "a\na1",
+    "오류가 난다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"a\n2\"예요. 처음에는 문자열 \"a\" 가 출력되고, value 에 숫자 1 을 다시 넣었으니 value + 1 은 숫자 덧셈으로 2 가 돼요."
+ },
+ {
+  "id": "js-29-2-parsons-1",
+  "type": "parsons",
+  "title": "유니온 타입 순서 맞추기 1",
+  "description": "string | number 타입 변수 value 에 \"a\" 를 넣고, 숫자 1 로 바꾼 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "fragments": [
+    "console.log(value);",
+    "value = 1;",
+    "let value: string | number = \"a\";"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "유니온 타입 변수에는 | 로 이은 타입 중 어느 것이든 다시 넣을 수 있어요.\n\n올바른 순서:\n1) let value: string | number = \"a\";\n2) value = 1;\n3) console.log(value);"
+ },
+ {
+  "id": "js-29-2-parsons-2",
+  "type": "parsons",
+  "title": "유니온 타입 순서 맞추기 2",
+  "description": "string 또는 number 인 id 를 받아 출력하는 printId 함수를 만들고, 숫자 101 과 문자열 \"A-7\" 로 차례로 부르도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "fragments": [
+    "function printId(id: string | number): void {",
+    "  console.log(\"ID: \" + id);",
+    "printId(\"A-7\");",
+    "printId(101);",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    1,
+    4,
+    3,
+    2
+   ]
+  },
+  "explanation": "매개변수에 유니온 타입을 붙이면 숫자와 문자열을 모두 받을 수 있어요.\n\n올바른 순서:\n1) function printId(id: string | number): void {\n2)   console.log(\"ID: \" + id);\n3) }\n4) printId(101);\n5) printId(\"A-7\");"
+ },
+ {
+  "id": "js-29-2-parsons-3",
+  "type": "parsons",
+  "title": "유니온 타입 순서 맞추기 3",
+  "description": "처음에는 null 인 winner(string | null) 를 만들고, 점수 배열의 두 번째 점수가 90 보다 크면 winner 에 \"지은\" 을 넣은 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "fragments": [
+    "}",
+    "  winner = \"지은\";",
+    "let winner: string | null = null;",
+    "console.log(winner);",
+    "const scores: number[] = [70, 95];",
+    "if (scores[1] > 90) {"
+   ],
+   "answer_order": [
+    2,
+    4,
+    5,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "아직 값이 없을 수 있는 변수는 string | null 처럼 null 과 묶은 유니온 타입으로 만들 수 있어요.\n\n올바른 순서:\n1) let winner: string | null = null;\n2) const scores: number[] = [70, 95];\n3) if (scores[1] > 90) {\n4)   winner = \"지은\";\n5) }\n6) console.log(winner);"
+ },
+ {
+  "id": "js-29-2-blank-1",
+  "type": "blank",
+  "title": "유니온 타입 빈칸",
+  "description": "value 에 문자열과 숫자를 모두 넣을 수 있도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "template": "let value: {{1}} = \"a\";\nvalue = 1;\nconsole.log(value);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "string | number",
+      "string|number",
+      "number | string",
+      "number|string"
+     ],
+     "hint": "문자열 또는 숫자"
+    }
+   ]
+  },
+  "explanation": "정답은 \"string | number\"예요. 두 타입을 | 로 이으면 둘 중 어느 타입이든 넣을 수 있어요."
+ },
+ {
+  "id": "js-29-2-short-2",
+  "type": "short",
+  "title": "유니온 타입 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "code": "let code: string | number = 404;\ncode = \"404\";\nconsole.log(typeof code);",
+   "answer": [
+    "string"
+   ]
+  },
+  "explanation": "정답은 \"string\"이에요. code 는 숫자로 시작했지만 문자열 \"404\" 를 다시 넣었기 때문에 지금은 string 이에요."
+ },
+ {
+  "id": "js-29-2-short-3",
+  "type": "short",
+  "title": "유니온 기호 쓰기",
+  "description": "id 가 string 또는 number 가 되도록 두 타입 사이에 들어갈 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "code": "let id: string ___ number = 10;\nid = \"ten\";",
+   "answer": [
+    "|"
+   ]
+  },
+  "explanation": "정답은 \"|\"예요. | 는 \"또는\" 이라는 뜻으로 여러 타입 중 하나를 허용해요."
+ },
+ {
+  "id": "js-29-2-code-1",
+  "type": "code",
+  "title": "유니온 타입 변수 만들기",
+  "description": "string 또는 number 를 담을 수 있는 유니온 타입 변수 value 를 let 으로 만들어 \"a\" 를 저장하세요. 그다음 value = 1; 로 숫자를 다시 넣고 console.log(value) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-2",
+  "content": {
+   "starter_code": "// string 또는 number 를 담는 변수 value 를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "let\\s+value\\s*:\\s*(string\\s*\\|\\s*number|number\\s*\\|\\s*string)\\s*=",
+     "message": "let value: string | number = 처럼 | 로 두 타입을 이어요"
+    },
+    {
+     "pattern": "\\bvalue\\s*:[^=]*=\\s*[\"\\'`]a[\"\\'`]",
+     "message": "처음에는 value 에 \"a\" 를 저장해요",
+     "in": "source"
+    },
+    {
+     "pattern": "^\\s*value\\s*=\\s*1\\s*;?\\s*$",
+     "flags": "m",
+     "message": "value = 1; 로 숫자를 다시 넣어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*value\\s*\\)",
+     "message": "console.log(value) 로 출력해요"
+    }
+   ],
+   "solution": "let value: string | number = \"a\";\nvalue = 1;\nconsole.log(value);"
+  },
+  "explanation": "유니온 타입은 | 로 여러 타입 중 하나를 허용해서, 문자열과 숫자를 모두 담을 수 있어요.\n\n모범 답안:\nlet value: string | number = \"a\";\nvalue = 1;\nconsole.log(value);"
+ },
+ {
+  "id": "js-29-3-mcq-1",
+  "type": "mcq",
+  "title": "타입 좁히기 개념",
+  "description": "v 가 string | number 일 때, v.toUpperCase() 를 안전하게 쓰려면 어떻게 해야 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "choices": [
+    "그냥 v.toUpperCase() 를 쓴다",
+    "typeof v === \"string\" 으로 먼저 확인한 뒤 그 안에서 쓴다",
+    "v 를 number 로 바꾼 뒤 쓴다",
+    "유니온 타입에서는 메서드를 절대 쓸 수 없다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"typeof v === \"string\" 으로 먼저 확인한 뒤 그 안에서 쓴다\"예요. typeof 로 타입을 좁히면 그 안에서는 v 가 string 이라서 문자열 메서드를 안전하게 쓸 수 있어요."
+ },
+ {
+  "id": "js-29-3-mcq-2",
+  "type": "mcq",
+  "title": "타입 좁히기 올바른 코드",
+  "description": "v 가 문자열이면 길이를, 숫자면 그대로 돌려주는 함수 size 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "choices": [
+    "function size(v: string | number): number {\n  return v.length;\n}",
+    "function size(v: string | number): number {\n  if (typeof v === string) return v.length;\n  return v;\n}",
+    "function size(v: string | number): number {\n  if (typeof v === \"text\") return v.length;\n  return v;\n}",
+    "function size(v: string | number): number {\n  if (typeof v === \"string\") return v.length;\n  return v;\n}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 확인 없이 v.length 를 쓰면 숫자일 때 문제가 되어 오류가 나요. typeof 의 결과는 \"string\" 처럼 따옴표가 있는 문자열이고, \"text\" 같은 타입 이름은 없어요."
+ },
+ {
+  "id": "js-29-3-mcq-3",
+  "type": "mcq",
+  "title": "타입 좁히기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction show(v: string | number) {\n  if (typeof v === \"string\") return v.toUpperCase();\n  return v.toFixed(2);\n}\nconsole.log(show(\"hi\"), show(3));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "choices": [
+    "hi 3",
+    "HI 3",
+    "HI 3.00",
+    "hi 3.00"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"HI 3.00\"이에요. \"hi\" 는 문자열이라 toUpperCase() 로 HI 가 되고, 3 은 숫자라 toFixed(2) 로 소수 둘째 자리까지 3.00 이 돼요."
+ },
+ {
+  "id": "js-29-3-parsons-1",
+  "type": "parsons",
+  "title": "타입 좁히기 순서 맞추기 1",
+  "description": "v 가 문자열이면 대문자로, 숫자면 소수 둘째 자리까지 바꿔 돌려주는 show 함수를 만들고 show(\"ts\") 를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  if (typeof v === \"string\") return v.toUpperCase();",
+    "console.log(show(\"ts\"));",
+    "function show(v: string | number) {",
+    "  return v.toFixed(2);"
+   ],
+   "answer_order": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ]
+  },
+  "explanation": "if 문에서 문자열인 경우를 먼저 처리하고 돌려주면, 그 아래에서는 v 가 number 로 좁혀져요.\n\n올바른 순서:\n1) function show(v: string | number) {\n2)   if (typeof v === \"string\") return v.toUpperCase();\n3)   return v.toFixed(2);\n4) }\n5) console.log(show(\"ts\"));"
+ },
+ {
+  "id": "js-29-3-parsons-2",
+  "type": "parsons",
+  "title": "타입 좁히기 순서 맞추기 2",
+  "description": "숫자면 2배를, 문자열이면 두 번 이어 붙인 값을 돌려주는 double 함수를 만들고 double(5), double(\"ab\") 를 차례로 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "fragments": [
+    "function double(v: string | number): string | number {",
+    "  if (typeof v === \"number\") return v * 2;",
+    "}",
+    "console.log(double(\"ab\"));",
+    "  return v + v;",
+    "console.log(double(5));"
+   ],
+   "answer_order": [
+    0,
+    1,
+    4,
+    2,
+    5,
+    3
+   ]
+  },
+  "explanation": "typeof v === \"number\" 안에서는 숫자 계산을, 그 밖에서는 문자열 처리를 안전하게 할 수 있어요.\n\n올바른 순서:\n1) function double(v: string | number): string | number {\n2)   if (typeof v === \"number\") return v * 2;\n3)   return v + v;\n4) }\n5) console.log(double(5));\n6) console.log(double(\"ab\"));"
+ },
+ {
+  "id": "js-29-3-parsons-3",
+  "type": "parsons",
+  "title": "타입 좁히기 순서 맞추기 3",
+  "description": "string | number | boolean 을 받는 화살표 함수 format 을 만드세요. boolean 이면 \"예\"/\"아니요\", 숫자면 소수 첫째 자리까지, 문자열이면 대문자로 돌려주고 format(true), format(2) 를 차례로 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "fragments": [
+    "  if (typeof v === \"number\") return v.toFixed(1);",
+    "console.log(format(true));",
+    "console.log(format(2));",
+    "};",
+    "const format = (v: string | number | boolean): string => {",
+    "  if (typeof v === \"boolean\") return v ? \"예\" : \"아니요\";",
+    "  return v.toUpperCase();"
+   ],
+   "answer_order": [
+    4,
+    5,
+    0,
+    6,
+    3,
+    1,
+    2
+   ]
+  },
+  "explanation": "typeof 검사를 하나씩 거칠 때마다 남은 타입이 줄어들어, 마지막에는 v 가 string 만 남아요.\n\n올바른 순서:\n1) const format = (v: string | number | boolean): string => {\n2)   if (typeof v === \"boolean\") return v ? \"예\" : \"아니요\";\n3)   if (typeof v === \"number\") return v.toFixed(1);\n4)   return v.toUpperCase();\n5) };\n6) console.log(format(true));\n7) console.log(format(2));"
+ },
+ {
+  "id": "js-29-3-blank-1",
+  "type": "blank",
+  "title": "typeof 빈칸",
+  "description": "v 가 문자열인지 확인하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "template": "function show(v: string | number) {\n  if ({{1}} === \"string\") return v.toUpperCase();\n  return v.toFixed(2);\n}\nconsole.log(show(\"hi\"));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "typeof v"
+     ],
+     "hint": "타입을 알려 주는 연산자와 변수 v"
+    }
+   ]
+  },
+  "explanation": "정답은 \"typeof v\"예요. typeof v 는 v 의 타입 이름을 \"string\", \"number\" 같은 문자열로 알려 줘요."
+ },
+ {
+  "id": "js-29-3-blank-2",
+  "type": "blank",
+  "title": "유니온 매개변수 빈칸",
+  "description": "매개변수 v 가 문자열 또는 숫자를 받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "template": "function show(v: {{1}}) {\n  if (typeof v === \"string\") return v.toUpperCase();\n  return v.toFixed(2);\n}\nconsole.log(show(3));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "string | number",
+      "string|number",
+      "number | string",
+      "number|string"
+     ],
+     "hint": "문자열 또는 숫자"
+    }
+   ]
+  },
+  "explanation": "정답은 \"string | number\"예요. 유니온 타입으로 받은 뒤 typeof 로 어느 쪽인지 좁혀서 처리해요."
+ },
+ {
+  "id": "js-29-3-short-3",
+  "type": "short",
+  "title": "typeof 결과 쓰기",
+  "description": "v 가 문자열일 때만 toUpperCase() 를 쓰도록, 빈칸(___)에 typeof 가 알려 주는 타입 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "code": "function loud(v: string | number) {\n  if (typeof v === \"___\") return v.toUpperCase();\n  return v;\n}",
+   "answer": [
+    "string"
+   ]
+  },
+  "explanation": "정답은 \"string\"이에요. typeof v === \"string\" 이 참인 곳에서는 v 가 문자열로 좁혀져서 문자열 메서드를 쓸 수 있어요."
+ },
+ {
+  "id": "js-29-3-code-1",
+  "type": "code",
+  "title": "typeof 로 유니온 타입 좁히기",
+  "description": "string | number 타입 매개변수 v 를 받는 함수 show 를 만드세요. typeof 로 v 가 문자열인지 확인해서 문자열이면 v.toUpperCase() 를, 숫자면 v.toFixed(2) 를 돌려주세요. 그리고 console.log(show(\"hi\")) 와 console.log(show(3)) 을 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-3",
+  "content": {
+   "starter_code": "// typeof 로 타입을 좁히는 show 함수를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "function\\s+show\\s*\\(\\s*v\\s*:\\s*(string\\s*\\|\\s*number|number\\s*\\|\\s*string)\\s*\\)",
+     "message": "function show(v: string | number) 처럼 유니온 타입 매개변수를 만들어요"
+    },
+    {
+     "pattern": "typeof\\s+v\\s*===?\\s*[\"\\'`](string|number)[\"\\'`]",
+     "message": "typeof v === \"string\" 처럼 typeof 로 타입을 확인해요",
+     "in": "source"
+    },
+    {
+     "pattern": "\\bv\\s*\\.\\s*toUpperCase\\s*\\(\\s*\\)",
+     "message": "문자열이면 v.toUpperCase() 를 돌려줘요"
+    },
+    {
+     "pattern": "\\bv\\s*\\.\\s*toFixed\\s*\\(\\s*2\\s*\\)",
+     "message": "숫자면 v.toFixed(2) 를 돌려줘요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*show\\s*\\(\\s*[\"\\'`]",
+     "message": "console.log(show(\"hi\")) 로 문자열을 넣어 출력해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*show\\s*\\(\\s*3\\s*\\)\\s*\\)",
+     "message": "console.log(show(3)) 으로 숫자를 넣어 출력해요"
+    }
+   ],
+   "solution": "function show(v: string | number) {\n  if (typeof v === \"string\") return v.toUpperCase();\n  return v.toFixed(2);\n}\nconsole.log(show(\"hi\"));\nconsole.log(show(3));"
+  },
+  "explanation": "typeof 로 타입을 확인하면 그 안에서는 타입이 좁혀져서, 그 타입의 메서드를 안전하게 쓸 수 있어요.\n\n모범 답안:\nfunction show(v: string | number) {\n  if (typeof v === \"string\") return v.toUpperCase();\n  return v.toFixed(2);\n}\nconsole.log(show(\"hi\"));\nconsole.log(show(3));"
+ },
+ {
+  "id": "js-29-4-mcq-1",
+  "type": "mcq",
+  "title": "리터럴 타입 개념",
+  "description": "type Direction = \"left\" | \"right\"; 일 때 Direction 타입 변수에 넣을 수 있는 값은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "choices": [
+    "아무 문자열이나",
+    "\"left\", \"right\", \"up\", \"down\"",
+    "\"left\" 또는 \"right\" 만",
+    "두 값을 합친 \"leftright\""
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"\"left\" 또는 \"right\" 만\"이에요. 값 자체를 타입으로 쓰면 정해 둔 값만 넣을 수 있어요."
+ },
+ {
+  "id": "js-29-4-mcq-2",
+  "type": "mcq",
+  "title": "리터럴 타입 올바른 코드",
+  "description": "신호등 색으로 \"red\", \"yellow\", \"green\" 만 허용하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "choices": [
+    "type Light = \"red\" | \"yellow\" | \"green\";\nlet light: Light = \"red\";",
+    "type Light = \"red\" | \"yellow\" | \"green\";\nlet light: Light = \"blue\";",
+    "type Light = \"red\", \"yellow\", \"green\";\nlet light: Light = \"red\";",
+    "type Light = red | yellow | green;\nlet light: Light = \"red\";"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 허용할 값들은 쉼표가 아니라 | 로 잇고, 문자열 값이므로 따옴표로 감싸요. 정해 두지 않은 \"blue\" 는 넣을 수 없어요."
+ },
+ {
+  "id": "js-29-4-mcq-3",
+  "type": "mcq",
+  "title": "리터럴 타입 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype Direction = \"left\" | \"right\";\nlet dir: Direction = \"left\";\ndir = \"right\";\nconsole.log(\"go \" + dir);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "choices": [
+    "go left",
+    "go right",
+    "go Direction",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"go right\"예요. \"right\" 는 Direction 에 허용된 값이라 dir 에 다시 넣을 수 있어요."
+ },
+ {
+  "id": "js-29-4-parsons-1",
+  "type": "parsons",
+  "title": "리터럴 타입 순서 맞추기 1",
+  "description": "\"left\" | \"right\" 리터럴 타입 Direction 을 만들고, Direction 타입 변수 dir 을 만들어 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "fragments": [
+    "let dir: Direction = \"left\";",
+    "console.log(dir);",
+    "type Direction = \"left\" | \"right\";"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "리터럴 타입을 먼저 정의하고, 변수에 : Direction 을 붙이면 정해 둔 값만 넣을 수 있어요.\n\n올바른 순서:\n1) type Direction = \"left\" | \"right\";\n2) let dir: Direction = \"left\";\n3) console.log(dir);"
+ },
+ {
+  "id": "js-29-4-parsons-2",
+  "type": "parsons",
+  "title": "리터럴 타입 순서 맞추기 2",
+  "description": "\"S\" | \"M\" | \"L\" 만 허용하는 Size 타입을 만들고, Size 를 받아 \"M 사이즈 주문\" 처럼 돌려주는 order 함수를 만든 뒤 order(\"M\") 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "fragments": [
+    "type Size = \"S\" | \"M\" | \"L\";",
+    "function order(size: Size): string {",
+    "}",
+    "console.log(order(\"M\"));",
+    "  return size + \" 사이즈 주문\";"
+   ],
+   "answer_order": [
+    0,
+    1,
+    4,
+    2,
+    3
+   ]
+  },
+  "explanation": "매개변수에 리터럴 타입을 쓰면 함수를 부를 때 정해 둔 값만 넘길 수 있어요.\n\n올바른 순서:\n1) type Size = \"S\" | \"M\" | \"L\";\n2) function order(size: Size): string {\n3)   return size + \" 사이즈 주문\";\n4) }\n5) console.log(order(\"M\"));"
+ },
+ {
+  "id": "js-29-4-parsons-3",
+  "type": "parsons",
+  "title": "리터럴 타입 순서 맞추기 3",
+  "description": "Direction 타입과, 방향에 따라 x 를 1 줄이거나 늘리는 move 함수를 만드세요. pos 를 5 에서 왼쪽으로 한 번, 오른쪽으로 한 번 움직인 뒤 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "fragments": [
+    "console.log(pos);",
+    "type Direction = \"left\" | \"right\";",
+    "pos = move(pos, \"right\");",
+    "function move(x: number, dir: Direction): number {",
+    "  if (dir === \"left\") return x - 1;",
+    "}",
+    "  return x + 1;",
+    "let pos: number = move(5, \"left\");"
+   ],
+   "answer_order": [
+    1,
+    3,
+    4,
+    6,
+    5,
+    7,
+    2,
+    0
+   ]
+  },
+  "explanation": "리터럴 타입 값은 === 로 비교해서 경우를 나눌 수 있고, 오타가 난 값은 TypeScript 가 바로 알려 줘요.\n\n올바른 순서:\n1) type Direction = \"left\" | \"right\";\n2) function move(x: number, dir: Direction): number {\n3)   if (dir === \"left\") return x - 1;\n4)   return x + 1;\n5) }\n6) let pos: number = move(5, \"left\");\n7) pos = move(pos, \"right\");\n8) console.log(pos);"
+ },
+ {
+  "id": "js-29-4-blank-1",
+  "type": "blank",
+  "title": "리터럴 타입 별칭 빈칸",
+  "description": "리터럴 타입에 Direction 이라는 이름을 붙이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "template": "{{1}} = \"left\" | \"right\";\nlet dir: Direction = \"left\";\nconsole.log(dir);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type Direction"
+     ],
+     "hint": "type 키워드와 별칭 이름 Direction"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type Direction\"이에요. type 으로 리터럴 타입에 이름을 붙여 두면 여러 곳에서 쓸 수 있어요."
+ },
+ {
+  "id": "js-29-4-blank-2",
+  "type": "blank",
+  "title": "리터럴 값 빈칸",
+  "description": "Direction 에 \"left\" 와 \"right\" 두 값만 들어갈 수 있도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "template": "type Direction = {{1}};\nlet dir: Direction = \"left\";\nconsole.log(dir);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "\"left\" | \"right\"",
+      "\"left\"|\"right\"",
+      "'left' | 'right'",
+      "'left'|'right'",
+      "\"right\" | \"left\"",
+      "\"right\"|\"left\""
+     ],
+     "hint": "따옴표로 감싼 두 값을 | 로 연결"
+    }
+   ]
+  },
+  "explanation": "정답은 \"\"left\" | \"right\"\"예요. 허용할 값을 따옴표로 감싸고 | 로 이으면 그 값들만 들어갈 수 있어요."
+ },
+ {
+  "id": "js-29-4-short-3",
+  "type": "short",
+  "title": "허용된 값 쓰기",
+  "description": "dir 을 오른쪽으로 바꾸려고 해요. Direction 에 허용된 값 중 알맞은 값을 따옴표까지 포함해 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "code": "type Direction = \"left\" | \"right\";\nlet dir: Direction = \"left\";\ndir = ___;",
+   "answer": [
+    "\"right\"",
+    "'right'"
+   ]
+  },
+  "explanation": "정답은 \"\"right\"\"예요. 리터럴 타입 변수에는 타입에 적어 둔 값만 넣을 수 있어요."
+ },
+ {
+  "id": "js-29-4-code-1",
+  "type": "code",
+  "title": "Direction 리터럴 타입 만들기",
+  "description": "\"left\" 와 \"right\" 두 값만 허용하는 리터럴 타입 Direction 을 type 으로 만드세요. 그리고 Direction 타입 변수 dir 을 let 으로 만들어 \"left\" 를 저장한 뒤 console.log(dir) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-4",
+  "content": {
+   "starter_code": "// \"left\" | \"right\" 리터럴 타입을 만드세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+Direction\\s*=\\s*([\"\\'])left\\1\\s*\\|\\s*([\"\\'])right\\2|type\\s+Direction\\s*=\\s*([\"\\'])right\\3\\s*\\|\\s*([\"\\'])left\\4",
+     "message": "type Direction = \"left\" | \"right\"; 처럼 두 값을 | 로 이어요",
+     "in": "source"
+    },
+    {
+     "pattern": "let\\s+dir\\s*:\\s*Direction\\s*=",
+     "message": "let dir: Direction = 처럼 Direction 타입을 붙여요"
+    },
+    {
+     "pattern": "\\bdir\\s*:\\s*Direction\\s*=\\s*[\"\\'`]left[\"\\'`]",
+     "message": "dir 에 \"left\" 를 저장해요",
+     "in": "source"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*dir\\s*\\)",
+     "message": "console.log(dir) 로 출력해요"
+    }
+   ],
+   "solution": "type Direction = \"left\" | \"right\";\nlet dir: Direction = \"left\";\nconsole.log(dir);"
+  },
+  "explanation": "값 자체를 타입으로 쓰는 리터럴 타입은 넣을 수 있는 값을 정해 둔 몇 가지로 제한해요.\n\n모범 답안:\ntype Direction = \"left\" | \"right\";\nlet dir: Direction = \"left\";\nconsole.log(dir);"
+ },
+ {
+  "id": "js-29-5-mcq-1",
+  "type": "mcq",
+  "title": "인터섹션 타입 개념",
+  "description": "Named = { name: string }, Aged = { age: number } 일 때 type Person = Named & Aged; 의 Person 은 어떤 타입일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "choices": [
+    "name 과 age 중 하나만 있으면 되는 타입",
+    "name 만 가진 타입",
+    "Named 와 Aged 를 담는 배열 타입",
+    "name 과 age 를 모두 가진 타입"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"name 과 age 를 모두 가진 타입\"이에요. & 는 두 타입의 속성을 모두 합친 타입을 만들어요."
+ },
+ {
+  "id": "js-29-5-mcq-2",
+  "type": "mcq",
+  "title": "인터섹션 타입 올바른 코드",
+  "description": "type Person = Named & Aged; (Named = { name: string }, Aged = { age: number }) 일 때 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "choices": [
+    "const p: Person = { name: \"Kim\" };",
+    "const p: Person = { name: \"Kim\", age: \"20\" };",
+    "const p: Person = { name: \"Kim\", age: 20 };",
+    "const p: Person = [\"Kim\", 20];"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. Person 은 name(string) 과 age(number) 를 모두 가져야 해요. age 를 빼거나 문자열로 넣으면 오류가 나고, 배열은 객체가 아니에요."
+ },
+ {
+  "id": "js-29-5-mcq-3",
+  "type": "mcq",
+  "title": "인터섹션 타입 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype Named = { name: string };\ntype Aged = { age: number };\ntype Person = Named & Aged;\nconst p: Person = { name: \"Lee\", age: 30 };\nconsole.log(p.name + \" \" + (p.age + 1));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "choices": [
+    "Lee 31",
+    "Lee 301",
+    "Lee 30",
+    "undefined 31"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"Lee 31\"이에요. p 는 name 과 age 를 모두 가지고 있고, 괄호 안의 p.age + 1 이 먼저 계산되어 31 이 돼요."
+ },
+ {
+  "id": "js-29-5-parsons-1",
+  "type": "parsons",
+  "title": "인터섹션 타입 순서 맞추기 1",
+  "description": "Named, Aged 순서로 타입을 만들고, 둘을 & 로 합친 Person 을 만든 뒤 Person 타입 상수 p 를 만들도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "fragments": [
+    "type Aged = { age: number };",
+    "type Person = Named & Aged;",
+    "type Named = { name: string };",
+    "const p: Person = { name: \"Kim\", age: 20 };"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "합칠 타입들을 먼저 만들고 & 로 합치면, 합친 타입의 객체는 두 타입의 속성을 모두 가져야 해요.\n\n올바른 순서:\n1) type Named = { name: string };\n2) type Aged = { age: number };\n3) type Person = Named & Aged;\n4) const p: Person = { name: \"Kim\", age: 20 };"
+ },
+ {
+  "id": "js-29-5-parsons-2",
+  "type": "parsons",
+  "title": "인터섹션 타입 순서 맞추기 2",
+  "description": "HasId, HasTitle 순서로 타입을 만들고, 둘을 합친 Post 타입의 상수 post 를 만들어 \"1. 첫 글\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "fragments": [
+    "console.log(post.id + \". \" + post.title);",
+    "const post: Post = { id: 1, title: \"첫 글\" };",
+    "type Post = HasId & HasTitle;",
+    "type HasTitle = { title: string };",
+    "type HasId = { id: number };"
+   ],
+   "answer_order": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "& 로 합친 타입의 객체에서는 두 타입의 속성을 모두 꺼내 쓸 수 있어요.\n\n올바른 순서:\n1) type HasId = { id: number };\n2) type HasTitle = { title: string };\n3) type Post = HasId & HasTitle;\n4) const post: Post = { id: 1, title: \"첫 글\" };\n5) console.log(post.id + \". \" + post.title);"
+ },
+ {
+  "id": "js-29-5-parsons-3",
+  "type": "parsons",
+  "title": "인터섹션 타입 순서 맞추기 3",
+  "description": "Named, Aged 순서로 타입을 만들고, Named & Aged 를 받아 \"Kim(20)\" 처럼 돌려주는 intro 함수를 만든 뒤, kim 을 만들어 intro(kim) 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "fragments": [
+    "const kim: Named & Aged = { name: \"Kim\", age: 20 };",
+    "}",
+    "type Aged = { age: number };",
+    "type Named = { name: string };",
+    "  return p.name + \"(\" + p.age + \")\";",
+    "function intro(p: Named & Aged): string {",
+    "console.log(intro(kim));"
+   ],
+   "answer_order": [
+    3,
+    2,
+    5,
+    4,
+    1,
+    0,
+    6
+   ]
+  },
+  "explanation": "별칭을 따로 만들지 않고 매개변수 자리에 Named & Aged 를 바로 적어도 돼요.\n\n올바른 순서:\n1) type Named = { name: string };\n2) type Aged = { age: number };\n3) function intro(p: Named & Aged): string {\n4)   return p.name + \"(\" + p.age + \")\";\n5) }\n6) const kim: Named & Aged = { name: \"Kim\", age: 20 };\n7) console.log(intro(kim));"
+ },
+ {
+  "id": "js-29-5-blank-1",
+  "type": "blank",
+  "title": "인터섹션 기호 빈칸",
+  "description": "Person 이 Named 와 Aged 의 속성을 모두 가지도록 빈칸에 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "template": "type Named = { name: string };\ntype Aged = { age: number };\ntype Person = Named {{1}} Aged;\nconst p: Person = { name: \"Kim\", age: 20 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "&"
+     ],
+     "hint": "두 타입을 모두 합치는 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"&\"예요. & 는 두 타입의 속성을 모두 가진 타입을 만들어요."
+ },
+ {
+  "id": "js-29-5-short-2",
+  "type": "short",
+  "title": "인터섹션 타입 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "code": "type Named = { name: string };\ntype Aged = { age: number };\nconst p: Named & Aged = { name: \"Kim\", age: 20 };\nconsole.log(p.name, p.age);",
+   "answer": [
+    "Kim 20"
+   ]
+  },
+  "explanation": "정답은 \"Kim 20\"이에요. Named & Aged 타입 객체 p 는 name 과 age 를 모두 가지고 있어요."
+ },
+ {
+  "id": "js-29-5-short-3",
+  "type": "short",
+  "title": "합친 타입 이름 쓰기",
+  "description": "name 과 age 를 모두 가진 객체 p 에 알맞은 타입 별칭 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "code": "type Named = { name: string };\ntype Aged = { age: number };\ntype Person = Named & Aged;\nconst p: ___ = { name: \"Kim\", age: 20 };",
+   "answer": [
+    "Person",
+    "Named & Aged",
+    "Named&Aged",
+    "Aged & Named",
+    "Aged&Named"
+   ]
+  },
+  "explanation": "정답은 \"Person\"이에요. Person 은 Named & Aged 로 만든 타입이라 name 과 age 를 모두 가진 객체에 붙일 수 있어요."
+ },
+ {
+  "id": "js-29-5-code-1",
+  "type": "code",
+  "title": "& 로 Person 타입 만들기",
+  "description": "type 으로 Named = { name: string } 과 Aged = { age: number } 를 만들고, & 로 두 타입을 합친 Person 타입을 만드세요. Person 타입 상수 p 에 { name: \"Kim\", age: 20 } 을 저장하고 console.log(p.name, p.age) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-5",
+  "content": {
+   "starter_code": "// Named 와 Aged 를 & 로 합친 Person 타입을 만드세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+Named\\s*=\\s*\\{\\s*name\\s*:\\s*string\\s*[;,]?\\s*\\}",
+     "message": "type Named = { name: string }; 을 만들어요"
+    },
+    {
+     "pattern": "type\\s+Aged\\s*=\\s*\\{\\s*age\\s*:\\s*number\\s*[;,]?\\s*\\}",
+     "message": "type Aged = { age: number }; 를 만들어요"
+    },
+    {
+     "pattern": "type\\s+Person\\s*=\\s*(Named\\s*&\\s*Aged|Aged\\s*&\\s*Named)\\b",
+     "message": "type Person = Named & Aged; 로 두 타입을 합쳐요"
+    },
+    {
+     "pattern": "const\\s+p\\s*:\\s*Person\\s*=\\s*\\{",
+     "message": "const p: Person = { ... } 로 Person 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*p\\.name\\s*,\\s*p\\.age\\s*\\)",
+     "message": "console.log(p.name, p.age) 로 출력해요"
+    }
+   ],
+   "solution": "type Named = { name: string };\ntype Aged = { age: number };\ntype Person = Named & Aged;\nconst p: Person = { name: \"Kim\", age: 20 };\nconsole.log(p.name, p.age);"
+  },
+  "explanation": "& 로 합친 인터섹션 타입은 두 타입의 속성을 모두 가져야 해서, 작은 타입을 조립해 큰 타입을 만들 수 있어요.\n\n모범 답안:\ntype Named = { name: string };\ntype Aged = { age: number };\ntype Person = Named & Aged;\nconst p: Person = { name: \"Kim\", age: 20 };\nconsole.log(p.name, p.age);"
+ },
+ {
+  "id": "js-29-6-mcq-1",
+  "type": "mcq",
+  "title": "별칭 결합 개념",
+  "description": "type Id = string | number; type Ids = Id[]; 에서 Ids 는 어떤 타입일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "choices": [
+    "string 하나 또는 number 하나",
+    "문자열이나 숫자가 섞여 들어갈 수 있는 배열",
+    "문자열만 담는 배열",
+    "Id 와 Ids 를 합친 객체"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"문자열이나 숫자가 섞여 들어갈 수 있는 배열\"이에요. 이미 만든 별칭 Id 에 [] 를 붙여 Id 들의 배열 타입을 만든 거예요."
+ },
+ {
+  "id": "js-29-6-mcq-2",
+  "type": "mcq",
+  "title": "별칭 결합 올바른 코드",
+  "description": "type Id = string | number; type Ids = Id[]; 가 있을 때 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "choices": [
+    "const list: Ids = [1, \"a2\", 3];",
+    "const list: Ids = [1, true, 3];",
+    "const list: Ids = 1, \"a2\", 3;",
+    "const list: Ids = \"1, a2, 3\";"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. Ids 는 문자열이나 숫자가 든 배열이라 대괄호로 감싸야 하고, true 같은 boolean 은 넣을 수 없어요. 따옴표로 감싸면 배열이 아니라 문자열 하나가 돼요."
+ },
+ {
+  "id": "js-29-6-mcq-3",
+  "type": "mcq",
+  "title": "별칭 결합 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype Id = string | number;\ntype Ids = Id[];\nconst ids: Ids = [7, \"b3\"];\nids.push(10);\nconsole.log(ids.length, ids[1]);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "choices": [
+    "2 b3",
+    "3 7",
+    "3 10",
+    "3 b3"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"3 b3\"이에요. push(10) 으로 값이 하나 늘어 길이는 3 이고, ids[1] 은 두 번째 값인 \"b3\" 이에요."
+ },
+ {
+  "id": "js-29-6-parsons-1",
+  "type": "parsons",
+  "title": "별칭 결합 순서 맞추기 1",
+  "description": "Id 를 먼저 만들고, Id 의 배열인 Ids 를 만든 뒤, Ids 타입 상수 ids 를 만들어 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "fragments": [
+    "const ids: Ids = [1, \"a2\"];",
+    "type Ids = Id[];",
+    "type Id = string | number;",
+    "console.log(ids);"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "작은 별칭을 먼저 만들고, 그 별칭으로 더 큰 타입을 만들어요.\n\n올바른 순서:\n1) type Id = string | number;\n2) type Ids = Id[];\n3) const ids: Ids = [1, \"a2\"];\n4) console.log(ids);"
+ },
+ {
+  "id": "js-29-6-parsons-2",
+  "type": "parsons",
+  "title": "별칭 결합 순서 맞추기 2",
+  "description": "Id 별칭을 만들고, id 가 Id 인 User 객체 타입을 만든 뒤, a, b 순서로 User 를 만들어 두 id 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "fragments": [
+    "console.log(a.id, b.id);",
+    "const a: User = { id: 1, name: \"Kim\" };",
+    "const b: User = { id: \"x9\", name: \"Lee\" };",
+    "type Id = string | number;",
+    "type User = { id: Id; name: string };"
+   ],
+   "answer_order": [
+    3,
+    4,
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "별칭은 객체 타입의 속성 타입으로도 쓸 수 있어서, 복잡한 타입을 나눠서 읽기 쉽게 만들 수 있어요.\n\n올바른 순서:\n1) type Id = string | number;\n2) type User = { id: Id; name: string };\n3) const a: User = { id: 1, name: \"Kim\" };\n4) const b: User = { id: \"x9\", name: \"Lee\" };\n5) console.log(a.id, b.id);"
+ },
+ {
+  "id": "js-29-6-parsons-3",
+  "type": "parsons",
+  "title": "별칭 결합 순서 맞추기 3",
+  "description": "Id, Ids 순서로 별칭을 만들고, Ids 를 받아 \", \" 로 이은 문자열을 돌려주는 joinIds 함수를 만든 뒤, all 을 만들어 joinIds(all) 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "fragments": [
+    "function joinIds(list: Ids): string {",
+    "type Id = string | number;",
+    "  return list.join(\", \");",
+    "console.log(joinIds(all));",
+    "const all: Ids = [3, \"k7\", 12];",
+    "type Ids = Id[];",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    5,
+    0,
+    2,
+    6,
+    4,
+    3
+   ]
+  },
+  "explanation": "조합한 별칭 Ids 를 함수의 매개변수 타입으로 쓰면 (string | number)[] 를 길게 적지 않아도 돼요.\n\n올바른 순서:\n1) type Id = string | number;\n2) type Ids = Id[];\n3) function joinIds(list: Ids): string {\n4)   return list.join(\", \");\n5) }\n6) const all: Ids = [3, \"k7\", 12];\n7) console.log(joinIds(all));"
+ },
+ {
+  "id": "js-29-6-blank-1",
+  "type": "blank",
+  "title": "Id 별칭 빈칸",
+  "description": "string | number 에 Id 라는 별칭을 붙이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "template": "{{1}} = string | number;\ntype Ids = Id[];\nconst ids: Ids = [1, \"a2\"];",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type Id"
+     ],
+     "hint": "type 키워드와 별칭 이름 Id"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type Id\"예요. 유니온 타입에도 type 으로 이름을 붙일 수 있어요."
+ },
+ {
+  "id": "js-29-6-blank-2",
+  "type": "blank",
+  "title": "Ids 별칭 빈칸",
+  "description": "Id 의 배열 타입에 Ids 라는 별칭을 붙이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "template": "type Id = string | number;\n{{1}} = Id[];\nconst ids: Ids = [1, \"a2\"];",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type Ids"
+     ],
+     "hint": "type 키워드와 별칭 이름 Ids"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type Ids\"예요. 이미 만든 별칭 Id 를 써서 새 별칭 Ids 를 만들 수 있어요."
+ },
+ {
+  "id": "js-29-6-short-3",
+  "type": "short",
+  "title": "배열 기호 쓰기",
+  "description": "Ids 가 Id 를 여러 개 담는 배열 타입이 되도록 빈칸(___)에 알맞은 기호를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "code": "type Id = string | number;\ntype Ids = Id___;\nconst ids: Ids = [1, \"a2\"];",
+   "answer": [
+    "[]"
+   ]
+  },
+  "explanation": "정답은 \"[]\"예요. 타입 이름 뒤에 [] 를 붙이면 그 타입의 값들을 담는 배열 타입이 돼요."
+ },
+ {
+  "id": "js-29-6-code-1",
+  "type": "code",
+  "title": "Id 와 Ids 별칭 조합하기",
+  "description": "type 으로 string | number 의 별칭 Id 를 만들고, Id 의 배열 타입 Ids 를 만드세요. Ids 타입 상수 ids 에 [1, \"a2\", 3] 을 저장하고 console.log(ids) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-6",
+  "content": {
+   "starter_code": "// Id 와 Ids 타입 별칭을 만들어 사용하세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+Id\\s*=\\s*(string\\s*\\|\\s*number|number\\s*\\|\\s*string)\\b",
+     "message": "type Id = string | number; 로 유니온 별칭을 만들어요"
+    },
+    {
+     "pattern": "type\\s+Ids\\s*=\\s*(Id\\s*\\[\\s*\\]|Array\\s*<\\s*Id\\s*>)",
+     "message": "type Ids = Id[]; 로 Id 의 배열 타입을 만들어요"
+    },
+    {
+     "pattern": "const\\s+ids\\s*:\\s*Ids\\s*=\\s*\\[",
+     "message": "const ids: Ids = [ ... ] 로 배열을 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*ids\\s*\\)",
+     "message": "console.log(ids) 로 출력해요"
+    }
+   ],
+   "solution": "type Id = string | number;\ntype Ids = Id[];\nconst ids: Ids = [1, \"a2\", 3];\nconsole.log(ids);"
+  },
+  "explanation": "별칭을 조합하면 (string | number)[] 같은 복잡한 타입도 Ids 처럼 짧고 읽기 쉬운 이름으로 쓸 수 있어요.\n\n모범 답안:\ntype Id = string | number;\ntype Ids = Id[];\nconst ids: Ids = [1, \"a2\", 3];\nconsole.log(ids);"
+ },
+ {
+  "id": "js-29-7-mcq-1",
+  "type": "mcq",
+  "title": "유니온과 인터섹션 개념",
+  "description": "| (유니온) 와 & (인터섹션) 의 차이를 바르게 설명한 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "choices": [
+    "| 는 여러 타입을 모두 합친 타입, & 는 여러 타입 중 하나이다",
+    "| 와 & 는 같은 뜻이다",
+    "| 는 여러 타입 중 하나, & 는 여러 타입을 모두 합친 타입이다",
+    "| 는 숫자에만, & 는 문자열에만 쓸 수 있다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"| 는 여러 타입 중 하나, & 는 여러 타입을 모두 합친 타입이다\"예요. \"ok\" | \"fail\" 은 둘 중 하나, A & B 는 A 와 B 의 속성을 모두 가져요."
+ },
+ {
+  "id": "js-29-7-mcq-2",
+  "type": "mcq",
+  "title": "타입 조합 올바른 코드",
+  "description": "type Status = \"ok\" | \"fail\"; type Result = { status: Status } & { message: string }; 일 때 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "choices": [
+    "const r: Result = { status: \"ok\" };",
+    "const r: Result = { status: \"ok\", message: \"저장됨\" };",
+    "const r: Result = { status: \"done\", message: \"저장됨\" };",
+    "const r: Result = { status: \"ok\" | \"fail\", message: \"저장됨\" };"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. & 로 합쳤으니 status 와 message 가 모두 있어야 하고, status 에는 \"ok\" 나 \"fail\" 중 실제 값 하나만 넣을 수 있어요."
+ },
+ {
+  "id": "js-29-7-mcq-3",
+  "type": "mcq",
+  "title": "타입 조합 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype Status = \"ok\" | \"fail\";\ntype Result = { status: Status } & { message: string };\nconst r: Result = { status: \"fail\", message: \"네트워크 오류\" };\nconsole.log(r.status === \"ok\" ? \"성공\" : r.message);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "choices": [
+    "성공",
+    "fail",
+    "ok",
+    "네트워크 오류"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"네트워크 오류\"예요. r.status 가 \"fail\" 이라 조건이 거짓이므로 r.message 가 출력돼요."
+ },
+ {
+  "id": "js-29-7-parsons-1",
+  "type": "parsons",
+  "title": "타입 조합 순서 맞추기 1",
+  "description": "Status 리터럴 유니온 타입을 만들고, 그것을 쓰는 Result 인터섹션 타입을 만든 뒤, r 을 만들어 r.message 를 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "fragments": [
+    "const r: Result = { status: \"ok\", message: \"완료\" };",
+    "type Status = \"ok\" | \"fail\";",
+    "console.log(r.message);",
+    "type Result = { status: Status } & { message: string };"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "Status 를 먼저 만들어야 Result 안에서 status 의 타입으로 쓸 수 있어요.\n\n올바른 순서:\n1) type Status = \"ok\" | \"fail\";\n2) type Result = { status: Status } & { message: string };\n3) const r: Result = { status: \"ok\", message: \"완료\" };\n4) console.log(r.message);"
+ },
+ {
+  "id": "js-29-7-parsons-2",
+  "type": "parsons",
+  "title": "타입 조합 순서 맞추기 2",
+  "description": "Status, Base 순서로 타입을 만들고, Base 에 message 를 & 로 더한 Result 를 만든 뒤, r 을 만들어 \"fail: 다시 시도\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "fragments": [
+    "const r: Result = { status: \"fail\", message: \"다시 시도\" };",
+    "type Result = Base & { message: string };",
+    "type Status = \"ok\" | \"fail\";",
+    "type Base = { status: Status };",
+    "console.log(r.status + \": \" + r.message);"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0,
+    4
+   ]
+  },
+  "explanation": "별칭으로 만든 타입과 새 객체 타입을 & 로 합쳐 더 큰 타입을 만들 수 있어요.\n\n올바른 순서:\n1) type Status = \"ok\" | \"fail\";\n2) type Base = { status: Status };\n3) type Result = Base & { message: string };\n4) const r: Result = { status: \"fail\", message: \"다시 시도\" };\n5) console.log(r.status + \": \" + r.message);"
+ },
+ {
+  "id": "js-29-7-parsons-3",
+  "type": "parsons",
+  "title": "타입 조합 순서 맞추기 3",
+  "description": "Status, Result 타입을 만들고, Result 를 받아 \"성공 - 저장됨\" 처럼 돌려주는 report 함수를 만든 뒤, saved 를 만들어 report(saved) 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "fragments": [
+    "type Status = \"ok\" | \"fail\";",
+    "function report(r: Result): string {",
+    "type Result = { status: Status } & { message: string };",
+    "console.log(report(saved));",
+    "  return r.status === \"ok\" ? \"성공 - \" + r.message : \"실패 - \" + r.message;",
+    "const saved: Result = { status: \"ok\", message: \"저장됨\" };",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1,
+    4,
+    6,
+    5,
+    3
+   ]
+  },
+  "explanation": "유니온으로 값의 범위를 정하고 인터섹션으로 속성을 모으면, 함수에서도 정해진 모양의 데이터만 받을 수 있어요.\n\n올바른 순서:\n1) type Status = \"ok\" | \"fail\";\n2) type Result = { status: Status } & { message: string };\n3) function report(r: Result): string {\n4)   return r.status === \"ok\" ? \"성공 - \" + r.message : \"실패 - \" + r.message;\n5) }\n6) const saved: Result = { status: \"ok\", message: \"저장됨\" };\n7) console.log(report(saved));"
+ },
+ {
+  "id": "js-29-7-blank-1",
+  "type": "blank",
+  "title": "유니온 기호 빈칸",
+  "description": "Status 가 \"ok\" 또는 \"fail\" 중 하나가 되도록 빈칸에 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "template": "type Status = \"ok\" {{1}} \"fail\";\ntype Result = { status: Status } & { message: string };\nconst r: Result = { status: \"ok\", message: \"완료\" };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "|"
+     ],
+     "hint": "둘 중 하나를 뜻하는 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"|\"예요. | 로 이은 값 중 하나만 들어갈 수 있는 유니온 타입이 돼요."
+ },
+ {
+  "id": "js-29-7-blank-2",
+  "type": "blank",
+  "title": "인터섹션 기호 빈칸",
+  "description": "Result 가 status 와 message 를 모두 가지도록 빈칸에 기호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "template": "type Status = \"ok\" | \"fail\";\ntype Result = { status: Status } {{1}} { message: string };\nconst r: Result = { status: \"ok\", message: \"완료\" };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "&"
+     ],
+     "hint": "둘을 모두 합치는 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"&\"예요. & 는 두 객체 타입의 속성을 모두 가진 타입을 만들어요."
+ },
+ {
+  "id": "js-29-7-short-3",
+  "type": "short",
+  "title": "허용된 상태 값 쓰기",
+  "description": "Result 의 status 에는 Status 에 정해 둔 값만 들어가요. 실패를 뜻하는 값을 따옴표까지 포함해 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "code": "type Status = \"ok\" | \"fail\";\ntype Result = { status: Status } & { message: string };\nconst r: Result = { status: ___, message: \"연결 실패\" };",
+   "answer": [
+    "\"fail\"",
+    "'fail'"
+   ]
+  },
+  "explanation": "정답은 \"\"fail\"\"이에요. status 의 타입 Status 는 \"ok\" 와 \"fail\" 만 허용해요."
+ },
+ {
+  "id": "js-29-7-code-1",
+  "type": "code",
+  "title": "유니온과 인터섹션으로 Result 만들기",
+  "description": "\"ok\" | \"fail\" 리터럴 유니온 타입 Status 를 만들고, { status: Status } & { message: string } 인터섹션 타입 Result 를 만드세요. Result 타입 상수 r 에 status 는 \"ok\", message 는 \"저장됨\" 을 저장하고 console.log(r.status, r.message) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-29-7",
+  "content": {
+   "starter_code": "// Status 와 Result 타입을 만드세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+Status\\s*=\\s*([\"\\'])ok\\1\\s*\\|\\s*([\"\\'])fail\\2|type\\s+Status\\s*=\\s*([\"\\'])fail\\3\\s*\\|\\s*([\"\\'])ok\\4",
+     "message": "type Status = \"ok\" | \"fail\"; 처럼 | 로 두 값을 이어요",
+     "in": "source"
+    },
+    {
+     "pattern": "type\\s+Result\\s*=\\s*(\\{\\s*status\\s*:\\s*Status\\s*[;,]?\\s*\\}\\s*&\\s*\\{\\s*message\\s*:\\s*string\\s*[;,]?\\s*\\}|\\{\\s*message\\s*:\\s*string\\s*[;,]?\\s*\\}\\s*&\\s*\\{\\s*status\\s*:\\s*Status\\s*[;,]?\\s*\\})",
+     "message": "type Result = { status: Status } & { message: string }; 처럼 & 로 합쳐요"
+    },
+    {
+     "pattern": "const\\s+r\\s*:\\s*Result\\s*=\\s*\\{",
+     "message": "const r: Result = { ... } 로 Result 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "status\\s*:\\s*[\"\\'`]ok[\"\\'`]",
+     "message": "status 에는 \"ok\" 를 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*r\\.status\\s*,\\s*r\\.message\\s*\\)",
+     "message": "console.log(r.status, r.message) 로 출력해요"
+    }
+   ],
+   "solution": "type Status = \"ok\" | \"fail\";\ntype Result = { status: Status } & { message: string };\nconst r: Result = { status: \"ok\", message: \"저장됨\" };\nconsole.log(r.status, r.message);"
+  },
+  "explanation": "| 로 허용할 값을 정하고 & 로 속성을 합치면, 복잡한 데이터의 모양도 타입으로 정확하게 나타낼 수 있어요.\n\n모범 답안:\ntype Status = \"ok\" | \"fail\";\ntype Result = { status: Status } & { message: string };\nconst r: Result = { status: \"ok\", message: \"저장됨\" };\nconsole.log(r.status, r.message);"
+ },
+ {
+  "id": "js-30-1-mcq-1",
+  "type": "mcq",
+  "title": "인라인 객체 타입 개념",
+  "description": "const user: { name: string; age: number } = { name: \"Kim\", age: 20 }; 에서 { name: string; age: number } 는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "choices": [
+    "user 에 저장되는 실제 값",
+    "user 가 name(문자열)과 age(숫자) 속성을 가져야 한다는 타입",
+    "name 과 age 중 하나만 있으면 된다는 뜻",
+    "name 과 age 라는 함수를 만드는 코드"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"user 가 name(문자열)과 age(숫자) 속성을 가져야 한다는 타입\"이에요. 변수 이름 뒤 콜론 다음에 { 키: 타입 } 으로 객체의 모양을 직접 적을 수 있어요."
+ },
+ {
+  "id": "js-30-1-mcq-2",
+  "type": "mcq",
+  "title": "인라인 객체 타입 올바른 코드",
+  "description": "title(문자열)과 done(boolean) 을 가진 객체 todo 를 인라인 객체 타입으로 선언한 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "choices": [
+    "const todo: { title = string; done = boolean } = { title: \"공부\", done: false };",
+    "const todo: { title: string; done: boolean } = { title: \"공부\" };",
+    "const todo: { title: \"string\"; done: \"boolean\" } = { title: \"공부\", done: false };",
+    "const todo: { title: string; done: boolean } = { title: \"공부\", done: false };"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 객체 타입은 키: 타입 으로 적고, 타입 이름은 따옴표로 감싸지 않아요. 타입에 적은 속성(done)을 값에서 빠뜨리면 오류가 나요."
+ },
+ {
+  "id": "js-30-1-mcq-3",
+  "type": "mcq",
+  "title": "인라인 객체 타입 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nconst user: { name: string; age: number } = { name: \"Kim\", age: 20 };\nuser.age = user.age + 5;\nconsole.log(user.name, user.age);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "choices": [
+    "Kim 25",
+    "Kim 20",
+    "Kim 205",
+    "오류가 난다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"Kim 25\"예요. age 는 number 타입이라 user.age + 5 는 숫자 덧셈이 되고, 그 값 25 가 다시 age 에 저장돼요."
+ },
+ {
+  "id": "js-30-1-parsons-1",
+  "type": "parsons",
+  "title": "인라인 객체 타입 순서 맞추기 1",
+  "description": "인라인 객체 타입으로 user 를 선언하고 name, age 순서로 값을 넣은 뒤 user.name 을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "fragments": [
+    "};",
+    "console.log(user.name);",
+    "  name: \"Kim\",",
+    "  age: 20,",
+    "const user: { name: string; age: number } = {"
+   ],
+   "answer_order": [
+    4,
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "변수 이름 뒤에 { 키: 타입 } 을 적고, = 뒤에 그 모양에 맞는 객체 값을 넣어요.\n\n올바른 순서:\n1) const user: { name: string; age: number } = {\n2)   name: \"Kim\",\n3)   age: 20,\n4) };\n5) console.log(user.name);"
+ },
+ {
+  "id": "js-30-1-parsons-2",
+  "type": "parsons",
+  "title": "인라인 객체 타입 순서 맞추기 2",
+  "description": "x, y 순서로 속성을 적은 여러 줄 객체 타입으로 point 를 선언하고, x 와 y 의 합을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "fragments": [
+    "} = { x: 3, y: 4 };",
+    "  x: number;",
+    "  y: number;",
+    "console.log(point.x + point.y);",
+    "const point: {"
+   ],
+   "answer_order": [
+    4,
+    1,
+    2,
+    0,
+    3
+   ]
+  },
+  "explanation": "객체 타입이 길면 여러 줄로 나눠 적을 수 있고, 속성마다 끝에 ; 을 붙여요.\n\n올바른 순서:\n1) const point: {\n2)   x: number;\n3)   y: number;\n4) } = { x: 3, y: 4 };\n5) console.log(point.x + point.y);"
+ },
+ {
+  "id": "js-30-1-parsons-3",
+  "type": "parsons",
+  "title": "인라인 객체 타입 순서 맞추기 3",
+  "description": "인라인 객체 타입 매개변수 user 를 받아 \"Kim는 내년에 21살\" 처럼 돌려주는 intro 함수를 만들고, kim 을 만들어 intro(kim) 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "fragments": [
+    "function intro(user: { name: string; age: number }): string {",
+    "}",
+    "  return user.name + \"는 내년에 \" + next + \"살\";",
+    "  const next: number = user.age + 1;",
+    "console.log(intro(kim));",
+    "const kim: { name: string; age: number } = { name: \"Kim\", age: 20 };"
+   ],
+   "answer_order": [
+    0,
+    3,
+    2,
+    1,
+    5,
+    4
+   ]
+  },
+  "explanation": "인라인 객체 타입은 함수의 매개변수 타입으로도 쓸 수 있어요. 같은 모양을 여러 번 적어야 한다면 다음 레슨의 타입 별칭이 편해요.\n\n올바른 순서:\n1) function intro(user: { name: string; age: number }): string {\n2)   const next: number = user.age + 1;\n3)   return user.name + \"는 내년에 \" + next + \"살\";\n4) }\n5) const kim: { name: string; age: number } = { name: \"Kim\", age: 20 };\n6) console.log(intro(kim));"
+ },
+ {
+  "id": "js-30-1-blank-1",
+  "type": "blank",
+  "title": "객체 타입 시작 빈칸",
+  "description": "객체 타입의 첫 번째 속성 name 이 문자열이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "template": "const user: {{1}}; age: number } = { name: \"Kim\", age: 20 };\nconsole.log(user.name);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "{ name: string",
+      "{name: string",
+      "{ name:string",
+      "{name:string"
+     ],
+     "hint": "여는 중괄호와 name 속성의 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"{ name: string\"이에요. 객체 타입은 { 로 시작하고, 속성마다 이름: 타입 을 적어요."
+ },
+ {
+  "id": "js-30-1-blank-2",
+  "type": "blank",
+  "title": "객체 속성 타입 빈칸",
+  "description": "age 속성이 숫자 타입이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "template": "const user: { name: string; {{1}} } = { name: \"Kim\", age: 20 };\nconsole.log(user.age);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "age: number",
+      "age:number",
+      "age : number"
+     ],
+     "hint": "age 속성과 숫자 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"age: number\"예요. 20 같은 숫자를 담는 속성은 number 타입으로 적어요."
+ },
+ {
+  "id": "js-30-1-short-3",
+  "type": "short",
+  "title": "속성 타입 이름 쓰기",
+  "description": "book 의 pages 에는 숫자 100 이 들어가요. 빈칸(___)에 알맞은 타입 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "code": "const book: { title: string; pages: ___ } = { title: \"TS\", pages: 100 };",
+   "answer": [
+    "number"
+   ]
+  },
+  "explanation": "정답은 \"number\"예요. 객체 타입에서도 숫자 속성의 타입은 number 로 적어요."
+ },
+ {
+  "id": "js-30-1-code-1",
+  "type": "code",
+  "title": "인라인 객체 타입으로 user 선언하기",
+  "description": "name 은 string, age 는 number 인 객체 타입을 변수 user 에 직접(인라인으로) 적어 const 로 선언하고, { name: \"Kim\", age: 20 } 을 저장한 뒤 console.log(user.name, user.age) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-1",
+  "content": {
+   "starter_code": "// 객체 타입을 변수에 직접 적어 user 를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "const\\s+user\\s*:\\s*\\{",
+     "message": "const user: { ... } 처럼 변수 이름 뒤에 객체 타입을 직접 적어요"
+    },
+    {
+     "pattern": "user\\s*:\\s*\\{[^}]*\\bname\\s*:\\s*string\\b",
+     "message": "타입 안에 name: string 을 적어요"
+    },
+    {
+     "pattern": "user\\s*:\\s*\\{[^}]*\\bage\\s*:\\s*number\\b",
+     "message": "타입 안에 age: number 를 적어요"
+    },
+    {
+     "pattern": "\\bage\\s*:\\s*20\\b",
+     "message": "age 에 20 을 넣어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*user\\.name\\s*,\\s*user\\.age\\s*\\)",
+     "message": "console.log(user.name, user.age) 로 출력해요"
+    }
+   ],
+   "solution": "const user: { name: string; age: number } = { name: \"Kim\", age: 20 };\nconsole.log(user.name, user.age);"
+  },
+  "explanation": "{ 키: 타입 } 으로 객체의 모양을 직접 적으면, 빠진 속성이나 잘못된 타입의 값을 TypeScript 가 알려 줘요.\n\n모범 답안:\nconst user: { name: string; age: number } = { name: \"Kim\", age: 20 };\nconsole.log(user.name, user.age);"
+ },
+ {
+  "id": "js-30-2-mcq-1",
+  "type": "mcq",
+  "title": "객체 타입 별칭 개념",
+  "description": "객체 모양 { name: string; age: number } 를 type User = { ... } 로 이름 붙이면 어떤 점이 좋을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "choices": [
+    "객체가 더 빨리 실행된다",
+    "User 객체를 자동으로 만들어 준다",
+    "같은 객체 모양을 User 라는 이름으로 여러 곳에서 쉽게 쓸 수 있다",
+    "객체에 속성을 마음대로 추가할 수 있게 된다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"같은 객체 모양을 User 라는 이름으로 여러 곳에서 쉽게 쓸 수 있다\"예요. 자주 쓰는 객체 모양은 type 으로 이름을 붙여 두면 매번 길게 적지 않아도 돼요."
+ },
+ {
+  "id": "js-30-2-mcq-2",
+  "type": "mcq",
+  "title": "객체 타입 별칭 올바른 코드",
+  "description": "name(string), age(number) 를 가진 객체 타입 별칭 User 를 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "choices": [
+    "type User { name: string; age: number };",
+    "type User = { name: string; age: number };",
+    "const User = { name: string; age: number };",
+    "type User = ( name: string, age: number );"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 객체 타입 별칭은 type 이름 = { 키: 타입 } 형태로 만들어요. = 를 빠뜨리거나 const 를 쓰거나 소괄호를 쓰면 안 돼요."
+ },
+ {
+  "id": "js-30-2-mcq-3",
+  "type": "mcq",
+  "title": "객체 타입 별칭 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype User = { name: string; age: number };\nconst a: User = { name: \"Kim\", age: 20 };\nconst b: User = { name: \"Lee\", age: a.age + 3 };\nconsole.log(b.name, b.age);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "choices": [
+    "Kim 20",
+    "Lee 20",
+    "Lee 203",
+    "Lee 23"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"Lee 23\"이에요. a 와 b 는 같은 User 모양이고, b 의 age 는 a.age + 3 = 23 이에요."
+ },
+ {
+  "id": "js-30-2-parsons-1",
+  "type": "parsons",
+  "title": "객체 타입 별칭 순서 맞추기 1",
+  "description": "객체 타입 별칭 User 를 만들고, User 타입 상수 kim 을 만들어 kim.name 을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "fragments": [
+    "console.log(kim.name);",
+    "type User = { name: string; age: number };",
+    "const kim: User = { name: \"Kim\", age: 20 };"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "별칭을 먼저 만들고, 변수 이름 뒤에 : User 를 붙여 객체의 모양을 정해요.\n\n올바른 순서:\n1) type User = { name: string; age: number };\n2) const kim: User = { name: \"Kim\", age: 20 };\n3) console.log(kim.name);"
+ },
+ {
+  "id": "js-30-2-parsons-2",
+  "type": "parsons",
+  "title": "객체 타입 별칭 순서 맞추기 2",
+  "description": "name, age 순서로 속성을 적은 여러 줄 User 별칭을 만들고, lee 를 만들어 \"Lee 31\" 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "fragments": [
+    "  name: string;",
+    "console.log(lee.name + \" \" + lee.age);",
+    "  age: number;",
+    "const lee: User = { name: \"Lee\", age: 31 };",
+    "};",
+    "type User = {"
+   ],
+   "answer_order": [
+    5,
+    0,
+    2,
+    4,
+    3,
+    1
+   ]
+  },
+  "explanation": "객체 타입 별칭도 여러 줄로 나눠 적을 수 있고, 끝은 }; 로 마쳐요.\n\n올바른 순서:\n1) type User = {\n2)   name: string;\n3)   age: number;\n4) };\n5) const lee: User = { name: \"Lee\", age: 31 };\n6) console.log(lee.name + \" \" + lee.age);"
+ },
+ {
+  "id": "js-30-2-parsons-3",
+  "type": "parsons",
+  "title": "객체 타입 별칭 순서 맞추기 3",
+  "description": "User 별칭을 만들고, User 를 받아 20살 이상인지 돌려주는 isAdult 함수를 만든 뒤, kim 을 만들어 이름과 결과를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "fragments": [
+    "type User = { name: string; age: number };",
+    "function isAdult(user: User): boolean {",
+    "}",
+    "const kim: User = { name: \"Kim\", age: 17 };",
+    "console.log(kim.name, isAdult(kim));",
+    "  return user.age >= 20;"
+   ],
+   "answer_order": [
+    0,
+    1,
+    5,
+    2,
+    3,
+    4
+   ]
+  },
+  "explanation": "객체 타입 별칭은 함수의 매개변수 타입으로도 쓸 수 있어서 같은 모양을 반복해서 적지 않아도 돼요.\n\n올바른 순서:\n1) type User = { name: string; age: number };\n2) function isAdult(user: User): boolean {\n3)   return user.age >= 20;\n4) }\n5) const kim: User = { name: \"Kim\", age: 17 };\n6) console.log(kim.name, isAdult(kim));"
+ },
+ {
+  "id": "js-30-2-blank-1",
+  "type": "blank",
+  "title": "객체 타입 별칭 빈칸",
+  "description": "객체 모양에 User 라는 이름을 붙이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "template": "{{1}} = { name: string; age: number };\nconst kim: User = { name: \"Kim\", age: 20 };\nconsole.log(kim.name);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type User"
+     ],
+     "hint": "type 키워드와 별칭 이름 User"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type User\"예요. type 이름 = { ... } 으로 객체 모양에 이름을 붙여요."
+ },
+ {
+  "id": "js-30-2-short-2",
+  "type": "short",
+  "title": "객체 타입 별칭 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "code": "type User = { name: string; age: number };\nconst users: User[] = [{ name: \"Kim\", age: 20 }, { name: \"Lee\", age: 25 }];\nconsole.log(users[1].name);",
+   "answer": [
+    "Lee"
+   ]
+  },
+  "explanation": "정답은 \"Lee\"예요. User[] 는 User 객체들의 배열이고, users[1] 은 두 번째 객체라서 name 이 \"Lee\" 예요."
+ },
+ {
+  "id": "js-30-2-short-3",
+  "type": "short",
+  "title": "객체 속성 타입 쓰기",
+  "description": "User 에 참/거짓 값을 담는 admin 속성을 추가하려고 해요. 빈칸(___)에 알맞은 타입 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "code": "type User = { name: string; age: number; admin: ___ };\nconst kim: User = { name: \"Kim\", age: 20, admin: true };",
+   "answer": [
+    "boolean"
+   ]
+  },
+  "explanation": "정답은 \"boolean\"이에요. true, false 를 담는 속성의 타입은 boolean 이에요."
+ },
+ {
+  "id": "js-30-2-code-1",
+  "type": "code",
+  "title": "객체 타입 별칭 User 만들기",
+  "description": "name(string) 과 age(number) 를 가진 객체 타입 별칭 User 를 type 으로 만드세요. User 타입 상수 kim 에 { name: \"Kim\", age: 20 } 을 저장하고 console.log(kim.name, kim.age) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-2",
+  "content": {
+   "starter_code": "// 객체 타입 별칭 User 를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "type\\s+User\\s*=\\s*\\{",
+     "message": "type User = { ... } 로 객체 타입 별칭을 만들어요"
+    },
+    {
+     "pattern": "type\\s+User\\s*=\\s*\\{[^}]*\\bname\\s*:\\s*string\\b",
+     "message": "User 안에 name: string 을 적어요"
+    },
+    {
+     "pattern": "type\\s+User\\s*=\\s*\\{[^}]*\\bage\\s*:\\s*number\\b",
+     "message": "User 안에 age: number 를 적어요"
+    },
+    {
+     "pattern": "const\\s+kim\\s*:\\s*User\\s*=\\s*\\{",
+     "message": "const kim: User = { ... } 로 User 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*kim\\.name\\s*,\\s*kim\\.age\\s*\\)",
+     "message": "console.log(kim.name, kim.age) 로 출력해요"
+    }
+   ],
+   "solution": "type User = { name: string; age: number };\nconst kim: User = { name: \"Kim\", age: 20 };\nconsole.log(kim.name, kim.age);"
+  },
+  "explanation": "자주 쓰는 객체 모양은 type 으로 이름을 붙여 두면, 여러 변수와 함수에서 같은 모양을 짧게 쓸 수 있어요.\n\n모범 답안:\ntype User = { name: string; age: number };\nconst kim: User = { name: \"Kim\", age: 20 };\nconsole.log(kim.name, kim.age);"
+ },
+ {
+  "id": "js-30-3-mcq-1",
+  "type": "mcq",
+  "title": "인터페이스 개념",
+  "description": "interface Product { name: string; price: number; } 는 어떤 일을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "choices": [
+    "Product 라는 객체를 하나 만든다",
+    "name 과 price 를 가진 객체의 모양(타입)을 정의한다",
+    "name 과 price 를 화면에 출력한다",
+    "Product 라는 함수를 만든다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"name 과 price 를 가진 객체의 모양(타입)을 정의한다\"예요. interface 는 값을 만들지 않고, 객체가 어떤 속성을 가져야 하는지만 정해요."
+ },
+ {
+  "id": "js-30-3-mcq-2",
+  "type": "mcq",
+  "title": "인터페이스 올바른 코드",
+  "description": "name(string), price(number) 를 가진 Product 를 interface 로 정의하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "choices": [
+    "interface Product {\n  name: string;\n  price: number;\n}",
+    "interface Product = {\n  name: string;\n  price: number;\n}",
+    "interface Product {\n  name = string;\n  price = number;\n}",
+    "interface Product (\n  name: string;\n  price: number;\n)"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. interface 는 이름 뒤에 = 없이 바로 { 를 열고, 속성은 이름: 타입 으로 적어요."
+ },
+ {
+  "id": "js-30-3-mcq-3",
+  "type": "mcq",
+  "title": "인터페이스 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Product {\n  name: string;\n  price: number;\n}\nconst item: Product = { name: \"펜\", price: 1500 };\nconsole.log(item.name + \" \" + item.price * 2 + \"원\");",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "choices": [
+    "펜 15001500원",
+    "펜 1500원",
+    "펜 3000원",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"펜 3000원\"이에요. 곱셈이 덧셈보다 먼저 계산되어 item.price * 2 가 3000 이 되고, 그다음 글자들과 이어져요."
+ },
+ {
+  "id": "js-30-3-parsons-1",
+  "type": "parsons",
+  "title": "인터페이스 순서 맞추기 1",
+  "description": "name, price 순서로 속성을 가진 interface Product 를 정의하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  price: number;",
+    "interface Product {",
+    "  name: string;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0
+   ]
+  },
+  "explanation": "interface 이름 { 를 열고, 속성마다 이름: 타입; 을 적은 뒤 } 로 닫아요.\n\n올바른 순서:\n1) interface Product {\n2)   name: string;\n3)   price: number;\n4) }"
+ },
+ {
+  "id": "js-30-3-parsons-2",
+  "type": "parsons",
+  "title": "인터페이스 순서 맞추기 2",
+  "description": "name, price 순서로 interface Product 를 정의하고, Product 타입 상수 item 을 만들어 item.name 을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "fragments": [
+    "}",
+    "console.log(item.name);",
+    "  name: string;",
+    "interface Product {",
+    "  price: number;",
+    "const item: Product = { name: \"펜\", price: 1500 };"
+   ],
+   "answer_order": [
+    3,
+    2,
+    4,
+    0,
+    5,
+    1
+   ]
+  },
+  "explanation": "인터페이스를 정의한 뒤 변수 이름 뒤에 : Product 를 붙이면, 그 모양에 맞는 객체만 넣을 수 있어요.\n\n올바른 순서:\n1) interface Product {\n2)   name: string;\n3)   price: number;\n4) }\n5) const item: Product = { name: \"펜\", price: 1500 };\n6) console.log(item.name);"
+ },
+ {
+  "id": "js-30-3-parsons-3",
+  "type": "parsons",
+  "title": "인터페이스 순서 맞추기 3",
+  "description": "name, price 순서로 Product 를 정의하고, Product 와 개수를 받아 총액을 돌려주는 화살표 함수 total 을 만든 뒤, pen 을 만들어 total(pen, 3) 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "fragments": [
+    "const pen: Product = { name: \"펜\", price: 1500 };",
+    "  price: number;",
+    "interface Product {",
+    "}",
+    "  name: string;",
+    "console.log(total(pen, 3));",
+    "const total = (p: Product, count: number): number => p.price * count;"
+   ],
+   "answer_order": [
+    2,
+    4,
+    1,
+    3,
+    6,
+    0,
+    5
+   ]
+  },
+  "explanation": "인터페이스는 함수의 매개변수 타입으로도 쓸 수 있어서, 함수 안에서 p.price 같은 속성을 안전하게 쓸 수 있어요.\n\n올바른 순서:\n1) interface Product {\n2)   name: string;\n3)   price: number;\n4) }\n5) const total = (p: Product, count: number): number => p.price * count;\n6) const pen: Product = { name: \"펜\", price: 1500 };\n7) console.log(total(pen, 3));"
+ },
+ {
+  "id": "js-30-3-blank-1",
+  "type": "blank",
+  "title": "인터페이스 빈칸",
+  "description": "interface 로 Product 를 정의하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "template": "{{1}} {\n  name: string;\n  price: number;\n}\nconst item: Product = { name: \"펜\", price: 1500 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "interface Product"
+     ],
+     "hint": "interface 키워드와 이름 Product"
+    }
+   ]
+  },
+  "explanation": "정답은 \"interface Product\"예요. interface 키워드 뒤에 이름을 적고 { } 안에 속성을 적어요."
+ },
+ {
+  "id": "js-30-3-short-2",
+  "type": "short",
+  "title": "인터페이스 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "code": "interface Product {\n  name: string;\n  price: number;\n}\nconst items: Product[] = [{ name: \"펜\", price: 1500 }, { name: \"공책\", price: 2000 }];\nconsole.log(items[0].price + items[1].price);",
+   "answer": [
+    "3500"
+   ]
+  },
+  "explanation": "정답은 \"3500\"이에요. price 는 number 라서 1500 + 2000 이 숫자 덧셈으로 계산돼요."
+ },
+ {
+  "id": "js-30-3-short-3",
+  "type": "short",
+  "title": "interface 키워드 쓰기",
+  "description": "객체의 모양을 정의하는 키워드를 빈칸(___)에 쓰세요. (이름 뒤에 = 없이 바로 { 를 여는 키워드예요)",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "code": "___ Car {\n  brand: string;\n  year: number;\n}\nconst car: Car = { brand: \"K\", year: 2024 };",
+   "answer": [
+    "interface"
+   ]
+  },
+  "explanation": "정답은 \"interface\"예요. interface 이름 { 속성: 타입; } 으로 객체의 모양을 정의해요."
+ },
+ {
+  "id": "js-30-3-code-1",
+  "type": "code",
+  "title": "interface 로 Product 정의하기",
+  "description": "interface 로 name(string) 과 price(number) 를 가진 Product 를 정의하세요. Product 타입 상수 item 에 { name: \"펜\", price: 1500 } 을 저장하고 console.log(item.name, item.price) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-3",
+  "content": {
+   "starter_code": "// interface 로 Product 를 정의하세요\n",
+   "checks": [
+    {
+     "pattern": "interface\\s+Product\\s*\\{",
+     "message": "interface Product { ... } 로 정의해요"
+    },
+    {
+     "pattern": "interface\\s+Product\\s*\\{[^}]*\\bname\\s*:\\s*string\\b",
+     "message": "Product 안에 name: string 을 적어요"
+    },
+    {
+     "pattern": "interface\\s+Product\\s*\\{[^}]*\\bprice\\s*:\\s*number\\b",
+     "message": "Product 안에 price: number 를 적어요"
+    },
+    {
+     "pattern": "const\\s+item\\s*:\\s*Product\\s*=\\s*\\{",
+     "message": "const item: Product = { ... } 로 Product 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*item\\.name\\s*,\\s*item\\.price\\s*\\)",
+     "message": "console.log(item.name, item.price) 로 출력해요"
+    }
+   ],
+   "solution": "interface Product {\n  name: string;\n  price: number;\n}\nconst item: Product = { name: \"펜\", price: 1500 };\nconsole.log(item.name, item.price);"
+  },
+  "explanation": "interface 는 객체가 가져야 할 속성과 그 타입을 정의해요. 모양이 맞지 않는 객체는 TypeScript 가 오류로 알려 줘요.\n\n모범 답안:\ninterface Product {\n  name: string;\n  price: number;\n}\nconst item: Product = { name: \"펜\", price: 1500 };\nconsole.log(item.name, item.price);"
+ },
+ {
+  "id": "js-30-4-mcq-1",
+  "type": "mcq",
+  "title": "interface 와 type 개념",
+  "description": "interface 와 type 별칭에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "choices": [
+    "interface 는 객체를 표현할 수 없다",
+    "type 은 객체를 표현할 수 없다",
+    "둘 다 객체의 모양을 표현할 수 있고, interface 는 확장과 병합에 더 적합하다",
+    "둘은 쓰는 방법까지 완전히 같다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"둘 다 객체의 모양을 표현할 수 있고, interface 는 확장과 병합에 더 적합하다\"예요. 같은 이름의 interface 는 하나로 합쳐지고(병합), extends 로 이어받기도 쉬워요."
+ },
+ {
+  "id": "js-30-4-mcq-2",
+  "type": "mcq",
+  "title": "interface 와 type 올바른 코드",
+  "description": "x(number) 를 가진 같은 모양을 interface A 와 type B 로 각각 정의한 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "choices": [
+    "interface A = { x: number };\ntype B { x: number }",
+    "interface A { x: number }\ntype B { x: number }",
+    "interface A = { x: number }\ntype B = { x: number };",
+    "interface A { x: number }\ntype B = { x: number };"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. interface 는 이름 뒤에 바로 { 를 쓰고, type 은 이름 뒤에 = 를 쓴 다음 객체 모양을 적어요."
+ },
+ {
+  "id": "js-30-4-mcq-3",
+  "type": "mcq",
+  "title": "interface 와 type 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface A { x: number }\ntype B = { x: number };\nconst a: A = { x: 1 };\nconst b: B = a;\nconsole.log(a.x + b.x);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "choices": [
+    "2",
+    "1",
+    "11",
+    "오류가 난다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"2\"예요. A 와 B 는 모양이 같아서 A 타입 값 a 를 B 타입 변수 b 에 넣을 수 있어요. a.x 와 b.x 는 모두 1 이라 합은 2 예요."
+ },
+ {
+  "id": "js-30-4-parsons-1",
+  "type": "parsons",
+  "title": "interface 와 type 순서 맞추기 1",
+  "description": "interface A, type B 순서로 같은 모양을 정의하고, a, b 순서로 각 타입의 상수를 만들도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "fragments": [
+    "const b: B = { x: 2 };",
+    "const a: A = { x: 1 };",
+    "interface A { x: number }",
+    "type B = { x: number };"
+   ],
+   "answer_order": [
+    2,
+    3,
+    1,
+    0
+   ]
+  },
+  "explanation": "interface 와 type 모두 객체 모양을 정의할 수 있고, 변수에 붙이는 방법도 같아요.\n\n올바른 순서:\n1) interface A { x: number }\n2) type B = { x: number };\n3) const a: A = { x: 1 };\n4) const b: B = { x: 2 };"
+ },
+ {
+  "id": "js-30-4-parsons-2",
+  "type": "parsons",
+  "title": "interface 와 type 순서 맞추기 2",
+  "description": "x, y 순서로 속성을 가진 interface Point 를 여러 줄로 정의하고, type Size 를 만든 뒤, p, s 순서로 상수를 만들도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "fragments": [
+    "const p: Point = { x: 0, y: 0 };",
+    "interface Point {",
+    "type Size = { width: number; height: number };",
+    "  y: number;",
+    "const s: Size = { width: 10, height: 5 };",
+    "  x: number;",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    5,
+    3,
+    6,
+    2,
+    0,
+    4
+   ]
+  },
+  "explanation": "interface 는 = 없이 { } 로, type 은 = 다음에 { } 로 객체 모양을 적어요.\n\n올바른 순서:\n1) interface Point {\n2)   x: number;\n3)   y: number;\n4) }\n5) type Size = { width: number; height: number };\n6) const p: Point = { x: 0, y: 0 };\n7) const s: Size = { width: 10, height: 5 };"
+ },
+ {
+  "id": "js-30-4-parsons-3",
+  "type": "parsons",
+  "title": "interface 와 type 순서 맞추기 3",
+  "description": "name 이 있는 interface User 를 먼저, age 가 있는 interface User 를 다음에 적어 병합하세요. 그리고 User 에 level 을 & 로 더한 type Admin 을 만들고, u, boss 순서로 상수를 만든 뒤 두 사람의 나이 합을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "fragments": [
+    "interface User { age: number }",
+    "const boss: Admin = { name: \"Lee\", age: 40, level: 1 };",
+    "type Admin = User & { level: number };",
+    "const u: User = { name: \"Kim\", age: 20 };",
+    "interface User { name: string }",
+    "console.log(u.age + boss.age);"
+   ],
+   "answer_order": [
+    4,
+    0,
+    2,
+    3,
+    1,
+    5
+   ]
+  },
+  "explanation": "같은 이름의 interface 는 자동으로 합쳐져 name 과 age 를 모두 가져요. type 은 같은 이름으로 다시 만들 수 없어서 & 로 새 타입을 만들어요.\n\n올바른 순서:\n1) interface User { name: string }\n2) interface User { age: number }\n3) type Admin = User & { level: number };\n4) const u: User = { name: \"Kim\", age: 20 };\n5) const boss: Admin = { name: \"Lee\", age: 40, level: 1 };\n6) console.log(u.age + boss.age);"
+ },
+ {
+  "id": "js-30-4-blank-1",
+  "type": "blank",
+  "title": "interface 빈칸",
+  "description": "interface 로 A 를 정의하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "template": "{{1}} { x: number }\ntype B = { x: number };\nconst a: A = { x: 1 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "interface A"
+     ],
+     "hint": "interface 키워드와 이름 A"
+    }
+   ]
+  },
+  "explanation": "정답은 \"interface A\"예요. interface 는 이름 뒤에 바로 { } 로 객체 모양을 적어요."
+ },
+ {
+  "id": "js-30-4-blank-2",
+  "type": "blank",
+  "title": "type 별칭 빈칸",
+  "description": "type 으로 B 를 정의하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "template": "interface A { x: number }\n{{1}} = { x: number };\nconst b: B = { x: 2 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "type B"
+     ],
+     "hint": "type 키워드와 이름 B"
+    }
+   ]
+  },
+  "explanation": "정답은 \"type B\"예요. type 은 이름 뒤에 = 를 쓰고 객체 모양을 적어요."
+ },
+ {
+  "id": "js-30-4-short-3",
+  "type": "short",
+  "title": "type 의 기호 쓰기",
+  "description": "type 별칭은 이름 뒤에 어떤 기호를 쓰고 객체 모양을 적을까요? 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "code": "interface A { x: number }\ntype B ___ { x: number };",
+   "answer": [
+    "="
+   ]
+  },
+  "explanation": "정답은 \"=\"예요. type 은 이름 = 타입 형태이고, interface 는 = 없이 바로 { 를 열어요."
+ },
+ {
+  "id": "js-30-4-code-1",
+  "type": "code",
+  "title": "같은 모양을 interface 와 type 으로 정의하기",
+  "description": "x(number) 속성을 가진 같은 모양을 interface A 와 type B 로 각각 정의하세요. 그리고 const a: A = { x: 1 }; 과 const b: B = { x: 2 }; 를 만들고 console.log(a.x + b.x) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-4",
+  "content": {
+   "starter_code": "// 같은 모양을 interface A 와 type B 로 정의하세요\n",
+   "checks": [
+    {
+     "pattern": "interface\\s+A\\s*\\{\\s*x\\s*:\\s*number\\s*;?\\s*\\}",
+     "message": "interface A { x: number } 로 정의해요"
+    },
+    {
+     "pattern": "type\\s+B\\s*=\\s*\\{\\s*x\\s*:\\s*number\\s*;?\\s*\\}",
+     "message": "type B = { x: number }; 로 정의해요"
+    },
+    {
+     "pattern": "const\\s+a\\s*:\\s*A\\s*=\\s*\\{\\s*x\\s*:\\s*1\\s*,?\\s*\\}",
+     "message": "const a: A = { x: 1 }; 을 만들어요"
+    },
+    {
+     "pattern": "const\\s+b\\s*:\\s*B\\s*=\\s*\\{\\s*x\\s*:\\s*2\\s*,?\\s*\\}",
+     "message": "const b: B = { x: 2 }; 를 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*a\\.x\\s*\\+\\s*b\\.x\\s*\\)",
+     "message": "console.log(a.x + b.x) 로 출력해요"
+    }
+   ],
+   "solution": "interface A { x: number }\ntype B = { x: number };\nconst a: A = { x: 1 };\nconst b: B = { x: 2 };\nconsole.log(a.x + b.x);"
+  },
+  "explanation": "interface 와 type 은 둘 다 객체 모양을 표현해요. interface 는 = 없이, type 은 = 를 써서 정의해요.\n\n모범 답안:\ninterface A { x: number }\ntype B = { x: number };\nconst a: A = { x: 1 };\nconst b: B = { x: 2 };\nconsole.log(a.x + b.x);"
+ },
+ {
+  "id": "js-30-5-mcq-1",
+  "type": "mcq",
+  "title": "readonly 와 선택적 속성 개념",
+  "description": "interface 안의 readonly id: number; 와 nickname?: string; 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "choices": [
+    "id 는 만든 뒤 바꿀 수 없고, nickname 은 생략할 수 있다",
+    "id 는 생략할 수 있고, nickname 은 바꿀 수 없다",
+    "id 와 nickname 모두 반드시 있어야 한다",
+    "id 는 읽을 수 없고, nickname 은 아무 타입이나 된다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"id 는 만든 뒤 바꿀 수 없고, nickname 은 생략할 수 있다\"예요. readonly 는 수정 불가, 이름 뒤의 ? 는 생략 가능한 속성이에요."
+ },
+ {
+  "id": "js-30-5-mcq-2",
+  "type": "mcq",
+  "title": "readonly 와 선택적 속성 올바른 코드",
+  "description": "interface User { readonly id: number; nickname?: string; } 가 있을 때 오류 없는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "choices": [
+    "const u: User = { nickname: \"별\" };",
+    "const u: User = { id: 1 };\nu.id = 2;",
+    "const u: User = { id: 1 };\nu.nickname = \"별\";",
+    "const u: User = { id: 1, nickname: 7 };"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. nickname 은 생략했다가 나중에 넣을 수 있어요. 하지만 id 는 꼭 있어야 하고, readonly 라서 바꿀 수 없어요. nickname 은 문자열이어야 해요."
+ },
+ {
+  "id": "js-30-5-mcq-3",
+  "type": "mcq",
+  "title": "선택적 속성 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface User {\n  readonly id: number;\n  nickname?: string;\n}\nconst u: User = { id: 7 };\nconsole.log(u.id, u.nickname);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "choices": [
+    "7",
+    "7 undefined",
+    "7 null",
+    "오류가 난다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"7 undefined\"예요. nickname 은 생략할 수 있는 속성이라 값을 넣지 않으면 undefined 예요."
+ },
+ {
+  "id": "js-30-5-parsons-1",
+  "type": "parsons",
+  "title": "readonly 와 선택적 속성 순서 맞추기 1",
+  "description": "바꿀 수 없는 id, 생략할 수 있는 nickname 순서로 속성을 가진 interface User 를 정의하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "fragments": [
+    "  nickname?: string;",
+    "}",
+    "interface User {",
+    "  readonly id: number;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "readonly 는 속성 이름 앞에, ? 는 속성 이름 바로 뒤에 붙여요.\n\n올바른 순서:\n1) interface User {\n2)   readonly id: number;\n3)   nickname?: string;\n4) }"
+ },
+ {
+  "id": "js-30-5-parsons-2",
+  "type": "parsons",
+  "title": "readonly 와 선택적 속성 순서 맞추기 2",
+  "description": "id, nickname 순서로 User 를 정의하고, id 만 넣어 u 를 만든 뒤 nickname 에 \"별\" 을 넣고 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "fragments": [
+    "  readonly id: number;",
+    "console.log(u.id, u.nickname);",
+    "}",
+    "  nickname?: string;",
+    "const u: User = { id: 1 };",
+    "u.nickname = \"별\";",
+    "interface User {"
+   ],
+   "answer_order": [
+    6,
+    0,
+    3,
+    2,
+    4,
+    5,
+    1
+   ]
+  },
+  "explanation": "선택적 속성은 처음에 빼고 만들었다가 나중에 값을 넣을 수 있어요.\n\n올바른 순서:\n1) interface User {\n2)   readonly id: number;\n3)   nickname?: string;\n4) }\n5) const u: User = { id: 1 };\n6) u.nickname = \"별\";\n7) console.log(u.id, u.nickname);"
+ },
+ {
+  "id": "js-30-5-parsons-3",
+  "type": "parsons",
+  "title": "readonly 와 선택적 속성 순서 맞추기 3",
+  "description": "id(readonly), title, tag(선택) 순서로 interface Post 를 정의하고, tag 없이 post 를 만든 뒤 title 을 \"TS 복습\" 으로 바꾸고 id, title, tag 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "fragments": [
+    "post.title = \"TS 복습\";",
+    "console.log(post.id, post.title, post.tag);",
+    "  tag?: string;",
+    "}",
+    "  title: string;",
+    "const post: Post = { id: 3, title: \"TS 공부\" };",
+    "  readonly id: number;",
+    "interface Post {"
+   ],
+   "answer_order": [
+    7,
+    6,
+    4,
+    2,
+    3,
+    5,
+    0,
+    1
+   ]
+  },
+  "explanation": "readonly 가 없는 title 은 바꿀 수 있지만, readonly id 를 바꾸려 하면 오류가 나요. 넣지 않은 tag 는 undefined 예요.\n\n올바른 순서:\n1) interface Post {\n2)   readonly id: number;\n3)   title: string;\n4)   tag?: string;\n5) }\n6) const post: Post = { id: 3, title: \"TS 공부\" };\n7) post.title = \"TS 복습\";\n8) console.log(post.id, post.title, post.tag);"
+ },
+ {
+  "id": "js-30-5-blank-1",
+  "type": "blank",
+  "title": "readonly 빈칸",
+  "description": "id 가 만든 뒤 바꿀 수 없는 속성이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "template": "interface User {\n  {{1}}: number;\n  nickname?: string;\n}\nconst u: User = { id: 1 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "readonly id"
+     ],
+     "hint": "수정 불가 키워드와 속성 이름 id"
+    }
+   ]
+  },
+  "explanation": "정답은 \"readonly id\"예요. 속성 이름 앞에 readonly 를 붙이면 처음 넣은 값을 바꿀 수 없어요."
+ },
+ {
+  "id": "js-30-5-blank-2",
+  "type": "blank",
+  "title": "선택적 속성 빈칸",
+  "description": "nickname 을 생략할 수 있는 속성으로 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "template": "interface User {\n  readonly id: number;\n  {{1}}: string;\n}\nconst u: User = { id: 1 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "nickname?"
+     ],
+     "hint": "속성 이름 nickname 과 생략 가능 기호"
+    }
+   ]
+  },
+  "explanation": "정답은 \"nickname?\"예요. 속성 이름 바로 뒤에 ? 를 붙이면 객체를 만들 때 생략할 수 있어요."
+ },
+ {
+  "id": "js-30-5-short-3",
+  "type": "short",
+  "title": "readonly 키워드 쓰기",
+  "description": "isbn 을 만든 뒤에는 바꿀 수 없는 속성으로 만들려고 해요. 빈칸(___)에 알맞은 키워드를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "code": "interface Book {\n  ___ isbn: string;\n  title: string;\n}",
+   "answer": [
+    "readonly"
+   ]
+  },
+  "explanation": "정답은 \"readonly\"예요. readonly 속성에 새 값을 넣으려 하면 TypeScript 가 오류를 알려 줘요."
+ },
+ {
+  "id": "js-30-5-code-1",
+  "type": "code",
+  "title": "readonly 와 선택적 속성 인터페이스",
+  "description": "interface 로 User 를 만드세요. id 는 바꿀 수 없는 readonly number 속성, nickname 은 생략할 수 있는 string 속성이에요. User 타입 상수 u 에 { id: 1 } 을 저장하고 console.log(u.id) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-5",
+  "content": {
+   "starter_code": "// readonly id 와 선택적 nickname 을 가진 User 를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "interface\\s+User\\s*\\{",
+     "message": "interface User { ... } 로 정의해요"
+    },
+    {
+     "pattern": "\\breadonly\\s+id\\s*:\\s*number\\b",
+     "message": "readonly id: number; 로 id 를 수정 불가 속성으로 만들어요"
+    },
+    {
+     "pattern": "\\bnickname\\s*\\?\\s*:\\s*string\\b",
+     "message": "nickname?: string; 으로 생략 가능한 속성을 만들어요"
+    },
+    {
+     "pattern": "const\\s+u\\s*:\\s*User\\s*=\\s*\\{\\s*id\\s*:\\s*1\\s*,?\\s*\\}",
+     "message": "const u: User = { id: 1 }; 처럼 nickname 없이 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*u\\.id\\s*\\)",
+     "message": "console.log(u.id) 로 출력해요"
+    }
+   ],
+   "solution": "interface User {\n  readonly id: number;\n  nickname?: string;\n}\nconst u: User = { id: 1 };\nconsole.log(u.id);"
+  },
+  "explanation": "? 를 붙인 속성은 생략할 수 있고, readonly 를 붙인 속성은 처음 값을 바꿀 수 없어요.\n\n모범 답안:\ninterface User {\n  readonly id: number;\n  nickname?: string;\n}\nconst u: User = { id: 1 };\nconsole.log(u.id);"
+ },
+ {
+  "id": "js-30-6-mcq-1",
+  "type": "mcq",
+  "title": "extends 개념",
+  "description": "interface Dog extends Animal { ... } 에서 extends 는 어떤 일을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "choices": [
+    "Dog 의 속성을 Animal 에 복사한다",
+    "Animal 을 지우고 Dog 로 바꾼다",
+    "Dog 와 Animal 중 하나만 고르게 한다",
+    "Animal 의 속성을 Dog 가 이어받는다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"Animal 의 속성을 Dog 가 이어받는다\"예요. extends 로 확장하면 Dog 는 Animal 의 속성에 자기 속성을 더 가지게 돼요."
+ },
+ {
+  "id": "js-30-6-mcq-2",
+  "type": "mcq",
+  "title": "extends 올바른 코드",
+  "description": "interface Animal { name: string } 이 있을 때, Animal 을 확장해 breed(string) 를 더한 Dog 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "choices": [
+    "interface Dog extend Animal { breed: string }",
+    "interface Dog extends Animal { breed: string }",
+    "interface Dog = Animal & { breed: string }",
+    "interface Dog extends { breed: string } Animal"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 키워드는 s 가 붙은 extends 이고, interface 새이름 extends 기존이름 { 더할 속성 } 순서로 적어요."
+ },
+ {
+  "id": "js-30-6-mcq-3",
+  "type": "mcq",
+  "title": "extends 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Animal { name: string }\ninterface Dog extends Animal { breed: string }\nconst d: Dog = { name: \"초코\", breed: \"푸들\" };\nconsole.log(d.name + \"는 \" + d.breed);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "choices": [
+    "undefined는 푸들",
+    "초코는 undefined",
+    "초코는 푸들",
+    "오류가 난다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"초코는 푸들\"이에요. Dog 는 Animal 의 name 을 이어받았고 breed 도 가지고 있어요."
+ },
+ {
+  "id": "js-30-6-parsons-1",
+  "type": "parsons",
+  "title": "extends 순서 맞추기 1",
+  "description": "Animal 을 먼저 정의하고, Animal 을 확장한 Dog 를 정의한 뒤, Dog 타입 상수 d 를 만들어 d.name 을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "fragments": [
+    "console.log(d.name);",
+    "const d: Dog = { name: \"초코\", breed: \"푸들\" };",
+    "interface Dog extends Animal { breed: string }",
+    "interface Animal { name: string }"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "Dog 는 Animal 을 확장했기 때문에 name 과 breed 를 모두 가져야 해요.\n\n올바른 순서:\n1) interface Animal { name: string }\n2) interface Dog extends Animal { breed: string }\n3) const d: Dog = { name: \"초코\", breed: \"푸들\" };\n4) console.log(d.name);"
+ },
+ {
+  "id": "js-30-6-parsons-2",
+  "type": "parsons",
+  "title": "extends 순서 맞추기 2",
+  "description": "Animal 과, Animal 을 확장해 bark(): void 메서드를 더한 Dog 를 정의하세요. 그리고 name, bark 순서로 속성을 넣어 d 를 만든 뒤 d.bark() 를 부르도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "fragments": [
+    "interface Dog extends Animal { bark(): void }",
+    "  bark: () => console.log(\"멍멍\"),",
+    "const d: Dog = {",
+    "};",
+    "d.bark();",
+    "interface Animal { name: string }",
+    "  name: \"초코\","
+   ],
+   "answer_order": [
+    5,
+    0,
+    2,
+    6,
+    1,
+    3,
+    4
+   ]
+  },
+  "explanation": "확장한 인터페이스에는 속성뿐 아니라 메서드도 더할 수 있어요.\n\n올바른 순서:\n1) interface Animal { name: string }\n2) interface Dog extends Animal { bark(): void }\n3) const d: Dog = {\n4)   name: \"초코\",\n5)   bark: () => console.log(\"멍멍\"),\n6) };\n7) d.bark();"
+ },
+ {
+  "id": "js-30-6-parsons-3",
+  "type": "parsons",
+  "title": "extends 순서 맞추기 3",
+  "description": "Animal, Pet(Animal 확장, owner 추가), Dog(Pet 확장, breed 추가) 순서로 정의하고, d 를 만들어 \"민수의 푸들 초코\" 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "fragments": [
+    "console.log(d.owner + \"의 \" + d.breed + \" \" + d.name);",
+    "interface Dog extends Pet { breed: string }",
+    "interface Pet extends Animal { owner: string }",
+    "const d: Dog = { name: \"초코\", owner: \"민수\", breed: \"푸들\" };",
+    "interface Animal { name: string }"
+   ],
+   "answer_order": [
+    4,
+    2,
+    1,
+    3,
+    0
+   ]
+  },
+  "explanation": "확장은 여러 단계로 이어질 수 있어서, Dog 는 Pet 과 Animal 의 속성을 모두 가져요.\n\n올바른 순서:\n1) interface Animal { name: string }\n2) interface Pet extends Animal { owner: string }\n3) interface Dog extends Pet { breed: string }\n4) const d: Dog = { name: \"초코\", owner: \"민수\", breed: \"푸들\" };\n5) console.log(d.owner + \"의 \" + d.breed + \" \" + d.name);"
+ },
+ {
+  "id": "js-30-6-blank-1",
+  "type": "blank",
+  "title": "extends 빈칸",
+  "description": "Dog 가 Animal 의 속성을 이어받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "template": "interface Animal { name: string }\ninterface Dog {{1}} { breed: string }\nconst d: Dog = { name: \"초코\", breed: \"푸들\" };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "extends Animal"
+     ],
+     "hint": "이어받기 키워드와 기존 인터페이스 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"extends Animal\"이에요. extends 뒤에 이어받을 인터페이스 이름을 적어요."
+ },
+ {
+  "id": "js-30-6-short-2",
+  "type": "short",
+  "title": "extends 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "code": "interface Animal { name: string }\ninterface Dog extends Animal { age: number }\nconst d: Dog = { name: \"초코\", age: 3 };\nconsole.log(d.name, d.age + 1);",
+   "answer": [
+    "초코 4"
+   ]
+  },
+  "explanation": "정답은 \"초코 4\"예요. d 는 Animal 에서 이어받은 name 과 Dog 의 age 를 모두 가지고 있어요."
+ },
+ {
+  "id": "js-30-6-short-3",
+  "type": "short",
+  "title": "extends 키워드 쓰기",
+  "description": "기존 인터페이스 Person 의 속성을 이어받을 때 쓰는 키워드를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "code": "interface Person { name: string }\ninterface Student ___ Person { school: string }\nconst s: Student = { name: \"Kim\", school: \"한빛중\" };",
+   "answer": [
+    "extends"
+   ]
+  },
+  "explanation": "정답은 \"extends\"예요. interface 새이름 extends 기존이름 으로 속성을 이어받아요."
+ },
+ {
+  "id": "js-30-6-code-1",
+  "type": "code",
+  "title": "extends 로 Dog 인터페이스 만들기",
+  "description": "interface 로 name(string) 을 가진 Animal 을 만들고, extends 로 Animal 을 확장해 breed(string) 를 더한 Dog 를 만드세요. Dog 타입 상수 d 에 { name: \"초코\", breed: \"푸들\" } 을 저장하고 console.log(d.name, d.breed) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-6",
+  "content": {
+   "starter_code": "// Animal 을 extends 로 확장한 Dog 를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "interface\\s+Animal\\s*\\{[^}]*\\bname\\s*:\\s*string\\b",
+     "message": "interface Animal { name: string } 을 만들어요"
+    },
+    {
+     "pattern": "interface\\s+Dog\\s+extends\\s+Animal\\s*\\{",
+     "message": "interface Dog extends Animal { ... } 로 확장해요"
+    },
+    {
+     "pattern": "interface\\s+Dog\\s+extends\\s+Animal\\s*\\{[^}]*\\bbreed\\s*:\\s*string\\b",
+     "message": "Dog 안에 breed: string 을 더해요"
+    },
+    {
+     "pattern": "const\\s+d\\s*:\\s*Dog\\s*=\\s*\\{",
+     "message": "const d: Dog = { ... } 로 Dog 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*d\\.name\\s*,\\s*d\\.breed\\s*\\)",
+     "message": "console.log(d.name, d.breed) 로 출력해요"
+    }
+   ],
+   "solution": "interface Animal { name: string }\ninterface Dog extends Animal { breed: string }\nconst d: Dog = { name: \"초코\", breed: \"푸들\" };\nconsole.log(d.name, d.breed);"
+  },
+  "explanation": "extends 로 기존 인터페이스를 확장하면 같은 속성을 다시 적지 않고 새 속성만 더할 수 있어요.\n\n모범 답안:\ninterface Animal { name: string }\ninterface Dog extends Animal { breed: string }\nconst d: Dog = { name: \"초코\", breed: \"푸들\" };\nconsole.log(d.name, d.breed);"
+ },
+ {
+  "id": "js-30-7-mcq-1",
+  "type": "mcq",
+  "title": "인터페이스 메서드 개념",
+  "description": "interface Greeter { greet(name: string): string; } 의 greet 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "choices": [
+    "greet 는 문자열을 담는 속성이다",
+    "greet 는 문자열 name 을 받아 문자열을 돌려주는 메서드이다",
+    "greet 는 값을 돌려주지 않는 메서드이다",
+    "greet 는 name 이라는 속성을 가진 객체이다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"greet 는 문자열 name 을 받아 문자열을 돌려주는 메서드이다\"예요. 인터페이스의 메서드도 매개변수 타입과 반환 타입을 함께 적어요."
+ },
+ {
+  "id": "js-30-7-mcq-2",
+  "type": "mcq",
+  "title": "인터페이스 메서드 올바른 코드",
+  "description": "숫자를 받아 숫자를 돌려주는 메서드 double 이 있는 인터페이스 Calc 의 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "choices": [
+    "interface Calc {\n  double(n: number) => number;\n}",
+    "interface Calc {\n  double(n: number) number;\n}",
+    "interface Calc {\n  double(n): number;\n}",
+    "interface Calc {\n  double(n: number): number;\n}"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 인터페이스의 메서드는 이름(매개변수: 타입): 반환 타입; 으로 적어요. => 대신 콜론을 쓰고, 매개변수 타입도 빠뜨리면 안 돼요."
+ },
+ {
+  "id": "js-30-7-mcq-3",
+  "type": "mcq",
+  "title": "인터페이스 메서드 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Greeter {\n  greet(name: string): string;\n}\nconst g: Greeter = {\n  greet(name: string) {\n    return \"Hi, \" + name;\n  },\n};\nconsole.log(g.greet(\"Kim\"));",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "choices": [
+    "Hi, Kim",
+    "Hi, name",
+    "greet Kim",
+    "undefined"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"Hi, Kim\"이에요. g 는 Greeter 의 greet 메서드를 가지고 있고, greet(\"Kim\") 은 \"Hi, \" 와 \"Kim\" 을 이어 돌려줘요."
+ },
+ {
+  "id": "js-30-7-parsons-1",
+  "type": "parsons",
+  "title": "인터페이스 메서드 순서 맞추기 1",
+  "description": "greet 메서드가 있는 Greeter 를 정의하고, Greeter 타입 상수 g 를 만들어 g.greet(\"Kim\") 을 출력하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "fragments": [
+    "}",
+    "console.log(g.greet(\"Kim\"));",
+    "  greet(name: string): string;",
+    "interface Greeter {",
+    "const g: Greeter = { greet: (name) => \"Hi, \" + name };"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    4,
+    1
+   ]
+  },
+  "explanation": "인터페이스에 메서드의 모양을 적어 두면, 객체를 만들 때 그 모양에 맞는 함수를 넣어야 해요.\n\n올바른 순서:\n1) interface Greeter {\n2)   greet(name: string): string;\n3) }\n4) const g: Greeter = { greet: (name) => \"Hi, \" + name };\n5) console.log(g.greet(\"Kim\"));"
+ },
+ {
+  "id": "js-30-7-parsons-2",
+  "type": "parsons",
+  "title": "인터페이스 메서드 순서 맞추기 2",
+  "description": "name 속성과 price(count: number): number 메서드를 이 순서로 가진 Shop 을 정의하고, shop 을 만들어 이름과 2개 가격을 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "fragments": [
+    "}",
+    "  name: string;",
+    "interface Shop {",
+    "const shop: Shop = { name: \"빵집\", price: (count) => count * 1500 };",
+    "  price(count: number): number;",
+    "console.log(shop.name, shop.price(2));"
+   ],
+   "answer_order": [
+    2,
+    1,
+    4,
+    0,
+    3,
+    5
+   ]
+  },
+  "explanation": "인터페이스 안에는 속성과 메서드를 함께 적을 수 있어요. 메서드의 count 는 인터페이스 덕분에 number 로 정해져요.\n\n올바른 순서:\n1) interface Shop {\n2)   name: string;\n3)   price(count: number): number;\n4) }\n5) const shop: Shop = { name: \"빵집\", price: (count) => count * 1500 };\n6) console.log(shop.name, shop.price(2));"
+ },
+ {
+  "id": "js-30-7-parsons-3",
+  "type": "parsons",
+  "title": "인터페이스 메서드 순서 맞추기 3",
+  "description": "add, sub 순서로 메서드를 가진 Calc 를 정의하고, 같은 순서로 calc 객체를 만든 뒤 calc.add(5, 3) 과 calc.sub(5, 3) 을 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "fragments": [
+    "  sub: (a, b) => a - b,",
+    "  add(a: number, b: number): number;",
+    "interface Calc {",
+    "}",
+    "const calc: Calc = {",
+    "console.log(calc.add(5, 3), calc.sub(5, 3));",
+    "};",
+    "  sub(a: number, b: number): number;",
+    "  add: (a, b) => a + b,"
+   ],
+   "answer_order": [
+    2,
+    1,
+    7,
+    3,
+    4,
+    8,
+    0,
+    6,
+    5
+   ]
+  },
+  "explanation": "메서드가 여러 개인 인터페이스를 따르는 객체는 모든 메서드를 빠짐없이 가져야 해요.\n\n올바른 순서:\n1) interface Calc {\n2)   add(a: number, b: number): number;\n3)   sub(a: number, b: number): number;\n4) }\n5) const calc: Calc = {\n6)   add: (a, b) => a + b,\n7)   sub: (a, b) => a - b,\n8) };\n9) console.log(calc.add(5, 3), calc.sub(5, 3));"
+ },
+ {
+  "id": "js-30-7-blank-1",
+  "type": "blank",
+  "title": "인터페이스 메서드 빈칸",
+  "description": "Greeter 에 문자열 name 을 받아 문자열을 돌려주는 greet 메서드를 적도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "template": "interface Greeter {\n  {{1}};\n}\nconst g: Greeter = {\n  greet: (name) => \"Hi, \" + name,\n};\nconsole.log(g.greet(\"Kim\"));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "greet(name: string): string",
+      "greet(name:string):string",
+      "greet(name: string):string",
+      "greet(name:string): string"
+     ],
+     "hint": "메서드 이름, 매개변수 타입, 반환 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"greet(name: string): string\"이에요. 메서드 이름 뒤 괄호 안에 매개변수 타입을, 괄호 뒤에 반환 타입을 적어요."
+ },
+ {
+  "id": "js-30-7-short-2",
+  "type": "short",
+  "title": "인터페이스 메서드 출력 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "code": "interface Calc {\n  double(n: number): number;\n}\nconst calc: Calc = {\n  double: (n) => n * 2,\n};\nconsole.log(calc.double(21));",
+   "answer": [
+    "42"
+   ]
+  },
+  "explanation": "정답은 \"42\"예요. calc.double(21) 은 21 * 2 를 돌려줘요."
+ },
+ {
+  "id": "js-30-7-short-3",
+  "type": "short",
+  "title": "메서드 반환 타입 쓰기",
+  "description": "log 메서드는 출력만 하고 값을 돌려주지 않아요. 빈칸(___)에 알맞은 반환 타입을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "code": "interface Logger {\n  log(msg: string): ___;\n}\nconst logger: Logger = {\n  log: (msg) => console.log(msg),\n};",
+   "answer": [
+    "void"
+   ]
+  },
+  "explanation": "정답은 \"void\"예요. 인터페이스의 메서드도 값을 돌려주지 않으면 반환 타입을 void 로 적어요."
+ },
+ {
+  "id": "js-30-7-code-1",
+  "type": "code",
+  "title": "메서드가 있는 Greeter 인터페이스",
+  "description": "interface 로 greet(name: string): string 메서드가 있는 Greeter 를 만드세요. Greeter 타입 상수 g 를 만들어 greet 가 \"Hi, \" + name 을 돌려주게 하고, console.log(g.greet(\"Kim\")) 으로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-7",
+  "content": {
+   "starter_code": "// 메서드가 있는 Greeter 인터페이스를 만드세요\n",
+   "checks": [
+    {
+     "pattern": "interface\\s+Greeter\\s*\\{",
+     "message": "interface Greeter { ... } 로 정의해요"
+    },
+    {
+     "pattern": "interface\\s+Greeter\\s*\\{[^}]*\\bgreet\\s*\\(\\s*name\\s*:\\s*string\\s*\\)\\s*:\\s*string",
+     "message": "Greeter 안에 greet(name: string): string; 을 적어요"
+    },
+    {
+     "pattern": "const\\s+g\\s*:\\s*Greeter\\s*=\\s*\\{",
+     "message": "const g: Greeter = { ... } 로 Greeter 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "(return|=>)\\s*([\"\\']Hi, [\"\\']\\s*\\+\\s*name\\b|`Hi, \\$\\{\\s*name\\s*\\}`)",
+     "message": "greet 가 \"Hi, \" + name 을 돌려주게 해요",
+     "in": "source"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*g\\.greet\\s*\\(",
+     "message": "console.log(g.greet(\"Kim\")) 으로 출력해요"
+    }
+   ],
+   "solution": "interface Greeter {\n  greet(name: string): string;\n}\nconst g: Greeter = {\n  greet: (name) => \"Hi, \" + name,\n};\nconsole.log(g.greet(\"Kim\"));"
+  },
+  "explanation": "인터페이스에 메서드의 매개변수와 반환 타입을 적어 두면, 그 인터페이스를 따르는 객체의 메서드도 같은 모양이어야 해요.\n\n모범 답안:\ninterface Greeter {\n  greet(name: string): string;\n}\nconst g: Greeter = {\n  greet: (name) => \"Hi, \" + name,\n};\nconsole.log(g.greet(\"Kim\"));"
+ },
+ {
+  "id": "js-30-8-mcq-1",
+  "type": "mcq",
+  "title": "인터페이스 종합 개념",
+  "description": "interface Book { title: string; pages: number; } 가 있을 때, const book: Book = { title: \"TS\" }; 는 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "choices": [
+    "pages 는 자동으로 0 이 된다",
+    "title 만 있어도 되므로 문제없다",
+    "pages 가 빠져서 오류가 난다",
+    "pages 는 undefined 로 채워지고 문제없다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"pages 가 빠져서 오류가 난다\"예요. ? 가 없는 속성은 꼭 있어야 해서, 인터페이스에 적힌 속성을 빠뜨리면 TypeScript 가 알려 줘요."
+ },
+ {
+  "id": "js-30-8-mcq-2",
+  "type": "mcq",
+  "title": "인터페이스 객체 올바른 코드",
+  "description": "interface Book { title: string; pages: number; } 가 있을 때 Book 타입 객체 book 을 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "choices": [
+    "const book: Book = { title: \"TS\", pages: 100 };",
+    "const book = Book { title: \"TS\", pages: 100 };",
+    "const book: Book = { title: \"TS\", pages: \"100\" };",
+    "const book: Book = { title: \"TS\", pages: 100, author: \"Kim\" };"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 타입은 변수 이름 뒤에 : Book 으로 붙여요. pages 는 숫자여야 하고, 인터페이스에 없는 author 같은 속성을 더 넣으면 오류가 나요."
+ },
+ {
+  "id": "js-30-8-mcq-3",
+  "type": "mcq",
+  "title": "인터페이스 종합 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Book {\n  title: string;\n  pages: number;\n}\nconst books: Book[] = [\n  { title: \"TS\", pages: 100 },\n  { title: \"JS\", pages: 250 },\n];\nconst total: number = books[0].pages + books[1].pages;\nconsole.log(books[1].title, total);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "choices": [
+    "TS 350",
+    "JS 250",
+    "JS 100250",
+    "JS 350"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"JS 350\"이에요. books[1] 은 두 번째 책 JS 이고, pages 는 number 라서 100 + 250 = 350 이에요."
+ },
+ {
+  "id": "js-30-8-parsons-1",
+  "type": "parsons",
+  "title": "객체 구조 순서 맞추기 1",
+  "description": "title, pages 순서로 interface Book 을 정의하고, Book 타입 상수 book 을 만들도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "fragments": [
+    "  title: string;",
+    "const book: Book = { title: \"TS\", pages: 100 };",
+    "  pages: number;",
+    "interface Book {",
+    "}"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    4,
+    1
+   ]
+  },
+  "explanation": "인터페이스로 객체 모양을 먼저 정의한 다음, 변수에 : Book 을 붙여 그 모양의 객체를 만들어요.\n\n올바른 순서:\n1) interface Book {\n2)   title: string;\n3)   pages: number;\n4) }\n5) const book: Book = { title: \"TS\", pages: 100 };"
+ },
+ {
+  "id": "js-30-8-parsons-2",
+  "type": "parsons",
+  "title": "객체 구조 순서 맞추기 2",
+  "description": "title(readonly), pages, author(선택) 순서로 interface Book 을 정의하고, author 없이 book 을 만든 뒤 title 과 author 를 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "fragments": [
+    "console.log(book.title, book.author);",
+    "  readonly title: string;",
+    "const book: Book = { title: \"TS\", pages: 100 };",
+    "interface Book {",
+    "  author?: string;",
+    "  pages: number;",
+    "}"
+   ],
+   "answer_order": [
+    3,
+    1,
+    5,
+    4,
+    6,
+    2,
+    0
+   ]
+  },
+  "explanation": "readonly 와 ? 를 함께 쓰면 바꿀 수 없는 속성과 생략 가능한 속성을 한 인터페이스에 정할 수 있어요.\n\n올바른 순서:\n1) interface Book {\n2)   readonly title: string;\n3)   pages: number;\n4)   author?: string;\n5) }\n6) const book: Book = { title: \"TS\", pages: 100 };\n7) console.log(book.title, book.author);"
+ },
+ {
+  "id": "js-30-8-parsons-3",
+  "type": "parsons",
+  "title": "객체 구조 순서 맞추기 3",
+  "description": "title, pages 순서로 Book 을 정의하고, Book 을 확장해 size 를 더한 EBook 을 만드세요. 그리고 EBook 을 설명하는 화살표 함수 describe 와 eb 를 만들어 describe(eb) 를 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "fragments": [
+    "const eb: EBook = { title: \"TS\", pages: 100, size: 5 };",
+    "interface Book {",
+    "console.log(describe(eb));",
+    "  title: string;",
+    "}",
+    "  pages: number;",
+    "const describe = (b: EBook): string => b.title + \" (\" + b.pages + \"쪽, \" + b.size + \"MB)\";",
+    "interface EBook extends Book { size: number }"
+   ],
+   "answer_order": [
+    1,
+    3,
+    5,
+    4,
+    7,
+    6,
+    0,
+    2
+   ]
+  },
+  "explanation": "인터페이스 정의, 확장, 함수의 매개변수 타입까지 함께 쓰면 객체 구조를 안전하게 다룰 수 있어요.\n\n올바른 순서:\n1) interface Book {\n2)   title: string;\n3)   pages: number;\n4) }\n5) interface EBook extends Book { size: number }\n6) const describe = (b: EBook): string => b.title + \" (\" + b.pages + \"쪽, \" + b.size + \"MB)\";\n7) const eb: EBook = { title: \"TS\", pages: 100, size: 5 };\n8) console.log(describe(eb));"
+ },
+ {
+  "id": "js-30-8-blank-1",
+  "type": "blank",
+  "title": "interface Book 빈칸",
+  "description": "interface 로 Book 을 정의하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "template": "{{1}} {\n  title: string;\n  pages: number;\n}\nconst book: Book = { title: \"TS\", pages: 100 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "interface Book"
+     ],
+     "hint": "interface 키워드와 이름 Book"
+    }
+   ]
+  },
+  "explanation": "정답은 \"interface Book\"이에요. interface 이름 { } 으로 객체의 구조를 정의해요."
+ },
+ {
+  "id": "js-30-8-blank-2",
+  "type": "blank",
+  "title": "타입 붙이기 빈칸",
+  "description": "book 이 Book 타입이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "template": "interface Book {\n  title: string;\n  pages: number;\n}\nconst book{{1}} = { title: \"TS\", pages: 100 };",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ": Book",
+      ":Book"
+     ],
+     "hint": "콜론과 인터페이스 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \": Book\"이에요. 변수 이름 뒤에 : Book 을 붙이면 Book 모양의 객체만 넣을 수 있어요."
+ },
+ {
+  "id": "js-30-8-short-3",
+  "type": "short",
+  "title": "속성 타입 쓰기",
+  "description": "Book 의 pages 에는 쪽수(숫자)가 들어가요. 빈칸(___)에 알맞은 타입 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "code": "interface Book {\n  title: string;\n  pages: ___;\n}\nconst book: Book = { title: \"TS\", pages: 100 };",
+   "answer": [
+    "number"
+   ]
+  },
+  "explanation": "정답은 \"number\"예요. 100 같은 숫자를 담는 속성의 타입은 number 예요."
+ },
+ {
+  "id": "js-30-8-code-1",
+  "type": "code",
+  "title": "Book 인터페이스로 객체 만들기",
+  "description": "interface 로 title(string) 과 pages(number) 를 가진 Book 을 만드세요. Book 타입 상수 book 에 { title: \"TS\", pages: 100 } 을 저장하고 console.log(book.title, book.pages) 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-30-8",
+  "content": {
+   "starter_code": "// interface Book 을 만들고 book 을 선언하세요\n",
+   "checks": [
+    {
+     "pattern": "interface\\s+Book\\s*\\{",
+     "message": "interface Book { ... } 으로 정의해요"
+    },
+    {
+     "pattern": "interface\\s+Book\\s*\\{[^}]*\\btitle\\s*:\\s*string\\b",
+     "message": "Book 안에 title: string 을 적어요"
+    },
+    {
+     "pattern": "interface\\s+Book\\s*\\{[^}]*\\bpages\\s*:\\s*number\\b",
+     "message": "Book 안에 pages: number 를 적어요"
+    },
+    {
+     "pattern": "const\\s+book\\s*:\\s*Book\\s*=\\s*\\{",
+     "message": "const book: Book = { ... } 로 Book 타입 객체를 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*book\\.title\\s*,\\s*book\\.pages\\s*\\)",
+     "message": "console.log(book.title, book.pages) 로 출력해요"
+    }
+   ],
+   "solution": "interface Book {\n  title: string;\n  pages: number;\n}\nconst book: Book = { title: \"TS\", pages: 100 };\nconsole.log(book.title, book.pages);"
+  },
+  "explanation": "인터페이스로 객체 구조를 정의하고 변수에 그 타입을 붙이면, 속성이 빠지거나 타입이 틀린 객체를 미리 막을 수 있어요.\n\n모범 답안:\ninterface Book {\n  title: string;\n  pages: number;\n}\nconst book: Book = { title: \"TS\", pages: 100 };\nconsole.log(book.title, book.pages);"
+ }
+]
