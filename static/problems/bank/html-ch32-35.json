@@ -1,0 +1,4898 @@
+[
+ {
+  "id": "html-32-1-mcq-1",
+  "type": "mcq",
+  "title": "헤더 꾸미기 개념",
+  "description": "랜딩 페이지 상단의 header 에 background: #111; 로 아주 어두운 배경을 줄 때, color: white; 를 함께 쓰는 까닭은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "choices": [
+    "배경을 흰색으로 바꾸려고",
+    "어두운 배경 위에서도 글자가 잘 보이게 하려고",
+    "글자를 가운데로 모으려고",
+    "헤더의 안쪽 여백을 늘리려고"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"어두운 배경 위에서도 글자가 잘 보이게 하려고\"예요. 배경이 어두우면 기본 검은 글자가 잘 안 보이므로 color 로 글자색을 밝게 바꿔 줍니다."
+ },
+ {
+  "id": "html-32-1-mcq-2",
+  "type": "mcq",
+  "title": "헤더 스타일 올바른 코드",
+  "description": "<header> 요소에 배경 #111 을 주고 글자를 가운데 정렬하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "choices": [
+    "<style>\n.header {\n  background: #111;\n  text-align: center;\n}\n</style>",
+    "<style>\nheader {\n  background = #111;\n  text-align = center;\n}\n</style>",
+    "<style>\nheader {\n  background: #111;\n  text-align: center;\n}\n</style>",
+    "<style>\nheader {\n  background: #111;\n  align: center;\n}\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. <header> 요소는 점 없이 header 로 고르고, 선언은 속성: 값; 형태로 씁니다. 글자 가운데 정렬 속성은 text-align 입니다."
+ },
+ {
+  "id": "html-32-1-mcq-3",
+  "type": "mcq",
+  "title": "헤더 스타일 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"코드그램\" 제목은 어떻게 보일까요?\n<style>\nheader {\n  background: #111;\n  color: white;\n  text-align: center;\n  padding: 40px;\n}\n</style>\n<header>\n  <h1>코드그램</h1>\n</header>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "choices": [
+    "흰 배경 위에 검은 글자로 왼쪽에 보인다",
+    "어두운 배경 위에 흰 글자로 왼쪽에 보인다",
+    "글자색만 흰색이 되고 배경은 없어 글자가 안 보인다",
+    "어두운 배경 위에 흰 글자로 가운데에 보인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"어두운 배경 위에 흰 글자로 가운데에 보인다\"예요. color 와 text-align 은 안쪽 h1 에도 물려지고, padding 덕분에 제목 둘레에 40px 여백이 생깁니다."
+ },
+ {
+  "id": "html-32-1-parsons-1",
+  "type": "parsons",
+  "title": "헤더 스타일 순서 맞추기 1",
+  "description": "header 에 배경 #111 을 먼저, 안쪽 여백 40px 을 다음에 주는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "fragments": [
+    "  background: #111;",
+    "header {",
+    "}",
+    "  padding: 40px;"
+   ],
+   "answer_order": [
+    1,
+    0,
+    3,
+    2
+   ]
+  },
+  "explanation": "선택자 header 뒤에 { 를 열고 선언을 차례로 쓴 뒤 } 로 닫습니다.\n\n올바른 순서:\n1) header {\n2)   background: #111;\n3)   padding: 40px;\n4) }"
+ },
+ {
+  "id": "html-32-1-parsons-2",
+  "type": "parsons",
+  "title": "헤더 스타일 순서 맞추기 2",
+  "description": "style 요소 안에 header 규칙을 쓰고, 배경 #111, 글자색 white 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "fragments": [
+    "<style>",
+    "</style>",
+    "  color: white;",
+    "header {",
+    "}",
+    "  background: #111;"
+   ],
+   "answer_order": [
+    0,
+    3,
+    5,
+    2,
+    4,
+    1
+   ]
+  },
+  "explanation": "CSS 규칙은 <style> 과 </style> 사이에 쓰고, 어두운 배경에는 밝은 글자색을 함께 줍니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background: #111;\n4)   color: white;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-32-1-parsons-3",
+  "type": "parsons",
+  "title": "헤더 스타일 순서 맞추기 3",
+  "description": "배경 #111, 안쪽 여백 40px 순서로 header 규칙을 쓰고, 그 아래 제목 \"코드그램\" 이 든 header 요소를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "fragments": [
+    "  <h1>코드그램</h1>",
+    "<header>",
+    "</header>",
+    "header {",
+    "  padding: 40px;",
+    "  background: #111;",
+    "<style>",
+    "}",
+    "</style>"
+   ],
+   "answer_order": [
+    6,
+    3,
+    5,
+    4,
+    7,
+    8,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "style 에 header 규칙을 적어 두면, 아래 <header> 요소와 그 안의 내용이 그 모양으로 보입니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background: #111;\n4)   padding: 40px;\n5) }\n6) </style>\n7) <header>\n8)   <h1>코드그램</h1>\n9) </header>"
+ },
+ {
+  "id": "html-32-1-blank-1",
+  "type": "blank",
+  "title": "header 선택자 빈칸",
+  "description": "<header> 요소에 배경과 가운데 정렬을 주도록 빈칸에 선택자와 여는 중괄호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  background: #111;\n  text-align: center;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "header {",
+      "header{"
+     ],
+     "hint": "header 요소 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"header {\"예요. 태그 이름 header 로 <header> 요소를 고르고 { 로 선언을 시작합니다."
+ },
+ {
+  "id": "html-32-1-blank-2",
+  "type": "blank",
+  "title": "배경 속성 빈칸",
+  "description": "header 의 배경색을 #111 로 지정하도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "header {\n  {{1}}: #111;\n  color: white;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "background",
+      "background-color"
+     ],
+     "hint": "배경을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"background\"예요. background(또는 background-color)는 요소의 배경색을 정합니다."
+ },
+ {
+  "id": "html-32-1-blank-3",
+  "type": "blank",
+  "title": "안쪽 여백 빈칸",
+  "description": "header 의 내용 둘레(안쪽)에 40px 여백을 주도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "header {\n  background: #111;\n  {{1}}: 40px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "padding"
+     ],
+     "hint": "안쪽 여백 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"padding\"이에요. padding 은 테두리 안쪽, 내용 둘레의 여백을 만들어 헤더를 넉넉해 보이게 합니다."
+ },
+ {
+  "id": "html-32-1-code-1",
+  "type": "code",
+  "title": "헤더에 배경과 가운데 정렬 주기",
+  "description": "style 요소에서 header 선택자로 배경(background)을 #111, 글자색(color)을 white 로 지정하고 글자를 가운데 정렬(text-align: center)하세요. 그리고 제목이 든 <header> 요소를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-1",
+  "content": {
+   "starter_code": "<!-- header 에 배경 #111, 글자색 white, 가운데 정렬을 주고 header 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])header\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#111(111)?\\b",
+     "message": "header { background: #111; } 처럼 배경을 #111 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])header\\s*\\{([^}]*[\\s;])?color\\s*:\\s*(white|#fff|#ffffff)\\b",
+     "message": "header 의 글자색을 color: white 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])header\\s*\\{[^}]*\\btext-align\\s*:\\s*center\\b",
+     "message": "header 에 text-align: center 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<header\\b[^>]*>[\\s\\S]*</header>",
+     "message": "<header> ... </header> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nheader {\n  background: #111;\n  color: white;\n  text-align: center;\n  padding: 40px;\n}\n</style>\n<header>\n  <h1>코드그램</h1>\n</header>"
+  },
+  "explanation": "header 선택자로 랜딩 페이지 상단을 꾸밉니다. 어두운 배경에는 밝은 글자색을 주고, text-align: center 로 안쪽 글자를 가운데에 모읍니다.\n\n모범 답안:\n<style>\nheader {\n  background: #111;\n  color: white;\n  text-align: center;\n  padding: 40px;\n}\n</style>\n<header>\n  <h1>코드그램</h1>\n</header>"
+ },
+ {
+  "id": "html-32-2-mcq-1",
+  "type": "mcq",
+  "title": "CTA 버튼 개념",
+  "description": "랜딩 페이지의 CTA(행동 유도) 버튼에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "choices": [
+    "페이지 맨 아래에 작게 숨겨 두는 버튼이다",
+    "CSS 로는 꾸밀 수 없고 HTML 속성으로만 꾸민다",
+    "방문자가 가입·구매 같은 행동을 하도록 이끄는 버튼이라 눈에 띄게 꾸민다",
+    "글자색만 바꿀 수 있고 배경색은 바꿀 수 없다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"방문자가 가입·구매 같은 행동을 하도록 이끄는 버튼이라 눈에 띄게 꾸민다\"예요. 그래서 진한 배경색, 넉넉한 padding, 둥근 모서리로 눈에 잘 띄게 만듭니다."
+ },
+ {
+  "id": "html-32-2-mcq-2",
+  "type": "mcq",
+  "title": "버튼 모서리 올바른 코드",
+  "description": "class=\"cta\" 인 버튼의 모서리를 8px 만큼 둥글게 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "choices": [
+    "<style>\n.cta {\n  border-radius: 8px;\n}\n</style>",
+    "<style>\ncta {\n  border-radius: 8px;\n}\n</style>",
+    "<style>\n.cta {\n  border-round: 8px;\n}\n</style>",
+    "<style>\n.cta {\n  border-radius: 8;\n}\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 클래스 선택자는 앞에 점(.)을 붙이고, 모서리를 둥글게 하는 속성은 border-radius 입니다. 0 이 아닌 길이에는 px 같은 단위가 꼭 필요해요."
+ },
+ {
+  "id": "html-32-2-mcq-3",
+  "type": "mcq",
+  "title": "버튼 패딩 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 버튼 글자 둘레의 안쪽 여백은 어떻게 될까요?\n<style>\n.cta {\n  background: #0a84ff;\n  color: white;\n  padding: 12px 24px;\n  border-radius: 8px;\n}\n</style>\n<button class=\"cta\">시작하기</button>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "choices": [
+    "위아래 24px, 왼쪽·오른쪽 12px",
+    "위 12px, 오른쪽 24px 이고 아래·왼쪽은 0",
+    "위아래와 왼쪽·오른쪽 모두 36px",
+    "위아래 12px, 왼쪽·오른쪽 24px"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"위아래 12px, 왼쪽·오른쪽 24px\"이에요. padding 에 값을 두 개 쓰면 첫 값은 위아래, 둘째 값은 왼쪽·오른쪽 여백이라 옆으로 넓은 버튼이 됩니다."
+ },
+ {
+  "id": "html-32-2-parsons-1",
+  "type": "parsons",
+  "title": "버튼 스타일 순서 맞추기 1",
+  "description": ".cta 규칙에서 안쪽 여백 12px 24px 을 먼저, 모서리 8px 둥글게를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "fragments": [
+    "  padding: 12px 24px;",
+    ".cta {",
+    "}",
+    "  border-radius: 8px;"
+   ],
+   "answer_order": [
+    1,
+    0,
+    3,
+    2
+   ]
+  },
+  "explanation": "클래스 선택자 .cta 뒤의 { } 안에 버튼 모양을 정하는 선언을 씁니다.\n\n올바른 순서:\n1) .cta {\n2)   padding: 12px 24px;\n3)   border-radius: 8px;\n4) }"
+ },
+ {
+  "id": "html-32-2-parsons-2",
+  "type": "parsons",
+  "title": "버튼 스타일 순서 맞추기 2",
+  "description": "style 요소 안에 .cta 규칙을 쓰고, 배경 #0a84ff, 글자색 white 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "fragments": [
+    "  background: #0a84ff;",
+    "</style>",
+    "}",
+    "  color: white;",
+    ".cta {",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    4,
+    0,
+    3,
+    2,
+    1
+   ]
+  },
+  "explanation": "진한 파란 배경에 흰 글자를 주면 버튼이 눈에 잘 띕니다.\n\n올바른 순서:\n1) <style>\n2) .cta {\n3)   background: #0a84ff;\n4)   color: white;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-32-2-parsons-3",
+  "type": "parsons",
+  "title": "버튼 스타일 순서 맞추기 3",
+  "description": "배경 #0a84ff, 안쪽 여백 12px 24px, 모서리 8px 순서로 .cta 규칙을 쓰고, 그 아래 \"시작하기\" 버튼을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "fragments": [
+    "<button class=\"cta\">시작하기</button>",
+    ".cta {",
+    "</style>",
+    "  background: #0a84ff;",
+    "}",
+    "<style>",
+    "  padding: 12px 24px;",
+    "  border-radius: 8px;"
+   ],
+   "answer_order": [
+    5,
+    1,
+    3,
+    6,
+    7,
+    4,
+    2,
+    0
+   ]
+  },
+  "explanation": "CSS 의 .cta 규칙은 HTML 에서 class=\"cta\" 를 붙인 버튼에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) .cta {\n3)   background: #0a84ff;\n4)   padding: 12px 24px;\n5)   border-radius: 8px;\n6) }\n7) </style>\n8) <button class=\"cta\">시작하기</button>"
+ },
+ {
+  "id": "html-32-2-blank-1",
+  "type": "blank",
+  "title": "cta 클래스 선택자 빈칸",
+  "description": "class=\"cta\" 인 버튼이 파란 배경과 흰 글자를 갖도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} {\n  background: #0a84ff;\n  color: white;\n}\n</style>\n<button class=\"cta\">시작하기</button>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".cta"
+     ],
+     "hint": "점과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \".cta\"예요. 클래스 선택자는 점(.) 뒤에 클래스 이름을 씁니다."
+ },
+ {
+  "id": "html-32-2-blank-2",
+  "type": "blank",
+  "title": "버튼 안쪽 여백 빈칸",
+  "description": "버튼 글자 둘레에 위아래 12px, 왼쪽·오른쪽 24px 의 안쪽 여백을 주도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "caseSensitive": false,
+  "content": {
+   "template": ".cta {\n  background: #0a84ff;\n  {{1}}: 12px 24px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "padding"
+     ],
+     "hint": "안쪽 여백 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"padding\"이에요. padding 값을 두 개 쓰면 위아래, 왼쪽·오른쪽 순서로 적용됩니다."
+ },
+ {
+  "id": "html-32-2-blank-3",
+  "type": "blank",
+  "title": "둥근 모서리 빈칸",
+  "description": "버튼의 모서리를 8px 만큼 둥글게 만들도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "caseSensitive": false,
+  "content": {
+   "template": ".cta {\n  background: #0a84ff;\n  {{1}}: 8px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "border-radius"
+     ],
+     "hint": "모서리를 둥글게 하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"border-radius\"예요. border-radius 는 상자 모서리를 둥글게 깎습니다."
+ },
+ {
+  "id": "html-32-2-code-1",
+  "type": "code",
+  "title": "CTA 버튼 꾸미기",
+  "description": "style 요소에서 .cta 선택자로 배경(background)을 #0a84ff, 안쪽 여백(padding)을 12px 24px, 모서리(border-radius)를 8px 로 지정하고, class=\"cta\" 인 버튼(<button>)을 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-2",
+  "content": {
+   "starter_code": "<!-- .cta 에 배경 #0a84ff, padding 12px 24px, border-radius 8px 를 주고 버튼을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cta\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#0a84ff\\b",
+     "message": ".cta 의 배경을 #0a84ff 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cta\\s*\\{[^}]*\\bpadding\\s*:\\s*12px\\s+24px\\b",
+     "message": ".cta 에 padding: 12px 24px 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cta\\s*\\{[^}]*\\bborder-radius\\s*:\\s*8px\\b",
+     "message": ".cta 에 border-radius: 8px 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?cta[\\\"'\\s>]",
+     "message": "<button class=\"cta\"> 처럼 버튼에 class=\"cta\" 를 붙여요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.cta {\n  background: #0a84ff;\n  color: white;\n  padding: 12px 24px;\n  border-radius: 8px;\n}\n</style>\n<button class=\"cta\">지금 시작하기</button>"
+  },
+  "explanation": "행동 유도 버튼은 진한 배경색, 넉넉한 padding, 둥근 border-radius 로 눈에 띄게 만듭니다.\n\n모범 답안:\n<style>\n.cta {\n  background: #0a84ff;\n  color: white;\n  padding: 12px 24px;\n  border-radius: 8px;\n}\n</style>\n<button class=\"cta\">지금 시작하기</button>"
+ },
+ {
+  "id": "html-32-3-mcq-1",
+  "type": "mcq",
+  "title": "최대 너비 개념",
+  "description": "읽기 좋은 폭을 만들려고 section { max-width: 900px; } 을 썼습니다. 이 선언의 뜻은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "choices": [
+    "너비가 항상 정확히 900px 이다",
+    "너비가 900px 보다 넓어지지 않는다",
+    "너비가 900px 보다 좁아지지 않는다",
+    "높이가 900px 을 넘지 않는다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"너비가 900px 보다 넓어지지 않는다\"예요. 화면이 넓어도 글 줄이 너무 길어지지 않아 읽기 좋고, 화면이 좁으면 그보다 좁아질 수 있습니다."
+ },
+ {
+  "id": "html-32-3-mcq-2",
+  "type": "mcq",
+  "title": "섹션 가운데 배치 올바른 코드",
+  "description": "section 상자의 최대 너비를 900px 로 하고, 상자 자체를 화면 가운데에 두는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "choices": [
+    "<style>\nsection {\n  max-width: 900px;\n  text-align: center;\n}\n</style>",
+    "<style>\nsection {\n  max-width: 900px;\n  margin: auto 0;\n}\n</style>",
+    "<style>\nsection {\n  max-width: 900px;\n  margin: 0 center;\n}\n</style>",
+    "<style>\nsection {\n  max-width: 900px;\n  margin: 0 auto;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. margin: 0 auto 는 위아래 0, 왼쪽·오른쪽 auto 라서 남는 공간을 양쪽에 똑같이 나눠 상자를 가운데에 둡니다. text-align 은 글자만 가운데로 옮깁니다."
+ },
+ {
+  "id": "html-32-3-mcq-3",
+  "type": "mcq",
+  "title": "섹션 레이아웃 실행 결과",
+  "description": "브라우저 창 너비가 1200px 일 때 다음 코드를 열면 section 은 어떻게 보일까요?\n<style>\nsection {\n  max-width: 900px;\n  margin: 0 auto;\n}\n</style>\n<section>\n  <p>서비스 소개 글</p>\n</section>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "choices": [
+    "너비 900px 로 화면 가운데에 놓인다",
+    "창 너비 전체로 늘어난다",
+    "너비 900px 로 왼쪽에 붙는다",
+    "너비 900px 로 오른쪽에 붙는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"너비 900px 로 화면 가운데에 놓인다\"예요. 창이 900px 보다 넓으니 max-width 때문에 900px 에서 멈추고, margin: 0 auto 가 남는 공간을 양옆에 나눕니다."
+ },
+ {
+  "id": "html-32-3-parsons-1",
+  "type": "parsons",
+  "title": "섹션 레이아웃 순서 맞추기 1",
+  "description": "section 규칙에서 최대 너비 900px 를 먼저, 바깥 여백 0 auto 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  margin: 0 auto;",
+    "  max-width: 900px;",
+    "section {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "max-width 로 폭을 제한하고 margin: 0 auto 로 상자를 가운데에 둡니다.\n\n올바른 순서:\n1) section {\n2)   max-width: 900px;\n3)   margin: 0 auto;\n4) }"
+ },
+ {
+  "id": "html-32-3-parsons-2",
+  "type": "parsons",
+  "title": "섹션 레이아웃 순서 맞추기 2",
+  "description": "style 요소 안에 section 규칙을 쓰고, 안쪽 여백 40px 20px, 최대 너비 900px 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "fragments": [
+    "section {",
+    "<style>",
+    "</style>",
+    "  padding: 40px 20px;",
+    "}",
+    "  max-width: 900px;"
+   ],
+   "answer_order": [
+    1,
+    0,
+    3,
+    5,
+    4,
+    2
+   ]
+  },
+  "explanation": "padding 으로 섹션 안쪽을 넉넉하게 하고, max-width 로 너무 넓어지지 않게 합니다.\n\n올바른 순서:\n1) <style>\n2) section {\n3)   padding: 40px 20px;\n4)   max-width: 900px;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-32-3-parsons-3",
+  "type": "parsons",
+  "title": "섹션 레이아웃 순서 맞추기 3",
+  "description": "padding 40px 20px, max-width 900px, margin 0 auto 순서로 section 규칙을 쓰고, 그 아래 글 \"읽기 좋은 폭\" 이 든 section 을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  padding: 40px 20px;",
+    "<section><p>읽기 좋은 폭</p></section>",
+    "</style>",
+    "  margin: 0 auto;",
+    "  max-width: 900px;",
+    "section {",
+    "<style>"
+   ],
+   "answer_order": [
+    7,
+    6,
+    1,
+    5,
+    4,
+    0,
+    3,
+    2
+   ]
+  },
+  "explanation": "세 선언을 함께 쓰면 섹션이 적당한 폭으로 가운데에 놓이고 안쪽도 넉넉해집니다.\n\n올바른 순서:\n1) <style>\n2) section {\n3)   padding: 40px 20px;\n4)   max-width: 900px;\n5)   margin: 0 auto;\n6) }\n7) </style>\n8) <section><p>읽기 좋은 폭</p></section>"
+ },
+ {
+  "id": "html-32-3-blank-1",
+  "type": "blank",
+  "title": "section 선택자 빈칸",
+  "description": "<section> 요소에 최대 너비와 가운데 배치를 주도록 빈칸에 선택자와 여는 중괄호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  max-width: 900px;\n  margin: 0 auto;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "section {",
+      "section{"
+     ],
+     "hint": "section 요소 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"section {\"예요. 태그 이름 section 으로 <section> 요소를 고릅니다."
+ },
+ {
+  "id": "html-32-3-blank-2",
+  "type": "blank",
+  "title": "최대 너비 빈칸",
+  "description": "section 이 900px 보다 넓어지지 않도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "section {\n  {{1}}: 900px;\n  margin: 0 auto;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "max-width"
+     ],
+     "hint": "최대 너비 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"max-width\"예요. max-width 는 요소가 넓어질 수 있는 최대 너비를 정합니다."
+ },
+ {
+  "id": "html-32-3-blank-3",
+  "type": "blank",
+  "title": "바깥 여백 빈칸",
+  "description": "바깥 여백을 위아래 0, 왼쪽·오른쪽 auto 로 주어 상자가 가운데에 오도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "section {\n  max-width: 900px;\n  {{1}}: 0 auto;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "margin"
+     ],
+     "hint": "바깥 여백 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"margin\"이에요. 너비가 정해진 블록 요소에 margin: 0 auto 를 주면 가운데에 놓입니다."
+ },
+ {
+  "id": "html-32-3-code-1",
+  "type": "code",
+  "title": "섹션에 패딩과 최대 너비 주기",
+  "description": "style 요소에서 section 에 안쪽 여백(padding)을 40px 20px, 최대 너비(max-width)를 900px 로 지정하고, 내용이 든 <section> 요소를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-3",
+  "content": {
+   "starter_code": "<!-- section 에 padding 40px 20px, max-width 900px 를 주고 section 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])section\\s*\\{[^}]*\\bpadding\\s*:\\s*40px\\s+20px\\b",
+     "message": "section 에 padding: 40px 20px 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])section\\s*\\{[^}]*\\bmax-width\\s*:\\s*900px\\b",
+     "message": "section 에 max-width: 900px 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<section\\b[^>]*>[\\s\\S]*</section>",
+     "message": "<section> ... </section> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nsection {\n  padding: 40px 20px;\n  max-width: 900px;\n  margin: 0 auto;\n}\n</style>\n<section>\n  <h2>서비스 소개</h2>\n  <p>읽기 좋은 폭으로 보여요.</p>\n</section>"
+  },
+  "explanation": "padding 으로 섹션 안쪽을 넉넉하게 하고 max-width 로 줄이 너무 길어지지 않게 합니다. margin: 0 auto 를 더하면 가운데에 놓여요.\n\n모범 답안:\n<style>\nsection {\n  padding: 40px 20px;\n  max-width: 900px;\n  margin: 0 auto;\n}\n</style>\n<section>\n  <h2>서비스 소개</h2>\n  <p>읽기 좋은 폭으로 보여요.</p>\n</section>"
+ },
+ {
+  "id": "html-32-4-mcq-1",
+  "type": "mcq",
+  "title": "카드 나란히 놓기 개념",
+  "description": "카드들을 감싼 부모 .cards 에 display: flex; 를 주면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "choices": [
+    "카드들이 세로로 한 줄씩 쌓인다",
+    "부모 .cards 만 화면에서 사라진다",
+    "카드 안 글자만 가운데로 정렬된다",
+    "안에 있는 카드들이 가로로 나란히 놓인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"안에 있는 카드들이 가로로 나란히 놓인다\"예요. display: flex 는 부모에 주고, 그 자식들이 가로 한 줄로 배치됩니다."
+ },
+ {
+  "id": "html-32-4-mcq-2",
+  "type": "mcq",
+  "title": "카드 레이아웃 올바른 코드",
+  "description": "카드들을 가로로 나란히 놓고 카드 사이를 16px 씩 띄우는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "choices": [
+    "<style>\n.cards {\n  display: flexbox;\n  gap: 16px;\n}\n</style>",
+    "<style>\n.cards {\n  display: flex;\n  gap: 16px;\n}\n</style>",
+    "<style>\n.cards {\n  display: block;\n  gap: 16px;\n}\n</style>",
+    "<style>\n.cards {\n  flex: display;\n  gap: 16px;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 값은 flexbox 가 아니라 flex 이고, gap 은 flex 나 grid 컨테이너의 자식 사이 간격을 만듭니다."
+ },
+ {
+  "id": "html-32-4-mcq-3",
+  "type": "mcq",
+  "title": "카드 레이아웃 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 카드 A, B, C 는 어떻게 보일까요?\n<style>\n.cards {\n  display: flex;\n  gap: 16px;\n}\n.card { flex: 1; }\n</style>\n<div class=\"cards\">\n  <div class=\"card\">A</div>\n  <div class=\"card\">B</div>\n  <div class=\"card\">C</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "choices": [
+    "세로로 한 줄씩 쌓인다",
+    "가로 한 줄에 놓이지만 글자 길이만큼만 좁다",
+    "가로 한 줄에 같은 너비로 놓이고 사이가 16px 씩 벌어진다",
+    "A 만 넓게 늘어나고 B, C 는 좁다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"가로 한 줄에 같은 너비로 놓이고 사이가 16px 씩 벌어진다\"예요. flex: 1 을 받은 카드들은 남는 공간을 똑같이 나눠 같은 너비가 됩니다."
+ },
+ {
+  "id": "html-32-4-parsons-1",
+  "type": "parsons",
+  "title": "카드 레이아웃 순서 맞추기 1",
+  "description": ".cards 규칙에서 display: flex 를 먼저, gap 16px 을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "fragments": [
+    ".cards {",
+    "}",
+    "  gap: 16px;",
+    "  display: flex;"
+   ],
+   "answer_order": [
+    0,
+    3,
+    2,
+    1
+   ]
+  },
+  "explanation": "부모에 display: flex 를 주면 자식들이 가로로 놓이고, gap 으로 사이를 띄웁니다.\n\n올바른 순서:\n1) .cards {\n2)   display: flex;\n3)   gap: 16px;\n4) }"
+ },
+ {
+  "id": "html-32-4-parsons-2",
+  "type": "parsons",
+  "title": "카드 레이아웃 순서 맞추기 2",
+  "description": "style 요소 안에 .cards 규칙(display: flex 먼저, gap 다음)을 쓰고, 이어서 .card 규칙을 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "  display: flex;",
+    "}",
+    "</style>",
+    "  gap: 16px;",
+    ".cards {",
+    ".card { flex: 1; }"
+   ],
+   "answer_order": [
+    0,
+    5,
+    1,
+    4,
+    2,
+    6,
+    3
+   ]
+  },
+  "explanation": "부모 .cards 는 배치를, 자식 .card 의 flex: 1 은 카드 너비를 똑같이 나누는 일을 맡습니다.\n\n올바른 순서:\n1) <style>\n2) .cards {\n3)   display: flex;\n4)   gap: 16px;\n5) }\n6) .card { flex: 1; }\n7) </style>"
+ },
+ {
+  "id": "html-32-4-parsons-3",
+  "type": "parsons",
+  "title": "카드 레이아웃 순서 맞추기 3",
+  "description": ".cards 규칙, .card 규칙 순서로 style 을 쓰고, class=\"cards\" 인 div 안에 \"요금제 A\", \"요금제 B\" 카드를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "fragments": [
+    "  <div class=\"card\">요금제 A</div>",
+    "</div>",
+    "</style>",
+    "  <div class=\"card\">요금제 B</div>",
+    "<div class=\"cards\">",
+    ".card { flex: 1; }",
+    "<style>",
+    ".cards { display: flex; gap: 16px; }"
+   ],
+   "answer_order": [
+    6,
+    7,
+    5,
+    2,
+    4,
+    0,
+    3,
+    1
+   ]
+  },
+  "explanation": "카드들을 부모 div 로 감싸고 그 부모에 flex 를 주어야 카드가 나란히 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .cards { display: flex; gap: 16px; }\n3) .card { flex: 1; }\n4) </style>\n5) <div class=\"cards\">\n6)   <div class=\"card\">요금제 A</div>\n7)   <div class=\"card\">요금제 B</div>\n8) </div>"
+ },
+ {
+  "id": "html-32-4-blank-1",
+  "type": "blank",
+  "title": "display: flex 빈칸",
+  "description": "카드들이 가로로 나란히 놓이도록 빈칸에 선언을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".cards {\n  {{1}};\n  gap: 16px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: flex",
+      "display:flex"
+     ],
+     "hint": "display 속성과 flex 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: flex\"예요. 부모에 display: flex 를 주면 자식들이 가로 한 줄로 배치됩니다."
+ },
+ {
+  "id": "html-32-4-blank-2",
+  "type": "blank",
+  "title": "card 선택자 빈칸",
+  "description": "class=\"card\" 인 카드마다 flex: 1 이 적용되도록 빈칸에 선택자를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.cards { display: flex; }\n{{1}} { flex: 1; }\n</style>\n<div class=\"cards\">\n  <div class=\"card\">A</div>\n  <div class=\"card\">B</div>\n</div>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".card"
+     ],
+     "hint": "점과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \".card\"예요. class=\"card\" 인 요소는 .card 선택자로 고릅니다."
+ },
+ {
+  "id": "html-32-4-short-3",
+  "type": "short",
+  "title": "flex 속성 이름 쓰기",
+  "description": "카드마다 남는 공간을 똑같이 나눠 갖게 하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "caseSensitive": false,
+  "content": {
+   "code": ".cards {\n  display: flex;\n}\n.card {\n  ___: 1;\n}",
+   "answer": [
+    "flex"
+   ]
+  },
+  "explanation": "정답은 \"flex\"예요. 자식들에 flex: 1 을 똑같이 주면 남는 공간을 같은 비율로 나눠 같은 너비가 됩니다."
+ },
+ {
+  "id": "html-32-4-code-1",
+  "type": "code",
+  "title": "flex 로 카드 가로 배치하기",
+  "description": "style 요소에서 .cards 에 display: flex 와 gap: 16px 을 주고, .card 에 flex: 1 을 주세요. 그리고 class=\"cards\" 인 div 안에 class=\"card\" 인 div 를 2개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-4",
+  "content": {
+   "starter_code": "<!-- .cards 에 flex 와 gap, .card 에 flex: 1 을 주고 카드 div 를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cards\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
+     "message": ".cards 에 display: flex 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cards\\s*\\{([^}]*[\\s;])?gap\\s*:\\s*16px\\b",
+     "message": ".cards 에 gap: 16px 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\bflex\\s*:\\s*1\\b",
+     "message": ".card 에 flex: 1 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?cards[\\\"'\\s>]",
+     "message": "class=\"cards\" 인 부모 div 를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?card[\\\"'\\s>][\\s\\S]*){2}",
+     "message": "class=\"card\" 인 카드를 2개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.cards {\n  display: flex;\n  gap: 16px;\n}\n.card { flex: 1; }\n</style>\n<div class=\"cards\">\n  <div class=\"card\">요금제 A</div>\n  <div class=\"card\">요금제 B</div>\n  <div class=\"card\">요금제 C</div>\n</div>"
+  },
+  "explanation": "부모에 display: flex 를 주면 카드들이 가로로 놓이고, gap 으로 사이를 띄우며, 카드마다 flex: 1 을 주면 너비가 똑같이 나뉩니다.\n\n모범 답안:\n<style>\n.cards {\n  display: flex;\n  gap: 16px;\n}\n.card { flex: 1; }\n</style>\n<div class=\"cards\">\n  <div class=\"card\">요금제 A</div>\n  <div class=\"card\">요금제 B</div>\n  <div class=\"card\">요금제 C</div>\n</div>"
+ },
+ {
+  "id": "html-32-5-mcq-1",
+  "type": "mcq",
+  "title": "트랜지션 개념",
+  "description": "상호작용 효과를 더하려고 .card { transition: transform 0.2s; } 를 썼습니다. 이 선언은 어떤 일을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "choices": [
+    "0.2초 뒤에 카드가 사라진다",
+    "transform 값이 바뀔 때 0.2초 동안 부드럽게 변하게 한다",
+    "카드가 0.2초마다 계속 움직인다",
+    "카드를 0.2px 만큼 옮긴다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"transform 값이 바뀔 때 0.2초 동안 부드럽게 변하게 한다\"예요. transition 은 속성 값이 바뀌는 순간을 정해진 시간 동안 이어지는 변화로 바꿔 줍니다."
+ },
+ {
+  "id": "html-32-5-mcq-2",
+  "type": "mcq",
+  "title": "hover 효과 올바른 코드",
+  "description": "마우스를 올렸을 때 .card 가 위로 4px 올라가게 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "choices": [
+    "<style>\n.card:hover {\n  transform: translateY(4px);\n}\n</style>",
+    "<style>\n.card hover {\n  transform: translateY(-4px);\n}\n</style>",
+    "<style>\n.card:hover {\n  transform: translateY(-4px);\n}\n</style>",
+    "<style>\n.card:hover {\n  transform: translateX(-4px);\n}\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. :hover 는 선택자에 띄어 쓰지 않고 붙여 씁니다. translateY 는 위아래로 옮기며, 음수(-4px)면 위로 올라갑니다."
+ },
+ {
+  "id": "html-32-5-mcq-3",
+  "type": "mcq",
+  "title": "hover 효과 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 카드 위에 마우스를 올리면 어떻게 될까요?\n<style>\n.card {\n  background: #eee;\n  transition: transform 0.2s;\n}\n.card:hover {\n  transform: translateY(-4px);\n}\n</style>\n<div class=\"card\">카드</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "choices": [
+    "카드가 0.2초 동안 부드럽게 4px 아래로 내려간다",
+    "카드가 움직임 없이 그 자리에 그대로 있다",
+    "카드가 2초 동안 천천히 40px 위로 올라간다",
+    "카드가 0.2초 동안 부드럽게 4px 위로 올라간다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"카드가 0.2초 동안 부드럽게 4px 위로 올라간다\"예요. :hover 일 때 translateY(-4px) 가 적용되고, transition 덕분에 0.2초에 걸쳐 움직입니다. 마우스를 떼면 다시 부드럽게 돌아와요."
+ },
+ {
+  "id": "html-32-5-parsons-1",
+  "type": "parsons",
+  "title": "hover 효과 순서 맞추기 1",
+  "description": "마우스를 올리면 .card 가 위로 4px 올라가는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "fragments": [
+    ".card:hover {",
+    "}",
+    "  transform: translateY(-4px);"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": ":hover 를 붙인 선택자의 규칙은 마우스를 올렸을 때만 적용됩니다.\n\n올바른 순서:\n1) .card:hover {\n2)   transform: translateY(-4px);\n3) }"
+ },
+ {
+  "id": "html-32-5-parsons-2",
+  "type": "parsons",
+  "title": "hover 효과 순서 맞추기 2",
+  "description": "style 안에 transition 을 주는 .card 규칙을 먼저, .card:hover 규칙을 다음에 쓰고, 그 아래 카드 div 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "fragments": [
+    ".card:hover { transform: translateY(-4px); }",
+    "<div class=\"card\">카드</div>",
+    "</style>",
+    ".card { transition: transform 0.2s; }",
+    "<style>"
+   ],
+   "answer_order": [
+    4,
+    3,
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "transition 은 평소 상태(.card)에 주어야 마우스를 올릴 때와 뗄 때 모두 부드럽게 움직입니다.\n\n올바른 순서:\n1) <style>\n2) .card { transition: transform 0.2s; }\n3) .card:hover { transform: translateY(-4px); }\n4) </style>\n5) <div class=\"card\">카드</div>"
+ },
+ {
+  "id": "html-32-5-parsons-3",
+  "type": "parsons",
+  "title": "hover 효과 순서 맞추기 3",
+  "description": ".card 에 transition 을 주고, .card:hover 에서 translateY(-4px) 를 먼저, 배경 lightblue 를 다음에 지정한 뒤, \"요금제\" 카드를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "fragments": [
+    "  transform: translateY(-4px);",
+    "</style>",
+    "}",
+    "<style>",
+    ".card:hover {",
+    ".card { transition: transform 0.2s; }",
+    "  background: lightblue;",
+    "<div class=\"card\">요금제</div>"
+   ],
+   "answer_order": [
+    3,
+    5,
+    4,
+    0,
+    6,
+    2,
+    1,
+    7
+   ]
+  },
+  "explanation": ":hover 규칙에는 여러 선언을 함께 쓸 수 있습니다. transition 에 적은 transform 은 부드럽게, background 는 바로 바뀝니다.\n\n올바른 순서:\n1) <style>\n2) .card { transition: transform 0.2s; }\n3) .card:hover {\n4)   transform: translateY(-4px);\n5)   background: lightblue;\n6) }\n7) </style>\n8) <div class=\"card\">요금제</div>"
+ },
+ {
+  "id": "html-32-5-blank-1",
+  "type": "blank",
+  "title": "transition 빈칸",
+  "description": "카드의 transform 이 0.2초 동안 부드럽게 바뀌도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "caseSensitive": false,
+  "content": {
+   "template": ".card {\n  {{1}}: transform 0.2s;\n}\n.card:hover {\n  transform: translateY(-4px);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "transition"
+     ],
+     "hint": "값이 바뀔 때 부드럽게 만드는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"transition\"이에요. transition: transform 0.2s 는 transform 이 바뀔 때 0.2초 동안 이어서 변하게 합니다."
+ },
+ {
+  "id": "html-32-5-blank-2",
+  "type": "blank",
+  "title": "hover 빈칸",
+  "description": "마우스를 카드 위에 올렸을 때만 카드가 올라가도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "caseSensitive": false,
+  "content": {
+   "template": ".card {\n  transition: transform 0.2s;\n}\n.card{{1}} {\n  transform: translateY(-4px);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":hover"
+     ],
+     "hint": "마우스를 올린 상태를 나타내는 가상 클래스"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":hover\"예요. 선택자 뒤에 :hover 를 붙이면 마우스를 올렸을 때만 그 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-32-5-short-3",
+  "type": "short",
+  "title": "transform 속성 이름 쓰기",
+  "description": "카드를 위로 4px 옮기는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "caseSensitive": false,
+  "content": {
+   "code": ".card:hover {\n  ___: translateY(-4px);\n}",
+   "answer": [
+    "transform"
+   ]
+  },
+  "explanation": "정답은 \"transform\"이에요. transform 에 translateY(-4px) 를 주면 요소가 위로 4px 옮겨집니다."
+ },
+ {
+  "id": "html-32-5-code-1",
+  "type": "code",
+  "title": "hover 효과와 트랜지션 추가하기",
+  "description": "style 요소에서 .card 에 transition: transform 0.2s 를 주고, .card:hover 일 때 transform: translateY(-4px) 로 위로 올라가게 하세요. class=\"card\" 인 요소도 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-32-5",
+  "content": {
+   "starter_code": "<!-- .card 에 transition, .card:hover 에 transform 을 주고 카드를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.card\\s*\\{[^}]*\\btransition\\s*:[^;}]*(\\d*\\.)?\\d+m?s\\b",
+     "message": ".card 에 transition: transform 0.2s 처럼 시간을 넣은 transition 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.card:hover\\s*\\{[^}]*\\btransform\\s*:\\s*translateY\\(\\s*-4px\\s*\\)",
+     "message": ".card:hover 에 transform: translateY(-4px) 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?card[\\\"'\\s>]",
+     "message": "class=\"card\" 인 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.card {\n  background: #eee;\n  padding: 20px;\n  transition: transform 0.2s;\n}\n.card:hover {\n  transform: translateY(-4px);\n}\n</style>\n<div class=\"card\">요금제 카드</div>"
+  },
+  "explanation": "transition 은 평소 상태에 두고, :hover 규칙에서 transform 을 바꾸면 마우스를 올릴 때 카드가 부드럽게 떠오릅니다.\n\n모범 답안:\n<style>\n.card {\n  background: #eee;\n  padding: 20px;\n  transition: transform 0.2s;\n}\n.card:hover {\n  transform: translateY(-4px);\n}\n</style>\n<div class=\"card\">요금제 카드</div>"
+ },
+ {
+  "id": "html-33-1-mcq-1",
+  "type": "mcq",
+  "title": "Grid 개념",
+  "description": "display: grid 에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "choices": [
+    "자식 요소들을 행과 열로 이루어진 격자에 배치한다",
+    "자식 요소들을 언제나 한 줄로만 나란히 놓는다",
+    "요소 배경에 격자 무늬를 그린다",
+    "요소를 화면에서 숨긴다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"자식 요소들을 행과 열로 이루어진 격자에 배치한다\"예요. 부모에 display: grid 를 주고 열과 행을 정하면 자식들이 격자 칸에 차례로 들어갑니다."
+ },
+ {
+  "id": "html-33-1-mcq-2",
+  "type": "mcq",
+  "title": "Grid 기초 올바른 코드",
+  "description": "같은 너비의 열(세로 칸) 3개를 가진 그리드를 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "choices": [
+    "<style>\n.grid {\n  display: grid;\n  grid-template-rows: 1fr 1fr 1fr;\n}\n</style>",
+    "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr, 1fr, 1fr;\n}\n</style>",
+    "<style>\n.grid {\n  display: flex;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n</style>",
+    "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 열은 grid-template-columns 로 정하고, 값은 쉼표 없이 띄어 씁니다. display 가 grid 가 아니면 grid-template-columns 는 효과가 없어요."
+ },
+ {
+  "id": "html-33-1-mcq-3",
+  "type": "mcq",
+  "title": "Grid 기초 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 1~5 칸은 어떻게 배치될까요?\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 8px;\n}\n</style>\n<div class=\"grid\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n  <div>4</div>\n  <div>5</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "choices": [
+    "한 줄에 1 2 3 4 5 가 모두 놓인다",
+    "첫 줄에 1 2 3, 둘째 줄에 4 5 가 놓인다",
+    "첫 줄에 1 2, 둘째 줄에 3 4, 셋째 줄에 5 가 놓인다",
+    "1~5 가 세로로 한 줄씩 쌓인다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"첫 줄에 1 2 3, 둘째 줄에 4 5 가 놓인다\"예요. 열이 3개이므로 한 줄에 세 칸씩 채우고, 남은 4, 5 는 다음 줄로 넘어갑니다."
+ },
+ {
+  "id": "html-33-1-parsons-1",
+  "type": "parsons",
+  "title": "Grid 기초 순서 맞추기 1",
+  "description": ".grid 규칙에서 display: grid 를 먼저, 같은 너비의 열 3개를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "fragments": [
+    ".grid {",
+    "  display: grid;",
+    "}",
+    "  grid-template-columns: 1fr 1fr 1fr;"
+   ],
+   "answer_order": [
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  "explanation": "부모를 grid 로 만든 뒤 grid-template-columns 로 열의 개수와 너비를 정합니다.\n\n올바른 순서:\n1) .grid {\n2)   display: grid;\n3)   grid-template-columns: 1fr 1fr 1fr;\n4) }"
+ },
+ {
+  "id": "html-33-1-parsons-2",
+  "type": "parsons",
+  "title": "Grid 기초 순서 맞추기 2",
+  "description": "style 안에 .grid 규칙을 쓰고 display: grid, 같은 너비의 열 2개, 칸 간격 8px 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<style>",
+    "}",
+    "  grid-template-columns: 1fr 1fr;",
+    "  display: grid;",
+    "  gap: 8px;",
+    ".grid {"
+   ],
+   "answer_order": [
+    1,
+    6,
+    4,
+    3,
+    5,
+    2,
+    0
+   ]
+  },
+  "explanation": "1fr 은 남는 공간 한 몫을 뜻해서, 1fr 1fr 은 같은 너비의 열 2개가 됩니다. gap 은 칸 사이 간격입니다.\n\n올바른 순서:\n1) <style>\n2) .grid {\n3)   display: grid;\n4)   grid-template-columns: 1fr 1fr;\n5)   gap: 8px;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-33-1-parsons-3",
+  "type": "parsons",
+  "title": "Grid 기초 순서 맞추기 3",
+  "description": "왼쪽 열 1fr, 오른쪽 열 2fr 인 2열 그리드 규칙(display 먼저)을 쓰고, 그 아래 \"메뉴\" 와 \"본문\" 이 든 그리드 div 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "fragments": [
+    "  grid-template-columns: 1fr 2fr;",
+    "  <div>메뉴</div><div>본문</div>",
+    "</style>",
+    "}",
+    "</div>",
+    ".grid {",
+    "<style>",
+    "  display: grid;",
+    "<div class=\"grid\">"
+   ],
+   "answer_order": [
+    6,
+    5,
+    7,
+    0,
+    3,
+    2,
+    8,
+    1,
+    4
+   ]
+  },
+  "explanation": "1fr 2fr 이면 오른쪽 열이 왼쪽 열보다 두 배 넓습니다.\n\n올바른 순서:\n1) <style>\n2) .grid {\n3)   display: grid;\n4)   grid-template-columns: 1fr 2fr;\n5) }\n6) </style>\n7) <div class=\"grid\">\n8)   <div>메뉴</div><div>본문</div>\n9) </div>"
+ },
+ {
+  "id": "html-33-1-blank-1",
+  "type": "blank",
+  "title": "display: grid 빈칸",
+  "description": ".grid 가 행과 열로 된 격자 레이아웃이 되도록 빈칸에 선언을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "caseSensitive": false,
+  "content": {
+   "template": ".grid {\n  {{1}};\n  grid-template-columns: 1fr 1fr 1fr;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: grid",
+      "display:grid"
+     ],
+     "hint": "display 속성과 grid 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: grid\"예요. 부모에 display: grid 를 주어야 grid 관련 속성들이 동작합니다."
+ },
+ {
+  "id": "html-33-1-blank-2",
+  "type": "blank",
+  "title": "grid-template-columns 빈칸",
+  "description": "같은 너비의 열 3개를 만들도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "caseSensitive": false,
+  "content": {
+   "template": ".grid {\n  display: grid;\n  {{1}}: 1fr 1fr 1fr;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "grid-template-columns"
+     ],
+     "hint": "열(세로 칸)을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"grid-template-columns\"예요. 값 하나가 열 하나이고, 1fr 1fr 1fr 은 같은 너비의 열 3개입니다."
+ },
+ {
+  "id": "html-33-1-short-3",
+  "type": "short",
+  "title": "gap 속성 이름 쓰기",
+  "description": "그리드 칸과 칸 사이 간격을 8px 로 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "caseSensitive": false,
+  "content": {
+   "code": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  ___: 8px;\n}",
+   "answer": [
+    "gap",
+    "grid-gap"
+   ]
+  },
+  "explanation": "정답은 \"gap\"이에요. gap 은 그리드의 행과 열 사이 간격을 한 번에 정합니다."
+ },
+ {
+  "id": "html-33-1-code-1",
+  "type": "code",
+  "title": "3열 그리드 만들기",
+  "description": "style 요소에서 .grid 에 display: grid 와 grid-template-columns: 1fr 1fr 1fr 을 지정하세요. 그리고 class=\"grid\" 인 div 를 만들어 안에 칸(div)들을 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-1",
+  "content": {
+   "starter_code": "<!-- .grid 에 display: grid 와 grid-template-columns 를 지정하고 grid div 를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": ".grid 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{[^}]*\\bgrid-template-columns\\s*:\\s*(1fr\\s+1fr\\s+1fr|repeat\\(\\s*3\\s*,\\s*1fr\\s*\\))",
+     "message": ".grid 에 grid-template-columns: 1fr 1fr 1fr 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?grid[\\\"'\\s>]",
+     "message": "class=\"grid\" 인 div 를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 8px;\n}\n</style>\n<div class=\"grid\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n</div>"
+  },
+  "explanation": "부모에 display: grid 를 주고 grid-template-columns 로 열을 정하면, 자식들이 왼쪽 위부터 격자 칸에 차례로 채워집니다.\n\n모범 답안:\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 8px;\n}\n</style>\n<div class=\"grid\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n</div>"
+ },
+ {
+  "id": "html-33-2-mcq-1",
+  "type": "mcq",
+  "title": "항목 배치 개념",
+  "description": "그리드 항목에 grid-column: 1 / 3; 을 주면 어떤 뜻일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "choices": [
+    "1열과 3열, 두 칸만 띄엄띄엄 차지한다",
+    "1번 세로 선부터 3번 세로 선까지, 즉 1열과 2열 두 칸을 차지한다",
+    "열 3칸을 모두 차지한다",
+    "1행부터 3행까지 세로로 차지한다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"1번 세로 선부터 3번 세로 선까지, 즉 1열과 2열 두 칸을 차지한다\"예요. 숫자는 칸이 아니라 칸을 나누는 선의 번호이고, / 앞은 시작 선, 뒤는 끝 선입니다."
+ },
+ {
+  "id": "html-33-2-mcq-2",
+  "type": "mcq",
+  "title": "항목 배치 올바른 코드",
+  "description": "항목이 첫 번째 행에서 1열과 2열, 두 칸을 차지하게 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "choices": [
+    "<style>\n.item {\n  grid-column: 1 / 2;\n  grid-row: 1;\n}\n</style>",
+    "<style>\n.item {\n  grid-row: 1 / 3;\n  grid-column: 1;\n}\n</style>",
+    "<style>\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>",
+    "<style>\n.item {\n  grid-column: 1 - 3;\n  grid-row: 1;\n}\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 두 칸을 차지하려면 1번 선부터 3번 선까지(1 / 3) 써야 합니다. 1 / 2 는 한 칸이고, 선 번호 사이에는 - 가 아니라 / 를 씁니다."
+ },
+ {
+  "id": "html-33-2-mcq-3",
+  "type": "mcq",
+  "title": "항목 배치 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 A, B, C 는 어떻게 배치될까요?\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div>B</div>\n  <div>C</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "choices": [
+    "첫 줄에 A, B, C 가 한 칸씩 놓인다",
+    "첫 줄 세 칸을 A 가 모두 차지하고, 둘째 줄에 B, C 가 놓인다",
+    "첫 줄에 A 가 두 칸, 둘째 줄에 B, C 가 놓인다",
+    "첫 줄에 A 가 두 칸, 그 옆 셋째 칸에 B, 둘째 줄 첫 칸에 C 가 놓인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"첫 줄에 A 가 두 칸, 그 옆 셋째 칸에 B, 둘째 줄 첫 칸에 C 가 놓인다\"예요. A 가 1행의 1~2열을 차지하고, 위치를 정하지 않은 B, C 는 남은 빈칸을 앞에서부터 채웁니다."
+ },
+ {
+  "id": "html-33-2-parsons-1",
+  "type": "parsons",
+  "title": "항목 배치 순서 맞추기 1",
+  "description": ".item 규칙에서 grid-column: 1 / 3 을 먼저, grid-row: 1 을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "fragments": [
+    "  grid-column: 1 / 3;",
+    "}",
+    "  grid-row: 1;",
+    ".item {"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "grid-column 은 차지할 열을, grid-row 는 차지할 행을 정합니다.\n\n올바른 순서:\n1) .item {\n2)   grid-column: 1 / 3;\n3)   grid-row: 1;\n4) }"
+ },
+ {
+  "id": "html-33-2-parsons-2",
+  "type": "parsons",
+  "title": "항목 배치 순서 맞추기 2",
+  "description": "style 안에 3열 그리드인 .grid 규칙을 먼저 쓰고, .item 이 2번 선부터 4번 선까지(2열과 3열) 차지하도록 .item 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "fragments": [
+    "  grid-column: 2 / 4;",
+    "</style>",
+    ".item {",
+    "}",
+    ".grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    4,
+    2,
+    0,
+    3,
+    1
+   ]
+  },
+  "explanation": "열이 3개면 세로 선은 1~4번까지 4개입니다. 2 / 4 는 2열과 3열을 차지해요.\n\n올바른 순서:\n1) <style>\n2) .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }\n3) .item {\n4)   grid-column: 2 / 4;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-33-2-parsons-3",
+  "type": "parsons",
+  "title": "항목 배치 순서 맞추기 3",
+  "description": "2열 그리드 .grid 규칙, 제목이 첫 행 두 칸을 모두 차지하는 .title 규칙 순서로 style 을 쓰고, 그리드 div 안에 \"제목\", \"왼쪽\", \"오른쪽\" 을 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "fragments": [
+    ".title { grid-column: 1 / 3; grid-row: 1; }",
+    "</div>",
+    ".grid { display: grid; grid-template-columns: 1fr 1fr; }",
+    "</style>",
+    "<div class=\"grid\">",
+    "<style>",
+    "  <div class=\"title\">제목</div>",
+    "  <div>오른쪽</div>",
+    "  <div>왼쪽</div>"
+   ],
+   "answer_order": [
+    5,
+    2,
+    0,
+    3,
+    4,
+    6,
+    8,
+    7,
+    1
+   ]
+  },
+  "explanation": "열이 2개일 때 1 / 3 은 처음 선부터 끝 선까지, 즉 한 행을 가로로 꽉 채웁니다.\n\n올바른 순서:\n1) <style>\n2) .grid { display: grid; grid-template-columns: 1fr 1fr; }\n3) .title { grid-column: 1 / 3; grid-row: 1; }\n4) </style>\n5) <div class=\"grid\">\n6)   <div class=\"title\">제목</div>\n7)   <div>왼쪽</div>\n8)   <div>오른쪽</div>\n9) </div>"
+ },
+ {
+  "id": "html-33-2-blank-1",
+  "type": "blank",
+  "title": "grid-column 빈칸",
+  "description": "항목이 1번 세로 선부터 3번 세로 선까지(열 두 칸) 차지하도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "caseSensitive": false,
+  "content": {
+   "template": ".item {\n  {{1}}: 1 / 3;\n  grid-row: 1;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "grid-column"
+     ],
+     "hint": "항목이 차지할 열을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"grid-column\"이에요. grid-column: 시작 선 / 끝 선 으로 항목이 차지할 열을 정합니다."
+ },
+ {
+  "id": "html-33-2-blank-2",
+  "type": "blank",
+  "title": "grid-row 빈칸",
+  "description": "항목이 첫 번째 행에 놓이도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "caseSensitive": false,
+  "content": {
+   "template": ".item {\n  grid-column: 1 / 3;\n  {{1}}: 1;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "grid-row"
+     ],
+     "hint": "항목이 차지할 행을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"grid-row\"예요. grid-row 는 항목이 놓일 행(가로 줄)을 정합니다."
+ },
+ {
+  "id": "html-33-2-short-3",
+  "type": "short",
+  "title": "선 번호 구분 기호 쓰기",
+  "description": "grid-column 에서 시작 선 번호와 끝 선 번호를 구분하는 기호를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "caseSensitive": false,
+  "content": {
+   "code": ".item {\n  grid-column: 1 ___ 3;\n}",
+   "answer": [
+    "/"
+   ]
+  },
+  "explanation": "정답은 \"/\"예요. grid-column: 1 / 3 처럼 / 앞에는 시작 선, 뒤에는 끝 선 번호를 씁니다."
+ },
+ {
+  "id": "html-33-2-code-1",
+  "type": "code",
+  "title": "grid-row 와 grid-column 으로 위치 지정하기",
+  "description": "style 요소에서 .grid 에 display: grid 와 grid-template-columns: 1fr 1fr 1fr 을 지정하고, .item 에 grid-column: 1 / 3 과 grid-row: 1 을 지정하세요. class=\"grid\" 인 div 안에 class=\"item\" 인 항목을 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "content": {
+   "starter_code": "<!-- 3열 .grid 를 만들고 .item 에 grid-column 과 grid-row 를 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": ".grid 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{[^}]*\\bgrid-template-columns\\s*:",
+     "message": ".grid 에 grid-template-columns 로 열을 정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.item\\s*\\{[^}]*\\bgrid-column\\s*:\\s*1\\s*/\\s*3\\b",
+     "message": ".item 에 grid-column: 1 / 3 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.item\\s*\\{[^}]*\\bgrid-row\\s*:\\s*1\\b",
+     "message": ".item 에 grid-row: 1 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?grid[\\\"'\\s>]",
+     "message": "class=\"grid\" 인 div 를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?item[\\\"'\\s>]",
+     "message": "class=\"item\" 인 항목을 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div>B</div>\n  <div>C</div>\n</div>"
+  },
+  "explanation": "grid-column 과 grid-row 는 그리드 안 항목에 줍니다. 숫자는 칸을 나누는 선 번호이고, 부모가 display: grid 여야 동작해요.\n\n모범 답안:\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div>B</div>\n  <div>C</div>\n</div>"
+ },
+ {
+  "id": "html-33-3-mcq-1",
+  "type": "mcq",
+  "title": "이름 붙은 영역 개념",
+  "description": "grid-template-areas 에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "choices": [
+    "영역마다 배경색을 정한다",
+    "요소의 id 를 바꾼다",
+    "칸마다 이름을 적어 레이아웃 모양을 글자로 그리듯 정한다",
+    "행의 높이만 정한다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"칸마다 이름을 적어 레이아웃 모양을 글자로 그리듯 정한다\"예요. 따옴표 한 쌍이 한 행이고, 같은 이름을 여러 칸에 쓰면 그 칸들이 하나의 영역이 됩니다."
+ },
+ {
+  "id": "html-33-3-mcq-2",
+  "type": "mcq",
+  "title": "grid-area 올바른 코드",
+  "description": "class=\"main\" 인 요소를 grid-template-areas 에서 정한 main 영역에 놓는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "choices": [
+    "<style>\n.main { grid-area: main; }\n</style>",
+    "<style>\n.main { grid-area: \"main\"; }\n</style>",
+    "<style>\n.main { grid-template-areas: main; }\n</style>",
+    "<style>\n.main { area: main; }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 항목은 grid-area 에 영역 이름을 따옴표 없이 써서 배치합니다. 따옴표는 부모의 grid-template-areas 에서만 씁니다."
+ },
+ {
+  "id": "html-33-3-mcq-3",
+  "type": "mcq",
+  "title": "이름 붙은 영역 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 세 요소는 어떻게 배치될까요?\n<style>\n.page {\n  display: grid;\n  grid-template-columns: 100px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"side main\";\n}\n.header { grid-area: header; }\n.side { grid-area: side; }\n.main { grid-area: main; }\n</style>\n<div class=\"page\">\n  <div class=\"main\">본문</div>\n  <div class=\"side\">메뉴</div>\n  <div class=\"header\">머리글</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "choices": [
+    "HTML 순서대로 첫 줄에 본문, 메뉴, 둘째 줄에 머리글이 놓인다",
+    "첫 줄 전체에 머리글, 둘째 줄 왼쪽에 본문, 오른쪽에 메뉴가 놓인다",
+    "세 요소가 HTML 순서대로 세로로 쌓인다",
+    "첫 줄 전체에 머리글, 둘째 줄 왼쪽에 메뉴, 오른쪽에 본문이 놓인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"첫 줄 전체에 머리글, 둘째 줄 왼쪽에 메뉴, 오른쪽에 본문이 놓인다\"예요. grid-area 로 영역을 정하면 HTML 순서와 상관없이 grid-template-areas 에 그린 자리로 갑니다."
+ },
+ {
+  "id": "html-33-3-parsons-1",
+  "type": "parsons",
+  "title": "이름 붙은 영역 순서 맞추기 1",
+  "description": ".page 규칙에서 display: grid 를 먼저, 영역 이름 정의를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "fragments": [
+    "  grid-template-areas: \"header header\" \"side main\";",
+    "  display: grid;",
+    "}",
+    ".page {"
+   ],
+   "answer_order": [
+    3,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "grid-template-areas 는 grid 컨테이너인 부모에 씁니다.\n\n올바른 순서:\n1) .page {\n2)   display: grid;\n3)   grid-template-areas: \"header header\" \"side main\";\n4) }"
+ },
+ {
+  "id": "html-33-3-parsons-2",
+  "type": "parsons",
+  "title": "이름 붙은 영역 순서 맞추기 2",
+  "description": "위 줄 두 칸이 모두 header, 아래 줄이 side 와 main 인 레이아웃이 되도록 .page 규칙(display 먼저)의 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "fragments": [
+    ".page {",
+    "  display: grid;",
+    "    \"header header\"",
+    "    \"side main\";",
+    "  grid-template-areas:",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    1,
+    4,
+    2,
+    3,
+    5
+   ]
+  },
+  "explanation": "따옴표 한 쌍이 한 행이라, 여러 줄로 나눠 쓰면 화면 모양과 비슷하게 보여서 읽기 쉽습니다. 마지막 행 뒤에 ; 를 씁니다.\n\n올바른 순서:\n1) .page {\n2)   display: grid;\n3)   grid-template-areas:\n4)     \"header header\"\n5)     \"side main\";\n6) }"
+ },
+ {
+  "id": "html-33-3-parsons-3",
+  "type": "parsons",
+  "title": "이름 붙은 영역 순서 맞추기 3",
+  "description": ".page 규칙, .head 규칙, .menu 규칙 순서로 style 을 쓰고, page div 안에 \"머리글\", \"메뉴\" 를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "fragments": [
+    ".page { display: grid; grid-template-areas: \"head head\" \"menu main\"; }",
+    "<style>",
+    "</style>",
+    ".menu { grid-area: menu; }",
+    "  <div class=\"head\">머리글</div>",
+    "<div class=\"page\">",
+    "</div>",
+    "  <div class=\"menu\">메뉴</div>",
+    ".head { grid-area: head; }"
+   ],
+   "answer_order": [
+    1,
+    0,
+    8,
+    3,
+    2,
+    5,
+    4,
+    7,
+    6
+   ]
+  },
+  "explanation": "부모에서 영역 이름을 정하고, 각 항목에 grid-area 로 같은 이름을 주면 그 자리에 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .page { display: grid; grid-template-areas: \"head head\" \"menu main\"; }\n3) .head { grid-area: head; }\n4) .menu { grid-area: menu; }\n5) </style>\n6) <div class=\"page\">\n7)   <div class=\"head\">머리글</div>\n8)   <div class=\"menu\">메뉴</div>\n9) </div>"
+ },
+ {
+  "id": "html-33-3-blank-1",
+  "type": "blank",
+  "title": "grid-template-areas 빈칸",
+  "description": "부모 .page 에 영역 이름으로 레이아웃 모양을 정하도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "caseSensitive": false,
+  "content": {
+   "template": ".page {\n  display: grid;\n  {{1}}:\n    \"header header\"\n    \"side main\";\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "grid-template-areas"
+     ],
+     "hint": "영역 이름으로 격자 모양을 그리는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"grid-template-areas\"예요. 따옴표 안에 칸마다 영역 이름을 적어 레이아웃을 정의합니다."
+ },
+ {
+  "id": "html-33-3-blank-2",
+  "type": "blank",
+  "title": "grid-area 빈칸",
+  "description": ".main 요소가 main 영역에 놓이도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "caseSensitive": false,
+  "content": {
+   "template": ".page {\n  display: grid;\n  grid-template-areas:\n    \"header header\"\n    \"side main\";\n}\n.main { {{1}}: main; }",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "grid-area"
+     ],
+     "hint": "항목을 이름 붙은 영역에 놓는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"grid-area\"예요. 항목에 grid-area: 영역이름 을 주면 그 영역 자리에 배치됩니다."
+ },
+ {
+  "id": "html-33-3-short-3",
+  "type": "short",
+  "title": "display 값 쓰기",
+  "description": "grid-template-areas 가 동작하도록 display 의 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "caseSensitive": false,
+  "content": {
+   "code": ".page {\n  display: ___;\n  grid-template-areas:\n    \"header header\"\n    \"side main\";\n}",
+   "answer": [
+    "grid"
+   ]
+  },
+  "explanation": "정답은 \"grid\"예요. grid-template-areas 는 display: grid 인 컨테이너에서만 동작합니다."
+ },
+ {
+  "id": "html-33-3-code-1",
+  "type": "code",
+  "title": "영역에 이름 붙여 배치하기",
+  "description": "style 요소에서 .page 에 display: grid 를 주고 grid-template-areas 로 위 줄 \"header header\", 아래 줄 \"side main\" 영역을 만드세요. .main 에는 grid-area: main 을 지정하고, class=\"page\" 인 div 안에 class=\"main\" 인 요소를 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-3",
+  "content": {
+   "starter_code": "<!-- .page 에 grid-template-areas 를, .main 에 grid-area 를 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.page\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": ".page 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.page\\s*\\{[^}]*\\bgrid-template-areas\\s*:\\s*[\\\"']\\s*header\\s+header\\s*[\\\"']\\s*[\\\"']\\s*side\\s+main\\s*[\\\"']",
+     "message": ".page 에 grid-template-areas: \"header header\" \"side main\" 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.main\\s*\\{[^}]*\\bgrid-area\\s*:\\s*main\\b",
+     "message": ".main 에 grid-area: main 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?page[\\\"'\\s>]",
+     "message": "class=\"page\" 인 div 를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?main[\\\"'\\s>]",
+     "message": "class=\"main\" 인 요소를 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.page {\n  display: grid;\n  grid-template-columns: 150px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"side main\";\n}\n.header { grid-area: header; }\n.side { grid-area: side; }\n.main { grid-area: main; }\n</style>\n<div class=\"page\">\n  <div class=\"header\">머리글</div>\n  <div class=\"side\">메뉴</div>\n  <div class=\"main\">본문</div>\n</div>"
+  },
+  "explanation": "부모의 grid-template-areas 에 영역 이름으로 모양을 그리고, 항목마다 grid-area 로 이름을 주면 그 자리에 놓입니다.\n\n모범 답안:\n<style>\n.page {\n  display: grid;\n  grid-template-columns: 150px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"side main\";\n}\n.header { grid-area: header; }\n.side { grid-area: side; }\n.main { grid-area: main; }\n</style>\n<div class=\"page\">\n  <div class=\"header\">머리글</div>\n  <div class=\"side\">메뉴</div>\n  <div class=\"main\">본문</div>\n</div>"
+ },
+ {
+  "id": "html-33-4-mcq-1",
+  "type": "mcq",
+  "title": "Grid 속성 종합 개념",
+  "description": "Grid 속성과 하는 일이 바르게 짝지어진 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "choices": [
+    "repeat(3, 1fr) — 행(가로 줄) 3개를 만든다",
+    "span 2 — 2번 선에서 시작한다",
+    "display: grid — 자식 요소들을 숨긴다",
+    "gap — 칸과 칸 사이 간격을 정한다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"gap — 칸과 칸 사이 간격을 정한다\"예요. grid-template-columns 의 repeat(3, 1fr) 는 같은 너비의 열 3개, span 2 는 두 칸을 차지한다는 뜻입니다."
+ },
+ {
+  "id": "html-33-4-mcq-2",
+  "type": "mcq",
+  "title": "repeat 올바른 코드",
+  "description": "repeat() 를 써서 같은 너비의 열 3개를 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "choices": [
+    "<style>\n.grid {\n  display: grid;\n  grid-template-columns: repeat(1fr, 3);\n}\n</style>",
+    "<style>\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n}\n</style>",
+    "<style>\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3 1fr);\n}\n</style>",
+    "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 3 * 1fr;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. repeat(반복 횟수, 크기) 순서로 쓰고 두 값 사이에 쉼표를 넣습니다. repeat(3, 1fr) 는 1fr 1fr 1fr 과 같아요."
+ },
+ {
+  "id": "html-33-4-mcq-3",
+  "type": "mcq",
+  "title": "Grid 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 1~4 칸은 어떻게 배치될까요?\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 10px;\n}\n.wide { grid-column: span 2; }\n</style>\n<div class=\"grid\">\n  <div>1</div>\n  <div class=\"wide\">2</div>\n  <div>3</div>\n  <div>4</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "choices": [
+    "첫 줄에 1 과 두 칸 너비의 2, 둘째 줄에 3 과 4 가 놓인다",
+    "첫 줄에 1, 2, 3 이 한 칸씩, 둘째 줄에 4 가 놓인다",
+    "첫 줄에 1, 둘째 줄에 두 칸 너비의 2, 셋째 줄에 3 과 4 가 놓인다",
+    "모든 칸이 세로로 한 줄씩 쌓인다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"첫 줄에 1 과 두 칸 너비의 2, 둘째 줄에 3 과 4 가 놓인다\"예요. 1 다음 자리(2열)부터 두 칸이 비어 있어 2 가 2~3열을 차지하고, 3 과 4 는 다음 줄로 갑니다."
+ },
+ {
+  "id": "html-33-4-parsons-1",
+  "type": "parsons",
+  "title": "Grid 종합 순서 맞추기 1",
+  "description": ".grid 규칙에서 display: grid 를 먼저, repeat 로 같은 너비의 열 3개를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "fragments": [
+    ".grid {",
+    "  display: grid;",
+    "}",
+    "  grid-template-columns: repeat(3, 1fr);"
+   ],
+   "answer_order": [
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  "explanation": "repeat(3, 1fr) 는 1fr 을 3번 쓴 것과 같습니다.\n\n올바른 순서:\n1) .grid {\n2)   display: grid;\n3)   grid-template-columns: repeat(3, 1fr);\n4) }"
+ },
+ {
+  "id": "html-33-4-parsons-2",
+  "type": "parsons",
+  "title": "Grid 종합 순서 맞추기 2",
+  "description": ".grid 규칙에 display: grid, 열 3개, gap 10px 순서로 쓰고, 이어서 .wide 규칙을 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "fragments": [
+    ".grid {",
+    ".wide { grid-column: span 2; }",
+    "  display: grid;",
+    "  gap: 10px;",
+    "  grid-template-columns: repeat(3, 1fr);",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    2,
+    4,
+    3,
+    5,
+    1
+   ]
+  },
+  "explanation": "부모에서 열과 간격을 정하고, 넓게 보일 항목에만 span 2 를 줍니다.\n\n올바른 순서:\n1) .grid {\n2)   display: grid;\n3)   grid-template-columns: repeat(3, 1fr);\n4)   gap: 10px;\n5) }\n6) .wide { grid-column: span 2; }"
+ },
+ {
+  "id": "html-33-4-parsons-3",
+  "type": "parsons",
+  "title": "Grid 종합 순서 맞추기 3",
+  "description": "4열 그리드 .grid 규칙, .wide 규칙 순서로 style 을 쓰고, 그리드 div 안에 \"큰 사진\"(wide), \"작은 사진 1\", \"작은 사진 2\" 를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "  <div>작은 사진 1</div>",
+    "</style>",
+    "<div class=\"grid\">",
+    "  <div class=\"wide\">큰 사진</div>",
+    ".wide { grid-column: span 2; }",
+    ".grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }",
+    "  <div>작은 사진 2</div>",
+    "</div>"
+   ],
+   "answer_order": [
+    0,
+    6,
+    5,
+    2,
+    3,
+    4,
+    1,
+    7,
+    8
+   ]
+  },
+  "explanation": "4열 중 큰 사진이 두 칸, 작은 사진들이 한 칸씩 차지해 첫 줄이 꽉 찹니다.\n\n올바른 순서:\n1) <style>\n2) .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }\n3) .wide { grid-column: span 2; }\n4) </style>\n5) <div class=\"grid\">\n6)   <div class=\"wide\">큰 사진</div>\n7)   <div>작은 사진 1</div>\n8)   <div>작은 사진 2</div>\n9) </div>"
+ },
+ {
+  "id": "html-33-4-blank-1",
+  "type": "blank",
+  "title": "display: grid 빈칸",
+  "description": ".grid 가 그리드 컨테이너가 되도록 빈칸에 선언을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".grid {\n  {{1}};\n  grid-template-columns: repeat(3, 1fr);\n  gap: 10px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: grid",
+      "display:grid"
+     ],
+     "hint": "display 속성과 grid 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: grid\"예요. 부모를 grid 로 만들어야 열 정의와 gap, span 이 동작합니다."
+ },
+ {
+  "id": "html-33-4-blank-2",
+  "type": "blank",
+  "title": "repeat 빈칸",
+  "description": "1fr 을 3번 반복해 같은 너비의 열 3개를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".grid {\n  display: grid;\n  grid-template-columns: {{1}}3, 1fr);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "repeat("
+     ],
+     "hint": "같은 크기를 반복하는 함수 이름과 여는 괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"repeat(\"예요. repeat(3, 1fr) 는 1fr 1fr 1fr 을 짧게 쓴 것입니다. 함수 이름과 ( 사이는 띄우지 않아요."
+ },
+ {
+  "id": "html-33-4-blank-3",
+  "type": "blank",
+  "title": "span 2 빈칸",
+  "description": "어디에서 시작하든 .wide 항목이 열 두 칸을 차지하도록 span 을 써서 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".wide {\n  grid-column: {{1}};\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "span 2"
+     ],
+     "hint": "span 과 차지할 칸 수"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"span 2\"예요. span 2 는 시작 위치는 자동으로 두고 두 칸을 차지하게 합니다."
+ },
+ {
+  "id": "html-33-4-code-1",
+  "type": "code",
+  "title": "3열 그리드에서 두 칸 차지하기",
+  "description": "style 요소에서 .grid 에 display: grid, grid-template-columns: repeat(3, 1fr), gap: 10px 을 지정하고, .wide 에 grid-column: span 2 를 지정하세요. class=\"grid\" 인 div 안에 class=\"wide\" 인 항목을 포함해 항목 몇 개를 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-4",
+  "content": {
+   "starter_code": "<!-- 3열 .grid 에 gap 을 주고 .wide 가 두 칸을 차지하게 하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": ".grid 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{[^}]*\\bgrid-template-columns\\s*:\\s*(repeat\\(\\s*3\\s*,\\s*1fr\\s*\\)|1fr\\s+1fr\\s+1fr)",
+     "message": ".grid 에 grid-template-columns: repeat(3, 1fr) 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.grid\\s*\\{([^}]*[\\s;])?(grid-)?gap\\s*:\\s*10px\\b",
+     "message": ".grid 에 gap: 10px 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.wide\\s*\\{[^}]*\\bgrid-column\\s*:\\s*span\\s+2\\b",
+     "message": ".wide 에 grid-column: span 2 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?grid[\\\"'\\s>]",
+     "message": "class=\"grid\" 인 div 를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?wide[\\\"'\\s>]",
+     "message": "class=\"wide\" 인 항목을 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 10px;\n}\n.wide { grid-column: span 2; }\n</style>\n<div class=\"grid\">\n  <div class=\"wide\">1</div>\n  <div>2</div>\n  <div>3</div>\n  <div>4</div>\n</div>"
+  },
+  "explanation": "repeat(3, 1fr) 로 같은 너비의 열 3개를 만들고, gap 으로 칸 사이를 띄우며, span 2 로 항목이 두 칸을 차지하게 합니다.\n\n모범 답안:\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 10px;\n}\n.wide { grid-column: span 2; }\n</style>\n<div class=\"grid\">\n  <div class=\"wide\">1</div>\n  <div>2</div>\n  <div>3</div>\n  <div>4</div>\n</div>"
+ },
+ {
+  "id": "html-34-1-mcq-1",
+  "type": "mcq",
+  "title": "페이지 영역 나누기 개념",
+  "description": "body { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; } 안에 header, main, footer 를 차례로 넣었습니다. 각 영역의 높이는 어떻게 정해질까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "choices": [
+    "세 영역이 모두 같은 높이가 된다",
+    "footer 가 남는 높이를 모두 차지한다",
+    "header 와 footer 는 내용만큼 높고, 남는 높이는 모두 main 이 차지한다",
+    "main 의 높이가 1px 이 된다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"header 와 footer 는 내용만큼 높고, 남는 높이는 모두 main 이 차지한다\"예요. auto 는 내용 높이, 1fr 은 남는 공간을 뜻해서 가운데 행(main)이 늘어납니다."
+ },
+ {
+  "id": "html-34-1-mcq-2",
+  "type": "mcq",
+  "title": "그리드 행 설정 올바른 코드",
+  "description": "body 를 위에서부터 header, main, footer 세 행으로 나누는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "choices": [
+    "<style>\nbody {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n}\n</style>",
+    "<style>\nbody {\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n}\n</style>",
+    "<style>\nbody {\n  display: grid;\n  grid-template-rows: auto, 1fr, auto;\n}\n</style>",
+    "<style>\nbody {\n  display: grid;\n  grid-rows: auto 1fr auto;\n}\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 위아래로 쌓이는 행은 grid-template-rows 로 정하고, 값은 쉼표 없이 띄어 씁니다. grid-template-columns 를 쓰면 세 영역이 옆으로 나란히 놓여요."
+ },
+ {
+  "id": "html-34-1-mcq-3",
+  "type": "mcq",
+  "title": "그리드 행 설정 실행 결과",
+  "description": "다음 코드를 브라우저로 열면, 본문이 짧을 때 \"바닥글\" 은 어디에 보일까요?\n<style>\nbody {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  min-height: 100vh;\n  margin: 0;\n}\n</style>\n<header>머리글</header>\n<main>본문</main>\n<footer>바닥글</footer>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "choices": [
+    "본문 바로 아래, 화면 위쪽에",
+    "화면 맨 위, 머리글보다 위에",
+    "머리글 오른쪽 옆에",
+    "화면 맨 아래에"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"화면 맨 아래에\"예요. body 가 최소 화면 높이(100vh)를 갖고, 1fr 인 main 행이 남는 높이를 모두 차지하므로 footer 는 화면 맨 아래로 밀려납니다."
+ },
+ {
+  "id": "html-34-1-parsons-1",
+  "type": "parsons",
+  "title": "그리드 설정 순서 맞추기 1",
+  "description": "body 규칙에서 display: grid 를 먼저, 세 행 auto 1fr auto 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "fragments": [
+    "  display: grid;",
+    "  grid-template-rows: auto 1fr auto;",
+    "body {",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "body 를 grid 로 만든 뒤 grid-template-rows 로 위에서부터 행의 높이를 정합니다.\n\n올바른 순서:\n1) body {\n2)   display: grid;\n3)   grid-template-rows: auto 1fr auto;\n4) }"
+ },
+ {
+  "id": "html-34-1-parsons-2",
+  "type": "parsons",
+  "title": "그리드 설정 순서 맞추기 2",
+  "description": "style 안에 body 규칙을 쓰고, display: grid, 세 행 auto 1fr auto, 최소 높이 100vh 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "fragments": [
+    "  min-height: 100vh;",
+    "}",
+    "body {",
+    "  grid-template-rows: auto 1fr auto;",
+    "  display: grid;",
+    "</style>",
+    "<style>"
+   ],
+   "answer_order": [
+    6,
+    2,
+    4,
+    3,
+    0,
+    1,
+    5
+   ]
+  },
+  "explanation": "min-height: 100vh 로 body 가 적어도 화면 높이만큼 되게 하면, 1fr 행이 남는 높이를 채웁니다.\n\n올바른 순서:\n1) <style>\n2) body {\n3)   display: grid;\n4)   grid-template-rows: auto 1fr auto;\n5)   min-height: 100vh;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-34-1-parsons-3",
+  "type": "parsons",
+  "title": "그리드 설정 순서 맞추기 3",
+  "description": "body 를 세 행(auto 1fr auto) 그리드로 만드는 규칙(display 먼저)을 쓰고, 그 아래 머리글, 본문, 바닥글 영역을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "fragments": [
+    "<footer>영업시간 안내</footer>",
+    "</style>",
+    "}",
+    "  display: grid;",
+    "<style>",
+    "body {",
+    "<header>Flavor Fiesta</header>",
+    "<main>오늘의 메뉴</main>",
+    "  grid-template-rows: auto 1fr auto;"
+   ],
+   "answer_order": [
+    4,
+    5,
+    3,
+    8,
+    2,
+    1,
+    6,
+    7,
+    0
+   ]
+  },
+  "explanation": "body 의 자식인 header, main, footer 가 순서대로 첫째, 둘째, 셋째 행에 들어갑니다.\n\n올바른 순서:\n1) <style>\n2) body {\n3)   display: grid;\n4)   grid-template-rows: auto 1fr auto;\n5) }\n6) </style>\n7) <header>Flavor Fiesta</header>\n8) <main>오늘의 메뉴</main>\n9) <footer>영업시간 안내</footer>"
+ },
+ {
+  "id": "html-34-1-blank-1",
+  "type": "blank",
+  "title": "display: grid 빈칸",
+  "description": "body 가 그리드 컨테이너가 되도록 빈칸에 선언을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "body {\n  {{1}};\n  grid-template-rows: auto 1fr auto;\n  min-height: 100vh;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: grid",
+      "display:grid"
+     ],
+     "hint": "display 속성과 grid 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: grid\"예요. body 를 grid 로 만들어야 자식 영역들이 행에 나뉘어 들어갑니다."
+ },
+ {
+  "id": "html-34-1-blank-2",
+  "type": "blank",
+  "title": "grid-template-rows 빈칸",
+  "description": "body 를 위에서부터 세 행(내용 높이, 남는 높이, 내용 높이)으로 나누도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "body {\n  display: grid;\n  {{1}}: auto 1fr auto;\n  min-height: 100vh;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "grid-template-rows"
+     ],
+     "hint": "행(가로 줄)을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"grid-template-rows\"예요. 값 하나가 행 하나의 높이이고, 위에서부터 차례로 적용됩니다."
+ },
+ {
+  "id": "html-34-1-short-3",
+  "type": "short",
+  "title": "최소 높이 속성 이름 쓰기",
+  "description": "body 가 적어도 화면 높이(100vh)만큼은 되도록 하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "body {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  ___: 100vh;\n}",
+   "answer": [
+    "min-height"
+   ]
+  },
+  "explanation": "정답은 \"min-height\"예요. min-height: 100vh 는 요소의 높이가 화면 높이보다 작아지지 않게 합니다."
+ },
+ {
+  "id": "html-34-1-code-1",
+  "type": "code",
+  "title": "body 를 세 영역 그리드로 나누기",
+  "description": "style 요소에서 body 에 display: grid, grid-template-rows: auto 1fr auto, min-height: 100vh 를 지정하세요. 그리고 <header>, <main>, <footer> 요소를 차례로 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-1",
+  "content": {
+   "starter_code": "<!-- body 에 grid 를 설정하고 header, main, footer 를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])body\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": "body 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])body\\s*\\{[^}]*\\bgrid-template-rows\\s*:\\s*auto\\s+1fr\\s+auto\\b",
+     "message": "body 에 grid-template-rows: auto 1fr auto 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])body\\s*\\{[^}]*\\bmin-height\\s*:\\s*100vh\\b",
+     "message": "body 에 min-height: 100vh 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<header\\b[\\s\\S]*<main\\b[\\s\\S]*<footer\\b",
+     "message": "<header>, <main>, <footer> 를 차례로 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nbody {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  min-height: 100vh;\n  margin: 0;\n}\n</style>\n<header>Flavor Fiesta</header>\n<main>오늘의 메뉴</main>\n<footer>영업시간 11:00 ~ 21:00</footer>"
+  },
+  "explanation": "grid-template-rows: auto 1fr auto 는 머리글과 바닥글은 내용만큼, 가운데 본문은 남는 높이만큼 차지하게 합니다.\n\n모범 답안:\n<style>\nbody {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  min-height: 100vh;\n  margin: 0;\n}\n</style>\n<header>Flavor Fiesta</header>\n<main>오늘의 메뉴</main>\n<footer>영업시간 11:00 ~ 21:00</footer>"
+ },
+ {
+  "id": "html-34-2-mcq-1",
+  "type": "mcq",
+  "title": "헤더 배경과 정렬 개념",
+  "description": "헤더의 배경색을 정하는 속성과, 글자를 가운데로 정렬하는 속성이 바르게 짝지어진 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "choices": [
+    "color / align",
+    "background / text-align",
+    "background / center",
+    "border / text-align"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"background / text-align\"이에요. background 는 배경을, text-align 은 글자의 가로 정렬을 정합니다. color 는 글자색이에요."
+ },
+ {
+  "id": "html-34-2-mcq-2",
+  "type": "mcq",
+  "title": "헤더 배경 올바른 코드",
+  "description": "<header> 요소의 배경을 주황색 #ff6b35 로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "choices": [
+    "<style>\nheader {\n  background: ff6b35;\n}\n</style>",
+    "<style>\nheader {\n  color: #ff6b35;\n}\n</style>",
+    "<style>\nheader {\n  background: #ff6b35;\n}\n</style>",
+    "<style>\n#header {\n  background: #ff6b35;\n}\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 색 코드는 # 를 꼭 붙이고, 배경은 background 로 정합니다. #header 는 id=\"header\" 인 요소를 고르므로 <header> 태그에는 적용되지 않아요."
+ },
+ {
+  "id": "html-34-2-mcq-3",
+  "type": "mcq",
+  "title": "헤더 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 헤더는 어떻게 보일까요?\n<style>\nheader {\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n}\n</style>\n<header>\n  <h1>Flavor Fiesta</h1>\n</header>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "choices": [
+    "흰 배경 위에 주황색 글자로 보인다",
+    "주황색 테두리만 생기고 배경은 흰색이다",
+    "주황 배경 위에 흰 글자로 보이지만, 배경이 글자에 딱 붙어 여백이 없다",
+    "주황 배경 위에 흰 글자로 보이고, 둘레에 20px 여백이 있다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"주황 배경 위에 흰 글자로 보이고, 둘레에 20px 여백이 있다\"예요. background 는 배경, color 는 글자색(안쪽 h1 에도 물려짐), padding 은 안쪽 여백을 만듭니다."
+ },
+ {
+  "id": "html-34-2-parsons-1",
+  "type": "parsons",
+  "title": "헤더 순서 맞추기 1",
+  "description": "header 규칙에서 배경 #ff6b35 를 먼저, 글자색 white 를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "fragments": [
+    "  color: white;",
+    "header {",
+    "}",
+    "  background: #ff6b35;"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "header 선택자로 <header> 요소를 고르고 { } 안에 배경과 글자색을 씁니다.\n\n올바른 순서:\n1) header {\n2)   background: #ff6b35;\n3)   color: white;\n4) }"
+ },
+ {
+  "id": "html-34-2-parsons-2",
+  "type": "parsons",
+  "title": "헤더 순서 맞추기 2",
+  "description": "style 안에 header 규칙을 쓰고 배경 #ff6b35, 글자색 white, 안쪽 여백 20px 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "fragments": [
+    "<style>",
+    "}",
+    "header {",
+    "  padding: 20px;",
+    "  color: white;",
+    "  background: #ff6b35;",
+    "</style>"
+   ],
+   "answer_order": [
+    0,
+    2,
+    5,
+    4,
+    3,
+    1,
+    6
+   ]
+  },
+  "explanation": "padding 을 주면 배경이 글자에 딱 붙지 않고 넉넉해 보입니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background: #ff6b35;\n4)   color: white;\n5)   padding: 20px;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-34-2-parsons-3",
+  "type": "parsons",
+  "title": "헤더 순서 맞추기 3",
+  "description": "배경 #ff6b35, 안쪽 여백 20px, 가운데 정렬 순서로 header 규칙을 쓰고, 그 아래 \"Flavor Fiesta\" 제목이 든 header 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "fragments": [
+    "  padding: 20px;",
+    "}",
+    "<style>",
+    "<header><h1>Flavor Fiesta</h1></header>",
+    "  background: #ff6b35;",
+    "header {",
+    "</style>",
+    "  text-align: center;"
+   ],
+   "answer_order": [
+    2,
+    5,
+    4,
+    0,
+    7,
+    1,
+    6,
+    3
+   ]
+  },
+  "explanation": "text-align: center 는 header 안쪽 글자에도 물려져 제목이 가운데에 놓입니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background: #ff6b35;\n4)   padding: 20px;\n5)   text-align: center;\n6) }\n7) </style>\n8) <header><h1>Flavor Fiesta</h1></header>"
+ },
+ {
+  "id": "html-34-2-blank-1",
+  "type": "blank",
+  "title": "header 선택자 빈칸",
+  "description": "<header> 요소를 꾸미도록 빈칸에 선택자와 여는 중괄호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "header {",
+      "header{"
+     ],
+     "hint": "header 요소 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"header {\"예요. 태그 이름으로 요소를 고르고 { 로 선언을 시작합니다."
+ },
+ {
+  "id": "html-34-2-blank-2",
+  "type": "blank",
+  "title": "배경 속성 빈칸",
+  "description": "헤더의 배경을 주황색 #ff6b35 로 지정하도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "header {\n  {{1}}: #ff6b35;\n  color: white;\n  padding: 20px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "background",
+      "background-color"
+     ],
+     "hint": "배경을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"background\"예요. background(또는 background-color)로 요소의 배경색을 정합니다."
+ },
+ {
+  "id": "html-34-2-short-3",
+  "type": "short",
+  "title": "정렬 속성 이름 쓰기",
+  "description": "헤더 안 글자를 가운데로 정렬하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "header {\n  background: #ff6b35;\n  color: white;\n  ___: center;\n}",
+   "answer": [
+    "text-align"
+   ]
+  },
+  "explanation": "정답은 \"text-align\"이에요. text-align: center 는 요소 안 글자를 가로 가운데로 정렬합니다."
+ },
+ {
+  "id": "html-34-2-code-1",
+  "type": "code",
+  "title": "헤더 영역 꾸미기",
+  "description": "style 요소에서 header 에 배경(background)을 #ff6b35, 글자색(color)을 white, 안쪽 여백(padding)을 20px 로 지정하고, 사이트 이름이 든 <header> 요소를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "content": {
+   "starter_code": "<!-- header 에 배경, 글자색, 안쪽 여백을 주고 header 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])header\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#ff6b35\\b",
+     "message": "header 의 배경을 #ff6b35 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])header\\s*\\{([^}]*[\\s;])?color\\s*:\\s*(white|#fff|#ffffff)\\b",
+     "message": "header 의 글자색을 color: white 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])header\\s*\\{[^}]*\\bpadding\\s*:\\s*20px\\b",
+     "message": "header 에 padding: 20px 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<header\\b[^>]*>[\\s\\S]*</header>",
+     "message": "<header> ... </header> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nheader {\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n  text-align: center;\n}\n</style>\n<header>\n  <h1>Flavor Fiesta</h1>\n</header>"
+  },
+  "explanation": "background 로 배경, color 로 글자색, padding 으로 안쪽 여백을 정하면 눈에 띄는 헤더가 됩니다.\n\n모범 답안:\n<style>\nheader {\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n  text-align: center;\n}\n</style>\n<header>\n  <h1>Flavor Fiesta</h1>\n</header>"
+ },
+ {
+  "id": "html-34-3-mcq-1",
+  "type": "mcq",
+  "title": "자동 열 개념",
+  "description": "main 에 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 를 주면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "choices": [
+    "카드가 최소 200px 를 지키면서, 화면 너비에 들어갈 수 있는 만큼 열이 만들어진다",
+    "언제나 열 200개가 만들어진다",
+    "카드 너비가 언제나 정확히 200px 로 고정된다",
+    "카드가 한 줄에 하나씩 세로로만 쌓인다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"카드가 최소 200px 를 지키면서, 화면 너비에 들어갈 수 있는 만큼 열이 만들어진다\"예요. minmax(200px, 1fr) 는 최소 200px, 최대 1fr 이고, auto-fit 이 들어갈 수 있는 열 개수를 알아서 정합니다."
+ },
+ {
+  "id": "html-34-3-mcq-2",
+  "type": "mcq",
+  "title": "자동 열 올바른 코드",
+  "description": "카드가 최소 200px 를 유지하면서 화면 너비에 맞게 열 개수가 바뀌도록 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "choices": [
+    "<style>\nmain {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px 1fr));\n}\n</style>",
+    "<style>\nmain {\n  display: grid;\n  grid-template-columns: repeat(minmax(200px, 1fr), auto-fit);\n}\n</style>",
+    "<style>\nmain {\n  display: grid;\n  grid-template-columns: auto-fit(200px, 1fr);\n}\n</style>",
+    "<style>\nmain {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. repeat(반복 횟수, 크기) 순서에서 횟수 자리에 auto-fit, 크기 자리에 minmax(최소, 최대) 를 쓰고, 값 사이에는 쉼표를 넣습니다."
+ },
+ {
+  "id": "html-34-3-mcq-3",
+  "type": "mcq",
+  "title": "메인 그리드 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 카드 4개는 어떻게 놓일까요?\n<style>\nmain {\n  width: 700px;\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}\n</style>\n<main>\n  <div>타코</div>\n  <div>부리토</div>\n  <div>나초</div>\n  <div>퀘사디아</div>\n</main>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "choices": [
+    "한 줄에 4개가 모두 놓인다",
+    "첫 줄에 3개, 둘째 줄에 1개가 놓인다",
+    "두 줄에 2개씩 놓인다",
+    "한 줄에 1개씩 4줄로 놓인다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"첫 줄에 3개, 둘째 줄에 1개가 놓인다\"예요. 700px 안에 200px 이상인 열은 간격 16px 을 넣어도 3개(200×3 + 16×2 = 632px)까지 들어가고, 4개(848px)는 넘칩니다."
+ },
+ {
+  "id": "html-34-3-parsons-1",
+  "type": "parsons",
+  "title": "메인 그리드 순서 맞추기 1",
+  "description": "main 규칙에서 display: grid 를 먼저, 자동 열 설정을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));",
+    "  display: grid;",
+    "main {"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "main 을 grid 로 만든 뒤 열을 정하면 안의 카드들이 격자로 놓입니다.\n\n올바른 순서:\n1) main {\n2)   display: grid;\n3)   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n4) }"
+ },
+ {
+  "id": "html-34-3-parsons-2",
+  "type": "parsons",
+  "title": "메인 그리드 순서 맞추기 2",
+  "description": "style 안에 main 규칙을 쓰고 display: grid, 자동 열 설정, 간격 16px 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "fragments": [
+    "  gap: 16px;",
+    "</style>",
+    "  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));",
+    "}",
+    "main {",
+    "  display: grid;",
+    "<style>"
+   ],
+   "answer_order": [
+    6,
+    4,
+    5,
+    2,
+    0,
+    3,
+    1
+   ]
+  },
+  "explanation": "gap 으로 카드 사이를 띄우면 격자가 더 보기 좋아집니다.\n\n올바른 순서:\n1) <style>\n2) main {\n3)   display: grid;\n4)   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n5)   gap: 16px;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-34-3-parsons-3",
+  "type": "parsons",
+  "title": "메인 그리드 순서 맞추기 3",
+  "description": "최소 150px 자동 열 그리드인 main 규칙을 style 에 쓰고, main 안에 \"타코\", \"부리토\", \"나초\" 카드를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "fragments": [
+    "<style>",
+    "main { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }",
+    "  <div class=\"card\">타코</div>",
+    "</style>",
+    "  <div class=\"card\">나초</div>",
+    "</main>",
+    "  <div class=\"card\">부리토</div>",
+    "<main>"
+   ],
+   "answer_order": [
+    0,
+    1,
+    3,
+    7,
+    2,
+    6,
+    4,
+    5
+   ]
+  },
+  "explanation": "minmax 의 최소값을 줄이면 같은 너비에 더 많은 열이 들어갑니다.\n\n올바른 순서:\n1) <style>\n2) main { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }\n3) </style>\n4) <main>\n5)   <div class=\"card\">타코</div>\n6)   <div class=\"card\">부리토</div>\n7)   <div class=\"card\">나초</div>\n8) </main>"
+ },
+ {
+  "id": "html-34-3-blank-1",
+  "type": "blank",
+  "title": "main 선택자 빈칸",
+  "description": "<main> 요소 안의 카드들을 격자로 배치하도록 빈칸에 선택자와 여는 중괄호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "main {",
+      "main{"
+     ],
+     "hint": "main 요소 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"main {\"예요. 태그 이름 main 으로 <main> 요소를 고릅니다."
+ },
+ {
+  "id": "html-34-3-blank-2",
+  "type": "blank",
+  "title": "display: grid 빈칸",
+  "description": "main 이 그리드 컨테이너가 되도록 빈칸에 선언을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "main {\n  {{1}};\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: grid",
+      "display:grid"
+     ],
+     "hint": "display 속성과 grid 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: grid\"예요. 부모가 grid 여야 grid-template-columns 와 gap 이 동작합니다."
+ },
+ {
+  "id": "html-34-3-short-3",
+  "type": "short",
+  "title": "minmax 함수 이름 쓰기",
+  "description": "열 너비를 최소 200px, 최대 1fr 로 정하는 함수 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "main {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, ___(200px, 1fr));\n}",
+   "answer": [
+    "minmax"
+   ]
+  },
+  "explanation": "정답은 \"minmax\"예요. minmax(최소, 최대) 는 크기의 범위를 정해서, 열이 200px 보다 좁아지지 않게 합니다."
+ },
+ {
+  "id": "html-34-3-code-1",
+  "type": "code",
+  "title": "메인에 카드 그리드 배치하기",
+  "description": "style 요소에서 main 에 display: grid, grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)), gap: 16px 을 지정하세요. 그리고 <main> 안에 카드 div 를 2개 이상 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-3",
+  "content": {
+   "starter_code": "<!-- main 에 카드 grid 를 설정하고 카드 div 를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])main\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": "main 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])main\\s*\\{[^}]*\\bgrid-template-columns\\s*:\\s*repeat\\(\\s*auto-(fit|fill)\\s*,\\s*minmax\\(\\s*200px\\s*,\\s*1fr\\s*\\)\\s*\\)",
+     "message": "main 에 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])main\\s*\\{([^}]*[\\s;])?(grid-)?gap\\s*:\\s*16px\\b",
+     "message": "main 에 gap: 16px 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<main\\b[^>]*>[\\s\\S]*<div\\b[\\s\\S]*<div\\b[\\s\\S]*</main>",
+     "message": "<main> 안에 카드 div 를 2개 이상 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nmain {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}\n</style>\n<main>\n  <div class=\"card\">타코</div>\n  <div class=\"card\">부리토</div>\n  <div class=\"card\">나초</div>\n</main>"
+  },
+  "explanation": "repeat(auto-fit, minmax(200px, 1fr)) 는 화면 너비에 맞춰 열 개수를 자동으로 정해, 좁은 화면에서도 카드가 알맞게 줄바꿈됩니다.\n\n모범 답안:\n<style>\nmain {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}\n</style>\n<main>\n  <div class=\"card\">타코</div>\n  <div class=\"card\">부리토</div>\n  <div class=\"card\">나초</div>\n</main>"
+ },
+ {
+  "id": "html-34-4-mcq-1",
+  "type": "mcq",
+  "title": "푸터 가운데 정렬 개념",
+  "description": "footer { text-align: center; } 는 무엇을 가운데로 정렬할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "choices": [
+    "footer 상자를 화면 세로 가운데로 옮긴다",
+    "footer 를 페이지 맨 위로 옮긴다",
+    "footer 의 배경만 가운데에 그린다",
+    "footer 안의 글자를 가로 가운데로 모은다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"footer 안의 글자를 가로 가운데로 모은다\"예요. text-align 은 상자 자체가 아니라 그 안의 글자(인라인 내용)를 정렬합니다."
+ },
+ {
+  "id": "html-34-4-mcq-2",
+  "type": "mcq",
+  "title": "푸터 정렬 올바른 코드",
+  "description": "<footer> 요소 안의 글자를 가운데 정렬하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "choices": [
+    "<style>\nfooter {\n  text-align: middle;\n}\n</style>",
+    "<style>\nfooter {\n  text-align: center;\n}\n</style>",
+    "<style>\nfooter {\n  align: center;\n}\n</style>",
+    "<style>\n.footer {\n  text-align: center;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 속성 이름은 text-align, 값은 center 입니다. .footer 는 class=\"footer\" 인 요소를 고르므로 <footer> 태그에는 적용되지 않아요."
+ },
+ {
+  "id": "html-34-4-mcq-3",
+  "type": "mcq",
+  "title": "푸터 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 푸터 안 문단은 어떻게 보일까요?\n<style>\nfooter {\n  background: #222;\n  color: white;\n  text-align: center;\n  padding: 16px;\n}\n</style>\n<footer>\n  <p>© Flavor Fiesta</p>\n</footer>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "choices": [
+    "어두운 배경 위에 흰 글자로, 가운데에 보인다",
+    "어두운 배경 위에 흰 글자로, 왼쪽에 보인다",
+    "어두운 배경 위에 검은 글자라 잘 보이지 않는다",
+    "흰 배경 위에 검은 글자로, 가운데에 보인다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"어두운 배경 위에 흰 글자로, 가운데에 보인다\"예요. color 와 text-align 은 footer 안의 p 에도 물려지므로 문단 글자도 흰색으로 가운데에 놓입니다."
+ },
+ {
+  "id": "html-34-4-parsons-1",
+  "type": "parsons",
+  "title": "푸터 순서 맞추기 1",
+  "description": "footer 규칙에서 배경 #222 를 먼저, 가운데 정렬을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "fragments": [
+    "footer {",
+    "  text-align: center;",
+    "}",
+    "  background: #222;"
+   ],
+   "answer_order": [
+    0,
+    3,
+    1,
+    2
+   ]
+  },
+  "explanation": "footer 선택자로 <footer> 요소를 고르고 { } 안에 선언을 씁니다.\n\n올바른 순서:\n1) footer {\n2)   background: #222;\n3)   text-align: center;\n4) }"
+ },
+ {
+  "id": "html-34-4-parsons-2",
+  "type": "parsons",
+  "title": "푸터 순서 맞추기 2",
+  "description": "style 안에 footer 규칙을 쓰고 배경 #222, 글자색 white, 가운데 정렬 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "}",
+    "  background: #222;",
+    "footer {",
+    "  text-align: center;",
+    "  color: white;",
+    "</style>"
+   ],
+   "answer_order": [
+    0,
+    3,
+    2,
+    5,
+    4,
+    1,
+    6
+   ]
+  },
+  "explanation": "어두운 배경에는 밝은 글자색을 함께 주어야 글자가 잘 보입니다.\n\n올바른 순서:\n1) <style>\n2) footer {\n3)   background: #222;\n4)   color: white;\n5)   text-align: center;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-34-4-parsons-3",
+  "type": "parsons",
+  "title": "푸터 순서 맞추기 3",
+  "description": "배경 #222, 가운데 정렬, 안쪽 여백 16px 순서로 footer 규칙을 쓰고, 그 아래 영업시간 문단이 든 footer 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "fragments": [
+    "footer {",
+    "}",
+    "  text-align: center;",
+    "<style>",
+    "  padding: 16px;",
+    "<footer><p>영업시간 11:00 ~ 21:00</p></footer>",
+    "  background: #222;",
+    "</style>"
+   ],
+   "answer_order": [
+    3,
+    0,
+    6,
+    2,
+    4,
+    1,
+    7,
+    5
+   ]
+  },
+  "explanation": "padding 은 푸터 안쪽에 여백을 만들어 글자가 배경 가장자리에 붙지 않게 합니다.\n\n올바른 순서:\n1) <style>\n2) footer {\n3)   background: #222;\n4)   text-align: center;\n5)   padding: 16px;\n6) }\n7) </style>\n8) <footer><p>영업시간 11:00 ~ 21:00</p></footer>"
+ },
+ {
+  "id": "html-34-4-blank-1",
+  "type": "blank",
+  "title": "footer 선택자 빈칸",
+  "description": "<footer> 요소를 꾸미도록 빈칸에 선택자와 여는 중괄호를 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  background: #222;\n  color: white;\n  text-align: center;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "footer {",
+      "footer{"
+     ],
+     "hint": "footer 요소 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"footer {\"예요. 태그 이름 footer 로 <footer> 요소를 고릅니다."
+ },
+ {
+  "id": "html-34-4-blank-2",
+  "type": "blank",
+  "title": "text-align 빈칸",
+  "description": "푸터 안 글자를 가운데로 정렬하도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "footer {\n  background: #222;\n  color: white;\n  {{1}}: center;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "text-align"
+     ],
+     "hint": "글자의 가로 정렬 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"text-align\"이에요. text-align: center 는 요소 안 글자를 가로 가운데에 놓습니다."
+ },
+ {
+  "id": "html-34-4-short-3",
+  "type": "short",
+  "title": "안쪽 여백 속성 이름 쓰기",
+  "description": "푸터 내용 둘레(안쪽)에 16px 여백을 주는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "footer {\n  background: #222;\n  color: white;\n  text-align: center;\n  ___: 16px;\n}",
+   "answer": [
+    "padding"
+   ]
+  },
+  "explanation": "정답은 \"padding\"이에요. padding 은 테두리 안쪽, 내용 둘레의 여백을 만듭니다."
+ },
+ {
+  "id": "html-34-4-code-1",
+  "type": "code",
+  "title": "푸터 영역 꾸미기",
+  "description": "style 요소에서 footer 에 배경(background) #222, 글자색(color) white, 가운데 정렬(text-align: center), 안쪽 여백(padding) 16px 을 지정하고, 내용이 든 <footer> 요소를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-4",
+  "content": {
+   "starter_code": "<!-- footer 에 배경, 글자색, 가운데 정렬, 안쪽 여백을 주고 footer 요소를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])footer\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#222(222)?\\b",
+     "message": "footer 의 배경을 #222 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])footer\\s*\\{([^}]*[\\s;])?color\\s*:\\s*(white|#fff|#ffffff)\\b",
+     "message": "footer 의 글자색을 color: white 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])footer\\s*\\{[^}]*\\btext-align\\s*:\\s*center\\b",
+     "message": "footer 에 text-align: center 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])footer\\s*\\{[^}]*\\bpadding\\s*:\\s*16px\\b",
+     "message": "footer 에 padding: 16px 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<footer\\b[^>]*>[\\s\\S]*</footer>",
+     "message": "<footer> ... </footer> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nfooter {\n  background: #222;\n  color: white;\n  text-align: center;\n  padding: 16px;\n}\n</style>\n<footer>\n  <p>© Flavor Fiesta</p>\n</footer>"
+  },
+  "explanation": "푸터는 어두운 배경에 밝은 글자, 가운데 정렬, 넉넉한 padding 으로 페이지 마무리를 깔끔하게 보여 줍니다.\n\n모범 답안:\n<style>\nfooter {\n  background: #222;\n  color: white;\n  text-align: center;\n  padding: 16px;\n}\n</style>\n<footer>\n  <p>© Flavor Fiesta</p>\n</footer>"
+ },
+ {
+  "id": "html-35-1-mcq-1",
+  "type": "mcq",
+  "title": "활성 메뉴 선택자 개념",
+  "description": "nav a.active 선택자는 어떤 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "choices": [
+    "nav 안의 모든 a 요소",
+    "nav 밖까지 포함해 active 클래스가 붙은 모든 요소",
+    "nav 안에 있는 a 요소 중 active 클래스가 붙은 것",
+    "nav 요소 중 active 클래스가 붙은 것"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"nav 안에 있는 a 요소 중 active 클래스가 붙은 것\"이에요. a.active 처럼 태그와 클래스를 붙여 쓰면 두 조건을 모두 만족하는 요소만 고르고, 앞의 nav 와 띄어 쓰면 nav 안에 있는 것만 고릅니다."
+ },
+ {
+  "id": "html-35-1-mcq-2",
+  "type": "mcq",
+  "title": "활성 메뉴 올바른 코드",
+  "description": "nav 안에서 class=\"active\" 인 링크만 글자를 굵게 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "choices": [
+    "<style>\nnav a .active {\n  font-weight: bold;\n}\n</style>",
+    "<style>\nnav a.active {\n  font-weight: bold;\n}\n</style>",
+    "<style>\nnav a.active {\n  font-style: bold;\n}\n</style>",
+    "<style>\nnav a#active {\n  font-weight: bold;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. a 와 .active 를 띄어 쓰면 a 안의 .active 요소를 고르게 되고, # 은 id 를 고릅니다. 글자 굵기는 font-weight 로 정해요."
+ },
+ {
+  "id": "html-35-1-mcq-3",
+  "type": "mcq",
+  "title": "활성 메뉴 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 굵은 글자에 아래쪽 2px 선이 생기는 링크는 무엇일까요?\n<style>\nnav a.active {\n  font-weight: bold;\n  border-bottom: 2px solid;\n}\n</style>\n<nav>\n  <a href=\"#\">홈</a>\n  <a href=\"#\" class=\"active\">메뉴</a>\n  <a href=\"#\">예약</a>\n</nav>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "choices": [
+    "\"홈\" 만",
+    "세 링크 모두",
+    "아무 링크도 바뀌지 않는다",
+    "\"메뉴\" 만"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"메뉴\" 만이에요. class=\"active\" 가 붙은 링크만 nav a.active 에 해당하므로, 그 링크만 굵어지고 아래쪽 테두리가 생깁니다."
+ },
+ {
+  "id": "html-35-1-parsons-1",
+  "type": "parsons",
+  "title": "활성 메뉴 순서 맞추기 1",
+  "description": "nav a.active 규칙에서 굵은 글자를 먼저, 아래쪽 2px 선을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "fragments": [
+    "  border-bottom: 2px solid;",
+    "nav a.active {",
+    "}",
+    "  font-weight: bold;"
+   ],
+   "answer_order": [
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "현재 메뉴를 굵게 하고 아래쪽 테두리를 주면 지금 보고 있는 페이지가 눈에 띕니다.\n\n올바른 순서:\n1) nav a.active {\n2)   font-weight: bold;\n3)   border-bottom: 2px solid;\n4) }"
+ },
+ {
+  "id": "html-35-1-parsons-2",
+  "type": "parsons",
+  "title": "활성 메뉴 순서 맞추기 2",
+  "description": "\"메뉴\" 링크만 굵게 보이도록 style 을 먼저 쓰고, nav 안에 \"홈\", \"메뉴\"(현재 메뉴) 링크를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "fragments": [
+    "  <a href=\"#\">홈</a>",
+    "<style>",
+    "</style>",
+    "nav a.active { font-weight: bold; }",
+    "</nav>",
+    "<nav>",
+    "  <a href=\"#\" class=\"active\">메뉴</a>"
+   ],
+   "answer_order": [
+    1,
+    3,
+    2,
+    5,
+    0,
+    6,
+    4
+   ]
+  },
+  "explanation": "강조하고 싶은 링크에만 class=\"active\" 를 붙이면 nav a.active 규칙이 그 링크에만 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) nav a.active { font-weight: bold; }\n3) </style>\n4) <nav>\n5)   <a href=\"#\">홈</a>\n6)   <a href=\"#\" class=\"active\">메뉴</a>\n7) </nav>"
+ },
+ {
+  "id": "html-35-1-parsons-3",
+  "type": "parsons",
+  "title": "활성 메뉴 순서 맞추기 3",
+  "description": "굵은 글자, 아래쪽 2px 선 순서로 nav a.active 규칙을 쓰고, 그 아래 nav 안에 현재 메뉴 \"홈\" 과 \"예약\" 링크를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "fragments": [
+    "nav a.active {",
+    "}",
+    "  font-weight: bold;",
+    "<style>",
+    "</nav>",
+    "</style>",
+    "<nav>",
+    "  border-bottom: 2px solid;",
+    "  <a href=\"#\" class=\"active\">홈</a> <a href=\"#\">예약</a>"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    7,
+    1,
+    5,
+    6,
+    8,
+    4
+   ]
+  },
+  "explanation": "border-bottom 에 색을 적지 않으면 글자색과 같은 색의 선이 그려집니다.\n\n올바른 순서:\n1) <style>\n2) nav a.active {\n3)   font-weight: bold;\n4)   border-bottom: 2px solid;\n5) }\n6) </style>\n7) <nav>\n8)   <a href=\"#\" class=\"active\">홈</a> <a href=\"#\">예약</a>\n9) </nav>"
+ },
+ {
+  "id": "html-35-1-blank-1",
+  "type": "blank",
+  "title": "a.active 빈칸",
+  "description": "nav 안의 링크(a) 중 class=\"active\" 인 것만 고르도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "nav {{1}} {\n  font-weight: bold;\n  border-bottom: 2px solid;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "a.active"
+     ],
+     "hint": "태그 이름과 클래스 이름을 붙여서"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"a.active\"예요. 태그 이름 뒤에 띄우지 않고 .클래스 를 붙이면 그 클래스를 가진 그 태그만 고릅니다."
+ },
+ {
+  "id": "html-35-1-blank-2",
+  "type": "blank",
+  "title": "font-weight 빈칸",
+  "description": "현재 메뉴의 글자를 굵게 만들도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "nav a.active {\n  {{1}}: bold;\n  border-bottom: 2px solid;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-weight"
+     ],
+     "hint": "글자 굵기 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-weight\"예요. font-weight: bold 는 글자를 굵게 합니다."
+ },
+ {
+  "id": "html-35-1-short-3",
+  "type": "short",
+  "title": "아래쪽 테두리 속성 이름 쓰기",
+  "description": "현재 메뉴 아래쪽에만 2px 선을 긋는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "nav a.active {\n  font-weight: bold;\n  ___: 2px solid;\n}",
+   "answer": [
+    "border-bottom"
+   ]
+  },
+  "explanation": "정답은 \"border-bottom\"이에요. border-bottom 은 요소의 아래쪽 테두리만 정합니다."
+ },
+ {
+  "id": "html-35-1-code-1",
+  "type": "code",
+  "title": "현재 메뉴 강조하기",
+  "description": "style 요소에서 nav a.active 선택자로 글자를 굵게(font-weight: bold) 하고 아래쪽 선(border-bottom: 2px solid)을 주세요. 그리고 <nav> 안에 링크(a)를 2개 이상 만들고 그중 하나에 class=\"active\" 를 붙이세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-1",
+  "content": {
+   "starter_code": "<!-- nav a.active 를 굵게 하고 밑줄(border-bottom)을 준 뒤 nav 메뉴를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "a\\.active\\s*\\{[^}]*\\bfont-weight\\s*:\\s*(bold|bolder|[6-9]00)\\b",
+     "message": "nav a.active 에 font-weight: bold 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "a\\.active\\s*\\{[^}]*\\bborder-bottom\\s*:[^;}]*\\bsolid\\b",
+     "message": "nav a.active 에 border-bottom: 2px solid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<nav\\b[^>]*>[\\s\\S]*</nav>",
+     "message": "<nav> ... </nav> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<nav\\b[^>]*>[\\s\\S]*<a\\b[\\s\\S]*<a\\b[\\s\\S]*</nav>",
+     "message": "nav 안에 링크(a)를 2개 이상 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<a\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?active[\\\"'\\s>]",
+     "message": "링크 하나에 class=\"active\" 를 붙여요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nnav a.active {\n  font-weight: bold;\n  border-bottom: 2px solid;\n}\n</style>\n<nav>\n  <a href=\"#\" class=\"active\">홈</a>\n  <a href=\"#\">메뉴</a>\n  <a href=\"#\">예약</a>\n</nav>"
+  },
+  "explanation": "현재 보고 있는 메뉴에만 class=\"active\" 를 붙이고 a.active 선택자로 꾸미면, 방문자가 지금 어디에 있는지 알 수 있습니다.\n\n모범 답안:\n<style>\nnav a.active {\n  font-weight: bold;\n  border-bottom: 2px solid;\n}\n</style>\n<nav>\n  <a href=\"#\" class=\"active\">홈</a>\n  <a href=\"#\">메뉴</a>\n  <a href=\"#\">예약</a>\n</nav>"
+ },
+ {
+  "id": "html-35-2-mcq-1",
+  "type": "mcq",
+  "title": "nth-child(even) 개념",
+  "description": "tr:nth-child(even) 은 어떤 행을 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "choices": [
+    "1, 3, 5번째처럼 홀수 번째 행",
+    "마지막 행 하나",
+    "2, 4, 6번째처럼 짝수 번째 행",
+    "표의 모든 행"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"2, 4, 6번째처럼 짝수 번째 행\"이에요. even 은 짝수, odd 는 홀수를 뜻하고, 번호는 같은 부모 안에서 1부터 셉니다."
+ },
+ {
+  "id": "html-35-2-mcq-2",
+  "type": "mcq",
+  "title": "줄무늬 표 올바른 코드",
+  "description": "표의 짝수 번째 행 배경을 #f2f2f2 로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "choices": [
+    "<style>\ntr:nth-child(even) { background: #f2f2f2; }\n</style>",
+    "<style>\ntr:nth-child(odd) { background: #f2f2f2; }\n</style>",
+    "<style>\ntr:nth-child even { background: #f2f2f2; }\n</style>",
+    "<style>\ntr::nth-child(even) { background: #f2f2f2; }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. :nth-child() 는 콜론 하나에 괄호를 붙여 쓰고, 짝수는 even 입니다. odd 는 홀수 행을 고릅니다."
+ },
+ {
+  "id": "html-35-2-mcq-3",
+  "type": "mcq",
+  "title": "줄무늬 표 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 회색 배경으로 보이는 행은 무엇일까요?\n<style>\ntr:nth-child(even) { background: #f2f2f2; }\n</style>\n<table>\n  <tr><td>사과</td></tr>\n  <tr><td>바나나</td></tr>\n  <tr><td>체리</td></tr>\n  <tr><td>포도</td></tr>\n</table>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "choices": [
+    "사과, 체리",
+    "포도 만",
+    "네 행 모두",
+    "바나나, 포도"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"바나나, 포도\"예요. 바나나는 2번째, 포도는 4번째 행이라 짝수(even) 행에 해당합니다."
+ },
+ {
+  "id": "html-35-2-parsons-1",
+  "type": "parsons",
+  "title": "줄무늬 표 순서 맞추기 1",
+  "description": "짝수 번째 행의 배경을 #f2f2f2 로 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "fragments": [
+    "}",
+    "tr:nth-child(even) {",
+    "  background: #f2f2f2;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "tr 뒤에 :nth-child(even) 을 붙이면 짝수 번째 행만 고릅니다.\n\n올바른 순서:\n1) tr:nth-child(even) {\n2)   background: #f2f2f2;\n3) }"
+ },
+ {
+  "id": "html-35-2-parsons-2",
+  "type": "parsons",
+  "title": "줄무늬 표 순서 맞추기 2",
+  "description": "짝수 행 규칙을 style 에 쓰고, 표에 \"사과\", \"바나나\" 행을 차례로 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "fragments": [
+    "tr:nth-child(even) { background: #f2f2f2; }",
+    "</table>",
+    "<table>",
+    "<style>",
+    "</style>",
+    "  <tr><td>바나나</td></tr>",
+    "  <tr><td>사과</td></tr>"
+   ],
+   "answer_order": [
+    3,
+    0,
+    4,
+    2,
+    6,
+    5,
+    1
+   ]
+  },
+  "explanation": "두 번째 행인 \"바나나\" 가 짝수 행이라 회색 배경이 됩니다.\n\n올바른 순서:\n1) <style>\n2) tr:nth-child(even) { background: #f2f2f2; }\n3) </style>\n4) <table>\n5)   <tr><td>사과</td></tr>\n6)   <tr><td>바나나</td></tr>\n7) </table>"
+ },
+ {
+  "id": "html-35-2-parsons-3",
+  "type": "parsons",
+  "title": "줄무늬 표 순서 맞추기 3",
+  "description": "td 에 padding 을 주는 규칙, 짝수 행 규칙 순서로 style 을 쓰고, 표에 월·화·수 메뉴 행을 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "fragments": [
+    "  <tr><td>화</td><td>부리토</td></tr>",
+    "  <tr><td>수</td><td>나초</td></tr>",
+    "<style>",
+    "</table>",
+    "  <tr><td>월</td><td>타코</td></tr>",
+    "td { padding: 8px; }",
+    "tr:nth-child(even) { background: #f2f2f2; }",
+    "</style>",
+    "<table>"
+   ],
+   "answer_order": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    4,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "행이 많아도 짝수 행마다 배경이 바뀌어 줄을 따라 읽기 쉬운 줄무늬 표가 됩니다.\n\n올바른 순서:\n1) <style>\n2) td { padding: 8px; }\n3) tr:nth-child(even) { background: #f2f2f2; }\n4) </style>\n5) <table>\n6)   <tr><td>월</td><td>타코</td></tr>\n7)   <tr><td>화</td><td>부리토</td></tr>\n8)   <tr><td>수</td><td>나초</td></tr>\n9) </table>"
+ },
+ {
+  "id": "html-35-2-blank-1",
+  "type": "blank",
+  "title": "nth-child(even) 빈칸",
+  "description": "짝수 번째 행만 회색 배경이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "tr{{1}} {\n  background: #f2f2f2;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":nth-child(even)",
+      ":nth-child(2n)"
+     ],
+     "hint": "짝수 번째를 고르는 가상 클래스"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":nth-child(even)\"이에요. :nth-child(even) 는 같은 부모 안에서 짝수 번째 요소를 고릅니다."
+ },
+ {
+  "id": "html-35-2-short-2",
+  "type": "short",
+  "title": "줄무늬 행 개수 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 회색 배경으로 보이는 행은 몇 개일까요? 숫자로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\ntr:nth-child(even) { background: #f2f2f2; }\n</style>\n<table>\n  <tr><td>1번</td></tr>\n  <tr><td>2번</td></tr>\n  <tr><td>3번</td></tr>\n  <tr><td>4번</td></tr>\n  <tr><td>5번</td></tr>\n</table>",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. 5개 행 중 짝수 번째인 2번째와 4번째 행만 회색 배경이 됩니다."
+ },
+ {
+  "id": "html-35-2-short-3",
+  "type": "short",
+  "title": "짝수 키워드 쓰기",
+  "description": "짝수 번째 행을 고르도록 :nth-child() 괄호 안에 들어갈 키워드를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "tr:nth-child(___) {\n  background: #f2f2f2;\n}",
+   "answer": [
+    "even",
+    "2n"
+   ]
+  },
+  "explanation": "정답은 \"even\"이에요. even 은 짝수 번째(2n), odd 는 홀수 번째를 고릅니다."
+ },
+ {
+  "id": "html-35-2-code-1",
+  "type": "code",
+  "title": "줄무늬 표 만들기",
+  "description": "style 요소에서 tr:nth-child(even) 선택자로 짝수 행의 배경(background)을 #f2f2f2 로 지정하고, <table> 안에 행(tr)을 4개 이상 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-2",
+  "content": {
+   "starter_code": "<!-- tr:nth-child(even) 로 짝수 행 배경을 바꾸고 표를 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "tr:nth-child\\(\\s*(even|2n)\\s*\\)\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#f2f2f2\\b",
+     "message": "tr:nth-child(even) { background: #f2f2f2; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<table\\b[^>]*>[\\s\\S]*</table>",
+     "message": "<table> ... </table> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(<tr\\b[\\s\\S]*){4}",
+     "message": "표에 행(tr)을 4개 이상 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\ntr:nth-child(even) { background: #f2f2f2; }\n</style>\n<table>\n  <tr><td>월</td><td>타코</td></tr>\n  <tr><td>화</td><td>부리토</td></tr>\n  <tr><td>수</td><td>나초</td></tr>\n  <tr><td>목</td><td>퀘사디아</td></tr>\n</table>"
+  },
+  "explanation": ":nth-child(even) 로 짝수 행만 배경을 바꾸면 행이 번갈아 색이 달라져 표를 읽기 쉬워집니다.\n\n모범 답안:\n<style>\ntr:nth-child(even) { background: #f2f2f2; }\n</style>\n<table>\n  <tr><td>월</td><td>타코</td></tr>\n  <tr><td>화</td><td>부리토</td></tr>\n  <tr><td>수</td><td>나초</td></tr>\n  <tr><td>목</td><td>퀘사디아</td></tr>\n</table>"
+ },
+ {
+  "id": "html-35-3-mcq-1",
+  "type": "mcq",
+  "title": "hover 와 transition 개념",
+  "description": "button { transition: all 0.2s; } 와 button:hover { ... } 를 함께 쓰면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "choices": [
+    "마우스를 올리면 :hover 의 스타일로 0.2초 동안 부드럽게 바뀐다",
+    "페이지를 열자마자 0.2초 동안 한 번 바뀐다",
+    "버튼을 누르고 있을 때만 바뀐다",
+    "transition 때문에 :hover 스타일이 적용되지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"마우스를 올리면 :hover 의 스타일로 0.2초 동안 부드럽게 바뀐다\"예요. :hover 가 바꿀 값을, transition 이 바뀌는 시간을 정합니다. 마우스를 떼면 다시 부드럽게 돌아와요."
+ },
+ {
+  "id": "html-35-3-mcq-2",
+  "type": "mcq",
+  "title": "버튼 확대 올바른 코드",
+  "description": "마우스를 올리면 버튼이 1.05배로 커지게 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "choices": [
+    "<style>\nbutton:hover { transform: size(1.05); }\n</style>",
+    "<style>\nbutton.hover { transform: scale(1.05); }\n</style>",
+    "<style>\nbutton:hover { transform: scale(1.05); }\n</style>",
+    "<style>\nbutton:hover { transform: scale 1.05; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 마우스 상태는 .hover 가 아니라 :hover 로 쓰고, 크기는 transform 의 scale() 함수에 괄호로 배율을 넣어 바꿉니다."
+ },
+ {
+  "id": "html-35-3-mcq-3",
+  "type": "mcq",
+  "title": "버튼 호버 실행 결과",
+  "description": "다음 코드를 브라우저로 열고 버튼 위에 마우스를 올리면 어떻게 될까요?\n<style>\nbutton {\n  background: gray;\n  color: white;\n  transition: all 0.2s;\n}\nbutton:hover {\n  background: tomato;\n  transform: scale(1.05);\n}\n</style>\n<button>주문하기</button>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "choices": [
+    "색만 tomato 로 바뀌고 크기는 그대로다",
+    "0.2초 동안 부드럽게 tomato 색으로 바뀌면서 조금 커진다",
+    "크기만 커지고 색은 gray 그대로다",
+    "0.2초 동안 부드럽게 작아지면서 tomato 색이 된다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"0.2초 동안 부드럽게 tomato 색으로 바뀌면서 조금 커진다\"예요. transition: all 이라 배경색과 transform 이 모두 0.2초 동안 바뀌고, scale(1.05) 는 1.05배로 키웁니다."
+ },
+ {
+  "id": "html-35-3-parsons-1",
+  "type": "parsons",
+  "title": "버튼 호버 순서 맞추기 1",
+  "description": "마우스를 올리면 버튼이 1.05배로 커지는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "fragments": [
+    "  transform: scale(1.05);",
+    "button:hover {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "button:hover 규칙은 마우스가 버튼 위에 있을 때만 적용됩니다.\n\n올바른 순서:\n1) button:hover {\n2)   transform: scale(1.05);\n3) }"
+ },
+ {
+  "id": "html-35-3-parsons-2",
+  "type": "parsons",
+  "title": "버튼 호버 순서 맞추기 2",
+  "description": "style 안에 transition 을 주는 button 규칙을 먼저, button:hover 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "fragments": [
+    "</style>",
+    "button { transition: all 0.2s; }",
+    "}",
+    "  transform: scale(1.05);",
+    "button:hover {",
+    "<style>"
+   ],
+   "answer_order": [
+    5,
+    1,
+    4,
+    3,
+    2,
+    0
+   ]
+  },
+  "explanation": "transition 은 평소 상태(button)에 두어야 마우스를 올릴 때와 뗄 때 모두 부드럽게 바뀝니다.\n\n올바른 순서:\n1) <style>\n2) button { transition: all 0.2s; }\n3) button:hover {\n4)   transform: scale(1.05);\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-35-3-parsons-3",
+  "type": "parsons",
+  "title": "버튼 호버 순서 맞추기 3",
+  "description": "button 에 transition 을 주고, button:hover 에서 배경 tomato 를 먼저, 1.05배 확대를 다음에 지정한 뒤 \"주문하기\" 버튼을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "fragments": [
+    "}",
+    "  transform: scale(1.05);",
+    "  background: tomato;",
+    "<style>",
+    "button:hover {",
+    "<button>주문하기</button>",
+    "</style>",
+    "button { transition: all 0.2s; }"
+   ],
+   "answer_order": [
+    3,
+    7,
+    4,
+    2,
+    1,
+    0,
+    6,
+    5
+   ]
+  },
+  "explanation": "transition: all 은 바뀌는 모든 속성(색과 크기)을 부드럽게 이어 줍니다.\n\n올바른 순서:\n1) <style>\n2) button { transition: all 0.2s; }\n3) button:hover {\n4)   background: tomato;\n5)   transform: scale(1.05);\n6) }\n7) </style>\n8) <button>주문하기</button>"
+ },
+ {
+  "id": "html-35-3-blank-1",
+  "type": "blank",
+  "title": "hover 빈칸",
+  "description": "마우스를 버튼 위에 올렸을 때만 버튼이 커지도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "button {\n  transition: all 0.2s;\n}\nbutton{{1}} {\n  transform: scale(1.05);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ":hover"
+     ],
+     "hint": "마우스를 올린 상태를 나타내는 가상 클래스"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \":hover\"예요. 선택자 뒤에 :hover 를 붙이면 마우스를 올렸을 때만 그 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-35-3-blank-2",
+  "type": "blank",
+  "title": "transition 빈칸",
+  "description": "버튼의 변화가 0.2초 동안 부드럽게 일어나도록 빈칸에 속성 이름을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "button {\n  {{1}}: all 0.2s;\n}\nbutton:hover {\n  transform: scale(1.05);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "transition"
+     ],
+     "hint": "값이 바뀔 때 부드럽게 만드는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"transition\"이에요. transition: all 0.2s 는 바뀌는 모든 속성을 0.2초 동안 이어서 바꿉니다."
+ },
+ {
+  "id": "html-35-3-short-3",
+  "type": "short",
+  "title": "scale 함수 이름 쓰기",
+  "description": "버튼 크기를 1.05배로 키우는 transform 함수 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "button:hover {\n  transform: ___(1.05);\n}",
+   "answer": [
+    "scale"
+   ]
+  },
+  "explanation": "정답은 \"scale\"이에요. transform: scale(1.05) 는 요소를 1.05배로 키우고, 1보다 작은 값은 작게 만듭니다."
+ },
+ {
+  "id": "html-35-3-code-1",
+  "type": "code",
+  "title": "hover 로 색과 크기 바꾸기",
+  "description": "style 요소에서 button 에 transition: all 0.2s 를 주고, button:hover 일 때 배경(background)을 tomato 로, 크기를 transform: scale(1.05) 로 바꾸세요. <button> 요소도 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-3",
+  "content": {
+   "starter_code": "<!-- button 에 transition 을, button:hover 에 배경색과 scale 을 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])button\\s*\\{[^}]*\\btransition\\s*:[^;}]*(\\d*\\.)?\\d+m?s\\b",
+     "message": "button 에 transition: all 0.2s 처럼 시간을 넣은 transition 을 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "button:hover\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*tomato\\b",
+     "message": "button:hover 에 background: tomato 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "button:hover\\s*\\{[^}]*\\btransform\\s*:\\s*scale\\(\\s*1\\.05\\s*\\)",
+     "message": "button:hover 에 transform: scale(1.05) 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*>[\\s\\S]*</button>",
+     "message": "<button> ... </button> 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nbutton {\n  background: gray;\n  color: white;\n  transition: all 0.2s;\n}\nbutton:hover {\n  background: tomato;\n  transform: scale(1.05);\n}\n</style>\n<button>주문하기</button>"
+  },
+  "explanation": ":hover 로 마우스를 올렸을 때의 모양을 정하고, 평소 상태에 transition 을 주면 색과 크기가 부드럽게 바뀝니다.\n\n모범 답안:\n<style>\nbutton {\n  background: gray;\n  color: white;\n  transition: all 0.2s;\n}\nbutton:hover {\n  background: tomato;\n  transform: scale(1.05);\n}\n</style>\n<button>주문하기</button>"
+ },
+ {
+  "id": "html-35-4-mcq-1",
+  "type": "mcq",
+  "title": "grid-template-columns 개념",
+  "description": "grid-template-columns 는 무엇을 정하는 속성일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "choices": [
+    "행(가로 줄)의 높이",
+    "칸과 칸 사이 간격",
+    "카드 안 글자 크기",
+    "그리드 열(세로 칸)의 개수와 너비"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"그리드 열(세로 칸)의 개수와 너비\"예요. 적은 값 하나가 열 하나이고, repeat(3, 1fr) 는 같은 너비의 열 3개입니다."
+ },
+ {
+  "id": "html-35-4-mcq-2",
+  "type": "mcq",
+  "title": "카드 그리드 올바른 코드",
+  "description": "카드 3개가 한 줄에 같은 너비로 놓이게 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "choices": [
+    "<style>\n.cards {\n  display: grid;\n  grid-template-columns: 3fr;\n}\n</style>",
+    "<style>\n.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n}\n</style>",
+    "<style>\n.cards {\n  display: grid;\n  grid-template-columns: repeat(3);\n}\n</style>",
+    "<style>\n.cards {\n  display: grid;\n  grid-template-rows: repeat(3, 1fr);\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 3fr 은 열 하나뿐이고, repeat 에는 횟수와 크기를 모두 적어야 합니다. grid-template-rows 는 행을 만들어 카드가 세로로 쌓여요."
+ },
+ {
+  "id": "html-35-4-mcq-3",
+  "type": "mcq",
+  "title": "카드 그리드 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 카드 하나의 너비는 몇 px 일까요?\n<style>\n.cards {\n  width: 600px;\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n}\n</style>\n<div class=\"cards\">\n  <div>타코</div>\n  <div>부리토</div>\n  <div>나초</div>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "choices": [
+    "600px",
+    "300px",
+    "200px",
+    "100px"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"200px\"이에요. 1fr 세 개가 600px 을 똑같이 나눠 가지므로 열 하나가 200px 이 됩니다."
+ },
+ {
+  "id": "html-35-4-parsons-1",
+  "type": "parsons",
+  "title": "카드 그리드 순서 맞추기 1",
+  "description": ".cards 규칙에서 display: grid 를 먼저, 같은 너비의 열 3개를 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "fragments": [
+    "  grid-template-columns: repeat(3, 1fr);",
+    "}",
+    ".cards {",
+    "  display: grid;"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "explanation": "부모 .cards 를 grid 로 만들고 열을 정하면 카드들이 격자에 놓입니다.\n\n올바른 순서:\n1) .cards {\n2)   display: grid;\n3)   grid-template-columns: repeat(3, 1fr);\n4) }"
+ },
+ {
+  "id": "html-35-4-parsons-2",
+  "type": "parsons",
+  "title": "카드 그리드 순서 맞추기 2",
+  "description": "style 안에 .cards 규칙을 쓰고 display: grid, 같은 너비의 열 3개, 간격 12px 순서로 선언하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "fragments": [
+    ".cards {",
+    "<style>",
+    "  display: grid;",
+    "  gap: 12px;",
+    "  grid-template-columns: repeat(3, 1fr);",
+    "</style>",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2,
+    4,
+    3,
+    6,
+    5
+   ]
+  },
+  "explanation": "gap 을 더하면 카드 사이가 벌어져 서로 구분됩니다.\n\n올바른 순서:\n1) <style>\n2) .cards {\n3)   display: grid;\n4)   grid-template-columns: repeat(3, 1fr);\n5)   gap: 12px;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-35-4-parsons-3",
+  "type": "parsons",
+  "title": "카드 그리드 순서 맞추기 3",
+  "description": "3열 .cards 규칙을 style 에 쓰고, class=\"cards\" 인 div 안에 \"타코\", \"부리토\", \"나초\" 카드를 차례로 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "  <div class=\"card\">타코</div>",
+    ".cards { display: grid; grid-template-columns: repeat(3, 1fr); }",
+    "  <div class=\"card\">부리토</div>",
+    "</style>",
+    "  <div class=\"card\">나초</div>",
+    "</div>",
+    "<div class=\"cards\">"
+   ],
+   "answer_order": [
+    0,
+    2,
+    4,
+    7,
+    1,
+    3,
+    5,
+    6
+   ]
+  },
+  "explanation": "카드 3개가 열 3개에 하나씩 들어가 한 줄로 나란히 놓입니다.\n\n올바른 순서:\n1) <style>\n2) .cards { display: grid; grid-template-columns: repeat(3, 1fr); }\n3) </style>\n4) <div class=\"cards\">\n5)   <div class=\"card\">타코</div>\n6)   <div class=\"card\">부리토</div>\n7)   <div class=\"card\">나초</div>\n8) </div>"
+ },
+ {
+  "id": "html-35-4-blank-1",
+  "type": "blank",
+  "title": "display: grid 빈칸",
+  "description": ".cards 가 그리드 컨테이너가 되도록 빈칸에 선언을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".cards {\n  {{1}};\n  grid-template-columns: repeat(3, 1fr);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "display: grid",
+      "display:grid"
+     ],
+     "hint": "display 속성과 grid 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"display: grid\"예요. 부모를 grid 로 만들어야 열 설정이 동작합니다."
+ },
+ {
+  "id": "html-35-4-blank-2",
+  "type": "blank",
+  "title": "repeat(3 빈칸",
+  "description": "1fr 열을 3번 반복해 같은 너비의 열 3개를 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".cards {\n  display: grid;\n  grid-template-columns: {{1}}, 1fr);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "repeat(3",
+      "repeat( 3"
+     ],
+     "hint": "반복 함수 이름과 반복 횟수"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"repeat(3\"이에요. repeat(3, 1fr) 는 1fr 1fr 1fr 을 짧게 쓴 것입니다."
+ },
+ {
+  "id": "html-35-4-short-3",
+  "type": "short",
+  "title": "fr 단위 쓰기",
+  "description": "남는 공간을 나눈 한 몫을 뜻하는 grid 단위를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "caseSensitive": false,
+  "content": {
+   "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1___);\n}",
+   "answer": [
+    "fr"
+   ]
+  },
+  "explanation": "정답은 \"fr\"이에요. fr 은 남는 공간을 나눈 몫(fraction)이라, 1fr 셋이면 공간을 똑같이 셋으로 나눕니다."
+ },
+ {
+  "id": "html-35-4-code-1",
+  "type": "code",
+  "title": "grid 로 카드 3개 배치하기",
+  "description": "style 요소에서 .cards 에 display: grid 와 grid-template-columns: repeat(3, 1fr) 를 지정하고, class=\"cards\" 인 div 안에 class=\"card\" 인 카드 3개를 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-4",
+  "content": {
+   "starter_code": "<!-- .cards 를 3열 grid 로 만들고 카드 3개를 넣으세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cards\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "message": ".cards 에 display: grid 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.cards\\s*\\{[^}]*\\bgrid-template-columns\\s*:\\s*(repeat\\(\\s*3\\s*,\\s*1fr\\s*\\)|1fr\\s+1fr\\s+1fr)",
+     "message": ".cards 에 grid-template-columns: repeat(3, 1fr) 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?cards[\\\"'\\s>]",
+     "message": "class=\"cards\" 인 부모 div 를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?card[\\\"'\\s>][\\s\\S]*){3}",
+     "message": "class=\"card\" 인 카드를 3개 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n</style>\n<div class=\"cards\">\n  <div class=\"card\">타코</div>\n  <div class=\"card\">부리토</div>\n  <div class=\"card\">나초</div>\n</div>"
+  },
+  "explanation": "repeat(3, 1fr) 로 같은 너비의 열 3개를 만들면 카드 3개가 한 줄에 나란히 놓입니다.\n\n모범 답안:\n<style>\n.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n</style>\n<div class=\"cards\">\n  <div class=\"card\">타코</div>\n  <div class=\"card\">부리토</div>\n  <div class=\"card\">나초</div>\n</div>"
+ },
+ {
+  "id": "html-35-5-mcq-1",
+  "type": "mcq",
+  "title": "이미지 흐림 개념",
+  "description": "Hero 영역의 배경 이미지에 filter: blur(6px) 를 주는 까닭으로 알맞은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "choices": [
+    "이미지 파일 크기를 줄이려고",
+    "이미지를 흐리게 해서 그 위에 올린 글자가 더 잘 보이게 하려고",
+    "이미지를 6px 만큼 옮기려고",
+    "이미지를 흑백으로 바꾸려고"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"이미지를 흐리게 해서 그 위에 올린 글자가 더 잘 보이게 하려고\"예요. 배경이 복잡하면 글자가 묻히므로, 배경 이미지를 흐리게 하면 글자가 또렷하게 드러납니다."
+ },
+ {
+  "id": "html-35-5-mcq-2",
+  "type": "mcq",
+  "title": "이미지 흐림 올바른 코드",
+  "description": "class=\"hero\" 안의 img 를 6px 만큼 흐리게 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "choices": [
+    "<style>\n.hero img { blur: 6px; }\n</style>",
+    "<style>\n.hero img { filter: blur 6px; }\n</style>",
+    "<style>\n.hero img { filter: blur(6); }\n</style>",
+    "<style>\n.hero img { filter: blur(6px); }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 흐림은 filter 속성에 blur() 함수를 쓰고, 괄호 안에 px 같은 단위를 붙인 길이를 넣습니다."
+ },
+ {
+  "id": "html-35-5-mcq-3",
+  "type": "mcq",
+  "title": "이미지 흐림 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 무엇이 흐리게 보일까요?\n<style>\n.hero img { filter: blur(6px); }\n</style>\n<div class=\"hero\">\n  <img src=\"tacos.jpg\" alt=\"타코\">\n  <h1>Flavor Fiesta</h1>\n</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "choices": [
+    "이미지만 흐리고 제목은 또렷하다",
+    "이미지와 제목이 모두 흐리다",
+    "제목만 흐리고 이미지는 또렷하다",
+    "아무것도 흐려지지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"이미지만 흐리고 제목은 또렷하다\"예요. .hero img 는 .hero 안의 img 만 고르므로 h1 에는 filter 가 적용되지 않습니다."
+ },
+ {
+  "id": "html-35-5-parsons-1",
+  "type": "parsons",
+  "title": "이미지 흐림 순서 맞추기 1",
+  "description": ".hero 안의 img 를 6px 흐리게 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "fragments": [
+    "  filter: blur(6px);",
+    "}",
+    ".hero img {"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": ".hero img 는 .hero 안에 있는 img 를 고르는 선택자입니다.\n\n올바른 순서:\n1) .hero img {\n2)   filter: blur(6px);\n3) }"
+ },
+ {
+  "id": "html-35-5-parsons-2",
+  "type": "parsons",
+  "title": "이미지 흐림 순서 맞추기 2",
+  "description": "흐림 규칙을 style 에 쓰고, 그 아래 class=\"hero\" 인 div 안에 타코 이미지를 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "fragments": [
+    "<style>",
+    "<div class=\"hero\">",
+    ".hero img { filter: blur(6px); }",
+    "</div>",
+    "</style>",
+    "  <img src=\"tacos.jpg\" alt=\"타코\">"
+   ],
+   "answer_order": [
+    0,
+    2,
+    4,
+    1,
+    5,
+    3
+   ]
+  },
+  "explanation": "이미지가 .hero 안에 있어야 .hero img 규칙이 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) .hero img { filter: blur(6px); }\n3) </style>\n4) <div class=\"hero\">\n5)   <img src=\"tacos.jpg\" alt=\"타코\">\n6) </div>"
+ },
+ {
+  "id": "html-35-5-parsons-3",
+  "type": "parsons",
+  "title": "이미지 흐림 순서 맞추기 3",
+  "description": ".hero img 를 6px 흐리게 하는 규칙을 여러 줄로 쓰고, hero div 안에 이미지를 먼저, 제목 \"Flavor Fiesta\" 를 다음에 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "fragments": [
+    "  filter: blur(6px);",
+    "</div>",
+    "</style>",
+    "  <img src=\"tacos.jpg\" alt=\"타코\">",
+    "  <h1>Flavor Fiesta</h1>",
+    "<style>",
+    "<div class=\"hero\">",
+    ".hero img {",
+    "}"
+   ],
+   "answer_order": [
+    5,
+    7,
+    0,
+    8,
+    2,
+    6,
+    3,
+    4,
+    1
+   ]
+  },
+  "explanation": "흐림은 img 에만 주고 제목에는 주지 않아야 글자가 또렷하게 보입니다.\n\n올바른 순서:\n1) <style>\n2) .hero img {\n3)   filter: blur(6px);\n4) }\n5) </style>\n6) <div class=\"hero\">\n7)   <img src=\"tacos.jpg\" alt=\"타코\">\n8)   <h1>Flavor Fiesta</h1>\n9) </div>"
+ },
+ {
+  "id": "html-35-5-blank-1",
+  "type": "blank",
+  "title": "filter: blur 빈칸",
+  "description": ".hero 안의 이미지를 6px 흐리게 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.hero img {\n  {{1}}(6px);\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "filter: blur",
+      "filter:blur"
+     ],
+     "hint": "filter 속성과 흐림 함수 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"filter: blur\"예요. filter: blur(6px) 는 요소를 6px 만큼 흐리게 합니다."
+ },
+ {
+  "id": "html-35-5-short-2",
+  "type": "short",
+  "title": "흐림 적용 개수 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 흐림(blur) 효과가 적용되는 요소는 몇 개일까요? 숫자로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.hero img { filter: blur(6px); }\n</style>\n<div class=\"hero\">\n  <img src=\"taco.jpg\" alt=\"타코\">\n  <img src=\"nacho.jpg\" alt=\"나초\">\n  <h1>오늘의 메뉴</h1>\n</div>\n<img src=\"logo.png\" alt=\"로고\">",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. .hero 안에 있는 img 두 개만 해당하고, h1 과 .hero 밖의 로고 이미지는 흐려지지 않습니다."
+ },
+ {
+  "id": "html-35-5-short-3",
+  "type": "short",
+  "title": "filter 속성 이름 쓰기",
+  "description": "이미지에 흐림 같은 시각 효과를 주는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "caseSensitive": false,
+  "content": {
+   "code": ".hero img {\n  ___: blur(6px);\n}",
+   "answer": [
+    "filter"
+   ]
+  },
+  "explanation": "정답은 \"filter\"예요. filter 속성에 blur() 같은 함수를 넣어 요소에 시각 효과를 줍니다."
+ },
+ {
+  "id": "html-35-5-code-1",
+  "type": "code",
+  "title": "Hero 이미지 흐리게 하기",
+  "description": "style 요소에서 .hero img 선택자로 filter: blur(6px) 를 지정하세요. 그리고 class=\"hero\" 인 div 안에 <img> 와 제목 <h1> 을 넣으세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-35-5",
+  "content": {
+   "starter_code": "<!-- .hero img 에 filter: blur(6px) 를 주고 hero 영역을 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.hero\\s+img\\s*\\{[^}]*\\bfilter\\s*:\\s*blur\\(\\s*6px\\s*\\)",
+     "message": ".hero img 에 filter: blur(6px) 를 지정해요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?hero[\\\"'\\s>]",
+     "message": "class=\"hero\" 인 div 를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<img\\b[^>]*>",
+     "message": "<img> 요소를 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<h1\\b[^>]*>[\\s\\S]*</h1>",
+     "message": "<h1> 제목을 넣어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.hero img {\n  width: 100%;\n  filter: blur(6px);\n}\n</style>\n<div class=\"hero\">\n  <img src=\"tacos.jpg\" alt=\"타코\">\n  <h1>Flavor Fiesta</h1>\n</div>"
+  },
+  "explanation": "filter: blur() 는 요소를 흐리게 만듭니다. 배경 이미지만 흐리게 하면 그 위의 글자가 또렷하게 드러납니다.\n\n모범 답안:\n<style>\n.hero img {\n  width: 100%;\n  filter: blur(6px);\n}\n</style>\n<div class=\"hero\">\n  <img src=\"tacos.jpg\" alt=\"타코\">\n  <h1>Flavor Fiesta</h1>\n</div>"
+ }
+]

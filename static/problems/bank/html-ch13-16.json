@@ -1,0 +1,6104 @@
+[
+ {
+  "id": "html-13-1-mcq-1",
+  "type": "mcq",
+  "title": "CSS 가 하는 일",
+  "description": "CSS 는 웹 페이지에서 어떤 일을 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "choices": [
+    "페이지에 들어갈 제목과 문단 같은 내용을 만든다",
+    "요소의 색, 크기, 배치 같은 모양을 정한다",
+    "버튼을 눌렀을 때 계산을 처리한다",
+    "웹 페이지를 서버에 저장한다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"요소의 색, 크기, 배치 같은 모양을 정한다\"예요. 내용(구조)은 HTML, 모양은 CSS 가 맡습니다."
+ },
+ {
+  "id": "html-13-1-mcq-2",
+  "type": "mcq",
+  "title": "CSS 올바른 코드",
+  "description": "모든 p 요소의 글자색을 빨간색으로 바꾸는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "choices": [
+    "<style>\np = red;\n</style>",
+    "<p>\ncolor: red;\n</p>",
+    "<style>\np color: red\n</style>",
+    "<style>\np {\n  color: red;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 마지막 코드예요. CSS 는 style 요소 안에 선택자 { 속성: 값; } 형태로 씁니다. p 안에 적은 글자는 스타일이 아니라 화면에 보이는 내용이 됩니다."
+ },
+ {
+  "id": "html-13-1-mcq-3",
+  "type": "mcq",
+  "title": "CSS 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"안녕하세요\" 는 어떻게 보일까요?\n<style>\np {\n  color: blue;\n}\n</style>\n<p>안녕하세요</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "choices": [
+    "파란색 글자로 보인다",
+    "검은색 글자로 보인다",
+    "파란 배경 위에 보인다",
+    "화면에 보이지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"파란색 글자로 보인다\"예요. color 는 글자색을 정하는 속성이라 p 요소의 글자가 파란색이 됩니다."
+ },
+ {
+  "id": "html-13-1-parsons-1",
+  "type": "parsons",
+  "title": "CSS 순서 맞추기 1",
+  "description": "style 요소 안에서 p 의 글자색을 red 로 바꾸도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "fragments": [
+    "</style>",
+    "p { color: red; }",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "CSS 규칙은 <style> 과 </style> 사이에 씁니다.\n\n올바른 순서:\n1) <style>\n2) p { color: red; }\n3) </style>"
+ },
+ {
+  "id": "html-13-1-parsons-2",
+  "type": "parsons",
+  "title": "CSS 순서 맞추기 2",
+  "description": "p 의 글자색을 red 로 지정하는 CSS 규칙을 여러 줄로 완성하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "fragments": [
+    "  color: red;",
+    "}",
+    "<style>",
+    "</style>",
+    "p {"
+   ],
+   "answer_order": [
+    2,
+    4,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "선택자 다음에 { 를 열고, 속성: 값; 을 쓴 뒤 } 로 닫습니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   color: red;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-13-1-parsons-3",
+  "type": "parsons",
+  "title": "CSS 순서 맞추기 3",
+  "description": "스타일을 먼저 정하고 그 아래 빨간 글자로 보일 문단을 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "fragments": [
+    "<p>빨간 글자</p>",
+    "  color: red;",
+    "</style>",
+    "p {",
+    "<style>",
+    "}"
+   ],
+   "answer_order": [
+    4,
+    3,
+    1,
+    5,
+    2,
+    0
+   ]
+  },
+  "explanation": "style 요소에 규칙을 적어 두면, 아래에 있는 p 요소에 그 모양이 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   color: red;\n4) }\n5) </style>\n6) <p>빨간 글자</p>"
+ },
+ {
+  "id": "html-13-1-blank-1",
+  "type": "blank",
+  "title": "style 요소 빈칸",
+  "description": "CSS 를 쓸 수 있도록 style 요소를 여는 태그로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "{{1}}\np {\n  color: red;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<style>"
+     ],
+     "hint": "CSS 를 담는 요소의 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<style>\"이에요. CSS 규칙은 <style> 과 </style> 사이에 씁니다."
+ },
+ {
+  "id": "html-13-1-blank-2",
+  "type": "blank",
+  "title": "글자색 빈칸",
+  "description": "p 의 글자색을 빨간색으로 지정하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np {\n  {{1}};\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color: red",
+      "color:red"
+     ],
+     "hint": "글자색 속성과 빨간색 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"color: red\"예요. color 속성은 글자색을 정합니다."
+ },
+ {
+  "id": "html-13-1-short-3",
+  "type": "short",
+  "title": "글자색 속성 이름 쓰기",
+  "description": "글자색을 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "p {\n  ___: red;\n}",
+   "answer": [
+    "color"
+   ]
+  },
+  "explanation": "정답은 \"color\"예요. color 는 글자색을 정하는 CSS 속성입니다."
+ },
+ {
+  "id": "html-13-1-code-1",
+  "type": "code",
+  "title": "p 글자색 빨간색으로",
+  "description": "style 요소 안에서 p 의 글자색을 red 로 바꾸세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-1",
+  "content": {
+   "starter_code": "<!-- style 요소를 만들고 p 의 글자색을 red 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "flags": "i",
+     "message": "<style> ... </style> 요소를 만들어요"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{[^}]*\\bcolor\\s*:\\s*red\\b",
+     "flags": "i",
+     "message": "p { color: red; } 처럼 p 의 글자색을 red 로 지정해요",
+     "in": "style"
+    }
+   ],
+   "solution": "<style>\np {\n  color: red;\n}\n</style>\n<p>빨간 글자</p>"
+  },
+  "explanation": "CSS 는 style 요소 안에 선택자 { 속성: 값; } 형태로 씁니다. color 는 글자색을 정합니다.\n\n모범 답안:\n<style>\np {\n  color: red;\n}\n</style>\n<p>빨간 글자</p>"
+ },
+ {
+  "id": "html-13-2-mcq-1",
+  "type": "mcq",
+  "title": "CSS 문법 개념",
+  "description": "CSS 규칙 h1 { font-size: 32px; } 에서 선택자 h1 이 하는 일은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "choices": [
+    "글자 크기 값을 정한다",
+    "규칙이 끝났음을 알린다",
+    "스타일을 적용할 대상을 고른다",
+    "어떤 속성을 바꿀지 정한다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"스타일을 적용할 대상을 고른다\"예요. CSS 는 선택자 { 속성: 값; } 형태로, 선택자는 대상을 고르고 속성과 값은 모양을 정합니다."
+ },
+ {
+  "id": "html-13-2-mcq-2",
+  "type": "mcq",
+  "title": "CSS 문법 올바른 코드",
+  "description": "h1 의 글자 크기를 32px 로 지정하는 올바른 CSS 규칙은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "choices": [
+    "h1 {\n  font-size: 32px;\n}",
+    "h1 (\n  font-size: 32px;\n)",
+    "h1 {\n  font-size = 32px;\n}",
+    "{ h1\n  font-size: 32px;\n}"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 선택자 뒤에 중괄호 { } 를 열고 닫으며, 그 안에 속성: 값; 을 씁니다. 속성과 값 사이에는 = 가 아니라 : 를 씁니다."
+ },
+ {
+  "id": "html-13-2-mcq-3",
+  "type": "mcq",
+  "title": "CSS 문법 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"제목\" 은 어떻게 보일까요?\n<style>\nh1 {\n  color: red\n  font-size: 40px;\n}\n</style>\n<h1>제목</h1>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "choices": [
+    "빨간색, 40px 크기로 보인다",
+    "빨간색이고 크기는 기본 h1 크기다",
+    "40px 크기이고 색은 기본 검은색이다",
+    "색과 크기 모두 기본 h1 모양 그대로다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"색과 크기 모두 기본 h1 모양 그대로다\"예요. color: red 뒤에 ; 가 없어서 다음 줄까지 하나의 잘못된 선언으로 읽히고, 브라우저는 그 선언을 통째로 무시합니다."
+ },
+ {
+  "id": "html-13-2-parsons-1",
+  "type": "parsons",
+  "title": "CSS 문법 순서 맞추기 1",
+  "description": "h1 의 글자 크기를 32px 로 지정하는 CSS 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "fragments": [
+    "}",
+    "h1 {",
+    "  font-size: 32px;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "선택자 다음에 { 를 열고, 속성: 값; 을 쓴 뒤 } 로 닫습니다.\n\n올바른 순서:\n1) h1 {\n2)   font-size: 32px;\n3) }"
+ },
+ {
+  "id": "html-13-2-parsons-2",
+  "type": "parsons",
+  "title": "CSS 문법 순서 맞추기 2",
+  "description": "style 요소 안에서 h1 의 글자 크기를 32px 로 지정하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "fragments": [
+    "}",
+    "h1 {",
+    "</style>",
+    "<style>",
+    "  font-size: 32px;"
+   ],
+   "answer_order": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ]
+  },
+  "explanation": "CSS 규칙은 <style> 과 </style> 사이에 선택자 { 속성: 값; } 형태로 씁니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   font-size: 32px;\n4) }\n5) </style>"
+ },
+ {
+  "id": "html-13-2-parsons-3",
+  "type": "parsons",
+  "title": "CSS 문법 순서 맞추기 3",
+  "description": "h1 의 글자 크기를 32px 로 먼저, 글자색을 navy 로 다음에 지정하고, 그 아래 제목 \"환영합니다\" 를 만들도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "fragments": [
+    "  color: navy;",
+    "<h1>환영합니다</h1>",
+    "</style>",
+    "}",
+    "<style>",
+    "h1 {",
+    "  font-size: 32px;"
+   ],
+   "answer_order": [
+    4,
+    5,
+    6,
+    0,
+    3,
+    2,
+    1
+   ]
+  },
+  "explanation": "한 규칙의 { } 안에는 속성: 값; 선언을 여러 개 쓸 수 있고, 각 선언은 ; 로 끝냅니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   font-size: 32px;\n4)   color: navy;\n5) }\n6) </style>\n7) <h1>환영합니다</h1>"
+ },
+ {
+  "id": "html-13-2-blank-1",
+  "type": "blank",
+  "title": "선택자 빈칸",
+  "description": "h1 에 스타일을 적용하도록 선택자와 여는 중괄호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  font-size: 32px;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "h1 {",
+      "h1{"
+     ],
+     "hint": "대상 요소 이름과 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"h1 {\"예요. 선택자 h1 으로 대상을 고르고 { 로 선언 블록을 엽니다."
+ },
+ {
+  "id": "html-13-2-blank-2",
+  "type": "blank",
+  "title": "글자 크기 속성 빈칸",
+  "description": "h1 의 글자 크기를 32px 로 지정하도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "h1 {\n  {{1}}: 32px;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-size"
+     ],
+     "hint": "글자 크기를 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-size\"예요. font-size 는 글자 크기를 정하는 속성입니다."
+ },
+ {
+  "id": "html-13-2-blank-3",
+  "type": "blank",
+  "title": "선언 끝 기호 빈칸",
+  "description": "두 선언이 모두 적용되도록 첫 번째 선언을 끝내는 기호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "h1 {\n  font-size: 32px{{1}}\n  color: navy;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ";"
+     ],
+     "hint": "선언 하나를 끝내는 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \";\"예요. 선언은 ; 로 끝내야 다음 선언과 구분됩니다."
+ },
+ {
+  "id": "html-13-2-code-1",
+  "type": "code",
+  "title": "h1 글자 크기 32px 로",
+  "description": "style 요소 안에서 h1 의 글자 크기(font-size)를 32px 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-2",
+  "content": {
+   "starter_code": "<!-- style 요소를 만들고 h1 의 글자 크기를 32px 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?font-size\\s*:\\s*32px\\b",
+     "message": "h1 { font-size: 32px; } 처럼 h1 의 글자 크기를 32px 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh1 {\n  font-size: 32px;\n}\n</style>\n<h1>큰 제목</h1>"
+  },
+  "explanation": "선택자 h1 으로 대상을 고르고, { } 안에 font-size: 32px; 로 글자 크기를 정합니다.\n\n모범 답안:\n<style>\nh1 {\n  font-size: 32px;\n}\n</style>\n<h1>큰 제목</h1>"
+ },
+ {
+  "id": "html-13-3-mcq-1",
+  "type": "mcq",
+  "title": "CSS 주석 개념",
+  "description": "CSS 주석에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "choices": [
+    "// 뒤에 쓰고 화면에 보이지 않는다",
+    "/* 와 */ 사이에 쓰고 화면에 보이지 않는다",
+    "/* 와 */ 사이에 쓰면 화면에 글자로 보인다",
+    "# 뒤에 쓰고 그 줄만 주석이 된다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"/* 와 */ 사이에 쓰고 화면에 보이지 않는다\"예요. CSS 주석은 /* 내용 */ 형태이고, 브라우저는 주석을 무시합니다."
+ },
+ {
+  "id": "html-13-3-mcq-2",
+  "type": "mcq",
+  "title": "CSS 주석 올바른 코드",
+  "description": "style 안에서 h1 규칙 위에 \"제목 스타일\" 이라는 주석을 다는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "choices": [
+    "<style>\n// 제목 스타일\nh1 { color: blue; }\n</style>",
+    "<style>\n<!-- 제목 스타일 -->\nh1 { color: blue; }\n</style>",
+    "<style>\n/* 제목 스타일 */\nh1 { color: blue; }\n</style>",
+    "<style>\n/* 제목 스타일\nh1 { color: blue; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. CSS 안에서는 /* 로 열고 */ 로 닫는 주석만 씁니다. */ 로 닫지 않으면 아래 규칙까지 주석이 되어 버립니다."
+ },
+ {
+  "id": "html-13-3-mcq-3",
+  "type": "mcq",
+  "title": "CSS 주석 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"안녕\" 은 어떻게 보일까요?\n<style>\np {\n  /* color: red; */\n  color: green;\n}\n</style>\n<p>안녕</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "choices": [
+    "초록색 글자로 보인다",
+    "빨간색 글자로 보인다",
+    "검은색 글자로 보인다",
+    "주석 글자 /* color: red; */ 와 함께 보인다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"초록색 글자로 보인다\"예요. /* */ 안의 color: red; 는 주석이라 무시되고, color: green; 만 적용됩니다."
+ },
+ {
+  "id": "html-13-3-parsons-1",
+  "type": "parsons",
+  "title": "CSS 주석 순서 맞추기 1",
+  "description": "style 요소 안에서 \"제목 스타일\" 주석을 쓰고 그 아래 h1 규칙을 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "fragments": [
+    "h1 { color: blue; }",
+    "</style>",
+    "/* 제목 스타일 */",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "CSS 주석은 style 요소 안에서 /* */ 로 쓰고, 설명할 규칙 위에 둡니다.\n\n올바른 순서:\n1) <style>\n2) /* 제목 스타일 */\n3) h1 { color: blue; }\n4) </style>"
+ },
+ {
+  "id": "html-13-3-parsons-2",
+  "type": "parsons",
+  "title": "CSS 주석 순서 맞추기 2",
+  "description": "\"제목 스타일\" 주석 아래에 h1 의 글자색을 blue 로 지정하는 규칙을 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "fragments": [
+    "}",
+    "</style>",
+    "<style>",
+    "h1 {",
+    "/* 제목 스타일 */",
+    "  color: blue;"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    5,
+    0,
+    1
+   ]
+  },
+  "explanation": "주석은 화면에 영향을 주지 않고, 그 아래 h1 규칙만 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) /* 제목 스타일 */\n3) h1 {\n4)   color: blue;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-13-3-parsons-3",
+  "type": "parsons",
+  "title": "CSS 주석 순서 맞추기 3",
+  "description": "\"제목 스타일\" 주석과 h1 규칙, \"본문 스타일\" 주석과 여러 줄 p 규칙을 차례로 쓰도록 조각을 놓으세요. p 의 color 줄 끝에는 \"회색\" 주석이 붙어 있어요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "fragments": [
+    "h1 { color: blue; }",
+    "}",
+    "</style>",
+    "  color: gray; /* 회색 */",
+    "/* 제목 스타일 */",
+    "/* 본문 스타일 */",
+    "p {",
+    "<style>"
+   ],
+   "answer_order": [
+    7,
+    4,
+    0,
+    5,
+    6,
+    3,
+    1,
+    2
+   ]
+  },
+  "explanation": "CSS 주석은 규칙 위에 따로 쓸 수도 있고, 선언 뒤 같은 줄에 붙여 쓸 수도 있습니다.\n\n올바른 순서:\n1) <style>\n2) /* 제목 스타일 */\n3) h1 { color: blue; }\n4) /* 본문 스타일 */\n5) p {\n6)   color: gray; /* 회색 */\n7) }\n8) </style>"
+ },
+ {
+  "id": "html-13-3-blank-1",
+  "type": "blank",
+  "title": "주석 여는 기호 빈칸",
+  "description": "CSS 주석이 시작되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} 제목 스타일 */\nh1 {\n  color: blue;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "/*"
+     ],
+     "hint": "슬래시와 별표"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"/*\"예요. CSS 주석은 /* 로 시작합니다."
+ },
+ {
+  "id": "html-13-3-blank-2",
+  "type": "blank",
+  "title": "주석 닫는 기호 빈칸",
+  "description": "CSS 주석이 끝나도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n/* 제목 스타일 {{1}}\nh1 {\n  color: blue;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "*/"
+     ],
+     "hint": "별표와 슬래시"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"*/\"예요. CSS 주석은 */ 로 끝납니다. 닫지 않으면 아래 규칙까지 주석이 됩니다."
+ },
+ {
+  "id": "html-13-3-short-3",
+  "type": "short",
+  "title": "style 요소 이름 쓰기",
+  "description": "CSS 주석과 규칙을 담는 요소의 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<___>\n  /* 제목 스타일 */\n  h1 { color: blue; }\n</style>",
+   "answer": [
+    "style"
+   ]
+  },
+  "explanation": "정답은 \"style\"이에요. CSS 주석과 규칙은 style 요소 안에 씁니다."
+ },
+ {
+  "id": "html-13-3-code-1",
+  "type": "code",
+  "title": "CSS 주석 달기",
+  "description": "style 요소 안에 /* 제목 스타일 */ 주석을 쓰고, 그 아래에 h1 의 글자색을 blue 로 지정하는 규칙을 작성하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-3",
+  "content": {
+   "starter_code": "<!-- style 요소 안에 CSS 주석과 h1 규칙을 작성하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "제목\\s*스타일",
+     "message": "/* 제목 스타일 */ 주석을 써요",
+     "in": "comment"
+    },
+    {
+     "pattern": "/\\*\\s*\\*/",
+     "message": "style 요소 안에 /* */ 로 CSS 주석을 써요 (<!-- --> 가 아니에요)",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?color\\s*:\\s*blue\\b",
+     "message": "h1 { color: blue; } 로 h1 의 글자색을 blue 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n/* 제목 스타일 */\nh1 {\n  color: blue;\n}\n</style>\n<h1>제목</h1>"
+  },
+  "explanation": "CSS 주석은 /* 내용 */ 형태로 쓰며, 브라우저는 주석을 무시하고 규칙만 적용합니다.\n\n모범 답안:\n<style>\n/* 제목 스타일 */\nh1 {\n  color: blue;\n}\n</style>\n<h1>제목</h1>"
+ },
+ {
+  "id": "html-13-4-mcq-1",
+  "type": "mcq",
+  "title": "head 태그 개념",
+  "description": "style 과 title 같은 문서 정보는 어디에 두는 것이 알맞을까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "choices": [
+    "<body> 안 맨 아래",
+    "<p> 요소 안",
+    "<html> 태그 바깥",
+    "<head> 안"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"<head> 안\"이에요. style 과 title 처럼 화면 내용이 아닌 문서 정보는 head 안에 둡니다."
+ },
+ {
+  "id": "html-13-4-mcq-2",
+  "type": "mcq",
+  "title": "head 태그 올바른 코드",
+  "description": "head 안에 style 을 넣어 p 를 회색 글자로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "choices": [
+    "<head>\n  p { color: gray; }\n</head>",
+    "<head>\n  <style>\n    p { color: gray; }\n  </style>\n</head>",
+    "<head>\n  <style>\n    p { color: gray; }\n</head>\n  </style>",
+    "<head>\n  <style>\n    p { color: gray; }\n  <style>\n</head>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. CSS 규칙은 <style> 과 </style> 사이에 쓰고, 그 style 요소 전체를 <head> 와 </head> 사이에 넣습니다."
+ },
+ {
+  "id": "html-13-4-mcq-3",
+  "type": "mcq",
+  "title": "head 태그 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 화면에 어떻게 보일까요?\n<html>\n<head>\n  <style>\n    p { color: gray; }\n  </style>\n</head>\n<body>\n  <p>회색 문단</p>\n</body>\n</html>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "choices": [
+    "\"p { color: gray; }\" 글자와 \"회색 문단\" 이 함께 보인다",
+    "head 때문에 아무것도 보이지 않는다",
+    "\"회색 문단\" 이 회색 글자로 보인다",
+    "\"회색 문단\" 이 검은색 글자로 보인다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"'회색 문단' 이 회색 글자로 보인다\"예요. head 안의 style 은 화면에 글자로 나오지 않고, body 의 p 에 회색 글자색을 적용합니다."
+ },
+ {
+  "id": "html-13-4-parsons-1",
+  "type": "parsons",
+  "title": "head 태그 순서 맞추기 1",
+  "description": "head 안에 style 요소가 들어가도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "fragments": [
+    "  <style>p { color: gray; }</style>",
+    "<head>",
+    "</head>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "style 요소는 <head> 와 </head> 사이에 넣습니다.\n\n올바른 순서:\n1) <head>\n2)   <style>p { color: gray; }</style>\n3) </head>"
+ },
+ {
+  "id": "html-13-4-parsons-2",
+  "type": "parsons",
+  "title": "head 태그 순서 맞추기 2",
+  "description": "head 안의 style 에서 p 의 글자색을 gray 로 지정하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "fragments": [
+    "  </style>",
+    "  <style>",
+    "</head>",
+    "    p { color: gray; }",
+    "<head>"
+   ],
+   "answer_order": [
+    4,
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "head 를 열고, 그 안에서 style 을 열어 규칙을 쓴 뒤 안쪽부터 차례로 닫습니다.\n\n올바른 순서:\n1) <head>\n2)   <style>\n3)     p { color: gray; }\n4)   </style>\n5) </head>"
+ },
+ {
+  "id": "html-13-4-parsons-3",
+  "type": "parsons",
+  "title": "head 태그 순서 맞추기 3",
+  "description": "head 에는 p 를 회색으로 만드는 style 을, body 에는 \"회색 문단\" 을 넣어 문서를 완성하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "fragments": [
+    "  <style>p { color: gray; }</style>",
+    "<body>",
+    "  <p>회색 문단</p>",
+    "<head>",
+    "</body>",
+    "</head>",
+    "<html>",
+    "</html>"
+   ],
+   "answer_order": [
+    6,
+    3,
+    0,
+    5,
+    1,
+    2,
+    4,
+    7
+   ]
+  },
+  "explanation": "html 안에 head 와 body 가 차례로 들어갑니다. 문서 정보인 style 은 head 에, 화면에 보일 p 는 body 에 둡니다.\n\n올바른 순서:\n1) <html>\n2) <head>\n3)   <style>p { color: gray; }</style>\n4) </head>\n5) <body>\n6)   <p>회색 문단</p>\n7) </body>\n8) </html>"
+ },
+ {
+  "id": "html-13-4-blank-1",
+  "type": "blank",
+  "title": "head 여는 태그 빈칸",
+  "description": "style 요소가 문서 정보 영역에 들어가도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<html>\n{{1}}\n  <style>\n    p { color: gray; }\n  </style>\n</head>\n</html>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<head>"
+     ],
+     "hint": "문서 정보를 담는 요소의 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<head>\"예요. style 과 title 같은 문서 정보는 <head> 와 </head> 사이에 둡니다."
+ },
+ {
+  "id": "html-13-4-blank-2",
+  "type": "blank",
+  "title": "style 여는 태그 빈칸",
+  "description": "head 안에서 CSS 규칙을 쓸 수 있도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<head>\n  {{1}}\n    p { color: gray; }\n  </style>\n</head>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<style>"
+     ],
+     "hint": "CSS 를 담는 요소의 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<style>\"이에요. CSS 규칙은 head 안의 <style> 과 </style> 사이에 씁니다."
+ },
+ {
+  "id": "html-13-4-short-3",
+  "type": "short",
+  "title": "head 요소 이름 쓰기",
+  "description": "style 과 title 같은 문서 정보를 담는 요소의 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<html>\n<___>\n  <title>내 페이지</title>\n  <style>p { color: gray; }</style>\n</head>\n<body>\n  <p>본문</p>\n</body>\n</html>",
+   "answer": [
+    "head"
+   ]
+  },
+  "explanation": "정답은 \"head\"예요. head 요소는 화면에 보이지 않는 문서 정보(style, title 등)를 담습니다."
+ },
+ {
+  "id": "html-13-4-code-1",
+  "type": "code",
+  "title": "head 안에 style 넣기",
+  "description": "head 요소 안에 style 요소를 넣고, p 의 글자색을 gray 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-4",
+  "content": {
+   "starter_code": "<!-- head 안에 style 요소를 넣고 p 의 글자색을 gray 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<head\\b[^>]*>[\\s\\S]*<style\\b[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+     "message": "<head> ... </head> 안에 <style> ... </style> 을 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*gray\\b",
+     "message": "p { color: gray; } 로 p 의 글자색을 gray 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<html>\n<head>\n  <style>\n    p { color: gray; }\n  </style>\n</head>\n<body>\n  <p>회색 문단</p>\n</body>\n</html>"
+  },
+  "explanation": "style 과 title 같은 문서 정보는 head 안에 둡니다. head 안의 style 규칙은 body 의 요소에 적용됩니다.\n\n모범 답안:\n<html>\n<head>\n  <style>\n    p { color: gray; }\n  </style>\n</head>\n<body>\n  <p>회색 문단</p>\n</body>\n</html>"
+ },
+ {
+  "id": "html-13-5-mcq-1",
+  "type": "mcq",
+  "title": "title 태그 개념",
+  "description": "head 안의 title 요소에 쓴 내용은 어디에 표시될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "choices": [
+    "브라우저 탭의 문서 제목",
+    "페이지 본문 맨 위의 큰 제목",
+    "페이지 맨 아래 바닥글",
+    "어디에도 쓰이지 않는다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"브라우저 탭의 문서 제목\"이에요. title 은 브라우저 탭에 표시되는 문서 제목입니다."
+ },
+ {
+  "id": "html-13-5-mcq-2",
+  "type": "mcq",
+  "title": "title 태그 올바른 코드",
+  "description": "head 안에 문서 제목 My Styled Page 를 넣는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "choices": [
+    "<head>\n  <title=\"My Styled Page\">\n</head>",
+    "<head>\n  <h1>My Styled Page</h1>\n</head>",
+    "<head>\n  <title>My Styled Page<title>\n</head>",
+    "<head>\n  <title>My Styled Page</title>\n</head>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 문서 제목은 <title> 과 </title> 사이에 내용으로 씁니다. h1 은 화면에 보이는 제목이라 문서 제목이 아닙니다."
+ },
+ {
+  "id": "html-13-5-mcq-3",
+  "type": "mcq",
+  "title": "title 태그 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<html>\n<head>\n  <title>My Styled Page</title>\n</head>\n<body>\n  <p>본문</p>\n</body>\n</html>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "choices": [
+    "화면 맨 위에 My Styled Page 가 큰 글자로, 그 아래 \"본문\" 이 보인다",
+    "탭에는 파일 이름이 보이고 화면에는 \"본문\" 만 보인다",
+    "탭에 My Styled Page 가 보이고 화면에는 \"본문\" 만 보인다",
+    "화면에 My Styled Page 와 \"본문\" 이 한 줄로 이어서 보인다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"탭에 My Styled Page 가 보이고 화면에는 '본문' 만 보인다\"예요. title 내용은 화면이 아니라 브라우저 탭에 표시됩니다."
+ },
+ {
+  "id": "html-13-5-parsons-1",
+  "type": "parsons",
+  "title": "title 태그 순서 맞추기 1",
+  "description": "head 안에 문서 제목 My Styled Page 를 넣도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "fragments": [
+    "<head>",
+    "</head>",
+    "  <title>My Styled Page</title>"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "title 요소는 head 안에 넣습니다.\n\n올바른 순서:\n1) <head>\n2)   <title>My Styled Page</title>\n3) </head>"
+ },
+ {
+  "id": "html-13-5-parsons-2",
+  "type": "parsons",
+  "title": "title 태그 순서 맞추기 2",
+  "description": "head 안에 문서 제목 My Styled Page 를 먼저 쓰고, 그 아래 style 로 h1 을 navy 색으로 만들도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "fragments": [
+    "  </style>",
+    "</head>",
+    "<head>",
+    "  <style>",
+    "    h1 { color: navy; }",
+    "  <title>My Styled Page</title>"
+   ],
+   "answer_order": [
+    2,
+    5,
+    3,
+    4,
+    0,
+    1
+   ]
+  },
+  "explanation": "title 과 style 은 모두 문서 정보라서 head 안에 함께 둡니다.\n\n올바른 순서:\n1) <head>\n2)   <title>My Styled Page</title>\n3)   <style>\n4)     h1 { color: navy; }\n5)   </style>\n6) </head>"
+ },
+ {
+  "id": "html-13-5-parsons-3",
+  "type": "parsons",
+  "title": "title 태그 순서 맞추기 3",
+  "description": "탭 제목은 My Styled Page, 화면에는 제목 \"환영해요\" 가 보이는 문서를 완성하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "fragments": [
+    "  </title>",
+    "  <title>",
+    "</head>",
+    "<html>",
+    "  <h1>환영해요</h1>",
+    "<head>",
+    "</body></html>",
+    "<body>",
+    "    My Styled Page"
+   ],
+   "answer_order": [
+    3,
+    5,
+    1,
+    8,
+    0,
+    2,
+    7,
+    4,
+    6
+   ]
+  },
+  "explanation": "탭에 보일 제목은 head 의 title 에, 화면에 보일 제목은 body 의 h1 에 씁니다.\n\n올바른 순서:\n1) <html>\n2) <head>\n3)   <title>\n4)     My Styled Page\n5)   </title>\n6) </head>\n7) <body>\n8)   <h1>환영해요</h1>\n9) </body></html>"
+ },
+ {
+  "id": "html-13-5-blank-1",
+  "type": "blank",
+  "title": "title 여는 태그 빈칸",
+  "description": "문서 제목을 정하는 요소의 여는 태그로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<head>\n  {{1}}My Styled Page</title>\n</head>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<title>"
+     ],
+     "hint": "문서 제목 요소의 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<title>\"이에요. 문서 제목은 <title> 과 </title> 사이에 씁니다."
+ },
+ {
+  "id": "html-13-5-blank-2",
+  "type": "blank",
+  "title": "문서 제목 빈칸",
+  "description": "브라우저 탭에 My Styled Page 가 보이도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<head>\n  <title>{{1}}</title>\n</head>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "My Styled Page"
+     ],
+     "hint": "탭에 보일 문서 제목"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"My Styled Page\"예요. title 요소의 내용이 브라우저 탭에 표시됩니다."
+ },
+ {
+  "id": "html-13-5-short-3",
+  "type": "short",
+  "title": "title 요소 이름 쓰기",
+  "description": "브라우저 탭에 보일 문서 제목을 정하는 요소의 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<head>\n  <___>My Styled Page</title>\n</head>",
+   "answer": [
+    "title"
+   ]
+  },
+  "explanation": "정답은 \"title\"이에요. title 요소는 브라우저 탭에 표시되는 문서 제목을 정합니다."
+ },
+ {
+  "id": "html-13-5-code-1",
+  "type": "code",
+  "title": "문서 제목 My Styled Page",
+  "description": "head 요소 안에 title 요소를 넣어 문서 제목을 \"My Styled Page\" 로 정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-13-5",
+  "content": {
+   "starter_code": "<!-- head 안에 title 요소로 문서 제목을 쓰세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<head\\b[^>]*>[\\s\\S]*<title\\b[^>]*>[\\s\\S]*</title>[\\s\\S]*</head>",
+     "message": "<head> ... </head> 안에 <title> ... </title> 을 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<title\\b[^>]*>\\s*My Styled Page\\s*</title>",
+     "message": "title 내용을 My Styled Page 로 써요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<html>\n<head>\n  <title>My Styled Page</title>\n</head>\n<body>\n  <p>본문</p>\n</body>\n</html>"
+  },
+  "explanation": "title 은 head 안에 두는 문서 정보로, 내용이 브라우저 탭에 문서 제목으로 표시됩니다.\n\n모범 답안:\n<html>\n<head>\n  <title>My Styled Page</title>\n</head>\n<body>\n  <p>본문</p>\n</body>\n</html>"
+ },
+ {
+  "id": "html-14-1-mcq-1",
+  "type": "mcq",
+  "title": "인라인 CSS 개념",
+  "description": "인라인 CSS 는 어디에 쓰는 방식일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "choices": [
+    "head 의 style 요소 안",
+    "별도의 .css 파일 안",
+    "title 요소 안",
+    "요소의 style 속성 안에 직접"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"요소의 style 속성 안에 직접\"이에요. 인라인 CSS 는 요소의 style 속성에 속성: 값; 을 바로 씁니다."
+ },
+ {
+  "id": "html-14-1-mcq-2",
+  "type": "mcq",
+  "title": "인라인 CSS 올바른 코드",
+  "description": "p 의 글자색을 blue 로 만드는 올바른 인라인 CSS 는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "choices": [
+    "<p style=\"{ color: blue; }\">Hello</p>",
+    "<p style=\"color = blue;\">Hello</p>",
+    "<p style=\"color: blue;\">Hello</p>",
+    "<p color: blue;>Hello</p>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. style 속성 값에는 중괄호 없이 속성: 값; 만 따옴표 안에 씁니다."
+ },
+ {
+  "id": "html-14-1-mcq-3",
+  "type": "mcq",
+  "title": "인라인 CSS 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 두 문단은 어떻게 보일까요?\n<p style=\"color: red;\">첫째</p>\n<p>둘째</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "choices": [
+    "둘 다 빨간색 글자로 보인다",
+    "\"첫째\" 만 빨간색이고 \"둘째\" 는 검은색이다",
+    "\"둘째\" 만 빨간색이다",
+    "둘 다 검은색 글자로 보인다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"'첫째' 만 빨간색이고 '둘째' 는 검은색이다\"예요. 인라인 CSS 는 style 속성을 쓴 그 요소 하나에만 적용됩니다."
+ },
+ {
+  "id": "html-14-1-parsons-1",
+  "type": "parsons",
+  "title": "인라인 CSS 순서 맞추기 1",
+  "description": "style 속성으로 글자색을 blue 로 지정한 문단 \"Hello\" 가 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "fragments": [
+    "  Hello",
+    "<p style=\"color: blue;\">",
+    "</p>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "여는 태그 안에 style 속성을 쓰고, 내용과 닫는 태그를 이어 씁니다.\n\n올바른 순서:\n1) <p style=\"color: blue;\">\n2)   Hello\n3) </p>"
+ },
+ {
+  "id": "html-14-1-parsons-2",
+  "type": "parsons",
+  "title": "인라인 CSS 순서 맞추기 2",
+  "description": "빨간색 제목 \"제목\" 아래에 파란색 문단 \"본문\" 이 오도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "fragments": [
+    "<h1 style=\"color: red;\">",
+    "</h1>",
+    "</p>",
+    "<p style=\"color: blue;\">",
+    "  본문",
+    "  제목"
+   ],
+   "answer_order": [
+    0,
+    5,
+    1,
+    3,
+    4,
+    2
+   ]
+  },
+  "explanation": "요소마다 자기 여는 태그의 style 속성에 스타일을 따로 씁니다.\n\n올바른 순서:\n1) <h1 style=\"color: red;\">\n2)   제목\n3) </h1>\n4) <p style=\"color: blue;\">\n5)   본문\n6) </p>"
+ },
+ {
+  "id": "html-14-1-parsons-3",
+  "type": "parsons",
+  "title": "인라인 CSS 순서 맞추기 3",
+  "description": "초록색 글자의 div 안에 제목 \"공지\" 와 20px 크기의 문단 \"오늘은 쉬어요\" 가 차례로 들어가도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "fragments": [
+    "<div style=\"color: green;\">",
+    "  <h2>",
+    "    공지",
+    "  </p>",
+    "</div>",
+    "  </h2>",
+    "    오늘은 쉬어요",
+    "  <p style=\"font-size: 20px;\">"
+   ],
+   "answer_order": [
+    0,
+    1,
+    2,
+    5,
+    7,
+    6,
+    3,
+    4
+   ]
+  },
+  "explanation": "div 의 style 속성에 쓴 글자색은 안쪽 요소에도 이어지고, p 의 style 속성은 그 p 에만 적용됩니다.\n\n올바른 순서:\n1) <div style=\"color: green;\">\n2)   <h2>\n3)     공지\n4)   </h2>\n5)   <p style=\"font-size: 20px;\">\n6)     오늘은 쉬어요\n7)   </p>\n8) </div>"
+ },
+ {
+  "id": "html-14-1-blank-1",
+  "type": "blank",
+  "title": "style 속성 빈칸",
+  "description": "p 요소에 인라인 CSS 를 쓰도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<p {{1}}color: blue;\">Hello</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "style=\"",
+      "style =\"",
+      "style= \"",
+      "style = \""
+     ],
+     "hint": "스타일 속성 이름과 = 와 여는 따옴표"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'style=\"'이에요. 인라인 CSS 는 style 속성의 따옴표 안에 씁니다."
+ },
+ {
+  "id": "html-14-1-blank-2",
+  "type": "blank",
+  "title": "글자색 속성 빈칸",
+  "description": "문단의 글자색이 blue 가 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<p style=\"{{1}}: blue;\">Hello</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color"
+     ],
+     "hint": "글자색을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"color\"예요. color 는 글자색을 정하는 CSS 속성입니다."
+ },
+ {
+  "id": "html-14-1-short-3",
+  "type": "short",
+  "title": "style 속성 이름 쓰기",
+  "description": "요소에 인라인 CSS 를 직접 쓸 때 사용하는 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<h1 ___=\"color: red;\">제목</h1>",
+   "answer": [
+    "style"
+   ]
+  },
+  "explanation": "정답은 \"style\"이에요. style 속성에 CSS 를 쓰면 그 요소에만 바로 적용됩니다."
+ },
+ {
+  "id": "html-14-1-code-1",
+  "type": "code",
+  "title": "style 속성으로 글자색 지정",
+  "description": "p 요소의 style 속성으로 글자색(color)을 blue 로 지정하세요. 문단 내용은 자유롭게 쓰세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-1",
+  "content": {
+   "starter_code": "<!-- p 요소의 style 속성으로 글자색을 blue 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<p\\b[^>]*\\sstyle\\s*=\\s*[\"\\']",
+     "message": "p 요소의 여는 태그에 style=\"...\" 속성을 써요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[;\\s])color\\s*:\\s*blue\\b",
+     "message": "style 속성 안에 color: blue 를 써요",
+     "in": "style",
+     "flags": "im"
+    }
+   ],
+   "solution": "<p style=\"color: blue;\">Hello</p>"
+  },
+  "explanation": "인라인 CSS 는 요소의 style 속성에 속성: 값; 을 직접 쓰며, 그 요소에만 적용됩니다.\n\n모범 답안:\n<p style=\"color: blue;\">Hello</p>"
+ },
+ {
+  "id": "html-14-2-mcq-1",
+  "type": "mcq",
+  "title": "내부 CSS 개념",
+  "description": "내부 CSS 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "choices": [
+    "요소마다 style 속성에 하나씩 쓴다",
+    "별도 .css 파일에 쓰고 link 로 불러온다",
+    "문서 안 style 요소에 규칙을 모아 쓴다",
+    "script 요소 안에 쓴다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"문서 안 style 요소에 규칙을 모아 쓴다\"예요. 내부 CSS 는 보통 head 의 style 요소에 규칙을 모아 둡니다."
+ },
+ {
+  "id": "html-14-2-mcq-2",
+  "type": "mcq",
+  "title": "내부 CSS 올바른 코드",
+  "description": "내부 CSS 로 모든 p 를 초록색 글자로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "choices": [
+    "<style>\n  p { color: green; }\n</style>",
+    "<style>\n  <p> { color: green; }\n</style>",
+    "<css>\n  p { color: green; }\n</css>",
+    "<style p { color: green; }>\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. style 요소 안에서 선택자는 꺾쇠 없이 p 처럼 요소 이름만 씁니다. css 라는 요소는 없습니다."
+ },
+ {
+  "id": "html-14-2-mcq-3",
+  "type": "mcq",
+  "title": "내부 CSS 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 세 요소는 어떻게 보일까요?\n<style>\n  p { color: green; }\n</style>\n<p>하나</p>\n<p>둘</p>\n<h2>셋</h2>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "choices": [
+    "세 개 모두 초록색 글자다",
+    "\"하나\" 만 초록색이다",
+    "모두 검은색 글자다",
+    "\"하나\" 와 \"둘\" 은 초록색, \"셋\" 은 검은색이다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"'하나' 와 '둘' 은 초록색, '셋' 은 검은색이다\"예요. 선택자 p 는 모든 p 요소에 적용되고, h2 에는 적용되지 않습니다."
+ },
+ {
+  "id": "html-14-2-parsons-1",
+  "type": "parsons",
+  "title": "내부 CSS 순서 맞추기 1",
+  "description": "style 요소에 p 의 글자색을 green 으로 지정하는 규칙을 넣도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "  p { color: green; }",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "내부 CSS 는 <style> 과 </style> 사이에 규칙을 씁니다.\n\n올바른 순서:\n1) <style>\n2)   p { color: green; }\n3) </style>"
+ },
+ {
+  "id": "html-14-2-parsons-2",
+  "type": "parsons",
+  "title": "내부 CSS 순서 맞추기 2",
+  "description": "head 안의 style 에 p 를 초록색으로 만드는 규칙을 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "fragments": [
+    "  </style>",
+    "    p { color: green; }",
+    "</head>",
+    "<head>",
+    "  <style>"
+   ],
+   "answer_order": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "내부 CSS 의 style 요소는 보통 head 안에 둡니다.\n\n올바른 순서:\n1) <head>\n2)   <style>\n3)     p { color: green; }\n4)   </style>\n5) </head>"
+ },
+ {
+  "id": "html-14-2-parsons-3",
+  "type": "parsons",
+  "title": "내부 CSS 순서 맞추기 3",
+  "description": "head 의 style 에 h1 규칙을 먼저, p 규칙을 다음에 쓰고, 그 뒤에 body 를 이어 붙이도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "fragments": [
+    "</head>",
+    "  <style>",
+    "<body><h1>제목</h1><p>본문</p></body>",
+    "    p { color: green; }",
+    "    h1 { color: navy; }",
+    "  </style>",
+    "<head>"
+   ],
+   "answer_order": [
+    6,
+    1,
+    4,
+    3,
+    5,
+    0,
+    2
+   ]
+  },
+  "explanation": "한 style 요소 안에 여러 규칙을 모아 쓰면, 각 규칙이 선택자에 맞는 요소에 적용됩니다.\n\n올바른 순서:\n1) <head>\n2)   <style>\n3)     h1 { color: navy; }\n4)     p { color: green; }\n5)   </style>\n6) </head>\n7) <body><h1>제목</h1><p>본문</p></body>"
+ },
+ {
+  "id": "html-14-2-blank-1",
+  "type": "blank",
+  "title": "style 여는 태그 빈칸",
+  "description": "내부 CSS 를 쓰도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "{{1}}\n  p { color: green; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<style>"
+     ],
+     "hint": "CSS 를 담는 요소의 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<style>\"이에요. 내부 CSS 는 <style> 과 </style> 사이에 모아 씁니다."
+ },
+ {
+  "id": "html-14-2-blank-2",
+  "type": "blank",
+  "title": "p 선택자 빈칸",
+  "description": "모든 p 의 글자색을 green 으로 지정하도록 선택자와 여는 중괄호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n  {{1}} color: green; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "p {",
+      "p{"
+     ],
+     "hint": "p 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"p {\"예요. 선택자 p 는 문서의 모든 p 요소를 고릅니다."
+ },
+ {
+  "id": "html-14-2-short-3",
+  "type": "short",
+  "title": "선택자 이름 쓰기",
+  "description": "모든 문단(p)의 글자색이 green 이 되도록 선택자를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n  ___ { color: green; }\n</style>\n<p>문단</p>",
+   "answer": [
+    "p"
+   ]
+  },
+  "explanation": "정답은 \"p\"예요. 요소 이름을 선택자로 쓰면 그 요소 전체에 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-14-2-code-1",
+  "type": "code",
+  "title": "head 의 style 로 스타일 작성",
+  "description": "head 안의 style 요소에 p 의 글자색을 green 으로 지정하는 규칙을 작성하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-2",
+  "content": {
+   "starter_code": "<!-- head 안의 style 요소에 p 규칙을 작성하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<head\\b[^>]*>[\\s\\S]*<style\\b[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+     "message": "<head> ... </head> 안에 <style> ... </style> 을 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*green\\b",
+     "message": "p { color: green; } 으로 p 의 글자색을 green 으로 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<html>\n<head>\n  <style>\n    p { color: green; }\n  </style>\n</head>\n<body>\n  <p>초록 문단</p>\n</body>\n</html>"
+  },
+  "explanation": "내부 CSS 는 head 의 style 요소에 규칙을 모아 쓰고, 선택자에 맞는 요소에 모두 적용됩니다.\n\n모범 답안:\n<html>\n<head>\n  <style>\n    p { color: green; }\n  </style>\n</head>\n<body>\n  <p>초록 문단</p>\n</body>\n</html>"
+ },
+ {
+  "id": "html-14-3-mcq-1",
+  "type": "mcq",
+  "title": "외부 CSS 개념",
+  "description": "외부 CSS 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "choices": [
+    "a 요소로 CSS 파일에 링크를 건다",
+    "별도의 CSS 파일을 link 요소로 불러온다",
+    "style 속성에 CSS 파일 이름을 쓴다",
+    "CSS 파일 내용을 title 요소에 붙여 넣는다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"별도의 CSS 파일을 link 요소로 불러온다\"예요. 외부 CSS 는 .css 파일에 규칙을 쓰고 link 요소로 문서에 연결합니다."
+ },
+ {
+  "id": "html-14-3-mcq-2",
+  "type": "mcq",
+  "title": "외부 CSS 올바른 코드",
+  "description": "style.css 파일을 문서에 연결하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "choices": [
+    "<link rel=\"stylesheet\" src=\"style.css\">",
+    "<style href=\"style.css\"></style>",
+    "<link href=\"stylesheet\" rel=\"style.css\">",
+    "<link rel=\"stylesheet\" href=\"style.css\">"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. link 요소에 rel=\"stylesheet\" 로 스타일 시트임을 알리고, href 에 파일 경로를 씁니다."
+ },
+ {
+  "id": "html-14-3-mcq-3",
+  "type": "mcq",
+  "title": "외부 CSS 실행 결과",
+  "description": "같은 폴더의 style.css 파일에는 p { color: red; } 가 적혀 있어요. 다음 HTML 을 브라우저로 열면 \"안녕\" 은 어떻게 보일까요?\n<head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<p>안녕</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "choices": [
+    "빨간색 글자로 보인다",
+    "검은색 글자로 보인다",
+    "\"style.css\" 라는 링크 글자가 함께 보인다",
+    "p { color: red; } 글자가 함께 보인다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"빨간색 글자로 보인다\"예요. link 로 불러온 style.css 의 규칙이 문서에 적용되고, link 자체는 화면에 보이지 않습니다."
+ },
+ {
+  "id": "html-14-3-parsons-1",
+  "type": "parsons",
+  "title": "외부 CSS 순서 맞추기 1",
+  "description": "head 안에서 style.css 를 연결하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "fragments": [
+    "<head>",
+    "</head>",
+    "  <link rel=\"stylesheet\" href=\"style.css\">"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "link 요소는 head 안에 두고, 닫는 태그 없이 씁니다.\n\n올바른 순서:\n1) <head>\n2)   <link rel=\"stylesheet\" href=\"style.css\">\n3) </head>"
+ },
+ {
+  "id": "html-14-3-parsons-2",
+  "type": "parsons",
+  "title": "외부 CSS 순서 맞추기 2",
+  "description": "link 요소를 여러 줄로 나누어 쓰려고 해요. rel 을 먼저, href 를 다음에 써서 style.css 를 연결하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "fragments": [
+    ">",
+    "  href=\"style.css\"",
+    "  rel=\"stylesheet\"",
+    "<link"
+   ],
+   "answer_order": [
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "태그 이름 다음에 속성들을 쓰고, 마지막에 > 로 여는 태그를 닫습니다.\n\n올바른 순서:\n1) <link\n2)   rel=\"stylesheet\"\n3)   href=\"style.css\"\n4) >"
+ },
+ {
+  "id": "html-14-3-parsons-3",
+  "type": "parsons",
+  "title": "외부 CSS 순서 맞추기 3",
+  "description": "head 안에 문서 제목을 먼저, 그다음 style.css 를 연결하는 link 를 쓰고, 그 뒤에 body 를 이어 붙여 문서를 완성하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "fragments": [
+    "  <title>내 페이지</title>",
+    "  <link rel=\"stylesheet\" href=\"style.css\">",
+    "<html>",
+    "<body><p>안녕</p></body>",
+    "</html>",
+    "<head>",
+    "</head>"
+   ],
+   "answer_order": [
+    2,
+    5,
+    0,
+    1,
+    6,
+    3,
+    4
+   ]
+  },
+  "explanation": "title 과 link 는 모두 문서 정보라서 head 안에 두고, 화면 내용은 body 에 씁니다.\n\n올바른 순서:\n1) <html>\n2) <head>\n3)   <title>내 페이지</title>\n4)   <link rel=\"stylesheet\" href=\"style.css\">\n5) </head>\n6) <body><p>안녕</p></body>\n7) </html>"
+ },
+ {
+  "id": "html-14-3-blank-1",
+  "type": "blank",
+  "title": "link 태그 빈칸",
+  "description": "외부 CSS 파일을 불러오는 요소가 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "{{1}} rel=\"stylesheet\" href=\"style.css\">",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<link"
+     ],
+     "hint": "외부 파일을 연결하는 요소의 여는 부분"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<link\"예요. 외부 CSS 파일은 link 요소로 불러옵니다."
+ },
+ {
+  "id": "html-14-3-blank-2",
+  "type": "blank",
+  "title": "rel 속성 빈칸",
+  "description": "연결하는 파일이 스타일 시트라는 것을 알리도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<link {{1}} href=\"style.css\">",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "rel=\"stylesheet\"",
+      "rel='stylesheet'",
+      "rel = \"stylesheet\"",
+      "rel=stylesheet"
+     ],
+     "hint": "rel 속성과 스타일 시트 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'rel=\"stylesheet\"'이에요. rel=\"stylesheet\" 가 있어야 브라우저가 파일을 CSS 로 적용합니다."
+ },
+ {
+  "id": "html-14-3-blank-3",
+  "type": "blank",
+  "title": "href 속성 빈칸",
+  "description": "style.css 파일을 연결하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<link rel=\"stylesheet\" {{1}}>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "href=\"style.css\"",
+      "href='style.css'",
+      "href = \"style.css\"",
+      "href=style.css"
+     ],
+     "hint": "파일 경로를 적는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'href=\"style.css\"'이에요. href 에 불러올 CSS 파일의 경로를 씁니다."
+ },
+ {
+  "id": "html-14-3-code-1",
+  "type": "code",
+  "title": "link 로 style.css 연결",
+  "description": "head 안에 link 요소를 써서 style.css 파일을 연결하세요. (rel 은 stylesheet, href 는 style.css)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-3",
+  "content": {
+   "starter_code": "<!-- head 안에 link 요소로 style.css 를 연결하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<head\\b[^>]*>[\\s\\S]*<link\\b[\\s\\S]*</head>",
+     "message": "link 요소는 <head> ... </head> 안에 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<link\\b[^>]*\\srel\\s*=\\s*[\"\\']?stylesheet\\b",
+     "message": "link 요소에 rel=\"stylesheet\" 를 써요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<link\\b[^>]*\\shref\\s*=\\s*[\"\\']?style\\.css\\b",
+     "message": "link 요소의 href 를 style.css 로 써요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<html>\n<head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <p>안녕</p>\n</body>\n</html>"
+  },
+  "explanation": "외부 CSS 는 별도 파일에 규칙을 쓰고, head 의 link 요소로 rel=\"stylesheet\" 와 href 경로를 지정해 불러옵니다.\n\n모범 답안:\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <p>안녕</p>\n</body>\n</html>"
+ },
+ {
+  "id": "html-14-4-mcq-1",
+  "type": "mcq",
+  "title": "CSS 적용 방법 비교",
+  "description": "CSS 를 적용하는 세 가지 방법을 바르게 짝지은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "choices": [
+    "인라인: style 요소 / 내부: style 속성 / 외부: link 로 .css 파일",
+    "인라인: link 요소 / 내부: style 속성 / 외부: style 요소",
+    "인라인: style 속성 / 내부: link 요소 / 외부: script 요소",
+    "인라인: style 속성 / 내부: style 요소 / 외부: link 로 .css 파일"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"인라인: style 속성 / 내부: style 요소 / 외부: link 로 .css 파일\"이에요. 인라인은 요소에 직접, 내부는 문서 안 style 에, 외부는 별도 파일에 씁니다."
+ },
+ {
+  "id": "html-14-4-mcq-2",
+  "type": "mcq",
+  "title": "세 가지 방식 올바른 코드",
+  "description": "외부, 내부, 인라인 CSS 를 모두 올바르게 쓴 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "choices": [
+    "<link href=\"a.css\">\n<style>p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>",
+    "<link rel=\"stylesheet\" href=\"a.css\">\n<style>p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>",
+    "<link rel=\"stylesheet\" href=\"a.css\">\n<style>p { color: red; }</style>\n<p style=\"{ font-size: 20px; }\">Hi</p>",
+    "<link rel=\"stylesheet\" href=\"a.css\">\n<style=\"p { color: red; }\">\n<p style=\"font-size: 20px;\">Hi</p>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. link 에는 rel=\"stylesheet\" 가 있어야 하고, 내부 CSS 는 <style> 요소 안에, 인라인 CSS 는 중괄호 없이 style 속성에 씁니다."
+ },
+ {
+  "id": "html-14-4-mcq-3",
+  "type": "mcq",
+  "title": "세 가지 방식 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"Hi\" 는 어떻게 보일까요?\n<style>p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "choices": [
+    "빨간색, 기본 크기로 보인다",
+    "검은색, 20px 크기로 보인다",
+    "빨간색, 20px 크기로 보인다",
+    "검은색, 기본 크기로 보인다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"빨간색, 20px 크기로 보인다\"예요. style 요소의 글자색 규칙과 style 속성의 글자 크기가 서로 다른 속성이라 둘 다 적용됩니다."
+ },
+ {
+  "id": "html-14-4-parsons-1",
+  "type": "parsons",
+  "title": "세 가지 방식 순서 맞추기 1",
+  "description": "외부 CSS, 내부 CSS, 인라인 CSS 순서로 한 줄씩 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "fragments": [
+    "<p style=\"font-size: 20px;\">Hi</p>",
+    "<style>p { color: red; }</style>",
+    "<link rel=\"stylesheet\" href=\"a.css\">"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "외부는 link, 내부는 style 요소, 인라인은 요소의 style 속성으로 CSS 를 적용합니다.\n\n올바른 순서:\n1) <link rel=\"stylesheet\" href=\"a.css\">\n2) <style>p { color: red; }</style>\n3) <p style=\"font-size: 20px;\">Hi</p>"
+ },
+ {
+  "id": "html-14-4-parsons-2",
+  "type": "parsons",
+  "title": "세 가지 방식 순서 맞추기 2",
+  "description": "head 에 a.css 를 연결하는 link 와 style 을 차례로 넣고, body 에 인라인 스타일 문단을 넣도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "fragments": [
+    "</head>",
+    "<body>",
+    "  <link rel=\"stylesheet\" href=\"a.css\">",
+    "  <style>p { color: red; }</style>",
+    "  <p style=\"font-size: 20px;\">Hi</p>",
+    "</body>",
+    "<head>"
+   ],
+   "answer_order": [
+    6,
+    2,
+    3,
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  "explanation": "link 와 style 은 문서 정보라 head 에 두고, style 속성은 body 안 요소에 직접 씁니다.\n\n올바른 순서:\n1) <head>\n2)   <link rel=\"stylesheet\" href=\"a.css\">\n3)   <style>p { color: red; }</style>\n4) </head>\n5) <body>\n6)   <p style=\"font-size: 20px;\">Hi</p>\n7) </body>"
+ },
+ {
+  "id": "html-14-4-parsons-3",
+  "type": "parsons",
+  "title": "세 가지 방식 순서 맞추기 3",
+  "description": "head 에 a.css 를 연결하는 link 를 쓰고, 그 아래 style 안에 h1 규칙과 p 규칙을 차례로 넣은 뒤, head 다음에 인라인 스타일 문단을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "fragments": [
+    "  <style>",
+    "    h1 { color: navy; }",
+    "  </style>",
+    "  <link rel=\"stylesheet\" href=\"a.css\">",
+    "    p { color: red; }",
+    "<head>",
+    "<p style=\"font-size: 20px;\">Hi</p>",
+    "</head>"
+   ],
+   "answer_order": [
+    5,
+    3,
+    0,
+    1,
+    4,
+    2,
+    7,
+    6
+   ]
+  },
+  "explanation": "세 가지 방식을 함께 쓸 수 있습니다. 여러 페이지 공통 스타일은 외부 파일, 이 문서 전용은 style 요소, 한 요소만은 style 속성에 씁니다.\n\n올바른 순서:\n1) <head>\n2)   <link rel=\"stylesheet\" href=\"a.css\">\n3)   <style>\n4)     h1 { color: navy; }\n5)     p { color: red; }\n6)   </style>\n7) </head>\n8) <p style=\"font-size: 20px;\">Hi</p>"
+ },
+ {
+  "id": "html-14-4-blank-1",
+  "type": "blank",
+  "title": "link 태그 빈칸",
+  "description": "외부 CSS 파일 a.css 를 불러오도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "{{1}} rel=\"stylesheet\" href=\"a.css\">\n<style>p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<link"
+     ],
+     "hint": "외부 파일을 연결하는 요소의 여는 부분"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<link\"예요. 외부 CSS 파일은 link 요소로 불러옵니다."
+ },
+ {
+  "id": "html-14-4-blank-2",
+  "type": "blank",
+  "title": "style 여는 태그 빈칸",
+  "description": "내부 CSS 규칙을 쓰도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<link rel=\"stylesheet\" href=\"a.css\">\n{{1}}p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "<style>"
+     ],
+     "hint": "내부 CSS 를 담는 요소의 여는 태그"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"<style>\"이에요. 내부 CSS 는 <style> 과 </style> 사이에 씁니다."
+ },
+ {
+  "id": "html-14-4-blank-3",
+  "type": "blank",
+  "title": "style 속성 빈칸",
+  "description": "p 요소에 인라인 CSS 로 글자 크기를 지정하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<link rel=\"stylesheet\" href=\"a.css\">\n<style>p { color: red; }</style>\n<p {{1}}font-size: 20px;\">Hi</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "style=\"",
+      "style =\"",
+      "style= \"",
+      "style = \""
+     ],
+     "hint": "스타일 속성 이름과 = 와 여는 따옴표"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'style=\"'이에요. 인라인 CSS 는 요소의 style 속성 따옴표 안에 씁니다."
+ },
+ {
+  "id": "html-14-4-code-1",
+  "type": "code",
+  "title": "세 가지 방식 모두 쓰기",
+  "description": "세 가지 방식을 모두 쓰세요. ① link 요소로 a.css 연결(rel=\"stylesheet\") ② style 요소에서 p 의 글자색을 red 로 지정 ③ p 요소의 style 속성으로 글자 크기를 20px 로 지정.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-14-4",
+  "content": {
+   "starter_code": "<!-- link, style 요소, style 속성을 모두 사용하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<link\\b[^>]*\\srel\\s*=\\s*[\"\\']?stylesheet\\b",
+     "message": "link 요소에 rel=\"stylesheet\" 를 써요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<link\\b[^>]*\\shref\\s*=\\s*[\"\\']?a\\.css\\b",
+     "message": "link 요소의 href 를 a.css 로 써요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "style 요소에 p { color: red; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<p\\b[^>]*\\sstyle\\s*=\\s*[\"\\']",
+     "message": "p 요소의 여는 태그에 style=\"...\" 속성을 써요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\bfont-size\\s*:\\s*20px\\b",
+     "message": "style 속성에 font-size: 20px 를 써요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<link rel=\"stylesheet\" href=\"a.css\">\n<style>p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>"
+  },
+  "explanation": "외부 CSS 는 link 로, 내부 CSS 는 style 요소로, 인라인 CSS 는 요소의 style 속성으로 적용합니다. 서로 다른 속성은 함께 적용됩니다.\n\n모범 답안:\n<link rel=\"stylesheet\" href=\"a.css\">\n<style>p { color: red; }</style>\n<p style=\"font-size: 20px;\">Hi</p>"
+ },
+ {
+  "id": "html-15-1-mcq-1",
+  "type": "mcq",
+  "title": "선택자 개념",
+  "description": "CSS 에서 선택자란 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "choices": [
+    "글자색이나 크기 같은 모양의 값",
+    "CSS 파일을 불러오는 요소",
+    "스타일을 적용할 요소를 고르는 규칙",
+    "화면에 보이지 않는 설명 글"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"스타일을 적용할 요소를 고르는 규칙\"이에요. 선택자는 규칙 맨 앞에 써서 어떤 요소에 스타일을 줄지 정합니다."
+ },
+ {
+  "id": "html-15-1-mcq-2",
+  "type": "mcq",
+  "title": "선택자 올바른 코드",
+  "description": "모든 p 요소를 골라 글자색을 red 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "choices": [
+    "<style>\np {\n  color: red;\n}\n</style>",
+    "<style>\n<p> {\n  color: red;\n}\n</style>",
+    "<style>\n\"p\" {\n  color: red;\n}\n</style>",
+    "<style>\np: {\n  color: red;\n}\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 선택자에는 꺾쇠나 따옴표 없이 요소 이름 p 만 쓰고, 바로 { 를 엽니다."
+ },
+ {
+  "id": "html-15-1-mcq-3",
+  "type": "mcq",
+  "title": "선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n/* 선택자 = 대상 */\np {\n  color: red;\n}\n</style>\n<h1>제목</h1>\n<p>문단</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "choices": [
+    "\"제목\" 과 \"문단\" 모두 빨간색이다",
+    "\"문단\" 만 빨간색이고 \"제목\" 은 검은색이다",
+    "\"제목\" 만 빨간색이다",
+    "주석 \"선택자 = 대상\" 이 화면 맨 위에 보인다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"'문단' 만 빨간색이고 '제목' 은 검은색이다\"예요. 선택자 p 는 p 요소만 고르므로 h1 에는 적용되지 않고, CSS 주석은 화면에 보이지 않습니다."
+ },
+ {
+  "id": "html-15-1-parsons-1",
+  "type": "parsons",
+  "title": "선택자 순서 맞추기 1",
+  "description": "style 요소 안에 \"선택자 = 대상\" 주석을 쓰고 그 아래 p 규칙을 두도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "fragments": [
+    "p { color: red; }",
+    "</style>",
+    "/* 선택자 = 대상 */",
+    "<style>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "선택자 p 가 규칙의 대상이 되고, 주석은 설명으로만 남습니다.\n\n올바른 순서:\n1) <style>\n2) /* 선택자 = 대상 */\n3) p { color: red; }\n4) </style>"
+ },
+ {
+  "id": "html-15-1-parsons-2",
+  "type": "parsons",
+  "title": "선택자 순서 맞추기 2",
+  "description": "\"선택자 = 대상\" 주석 아래에 p 의 글자색을 red 로 지정하는 규칙을 여러 줄로 쓰도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "fragments": [
+    "}",
+    "</style>",
+    "<style>",
+    "p {",
+    "/* 선택자 = 대상 */",
+    "  color: red;"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    5,
+    0,
+    1
+   ]
+  },
+  "explanation": "선택자 다음에 { 를 열고 선언을 쓴 뒤 } 로 닫습니다.\n\n올바른 순서:\n1) <style>\n2) /* 선택자 = 대상 */\n3) p {\n4)   color: red;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-15-1-parsons-3",
+  "type": "parsons",
+  "title": "선택자 순서 맞추기 3",
+  "description": "\"p 를 고른다\" 주석과 여러 줄 p 규칙을 먼저, \"h1 을 고른다\" 주석과 한 줄 h1 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "fragments": [
+    "p {",
+    "  color: red;",
+    "<style>",
+    "/* h1 을 고른다 */",
+    "h1 { color: blue; }",
+    "/* p 를 고른다 */",
+    "}",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    5,
+    0,
+    1,
+    6,
+    3,
+    4,
+    7
+   ]
+  },
+  "explanation": "규칙마다 맨 앞의 선택자가 스타일을 받을 요소를 고릅니다.\n\n올바른 순서:\n1) <style>\n2) /* p 를 고른다 */\n3) p {\n4)   color: red;\n5) }\n6) /* h1 을 고른다 */\n7) h1 { color: blue; }\n8) </style>"
+ },
+ {
+  "id": "html-15-1-blank-1",
+  "type": "blank",
+  "title": "주석 여는 기호 빈칸",
+  "description": "선택자를 설명하는 CSS 주석이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} 선택자 = 대상 */\np {\n  color: red;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "/*"
+     ],
+     "hint": "CSS 주석의 시작 기호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"/*\"예요. CSS 주석은 /* 로 시작해 */ 로 끝납니다."
+ },
+ {
+  "id": "html-15-1-blank-2",
+  "type": "blank",
+  "title": "p 선택자 빈칸",
+  "description": "모든 p 의 글자색이 red 가 되도록 선택자와 여는 중괄호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n/* 선택자 = 대상 */\n{{1}}\n  color: red;\n}\n</style>\n<p>빨간 문단</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "p {",
+      "p{"
+     ],
+     "hint": "p 선택자와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"p {\"예요. 선택자 p 로 모든 p 요소를 고르고 { 로 선언 블록을 엽니다."
+ },
+ {
+  "id": "html-15-1-short-3",
+  "type": "short",
+  "title": "선택자 쓰기",
+  "description": "아래 h1 제목이 파란색이 되도록 선택자를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n___ {\n  color: blue;\n}\n</style>\n<h1>파란 제목</h1>",
+   "answer": [
+    "h1"
+   ]
+  },
+  "explanation": "정답은 \"h1\"이에요. 선택자에 요소 이름을 쓰면 그 요소에 스타일이 적용됩니다."
+ },
+ {
+  "id": "html-15-1-code-1",
+  "type": "code",
+  "title": "선택자 설명 주석과 p 선택자",
+  "description": "style 요소 안에 선택자가 무엇인지 설명하는 CSS 주석(예: /* 선택자 = 대상 */)을 쓰고, p 선택자로 p 의 글자색을 red 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-1",
+  "content": {
+   "starter_code": "<!-- style 요소에 CSS 주석과 p 규칙을 작성하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "선택자",
+     "message": "/* 선택자 = 대상 */ 처럼 선택자를 설명하는 주석을 써요",
+     "in": "comment"
+    },
+    {
+     "pattern": "/\\*\\s*\\*/",
+     "message": "style 요소 안에 /* */ 로 CSS 주석을 써요 (<!-- --> 가 아니에요)",
+     "in": "style"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "p { color: red; } 로 p 의 글자색을 red 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n/* 선택자 = 대상 */\np {\n  color: red;\n}\n</style>\n<p>빨간 문단</p>"
+  },
+  "explanation": "선택자는 스타일을 적용할 요소를 고르는 규칙입니다. p 선택자는 문서의 모든 p 요소를 고릅니다.\n\n모범 답안:\n<style>\n/* 선택자 = 대상 */\np {\n  color: red;\n}\n</style>\n<p>빨간 문단</p>"
+ },
+ {
+  "id": "html-15-2-mcq-1",
+  "type": "mcq",
+  "title": "유형 선택자 개념",
+  "description": "유형 선택자는 무엇으로 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "choices": [
+    "class 속성 값",
+    "태그 이름",
+    "id 속성 값",
+    "요소 안의 글자 내용"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"태그 이름\"이에요. h2, p 처럼 태그 이름을 선택자로 쓰면 그 태그의 요소를 모두 고릅니다."
+ },
+ {
+  "id": "html-15-2-mcq-2",
+  "type": "mcq",
+  "title": "유형 선택자 올바른 코드",
+  "description": "모든 h2 요소의 글자색을 navy 로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "choices": [
+    "<style>\n.h2 {\n  color: navy;\n}\n</style>",
+    "<style>\n#h2 {\n  color: navy;\n}\n</style>",
+    "<style>\n<h2> {\n  color: navy;\n}\n</style>",
+    "<style>\nh2 {\n  color: navy;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 유형 선택자는 앞에 . 이나 # 을 붙이지 않고 꺾쇠 없이 태그 이름만 씁니다."
+ },
+ {
+  "id": "html-15-2-mcq-3",
+  "type": "mcq",
+  "title": "유형 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 navy 색으로 보이는 것은 무엇일까요?\n<style>\nh2 {\n  color: navy;\n}\n</style>\n<h1>큰 제목</h1>\n<h2>소제목 1</h2>\n<p>본문</p>\n<h2>소제목 2</h2>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "choices": [
+    "\"소제목 1\" 과 \"소제목 2\"",
+    "\"소제목 1\" 만",
+    "모든 글자",
+    "\"큰 제목\" 과 두 소제목"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"소제목 1\" 과 \"소제목 2\"예요. 유형 선택자 h2 는 문서의 모든 h2 요소를 고르고, h1 이나 p 는 고르지 않습니다."
+ },
+ {
+  "id": "html-15-2-parsons-1",
+  "type": "parsons",
+  "title": "유형 선택자 순서 맞추기 1",
+  "description": "h2 유형 선택자로 글자색을 navy 로 지정하는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "fragments": [
+    "}",
+    "h2 {",
+    "  color: navy;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "태그 이름 h2 를 선택자로 쓰고 { } 안에 선언을 씁니다.\n\n올바른 순서:\n1) h2 {\n2)   color: navy;\n3) }"
+ },
+ {
+  "id": "html-15-2-parsons-2",
+  "type": "parsons",
+  "title": "유형 선택자 순서 맞추기 2",
+  "description": "style 요소에 h2 를 navy 색으로 만드는 규칙을 쓰고, 그 아래 h2 제목 \"소제목\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<h2>소제목</h2>",
+    "<style>",
+    "  color: navy;",
+    "h2 {",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    5,
+    0,
+    1
+   ]
+  },
+  "explanation": "style 의 h2 규칙은 아래에 있는 모든 h2 요소에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) h2 {\n3)   color: navy;\n4) }\n5) </style>\n6) <h2>소제목</h2>"
+ },
+ {
+  "id": "html-15-2-parsons-3",
+  "type": "parsons",
+  "title": "유형 선택자 순서 맞추기 3",
+  "description": "h2 규칙에 글자색 navy 를 먼저, 글자 크기 24px 를 다음에 쓰고, 그 뒤에 li 를 gray 로 만드는 한 줄 규칙을 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "fragments": [
+    "  color: navy;",
+    "</style>",
+    "<style>",
+    "  font-size: 24px;",
+    "li { color: gray; }",
+    "h2 {",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    5,
+    0,
+    3,
+    6,
+    4,
+    1
+   ]
+  },
+  "explanation": "유형 선택자 규칙을 여러 개 쓰면 태그마다 다른 스타일을 줄 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h2 {\n3)   color: navy;\n4)   font-size: 24px;\n5) }\n6) li { color: gray; }\n7) </style>"
+ },
+ {
+  "id": "html-15-2-blank-1",
+  "type": "blank",
+  "title": "h2 선택자 빈칸",
+  "description": "모든 h2 의 글자색이 navy 가 되도록 선택자와 여는 중괄호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  color: navy;\n}\n</style>\n<h2>소제목</h2>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "h2 {",
+      "h2{"
+     ],
+     "hint": "h2 태그 이름과 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"h2 {\"예요. 태그 이름 h2 를 선택자로 쓰면 모든 h2 요소를 고릅니다."
+ },
+ {
+  "id": "html-15-2-short-2",
+  "type": "short",
+  "title": "navy 요소 개수",
+  "description": "다음 코드를 브라우저로 열면 navy 색 글자로 보이는 요소는 몇 개일까요? 숫자로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh2 {\n  color: navy;\n}\n</style>\n<h2>메뉴</h2>\n<p>설명</p>\n<h2>가격</h2>\n<h3>참고</h3>",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. h2 선택자는 h2 요소 두 개(\"메뉴\", \"가격\")만 고르고, p 와 h3 는 고르지 않습니다."
+ },
+ {
+  "id": "html-15-2-short-3",
+  "type": "short",
+  "title": "li 선택자 쓰기",
+  "description": "아래 목록의 모든 항목(li)이 navy 색이 되도록 유형 선택자를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n___ {\n  color: navy;\n}\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n</ul>",
+   "answer": [
+    "li"
+   ]
+  },
+  "explanation": "정답은 \"li\"예요. 태그 이름 li 를 선택자로 쓰면 모든 목록 항목에 스타일이 적용됩니다."
+ },
+ {
+  "id": "html-15-2-code-1",
+  "type": "code",
+  "title": "h2 유형 선택자로 색 지정",
+  "description": "style 요소에서 h2 유형 선택자로 h2 의 글자색을 navy 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-2",
+  "content": {
+   "starter_code": "<!-- style 요소에서 h2 의 글자색을 navy 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h2\\s*\\{([^}]*[;\\s])?color\\s*:\\s*navy\\b",
+     "message": "h2 { color: navy; } 로 h2 의 글자색을 navy 로 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh2 {\n  color: navy;\n}\n</style>\n<h2>소제목</h2>"
+  },
+  "explanation": "유형 선택자는 태그 이름으로 요소를 고르며, 문서의 같은 태그 요소 모두에 적용됩니다.\n\n모범 답안:\n<style>\nh2 {\n  color: navy;\n}\n</style>\n<h2>소제목</h2>"
+ },
+ {
+  "id": "html-15-3-mcq-1",
+  "type": "mcq",
+  "title": "클래스 선택자 개념",
+  "description": ".highlight 선택자는 어떤 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "choices": [
+    "class=\"highlight\" 인 모든 요소",
+    "highlight 라는 태그의 요소",
+    "id=\"highlight\" 인 요소 하나",
+    "문서의 첫 번째 요소"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"class='highlight' 인 모든 요소\"예요. .이름 은 class=\"이름\" 인 요소를 고르며, 여러 요소에 같은 클래스를 쓸 수 있습니다."
+ },
+ {
+  "id": "html-15-3-mcq-2",
+  "type": "mcq",
+  "title": "클래스 선택자 올바른 코드",
+  "description": "class=\"highlight\" 인 요소의 배경을 노란색으로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "choices": [
+    "<style>\nhighlight {\n  background: yellow;\n}\n</style>",
+    "<style>\n#highlight {\n  background: yellow;\n}\n</style>",
+    "<style>\n.highlight {\n  background: yellow;\n}\n</style>",
+    "<style>\n.highlight (\n  background: yellow;\n)\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 클래스 선택자는 클래스 이름 앞에 점(.)을 붙이고, 선언은 중괄호 { } 안에 씁니다."
+ },
+ {
+  "id": "html-15-3-mcq-3",
+  "type": "mcq",
+  "title": "클래스 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 노란 배경으로 보이는 것은 무엇일까요?\n<style>\n.highlight {\n  background: yellow;\n}\n</style>\n<p class=\"highlight\">하나</p>\n<p>둘</p>\n<h2 class=\"highlight\">셋</h2>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "choices": [
+    "\"하나\" 만",
+    "\"하나\" 와 \"셋\"",
+    "\"하나\" 와 \"둘\"",
+    "세 요소 모두"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"하나\" 와 \"셋\"이에요. .highlight 는 태그 종류와 상관없이 class=\"highlight\" 인 요소를 모두 고릅니다."
+ },
+ {
+  "id": "html-15-3-parsons-1",
+  "type": "parsons",
+  "title": "클래스 선택자 순서 맞추기 1",
+  "description": ".highlight 클래스 선택자로 배경을 yellow 로 지정하는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "fragments": [
+    "  background: yellow;",
+    "}",
+    ".highlight {"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "클래스 선택자는 점(.) 뒤에 클래스 이름을 씁니다.\n\n올바른 순서:\n1) .highlight {\n2)   background: yellow;\n3) }"
+ },
+ {
+  "id": "html-15-3-parsons-2",
+  "type": "parsons",
+  "title": "클래스 선택자 순서 맞추기 2",
+  "description": "highlight 클래스 규칙을 style 에 쓰고, 그 아래 노란 배경 문단 \"중요\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "fragments": [
+    "}",
+    "</style>",
+    "<style>",
+    "  background: yellow;",
+    ".highlight {",
+    "<p class=\"highlight\">중요</p>"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    0,
+    1,
+    5
+   ]
+  },
+  "explanation": "CSS 의 .highlight 는 HTML 에서 class=\"highlight\" 를 붙인 요소에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) .highlight {\n3)   background: yellow;\n4) }\n5) </style>\n6) <p class=\"highlight\">중요</p>"
+ },
+ {
+  "id": "html-15-3-parsons-3",
+  "type": "parsons",
+  "title": "클래스 선택자 순서 맞추기 3",
+  "description": "highlight 규칙을 먼저, p 를 gray 로 만드는 규칙을 다음에 쓰고, 노란 제목 \"공지\", 보통 문단 \"오늘 일정\", 노란 문단 \"마감은 5시\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "fragments": [
+    "<h2 class=\"highlight\">공지</h2>",
+    "</style>",
+    "<style>",
+    "p { color: gray; }",
+    ".highlight { background: yellow; }",
+    "<p>오늘 일정</p>",
+    "<p class=\"highlight\">마감은 5시</p>"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    1,
+    0,
+    5,
+    6
+   ]
+  },
+  "explanation": "같은 클래스를 여러 요소에 붙이면 태그가 달라도 같은 스타일을 받습니다.\n\n올바른 순서:\n1) <style>\n2) .highlight { background: yellow; }\n3) p { color: gray; }\n4) </style>\n5) <h2 class=\"highlight\">공지</h2>\n6) <p>오늘 일정</p>\n7) <p class=\"highlight\">마감은 5시</p>"
+ },
+ {
+  "id": "html-15-3-blank-1",
+  "type": "blank",
+  "title": "클래스 선택자 빈칸",
+  "description": "class=\"highlight\" 인 요소의 배경이 노란색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} {\n  background: yellow;\n}\n</style>\n<p class=\"highlight\">중요</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".highlight"
+     ],
+     "hint": "점과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \".highlight\"예요. 클래스 선택자는 점(.) 뒤에 클래스 이름을 씁니다."
+ },
+ {
+  "id": "html-15-3-blank-2",
+  "type": "blank",
+  "title": "class 속성 빈칸",
+  "description": "문단이 .highlight 규칙을 받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.highlight {\n  background: yellow;\n}\n</style>\n<p {{1}}>중요</p>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "class=\"highlight\"",
+      "class='highlight'",
+      "class = \"highlight\"",
+      "class=highlight"
+     ],
+     "hint": "class 속성과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'class=\"highlight\"'예요. HTML 요소에 class=\"highlight\" 를 붙여야 .highlight 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-15-3-short-3",
+  "type": "short",
+  "title": "class 속성 이름 쓰기",
+  "description": "아래 문단이 .note 규칙을 받도록, 클래스 이름을 지정하는 HTML 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.note { color: gray; }\n</style>\n<p ___=\"note\">참고</p>",
+   "answer": [
+    "class"
+   ]
+  },
+  "explanation": "정답은 \"class\"예요. 요소에 class=\"이름\" 을 붙이면 .이름 선택자로 고를 수 있습니다."
+ },
+ {
+  "id": "html-15-3-code-1",
+  "type": "code",
+  "title": ".highlight 클래스 선택자 사용",
+  "description": "style 요소에서 .highlight 클래스 선택자로 배경(background)을 yellow 로 지정하고, p 요소에 class=\"highlight\" 를 붙이세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-3",
+  "content": {
+   "starter_code": "<!-- .highlight 규칙을 만들고 p 요소에 class 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.highlight\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*yellow\\b",
+     "message": ".highlight { background: yellow; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<p\\b[^>]*\\sclass\\s*=\\s*[\"\\']?([^\"\\'>]*\\s)?highlight[\"\\'\\s>]",
+     "message": "p 요소에 class=\"highlight\" 를 붙여요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n.highlight {\n  background: yellow;\n}\n</style>\n<p class=\"highlight\">중요한 문단</p>"
+  },
+  "explanation": ".이름 선택자는 class=\"이름\" 인 요소를 고르며, 같은 클래스를 여러 요소에 쓸 수 있습니다.\n\n모범 답안:\n<style>\n.highlight {\n  background: yellow;\n}\n</style>\n<p class=\"highlight\">중요한 문단</p>"
+ },
+ {
+  "id": "html-15-4-mcq-1",
+  "type": "mcq",
+  "title": "ID 선택자 개념",
+  "description": "#main 선택자에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "choices": [
+    "class=\"main\" 인 요소를 모두 고른다",
+    "main 태그를 모두 고른다",
+    "id=\"main\" 인 요소 하나를 고르고, 같은 id 는 문서에 한 번만 쓴다",
+    "같은 id 를 여러 요소에 붙여 함께 고르는 것이 좋다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"id='main' 인 요소 하나를 고르고, 같은 id 는 문서에 한 번만 쓴다\"예요. #이름 은 id=\"이름\" 인 요소를 고르며, id 는 문서에서 유일해야 합니다."
+ },
+ {
+  "id": "html-15-4-mcq-2",
+  "type": "mcq",
+  "title": "ID 선택자 올바른 코드",
+  "description": "id=\"main\" 인 요소의 너비를 600px 로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "choices": [
+    "<style>\n.main {\n  width: 600px;\n}\n</style>",
+    "<style>\n#main {\n  width: 600px;\n}\n</style>",
+    "<style>\nmain {\n  width: 600px;\n}\n</style>",
+    "<style>\n#main {\n  width: 600;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. ID 선택자는 # 뒤에 id 이름을 쓰고, 너비 값에는 px 같은 단위를 붙여야 합니다."
+ },
+ {
+  "id": "html-15-4-mcq-3",
+  "type": "mcq",
+  "title": "ID 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n#title {\n  color: red;\n}\n</style>\n<h1 id=\"title\">환영</h1>\n<p class=\"title\">안내</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "choices": [
+    "\"환영\" 만 빨간색이다",
+    "\"안내\" 만 빨간색이다",
+    "둘 다 빨간색이다",
+    "둘 다 검은색이다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"'환영' 만 빨간색이다\"예요. #title 은 id=\"title\" 인 요소만 고르고, class=\"title\" 인 요소는 고르지 않습니다."
+ },
+ {
+  "id": "html-15-4-parsons-1",
+  "type": "parsons",
+  "title": "ID 선택자 순서 맞추기 1",
+  "description": "#main ID 선택자로 너비를 600px 로 지정하는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "fragments": [
+    "}",
+    "#main {",
+    "  width: 600px;"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "ID 선택자는 # 뒤에 id 이름을 씁니다.\n\n올바른 순서:\n1) #main {\n2)   width: 600px;\n3) }"
+ },
+ {
+  "id": "html-15-4-parsons-2",
+  "type": "parsons",
+  "title": "ID 선택자 순서 맞추기 2",
+  "description": "#main 규칙을 style 에 쓰고, 그 아래 id 가 main 인 div \"본문 영역\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "fragments": [
+    "</style>",
+    "#main {",
+    "  width: 600px;",
+    "<style>",
+    "}",
+    "<div id=\"main\">본문 영역</div>"
+   ],
+   "answer_order": [
+    3,
+    1,
+    2,
+    4,
+    0,
+    5
+   ]
+  },
+  "explanation": "CSS 의 #main 은 HTML 에서 id=\"main\" 을 붙인 요소에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) #main {\n3)   width: 600px;\n4) }\n5) </style>\n6) <div id=\"main\">본문 영역</div>"
+ },
+ {
+  "id": "html-15-4-parsons-3",
+  "type": "parsons",
+  "title": "ID 선택자 순서 맞추기 3",
+  "description": "#main 규칙에 너비 600px 를 먼저, 배경 lightgray 를 다음에 쓰고, id 가 main 인 div 안에 문단 \"본문\" 을 넣도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "fragments": [
+    "</div>",
+    "}",
+    "<div id=\"main\">",
+    "  width: 600px;",
+    "</style>",
+    "<style>",
+    "#main {",
+    "  background: lightgray;",
+    "  <p>본문</p>"
+   ],
+   "answer_order": [
+    5,
+    6,
+    3,
+    7,
+    1,
+    4,
+    2,
+    8,
+    0
+   ]
+  },
+  "explanation": "id 는 문서에서 하나뿐인 영역에 붙이고, #id 규칙으로 그 영역의 모양을 정합니다.\n\n올바른 순서:\n1) <style>\n2) #main {\n3)   width: 600px;\n4)   background: lightgray;\n5) }\n6) </style>\n7) <div id=\"main\">\n8)   <p>본문</p>\n9) </div>"
+ },
+ {
+  "id": "html-15-4-blank-1",
+  "type": "blank",
+  "title": "ID 선택자 빈칸",
+  "description": "id=\"main\" 인 요소의 너비가 600px 가 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} {\n  width: 600px;\n}\n</style>\n<div id=\"main\">본문</div>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "#main"
+     ],
+     "hint": "샵 기호와 id 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"#main\"이에요. ID 선택자는 # 뒤에 id 이름을 씁니다."
+ },
+ {
+  "id": "html-15-4-blank-2",
+  "type": "blank",
+  "title": "id 속성 빈칸",
+  "description": "div 가 #main 규칙을 받도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n#main {\n  width: 600px;\n}\n</style>\n<div {{1}}>본문</div>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "id=\"main\"",
+      "id='main'",
+      "id = \"main\"",
+      "id=main"
+     ],
+     "hint": "id 속성과 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 'id=\"main\"'이에요. 요소에 id=\"main\" 을 붙여야 #main 규칙이 적용됩니다."
+ },
+ {
+  "id": "html-15-4-short-3",
+  "type": "short",
+  "title": "id 속성 이름 쓰기",
+  "description": "아래 div 가 #footer 규칙을 받도록, 요소에 고유한 이름을 붙이는 HTML 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n#footer { color: gray; }\n</style>\n<div ___=\"footer\">바닥글</div>",
+   "answer": [
+    "id"
+   ]
+  },
+  "explanation": "정답은 \"id\"예요. 요소에 id=\"이름\" 을 붙이면 #이름 선택자로 그 요소 하나를 고를 수 있습니다."
+ },
+ {
+  "id": "html-15-4-code-1",
+  "type": "code",
+  "title": "#main ID 선택자 사용",
+  "description": "style 요소에서 #main ID 선택자로 너비(width)를 600px 로 지정하고, div 요소에 id=\"main\" 을 붙이세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-4",
+  "content": {
+   "starter_code": "<!-- #main 규칙을 만들고 div 요소에 id 를 붙이세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "#main\\s*\\{([^}]*[;\\s])?width\\s*:\\s*600px\\b",
+     "message": "#main { width: 600px; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<div\\b[^>]*\\sid\\s*=\\s*[\"\\']?main[\"\\'\\s>]",
+     "message": "div 요소에 id=\"main\" 을 붙여요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n#main {\n  width: 600px;\n}\n</style>\n<div id=\"main\">본문 영역</div>"
+  },
+  "explanation": "#이름 선택자는 id=\"이름\" 인 요소 하나를 고릅니다. id 는 문서에서 한 번만 써야 합니다.\n\n모범 답안:\n<style>\n#main {\n  width: 600px;\n}\n</style>\n<div id=\"main\">본문 영역</div>"
+ },
+ {
+  "id": "html-15-5-mcq-1",
+  "type": "mcq",
+  "title": "그룹 선택자 개념",
+  "description": "h1, h2, h3 { color: teal; } 처럼 쉼표로 선택자를 묶으면 어떻게 될까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "choices": [
+    "h1 안의 h2 안의 h3 만 고른다",
+    "h1, h2, h3 모두에 같은 스타일이 적용된다",
+    "첫 번째 선택자 h1 에만 적용된다",
+    "문법 오류라 아무것도 적용되지 않는다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"h1, h2, h3 모두에 같은 스타일이 적용된다\"예요. 쉼표로 여러 선택자를 묶으면 같은 규칙을 한 번에 적용합니다."
+ },
+ {
+  "id": "html-15-5-mcq-2",
+  "type": "mcq",
+  "title": "그룹 선택자 올바른 코드",
+  "description": "h1, h2, h3 에 같은 글자색 teal 을 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "choices": [
+    "<style>\nh1 h2 h3 {\n  color: teal;\n}\n</style>",
+    "<style>\nh1; h2; h3 {\n  color: teal;\n}\n</style>",
+    "<style>\nh1, h2, h3 {\n  color: teal;\n}\n</style>",
+    "<style>\n\"h1, h2, h3\" {\n  color: teal;\n}\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 그룹 선택자는 선택자 사이를 쉼표(,)로 구분합니다. 띄어쓰기만 하면 \"안에 있는 요소\" 를 고르는 다른 뜻이 됩니다."
+ },
+ {
+  "id": "html-15-5-mcq-3",
+  "type": "mcq",
+  "title": "그룹 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\nh1, p {\n  color: teal;\n}\n</style>\n<h1>제목</h1>\n<h2>소제목</h2>\n<p>본문</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "choices": [
+    "\"제목\" 과 \"본문\" 이 teal 색이다",
+    "\"제목\" 만 teal 색이다",
+    "세 요소 모두 teal 색이다",
+    "\"소제목\" 만 teal 색이다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"'제목' 과 '본문' 이 teal 색이다\"예요. 그룹에 묶인 h1 과 p 에만 적용되고, h2 는 묶이지 않았습니다."
+ },
+ {
+  "id": "html-15-5-parsons-1",
+  "type": "parsons",
+  "title": "그룹 선택자 순서 맞추기 1",
+  "description": "h1, h2, h3 를 묶어 글자색을 teal 로 지정하는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "fragments": [
+    "}",
+    "  color: teal;",
+    "h1, h2, h3 {"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "쉼표로 묶은 선택자 뒤에 { } 를 한 번만 씁니다.\n\n올바른 순서:\n1) h1, h2, h3 {\n2)   color: teal;\n3) }"
+ },
+ {
+  "id": "html-15-5-parsons-2",
+  "type": "parsons",
+  "title": "그룹 선택자 순서 맞추기 2",
+  "description": "style 에 h1, h2, h3 그룹 규칙을 쓰고, 그 아래 h2 제목 \"소제목\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "fragments": [
+    "h1, h2, h3 {",
+    "</style>",
+    "<style>",
+    "}",
+    "<h2>소제목</h2>",
+    "  color: teal;"
+   ],
+   "answer_order": [
+    2,
+    0,
+    5,
+    3,
+    1,
+    4
+   ]
+  },
+  "explanation": "그룹에 들어 있는 h2 도 teal 색을 받습니다.\n\n올바른 순서:\n1) <style>\n2) h1, h2, h3 {\n3)   color: teal;\n4) }\n5) </style>\n6) <h2>소제목</h2>"
+ },
+ {
+  "id": "html-15-5-parsons-3",
+  "type": "parsons",
+  "title": "그룹 선택자 순서 맞추기 3",
+  "description": "h1, h2, h3 를 묶어 teal 색으로 만든 뒤 h1 만 40px 로 키우는 규칙을 쓰고, h1 \"제목\" 과 h3 \"작은 제목\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<h1>제목</h1>",
+    "}",
+    "<style>",
+    "<h3>작은 제목</h3>",
+    "h1 { font-size: 40px; }",
+    "h1, h2, h3 {",
+    "  color: teal;"
+   ],
+   "answer_order": [
+    3,
+    6,
+    7,
+    2,
+    5,
+    0,
+    1,
+    4
+   ]
+  },
+  "explanation": "공통 스타일은 그룹 선택자로 한 번에 주고, 한 요소만 다른 부분은 따로 규칙을 더 씁니다.\n\n올바른 순서:\n1) <style>\n2) h1, h2, h3 {\n3)   color: teal;\n4) }\n5) h1 { font-size: 40px; }\n6) </style>\n7) <h1>제목</h1>\n8) <h3>작은 제목</h3>"
+ },
+ {
+  "id": "html-15-5-blank-1",
+  "type": "blank",
+  "title": "그룹 선택자 빈칸",
+  "description": "h1, h2, h3 모두 teal 색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} {\n  color: teal;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "h1, h2, h3",
+      "h1,h2,h3",
+      "h1 , h2 , h3"
+     ],
+     "hint": "쉼표로 묶은 세 제목 선택자"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"h1, h2, h3\"예요. 쉼표로 선택자를 묶으면 같은 스타일이 모두에 적용됩니다."
+ },
+ {
+  "id": "html-15-5-short-2",
+  "type": "short",
+  "title": "teal 요소 개수",
+  "description": "다음 코드를 브라우저로 열면 teal 색 글자로 보이는 요소는 몇 개일까요? 숫자로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh1, h3, p {\n  color: teal;\n}\n</style>\n<h1>제목</h1>\n<h2>부제</h2>\n<h3>소제목</h3>\n<p>본문</p>\n<p>끝</p>",
+   "answer": [
+    "4",
+    "4개"
+   ]
+  },
+  "explanation": "정답은 \"4\"예요. 그룹에 묶인 h1 하나, h3 하나, p 두 개가 teal 색이 되고, 묶이지 않은 h2 는 그대로입니다."
+ },
+ {
+  "id": "html-15-5-short-3",
+  "type": "short",
+  "title": "그룹에 선택자 더하기",
+  "description": "아래 목록 항목(li)도 제목과 같은 teal 색이 되도록 빈칸(___)에 알맞은 선택자를 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh1, h2, ___ {\n  color: teal;\n}\n</style>\n<h1>제목</h1>\n<ul>\n  <li>항목</li>\n</ul>",
+   "answer": [
+    "li"
+   ]
+  },
+  "explanation": "정답은 \"li\"예요. 그룹 선택자에 쉼표로 li 를 더하면 목록 항목도 같은 스타일을 받습니다."
+ },
+ {
+  "id": "html-15-5-code-1",
+  "type": "code",
+  "title": "h1, h2, h3 같은 색으로",
+  "description": "그룹 선택자 하나로 h1, h2, h3 의 글자색을 teal 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-5",
+  "content": {
+   "starter_code": "<!-- 그룹 선택자로 h1, h2, h3 의 글자색을 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h[123]\\s*,\\s*h[123]\\s*,\\s*h[123]\\s*\\{([^}]*[;\\s])?color\\s*:\\s*teal\\b",
+     "message": "h1, h2, h3 { color: teal; } 처럼 쉼표로 묶어 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh1, h2, h3 {\n  color: teal;\n}\n</style>\n<h1>제목</h1>\n<h2>부제</h2>\n<h3>소제목</h3>"
+  },
+  "explanation": "쉼표로 여러 선택자를 묶으면 같은 선언을 반복하지 않고 한 번에 적용할 수 있습니다.\n\n모범 답안:\n<style>\nh1, h2, h3 {\n  color: teal;\n}\n</style>\n<h1>제목</h1>\n<h2>부제</h2>\n<h3>소제목</h3>"
+ },
+ {
+  "id": "html-15-6-mcq-1",
+  "type": "mcq",
+  "title": "전체 선택자 개념",
+  "description": "* 선택자는 어떤 요소를 고를까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "choices": [
+    "첫 번째 요소만",
+    "class 가 있는 요소만",
+    "문서의 모든 요소",
+    "아무 요소도 고르지 않는다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"문서의 모든 요소\"예요. * 는 전체 선택자로, 모든 요소를 한 번에 고릅니다."
+ },
+ {
+  "id": "html-15-6-mcq-2",
+  "type": "mcq",
+  "title": "전체 선택자 올바른 코드",
+  "description": "모든 요소의 margin 을 0 으로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "choices": [
+    "<style>\nall {\n  margin: 0;\n}\n</style>",
+    "<style>\n* {\n  margin: 0;\n}\n</style>",
+    "<style>\n* {\n  margin = 0;\n}\n</style>",
+    "<style>\n.* {\n  margin: 0;\n}\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 전체 선택자는 * 하나만 쓰고, 선언은 속성: 값; 형태로 씁니다."
+ },
+ {
+  "id": "html-15-6-mcq-3",
+  "type": "mcq",
+  "title": "전체 선택자 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\n* {\n  color: purple;\n}\n</style>\n<h1>제목</h1>\n<p>본문</p>\n<ul><li>항목</li></ul>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "choices": [
+    "\"제목\" 만 purple 색이다",
+    "아무 글자도 색이 바뀌지 않는다",
+    "\"*\" 문자가 화면에 보인다",
+    "\"제목\", \"본문\", \"항목\" 모두 purple 색이다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"'제목', '본문', '항목' 모두 purple 색이다\"예요. * 는 모든 요소를 고르므로 h1, p, li 모두에 적용됩니다."
+ },
+ {
+  "id": "html-15-6-parsons-1",
+  "type": "parsons",
+  "title": "전체 선택자 순서 맞추기 1",
+  "description": "* 선택자로 모든 요소의 margin 을 0 으로 만드는 규칙이 되도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "fragments": [
+    "  margin: 0;",
+    "* {",
+    "}"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "전체 선택자 * 뒤에 { } 를 열고 선언을 씁니다.\n\n올바른 순서:\n1) * {\n2)   margin: 0;\n3) }"
+ },
+ {
+  "id": "html-15-6-parsons-2",
+  "type": "parsons",
+  "title": "전체 선택자 순서 맞추기 2",
+  "description": "style 에 * 규칙으로 margin 을 0 으로 만든 뒤, 그 아래 문단 \"여백 없는 문단\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<p>여백 없는 문단</p>",
+    "<style>",
+    "  margin: 0;",
+    "* {",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    4,
+    3,
+    5,
+    0,
+    1
+   ]
+  },
+  "explanation": "* 규칙은 아래의 p 를 포함한 모든 요소에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) * {\n3)   margin: 0;\n4) }\n5) </style>\n6) <p>여백 없는 문단</p>"
+ },
+ {
+  "id": "html-15-6-parsons-3",
+  "type": "parsons",
+  "title": "전체 선택자 순서 맞추기 3",
+  "description": "* 규칙에 margin: 0 을 먼저, 글자색 purple 을 다음에 쓰고, 그 뒤에 h1 을 navy 로 만드는 규칙과 h1 제목 \"제목\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "fragments": [
+    "* {",
+    "<style>",
+    "h1 { color: navy; }",
+    "}",
+    "</style>",
+    "  color: purple;",
+    "  margin: 0;",
+    "<h1>제목</h1>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    6,
+    5,
+    3,
+    2,
+    4,
+    7
+   ]
+  },
+  "explanation": "전체 선택자로 공통 기본값을 정하고, 특정 요소는 따로 규칙을 써서 바꿀 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) * {\n3)   margin: 0;\n4)   color: purple;\n5) }\n6) h1 { color: navy; }\n7) </style>\n8) <h1>제목</h1>"
+ },
+ {
+  "id": "html-15-6-blank-1",
+  "type": "blank",
+  "title": "전체 선택자 빈칸",
+  "description": "모든 요소의 margin 이 0 이 되도록 선택자와 여는 중괄호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}}\n  margin: 0;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "* {",
+      "*{"
+     ],
+     "hint": "모든 요소를 고르는 기호와 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"* {\"예요. * 는 문서의 모든 요소를 고르는 전체 선택자입니다."
+ },
+ {
+  "id": "html-15-6-blank-2",
+  "type": "blank",
+  "title": "margin 0 빈칸",
+  "description": "모든 요소의 바깥 여백을 없애도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n* {\n  {{1}};\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "margin: 0",
+      "margin:0",
+      "margin: 0px",
+      "margin:0px"
+     ],
+     "hint": "바깥 여백 속성과 값 0"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"margin: 0\"이에요. margin 은 요소 바깥 여백이고, 0 으로 두면 기본 여백이 사라집니다."
+ },
+ {
+  "id": "html-15-6-short-3",
+  "type": "short",
+  "title": "글자색 속성 이름 쓰기",
+  "description": "모든 요소의 글자색을 purple 로 만들도록 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n* {\n  ___: purple;\n}\n</style>",
+   "answer": [
+    "color"
+   ]
+  },
+  "explanation": "정답은 \"color\"예요. * 규칙에 color 를 쓰면 모든 요소의 글자색이 바뀝니다."
+ },
+ {
+  "id": "html-15-6-code-1",
+  "type": "code",
+  "title": "모든 요소 margin 0",
+  "description": "* 선택자로 모든 요소의 margin 을 0 으로 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-6",
+  "content": {
+   "starter_code": "<!-- * 선택자로 모든 요소의 margin 을 0 으로 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])\\*\\s*\\{[^}]*\\bmargin\\s*:\\s*0(px)?\\s*[;}]",
+     "message": "* { margin: 0; } 으로 모든 요소의 margin 을 0 으로 만들어요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\n* {\n  margin: 0;\n}\n</style>\n<h1>제목</h1>\n<p>본문</p>"
+  },
+  "explanation": "* 는 모든 요소를 선택합니다. 브라우저가 기본으로 주는 margin 을 없앨 때 자주 씁니다.\n\n모범 답안:\n<style>\n* {\n  margin: 0;\n}\n</style>\n<h1>제목</h1>\n<p>본문</p>"
+ },
+ {
+  "id": "html-15-7-mcq-1",
+  "type": "mcq",
+  "title": "선택자 종합 개념",
+  "description": "선택자와 그것이 고르는 요소를 바르게 짝지은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "choices": [
+    "p — class=\"p\" 인 요소",
+    ".note — class=\"note\" 인 요소",
+    "#title — title 태그",
+    "* — id 가 있는 요소만"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \".note — class='note' 인 요소\"예요. 태그 이름은 유형 선택자, .이름 은 클래스, #이름 은 ID, * 는 모든 요소를 고릅니다."
+ },
+ {
+  "id": "html-15-7-mcq-2",
+  "type": "mcq",
+  "title": "선택자 종합 올바른 코드",
+  "description": "p 는 black, class=\"note\" 인 요소는 gray, id=\"title\" 인 요소는 red 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "choices": [
+    "<style>\np { color: black; }\n.note { color: gray; }\n#title { color: red; }\n</style>",
+    "<style>\n<p> { color: black; }\nnote { color: gray; }\n#title { color: red; }\n</style>",
+    "<style>\np { color: black; }\n#note { color: gray; }\n.title { color: red; }\n</style>",
+    "<style>\np { color: black; }\n.note { color: gray; }\ntitle# { color: red; }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 유형 선택자는 태그 이름 그대로, 클래스는 앞에 점(.), ID 는 앞에 # 을 붙입니다."
+ },
+ {
+  "id": "html-15-7-mcq-3",
+  "type": "mcq",
+  "title": "선택자 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 각 글자는 무슨 색일까요?\n<style>\np { color: black; }\n.note { color: gray; }\n#title { color: red; }\n</style>\n<h1 id=\"title\">제목</h1>\n<p>본문</p>\n<div class=\"note\">참고</div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "choices": [
+    "제목 black, 본문 black, 참고 black",
+    "제목 red, 본문 gray, 참고 black",
+    "제목 red, 본문 black, 참고 gray",
+    "제목 gray, 본문 black, 참고 red"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"제목 red, 본문 black, 참고 gray\"예요. id=\"title\" 인 h1 은 #title, p 는 p, class=\"note\" 인 div 는 .note 규칙을 받습니다."
+ },
+ {
+  "id": "html-15-7-parsons-1",
+  "type": "parsons",
+  "title": "선택자 종합 순서 맞추기 1",
+  "description": "유형 선택자, 클래스 선택자, ID 선택자 순서로 규칙을 한 줄씩 쓰도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "fragments": [
+    "#title { color: red; }",
+    ".note { color: gray; }",
+    "p { color: black; }"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "유형은 태그 이름, 클래스는 .이름, ID 는 #이름 으로 씁니다.\n\n올바른 순서:\n1) p { color: black; }\n2) .note { color: gray; }\n3) #title { color: red; }"
+ },
+ {
+  "id": "html-15-7-parsons-2",
+  "type": "parsons",
+  "title": "선택자 종합 순서 맞추기 2",
+  "description": "style 에 .note 규칙, #title 규칙 순서로 쓰고, 그 아래 빨간 h1 제목 \"제목\" 과 회색 문단 \"참고\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "fragments": [
+    "#title { color: red; }",
+    "<p class=\"note\">참고</p>",
+    ".note { color: gray; }",
+    "<style>",
+    "<h1 id=\"title\">제목</h1>",
+    "</style>"
+   ],
+   "answer_order": [
+    3,
+    2,
+    0,
+    5,
+    4,
+    1
+   ]
+  },
+  "explanation": "CSS 의 .note 와 #title 은 HTML 의 class=\"note\", id=\"title\" 과 짝을 이룹니다.\n\n올바른 순서:\n1) <style>\n2) .note { color: gray; }\n3) #title { color: red; }\n4) </style>\n5) <h1 id=\"title\">제목</h1>\n6) <p class=\"note\">참고</p>"
+ },
+ {
+  "id": "html-15-7-parsons-3",
+  "type": "parsons",
+  "title": "선택자 종합 순서 맞추기 3",
+  "description": "style 에 p, .note, #title 규칙을 차례로 쓰고, h1 \"제목\"(id=\"title\"), 문단 \"본문\", div \"참고\"(class=\"note\") 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "fragments": [
+    "p { color: black; }",
+    "</style>",
+    "<div class=\"note\">참고</div>",
+    "<style>",
+    "<h1 id=\"title\">제목</h1>",
+    "#title { color: red; }",
+    "<p>본문</p>",
+    ".note { color: gray; }"
+   ],
+   "answer_order": [
+    3,
+    0,
+    7,
+    5,
+    1,
+    4,
+    6,
+    2
+   ]
+  },
+  "explanation": "유형, 클래스, ID 선택자를 함께 쓰면 요소마다 원하는 스타일을 골라 줄 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) p { color: black; }\n3) .note { color: gray; }\n4) #title { color: red; }\n5) </style>\n6) <h1 id=\"title\">제목</h1>\n7) <p>본문</p>\n8) <div class=\"note\">참고</div>"
+ },
+ {
+  "id": "html-15-7-blank-1",
+  "type": "blank",
+  "title": "유형 선택자 빈칸",
+  "description": "모든 p 의 글자색이 black 이 되도록 선택자와 여는 중괄호로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n{{1}} color: black; }\n.note { color: gray; }\n#title { color: red; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "p {",
+      "p{"
+     ],
+     "hint": "p 태그 이름과 여는 중괄호"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"p {\"예요. 태그 이름을 그대로 쓰는 유형 선택자입니다."
+ },
+ {
+  "id": "html-15-7-blank-2",
+  "type": "blank",
+  "title": "클래스 선택자 빈칸",
+  "description": "class=\"note\" 인 요소가 gray 색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { color: black; }\n{{1}} { color: gray; }\n#title { color: red; }\n</style>\n<div class=\"note\">참고</div>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      ".note"
+     ],
+     "hint": "점과 클래스 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \".note\"예요. 클래스 선택자는 점(.) 뒤에 클래스 이름을 씁니다."
+ },
+ {
+  "id": "html-15-7-blank-3",
+  "type": "blank",
+  "title": "ID 선택자 빈칸",
+  "description": "id=\"title\" 인 요소가 red 색이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { color: black; }\n.note { color: gray; }\n{{1}} { color: red; }\n</style>\n<h1 id=\"title\">제목</h1>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "#title"
+     ],
+     "hint": "샵 기호와 id 이름"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"#title\"이에요. ID 선택자는 # 뒤에 id 이름을 씁니다."
+ },
+ {
+  "id": "html-15-7-code-1",
+  "type": "code",
+  "title": "유형·클래스·ID 선택자 모두 쓰기",
+  "description": "style 요소에서 p 는 black, .note 는 gray, #title 은 red 로 글자색을 지정하세요. 그리고 id=\"title\" 인 요소(예: h1)와 class=\"note\" 인 요소(예: div)를 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-15-7",
+  "content": {
+   "starter_code": "<!-- 유형, 클래스, ID 선택자를 모두 사용하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*black\\b",
+     "message": "p { color: black; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "\\.note\\s*\\{([^}]*[;\\s])?color\\s*:\\s*gr[ae]y\\b",
+     "message": ".note { color: gray; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "#title\\s*\\{([^}]*[;\\s])?color\\s*:\\s*red\\b",
+     "message": "#title { color: red; } 규칙을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<[a-z][\\w-]*\\b[^>]*\\sid\\s*=\\s*[\"\\']?title[\"\\'\\s>]",
+     "message": "id=\"title\" 인 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<[a-z][\\w-]*\\b[^>]*\\sclass\\s*=\\s*[\"\\']?([^\"\\'>]*\\s)?note[\"\\'\\s>]",
+     "message": "class=\"note\" 인 요소를 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\np { color: black; }\n.note { color: gray; }\n#title { color: red; }\n</style>\n<h1 id=\"title\">제목</h1>\n<p>본문</p>\n<div class=\"note\">참고</div>"
+  },
+  "explanation": "유형 선택자는 태그 이름, 클래스 선택자는 .이름, ID 선택자는 #이름 으로 요소를 고릅니다.\n\n모범 답안:\n<style>\np { color: black; }\n.note { color: gray; }\n#title { color: red; }\n</style>\n<h1 id=\"title\">제목</h1>\n<p>본문</p>\n<div class=\"note\">참고</div>"
+ },
+ {
+  "id": "html-16-1-mcq-1",
+  "type": "mcq",
+  "title": "color 개념",
+  "description": "CSS 의 color 속성은 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "choices": [
+    "배경색",
+    "글자색",
+    "테두리 색",
+    "글자 크기"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"글자색\"이에요. color 는 요소 안 글자의 색을 정합니다. 배경색은 background 로 정합니다."
+ },
+ {
+  "id": "html-16-1-mcq-2",
+  "type": "mcq",
+  "title": "color 올바른 코드",
+  "description": "p 의 글자색을 crimson 으로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "choices": [
+    "<style>\np { colour: crimson; }\n</style>",
+    "<style>\np { font-color: crimson; }\n</style>",
+    "<style>\np { color: crimson; }\n</style>",
+    "<style>\np { color: \"crimson\"; }\n</style>"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 세 번째 코드예요. 글자색 속성 이름은 color 이고, 색 이름 값은 따옴표 없이 씁니다."
+ },
+ {
+  "id": "html-16-1-mcq-3",
+  "type": "mcq",
+  "title": "color 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"안녕\" 은 어떻게 보일까요?\n<style>\np { color: crimson; }\n</style>\n<p>안녕</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "choices": [
+    "글자가 짙은 빨간색(crimson)으로 보인다",
+    "배경이 crimson 색으로 칠해진다",
+    "\"crimson\" 이라는 글자가 함께 보인다",
+    "글자 둘레에 crimson 색 테두리가 생긴다"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 \"글자가 짙은 빨간색(crimson)으로 보인다\"예요. color 는 배경이나 테두리가 아니라 글자색만 바꿉니다."
+ },
+ {
+  "id": "html-16-1-parsons-1",
+  "type": "parsons",
+  "title": "color 순서 맞추기 1",
+  "description": "style 요소에서 p 의 글자색을 crimson 으로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "fragments": [
+    "</style>",
+    "p { color: crimson; }",
+    "<style>"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0
+   ]
+  },
+  "explanation": "style 요소 안에 선택자 { color: 값; } 형태로 글자색을 정합니다.\n\n올바른 순서:\n1) <style>\n2) p { color: crimson; }\n3) </style>"
+ },
+ {
+  "id": "html-16-1-parsons-2",
+  "type": "parsons",
+  "title": "color 순서 맞추기 2",
+  "description": "p 의 글자색을 crimson 으로 지정하는 여러 줄 규칙을 style 에 쓰고, 그 아래 문단 \"짙은 빨간 글자\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "fragments": [
+    "p {",
+    "<p>짙은 빨간 글자</p>",
+    "<style>",
+    "  color: crimson;",
+    "</style>",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    0,
+    3,
+    5,
+    4,
+    1
+   ]
+  },
+  "explanation": "color 규칙은 아래에 있는 p 요소의 글자색을 바꿉니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   color: crimson;\n4) }\n5) </style>\n6) <p>짙은 빨간 글자</p>"
+ },
+ {
+  "id": "html-16-1-parsons-3",
+  "type": "parsons",
+  "title": "color 순서 맞추기 3",
+  "description": "h1 은 navy, p 는 crimson, tip 클래스는 green 순서로 규칙을 쓰고, h1 \"제목\", p \"본문\", class=\"tip\" 인 div \"팁\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "fragments": [
+    "<style>",
+    "<h1>제목</h1>",
+    "p { color: crimson; }",
+    "h1 { color: navy; }",
+    "</style>",
+    "<p>본문</p>",
+    "<div class=\"tip\">팁</div>",
+    ".tip { color: green; }"
+   ],
+   "answer_order": [
+    0,
+    3,
+    2,
+    7,
+    4,
+    1,
+    5,
+    6
+   ]
+  },
+  "explanation": "선택자마다 color 를 따로 지정하면 요소마다 다른 글자색을 줄 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { color: navy; }\n3) p { color: crimson; }\n4) .tip { color: green; }\n5) </style>\n6) <h1>제목</h1>\n7) <p>본문</p>\n8) <div class=\"tip\">팁</div>"
+ },
+ {
+  "id": "html-16-1-blank-1",
+  "type": "blank",
+  "title": "color 빈칸",
+  "description": "p 의 글자색이 crimson 이 되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { {{1}} crimson; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color:",
+      "color :"
+     ],
+     "hint": "글자색 속성 이름과 콜론"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"color:\"예요. color 속성 뒤에 콜론(:)을 쓰고 색 값을 적습니다."
+ },
+ {
+  "id": "html-16-1-short-2",
+  "type": "short",
+  "title": "본문 글자색",
+  "description": "다음 코드를 브라우저로 열면 \"본문\" 은 무슨 색 글자로 보일까요? CSS 색 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh1, p { color: crimson; }\nh2 { color: green; }\n</style>\n<h1>제목</h1>\n<h2>소제목</h2>\n<p>본문</p>",
+   "answer": [
+    "crimson"
+   ]
+  },
+  "explanation": "정답은 \"crimson\"이에요. 그룹 선택자 h1, p 에 color: crimson 을 주었으므로 p 인 \"본문\" 은 crimson 색입니다."
+ },
+ {
+  "id": "html-16-1-short-3",
+  "type": "short",
+  "title": "색 이름 쓰기",
+  "description": "p 의 글자색이 빨간색이 되도록 CSS 색 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "p {\n  color: ___;\n}",
+   "answer": [
+    "red",
+    "#ff0000",
+    "#f00"
+   ]
+  },
+  "explanation": "정답은 \"red\"예요. color 값에는 red, blue 같은 색 이름을 따옴표 없이 씁니다."
+ },
+ {
+  "id": "html-16-1-code-1",
+  "type": "code",
+  "title": "p 글자색 crimson",
+  "description": "style 요소에서 color 속성으로 p 의 글자색을 crimson 으로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-1",
+  "content": {
+   "starter_code": "<!-- style 요소에서 p 의 글자색을 crimson 으로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?color\\s*:\\s*crimson\\b",
+     "message": "p { color: crimson; } 으로 p 의 글자색을 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\np { color: crimson; }\n</style>\n<p>짙은 빨간 글자</p>"
+  },
+  "explanation": "color 속성은 글자색을 정합니다. 값에는 crimson 같은 색 이름을 씁니다.\n\n모범 답안:\n<style>\np { color: crimson; }\n</style>\n<p>짙은 빨간 글자</p>"
+ },
+ {
+  "id": "html-16-2-mcq-1",
+  "type": "mcq",
+  "title": "font-family 개념",
+  "description": "font-family: Arial, sans-serif; 처럼 글꼴을 쉼표로 여러 개 쓰는 이유는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "choices": [
+    "두 글꼴을 섞어서 보여 주려고",
+    "글자 크기를 두 단계로 정하려고",
+    "문법상 글꼴은 꼭 두 개를 써야 해서",
+    "앞 글꼴을 쓸 수 없으면 다음 글꼴을 쓰게 하려고"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"앞 글꼴을 쓸 수 없으면 다음 글꼴을 쓰게 하려고\"예요. font-family 는 글꼴을 정하며, 대체 글꼴을 쉼표로 나열해 앞에서부터 차례로 시도합니다."
+ },
+ {
+  "id": "html-16-2-mcq-2",
+  "type": "mcq",
+  "title": "font-family 올바른 코드",
+  "description": "p 의 글꼴을 Arial 로, Arial 이 없으면 sans-serif 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "choices": [
+    "<style>\np { font-family = Arial, sans-serif; }\n</style>",
+    "<style>\np { font-family: Arial, sans-serif; }\n</style>",
+    "<style>\np { font-family: Arial sans-serif; }\n</style>",
+    "<style>\np { font-name: Arial, sans-serif; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 속성 이름은 font-family 이고, 대체 글꼴은 쉼표(,)로 구분합니다. 쉼표가 없으면 두 글꼴로 나뉘지 않아 대체 글꼴이 의도대로 동작하지 않습니다."
+ },
+ {
+  "id": "html-16-2-mcq-3",
+  "type": "mcq",
+  "title": "font-family 실행 결과",
+  "description": "컴퓨터에 NoSuchFont 라는 글꼴은 없어요. 다음 코드를 브라우저로 열면 \"안녕\" 은 어떻게 보일까요?\n<style>\np { font-family: NoSuchFont, sans-serif; }\n</style>\n<p>안녕</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "choices": [
+    "글자가 보이지 않는다",
+    "\"NoSuchFont\" 라는 글자가 함께 보인다",
+    "sans-serif 계열(고딕체 같은) 기본 글꼴로 보인다",
+    "오류 때문에 페이지 전체가 비어 있다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"sans-serif 계열(고딕체 같은) 기본 글꼴로 보인다\"예요. 앞 글꼴이 없으면 쉼표 뒤의 다음 글꼴을 사용합니다."
+ },
+ {
+  "id": "html-16-2-parsons-1",
+  "type": "parsons",
+  "title": "font-family 순서 맞추기 1",
+  "description": "style 요소에서 p 의 글꼴을 Arial, sans-serif 로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<style>",
+    "p { font-family: Arial, sans-serif; }"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "font-family 값에 글꼴을 우선순위대로 쉼표로 나열합니다.\n\n올바른 순서:\n1) <style>\n2) p { font-family: Arial, sans-serif; }\n3) </style>"
+ },
+ {
+  "id": "html-16-2-parsons-2",
+  "type": "parsons",
+  "title": "font-family 순서 맞추기 2",
+  "description": "p 의 글꼴을 Arial, sans-serif 로 지정하는 여러 줄 규칙을 style 에 쓰고, 그 아래 문단 \"Arial 글꼴 문단\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "fragments": [
+    "<style>",
+    "p {",
+    "<p>Arial 글꼴 문단</p>",
+    "  font-family: Arial, sans-serif;",
+    "</style>",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    1,
+    3,
+    5,
+    4,
+    2
+   ]
+  },
+  "explanation": "font-family 규칙은 아래 p 요소의 글꼴을 바꿉니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   font-family: Arial, sans-serif;\n4) }\n5) </style>\n6) <p>Arial 글꼴 문단</p>"
+ },
+ {
+  "id": "html-16-2-parsons-3",
+  "type": "parsons",
+  "title": "font-family 순서 맞추기 3",
+  "description": "h1 의 글꼴을 Georgia, serif 로 정하는 한 줄 규칙을 먼저 쓰고, 그다음 p 규칙에 글꼴 Arial, sans-serif 와 글자색 gray 를 차례로 쓰도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "fragments": [
+    "}",
+    "  color: gray;",
+    "<style>",
+    "h1 { font-family: Georgia, serif; }",
+    "  font-family: Arial, sans-serif;",
+    "p {",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    3,
+    5,
+    4,
+    1,
+    0,
+    6
+   ]
+  },
+  "explanation": "요소마다 다른 글꼴을 줄 수 있고, 마지막에는 serif, sans-serif 같은 일반 글꼴을 두어 대비합니다.\n\n올바른 순서:\n1) <style>\n2) h1 { font-family: Georgia, serif; }\n3) p {\n4)   font-family: Arial, sans-serif;\n5)   color: gray;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-16-2-blank-1",
+  "type": "blank",
+  "title": "font-family 빈칸",
+  "description": "p 의 글꼴을 Arial, sans-serif 로 지정하도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { {{1}}: Arial, sans-serif; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-family"
+     ],
+     "hint": "글꼴을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-family\"예요. font-family 는 글꼴을 정하는 속성입니다."
+ },
+ {
+  "id": "html-16-2-short-2",
+  "type": "short",
+  "title": "사용될 글꼴",
+  "description": "컴퓨터에 Arial 은 없고 Verdana 는 있어요. 다음 코드를 브라우저로 열면 \"본문\" 은 어떤 글꼴로 보일까요? 글꼴 이름 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\np { font-family: Arial, Verdana, sans-serif; }\n</style>\n<p>본문</p>",
+   "answer": [
+    "Verdana"
+   ]
+  },
+  "explanation": "정답은 \"Verdana\"예요. 앞에서부터 차례로 시도해 Arial 이 없으므로 다음 글꼴인 Verdana 를 사용합니다."
+ },
+ {
+  "id": "html-16-2-short-3",
+  "type": "short",
+  "title": "일반 글꼴 이름 쓰기",
+  "description": "Arial 이 없을 때 획 끝 장식이 없는 고딕체 계열 기본 글꼴을 쓰도록, 일반 글꼴 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "caseSensitive": false,
+  "content": {
+   "code": "p {\n  font-family: Arial, ___;\n}",
+   "answer": [
+    "sans-serif"
+   ]
+  },
+  "explanation": "정답은 \"sans-serif\"예요. sans-serif 는 획 끝 장식이 없는 글꼴 계열로, 대체 글꼴 목록 끝에 자주 둡니다."
+ },
+ {
+  "id": "html-16-2-code-1",
+  "type": "code",
+  "title": "p 글꼴 지정하기",
+  "description": "style 요소에서 p 의 글꼴(font-family)을 Arial, sans-serif 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-2",
+  "content": {
+   "starter_code": "<!-- style 요소에서 p 의 글꼴을 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?font-family\\s*:\\s*[\"\\']?Arial[\"\\']?\\s*,\\s*sans-serif\\b",
+     "message": "p { font-family: Arial, sans-serif; } 로 글꼴을 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\np { font-family: Arial, sans-serif; }\n</style>\n<p>Arial 글꼴 문단</p>"
+  },
+  "explanation": "font-family 는 글꼴을 정하며, 쓸 수 없는 글꼴을 대비해 대체 글꼴을 쉼표로 나열합니다.\n\n모범 답안:\n<style>\np { font-family: Arial, sans-serif; }\n</style>\n<p>Arial 글꼴 문단</p>"
+ },
+ {
+  "id": "html-16-3-mcq-1",
+  "type": "mcq",
+  "title": "font-size 개념",
+  "description": "font-size 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "choices": [
+    "글자 굵기를 정하며 bold 같은 값을 쓴다",
+    "글꼴 종류를 정하며 쉼표로 나열한다",
+    "글자 크기를 정하며 px, em, rem 같은 단위를 쓴다",
+    "글자 정렬을 정한다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"글자 크기를 정하며 px, em, rem 같은 단위를 쓴다\"예요. font-size 는 글자 크기를 정하는 속성입니다."
+ },
+ {
+  "id": "html-16-3-mcq-2",
+  "type": "mcq",
+  "title": "font-size 올바른 코드",
+  "description": "p 의 글자 크기를 18px 로 지정하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "choices": [
+    "<style>\np { font-size: 18px; }\n</style>",
+    "<style>\np { font-size: 18; }\n</style>",
+    "<style>\np { font-size: 18 px; }\n</style>",
+    "<style>\np { text-size: 18px; }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 크기 값에는 단위를 붙이고, 숫자와 단위 사이는 띄우지 않습니다."
+ },
+ {
+  "id": "html-16-3-mcq-3",
+  "type": "mcq",
+  "title": "font-size 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"작은 글\" 의 글자 크기는 몇 px 일까요?\n<style>\ndiv { font-size: 20px; }\nspan { font-size: 0.5em; }\n</style>\n<div>큰 글 <span>작은 글</span></div>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "choices": [
+    "20px",
+    "0.5px",
+    "16px",
+    "10px"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"10px\"이에요. em 은 부모 글자 크기의 배수라서, 부모 div 의 20px 에 0.5 를 곱한 10px 가 됩니다."
+ },
+ {
+  "id": "html-16-3-parsons-1",
+  "type": "parsons",
+  "title": "font-size 순서 맞추기 1",
+  "description": "style 요소에서 p 의 글자 크기를 18px 로 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "fragments": [
+    "p { font-size: 18px; }",
+    "<style>",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "font-size 값에는 18px 처럼 숫자와 단위를 붙여 씁니다.\n\n올바른 순서:\n1) <style>\n2) p { font-size: 18px; }\n3) </style>"
+ },
+ {
+  "id": "html-16-3-parsons-2",
+  "type": "parsons",
+  "title": "font-size 순서 맞추기 2",
+  "description": "p 규칙에 글자 크기 18px 를 먼저, 글자색 gray 를 다음에 써서 style 요소를 완성하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "fragments": [
+    "p {",
+    "</style>",
+    "<style>",
+    "  font-size: 18px;",
+    "}",
+    "  color: gray;"
+   ],
+   "answer_order": [
+    2,
+    0,
+    3,
+    5,
+    4,
+    1
+   ]
+  },
+  "explanation": "한 규칙 안에 글자 크기와 글자색을 함께 정할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) p {\n3)   font-size: 18px;\n4)   color: gray;\n5) }\n6) </style>"
+ },
+ {
+  "id": "html-16-3-parsons-3",
+  "type": "parsons",
+  "title": "font-size 순서 맞추기 3",
+  "description": "html, h1, p, small 순서로 글자 크기 규칙을 쓰고, h1 \"제목\" 과 작은 글씨가 들어간 문단을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "fragments": [
+    "p { font-size: 18px; }",
+    "</style>",
+    "<h1>제목</h1>",
+    "small { font-size: 0.8em; }",
+    "html { font-size: 16px; }",
+    "h1 { font-size: 2rem; }",
+    "<p>본문 <small>작게</small></p>",
+    "<style>"
+   ],
+   "answer_order": [
+    7,
+    4,
+    5,
+    0,
+    3,
+    1,
+    2,
+    6
+   ]
+  },
+  "explanation": "px 는 고정 크기, rem 은 html 글자 크기의 배수, em 은 부모 글자 크기의 배수입니다.\n\n올바른 순서:\n1) <style>\n2) html { font-size: 16px; }\n3) h1 { font-size: 2rem; }\n4) p { font-size: 18px; }\n5) small { font-size: 0.8em; }\n6) </style>\n7) <h1>제목</h1>\n8) <p>본문 <small>작게</small></p>"
+ },
+ {
+  "id": "html-16-3-blank-1",
+  "type": "blank",
+  "title": "font-size 빈칸",
+  "description": "p 의 글자 크기를 18px 로 지정하도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { {{1}}: 18px; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-size"
+     ],
+     "hint": "글자 크기를 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-size\"예요. font-size 는 글자 크기를 정하는 속성입니다."
+ },
+ {
+  "id": "html-16-3-short-2",
+  "type": "short",
+  "title": "rem 글자 크기",
+  "description": "다음 코드를 브라우저로 열면 \"설명\" 의 글자 크기는 몇 px 일까요? 숫자와 단위를 붙여 쓰세요. (예: 12px)",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nhtml { font-size: 10px; }\np { font-size: 2rem; }\n</style>\n<p>설명</p>",
+   "answer": [
+    "20px",
+    "20 px"
+   ]
+  },
+  "explanation": "정답은 \"20px\"예요. rem 은 html 요소의 글자 크기를 기준으로 하므로 10px 의 2배인 20px 가 됩니다."
+ },
+ {
+  "id": "html-16-3-short-3",
+  "type": "short",
+  "title": "px 단위 쓰기",
+  "description": "p 의 글자 크기가 18 픽셀이 되도록 단위를 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "caseSensitive": false,
+  "content": {
+   "code": "p {\n  font-size: 18___;\n}",
+   "answer": [
+    "px"
+   ]
+  },
+  "explanation": "정답은 \"px\"예요. px 는 픽셀 단위로, 숫자 바로 뒤에 붙여 씁니다."
+ },
+ {
+  "id": "html-16-3-code-1",
+  "type": "code",
+  "title": "p 글자 크기 18px",
+  "description": "style 요소에서 p 의 글자 크기(font-size)를 18px 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-3",
+  "content": {
+   "starter_code": "<!-- style 요소에서 p 의 글자 크기를 18px 로 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?font-size\\s*:\\s*18px\\b",
+     "message": "p { font-size: 18px; } 로 글자 크기를 지정해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\np { font-size: 18px; }\n</style>\n<p>18px 문단</p>"
+  },
+  "explanation": "font-size 는 글자 크기를 정하며 px, em, rem 같은 단위를 씁니다.\n\n모범 답안:\n<style>\np { font-size: 18px; }\n</style>\n<p>18px 문단</p>"
+ },
+ {
+  "id": "html-16-4-mcq-1",
+  "type": "mcq",
+  "title": "font-weight 개념",
+  "description": "font-weight 속성은 무엇을 정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "choices": [
+    "글자 크기",
+    "글자 기울기",
+    "글꼴 종류",
+    "글자 굵기"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"글자 굵기\"예요. font-weight 는 bold, normal 같은 값으로 글자 굵기를 정합니다."
+ },
+ {
+  "id": "html-16-4-mcq-2",
+  "type": "mcq",
+  "title": "font-weight 올바른 코드",
+  "description": "p 를 굵은 글씨로 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "choices": [
+    "<style>\np { font-style: bold; }\n</style>",
+    "<style>\np { font-weight: bold; }\n</style>",
+    "<style>\np { font-weight: \"bold\"; }\n</style>",
+    "<style>\np { bold: true; }\n</style>"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 굵기는 font-weight 속성으로 정하고, bold 값은 따옴표 없이 씁니다. font-style 은 기울임을 정합니다."
+ },
+ {
+  "id": "html-16-4-mcq-3",
+  "type": "mcq",
+  "title": "font-weight 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\nh1 { font-weight: normal; }\np { font-weight: bold; }\n</style>\n<h1>제목</h1>\n<p>본문</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "choices": [
+    "\"제목\" 은 굵고 \"본문\" 은 보통 굵기다",
+    "둘 다 굵게 보인다",
+    "\"제목\" 은 보통 굵기, \"본문\" 은 굵게 보인다",
+    "둘 다 보통 굵기다"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"'제목' 은 보통 굵기, '본문' 은 굵게 보인다\"예요. h1 은 원래 굵지만 font-weight: normal 로 보통 굵기가 되고, p 는 bold 로 굵어집니다."
+ },
+ {
+  "id": "html-16-4-parsons-1",
+  "type": "parsons",
+  "title": "font-weight 순서 맞추기 1",
+  "description": "style 요소에서 p 를 굵게 만들도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "fragments": [
+    "<style>",
+    "</style>",
+    "p { font-weight: bold; }"
+   ],
+   "answer_order": [
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "font-weight: bold 로 글자를 굵게 만듭니다.\n\n올바른 순서:\n1) <style>\n2) p { font-weight: bold; }\n3) </style>"
+ },
+ {
+  "id": "html-16-4-parsons-2",
+  "type": "parsons",
+  "title": "font-weight 순서 맞추기 2",
+  "description": "strong 클래스를 굵게 만드는 여러 줄 규칙을 style 에 쓰고, 그 아래 class=\"strong\" 인 문단 \"굵은 문단\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "fragments": [
+    "  font-weight: bold;",
+    "}",
+    "<p class=\"strong\">굵은 문단</p>",
+    "<style>",
+    "</style>",
+    ".strong {"
+   ],
+   "answer_order": [
+    3,
+    5,
+    0,
+    1,
+    4,
+    2
+   ]
+  },
+  "explanation": "클래스 선택자에 font-weight 를 주면 그 클래스를 붙인 요소만 굵어집니다.\n\n올바른 순서:\n1) <style>\n2) .strong {\n3)   font-weight: bold;\n4) }\n5) </style>\n6) <p class=\"strong\">굵은 문단</p>"
+ },
+ {
+  "id": "html-16-4-parsons-3",
+  "type": "parsons",
+  "title": "font-weight 순서 맞추기 3",
+  "description": "h1 을 보통 굵기로 만드는 한 줄 규칙을 먼저 쓰고, p 규칙에 굵기 bold 와 크기 18px 를 차례로 쓴 뒤, h1 \"얇은 제목\" 과 p \"굵은 본문\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "fragments": [
+    "  font-weight: bold;",
+    "h1 { font-weight: normal; }",
+    "<style>",
+    "p {",
+    "  font-size: 18px;",
+    "</style>",
+    "<p>굵은 본문</p>",
+    "<h1>얇은 제목</h1>",
+    "}"
+   ],
+   "answer_order": [
+    2,
+    1,
+    3,
+    0,
+    4,
+    8,
+    5,
+    7,
+    6
+   ]
+  },
+  "explanation": "font-weight 로 원래 굵은 요소는 보통 굵기로, 보통 요소는 굵게 바꿀 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { font-weight: normal; }\n3) p {\n4)   font-weight: bold;\n5)   font-size: 18px;\n6) }\n7) </style>\n8) <h1>얇은 제목</h1>\n9) <p>굵은 본문</p>"
+ },
+ {
+  "id": "html-16-4-blank-1",
+  "type": "blank",
+  "title": "font-weight 빈칸",
+  "description": "p 를 굵게 만들도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\np { {{1}}: bold; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-weight"
+     ],
+     "hint": "글자 굵기를 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-weight\"예요. font-weight 는 글자 굵기를 정하는 속성입니다."
+ },
+ {
+  "id": "html-16-4-short-2",
+  "type": "short",
+  "title": "굵은 요소 개수",
+  "description": "다음 코드를 브라우저로 열면 굵게 보이는 요소는 몇 개일까요? 숫자로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh1 { font-weight: normal; }\np { font-weight: bold; }\n</style>\n<h1>제목</h1>\n<h2>부제</h2>\n<p>본문</p>\n<span>메모</span>",
+   "answer": [
+    "2",
+    "2개"
+   ]
+  },
+  "explanation": "정답은 \"2\"예요. 원래 굵은 h2 와 bold 를 준 p 가 굵게 보이고, h1 은 normal 로 바뀌었으며 span 은 원래 보통 굵기입니다."
+ },
+ {
+  "id": "html-16-4-short-3",
+  "type": "short",
+  "title": "보통 굵기 값 쓰기",
+  "description": "원래 굵게 보이는 h1 을 보통 굵기로 만들도록 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "caseSensitive": false,
+  "content": {
+   "code": "h1 {\n  font-weight: ___;\n}",
+   "answer": [
+    "normal",
+    "400"
+   ]
+  },
+  "explanation": "정답은 \"normal\"이에요. font-weight: normal 은 보통 굵기를 뜻합니다."
+ },
+ {
+  "id": "html-16-4-code-1",
+  "type": "code",
+  "title": "p 굵게 만들기",
+  "description": "style 요소에서 p 의 글자 굵기(font-weight)를 bold 로 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-4",
+  "content": {
+   "starter_code": "<!-- style 요소에서 p 를 굵게 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])p\\s*\\{([^}]*[;\\s])?font-weight\\s*:\\s*(bold|700)\\b",
+     "message": "p { font-weight: bold; } 로 p 를 굵게 만들어요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\np { font-weight: bold; }\n</style>\n<p>굵은 문단</p>"
+  },
+  "explanation": "font-weight 는 글자 굵기를 정하며, bold 는 굵게, normal 은 보통 굵기입니다.\n\n모범 답안:\n<style>\np { font-weight: bold; }\n</style>\n<p>굵은 문단</p>"
+ },
+ {
+  "id": "html-16-5-mcq-1",
+  "type": "mcq",
+  "title": "text-align 개념",
+  "description": "text-align 에 쓸 수 있는 값을 바르게 모은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "choices": [
+    "top, middle, bottom",
+    "left, center, right",
+    "bold, normal, light",
+    "small, medium, large"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"left, center, right\"예요. text-align 은 글자를 왼쪽, 가운데, 오른쪽으로 정렬합니다."
+ },
+ {
+  "id": "html-16-5-mcq-2",
+  "type": "mcq",
+  "title": "text-align 올바른 코드",
+  "description": "h1 을 가운데 정렬하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "choices": [
+    "<style>\nh1 { text-align: middle; }\n</style>",
+    "<style>\nh1 { align: center; }\n</style>",
+    "<style>\nh1 { text-align: centre; }\n</style>",
+    "<style>\nh1 { text-align: center; }\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 속성 이름은 text-align, 가운데 정렬 값은 center 입니다. middle 이나 centre 는 쓸 수 없습니다."
+ },
+ {
+  "id": "html-16-5-mcq-3",
+  "type": "mcq",
+  "title": "text-align 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\nh1 { text-align: center; }\np { text-align: right; }\n</style>\n<h1>제목</h1>\n<p>날짜</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "choices": [
+    "둘 다 가운데에 보인다",
+    "\"제목\" 은 가운데, \"날짜\" 는 오른쪽에 보인다",
+    "\"제목\" 은 왼쪽, \"날짜\" 는 오른쪽에 보인다",
+    "둘 다 왼쪽에 보인다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"'제목' 은 가운데, '날짜' 는 오른쪽에 보인다\"예요. 요소마다 준 text-align 값대로 글자가 정렬됩니다."
+ },
+ {
+  "id": "html-16-5-parsons-1",
+  "type": "parsons",
+  "title": "text-align 순서 맞추기 1",
+  "description": "style 요소에서 h1 을 가운데 정렬하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "fragments": [
+    "h1 { text-align: center; }",
+    "<style>",
+    "</style>"
+   ],
+   "answer_order": [
+    1,
+    0,
+    2
+   ]
+  },
+  "explanation": "text-align: center 로 글자를 가운데 정렬합니다.\n\n올바른 순서:\n1) <style>\n2) h1 { text-align: center; }\n3) </style>"
+ },
+ {
+  "id": "html-16-5-parsons-2",
+  "type": "parsons",
+  "title": "text-align 순서 맞추기 2",
+  "description": "h1 을 가운데 정렬하는 여러 줄 규칙을 style 에 쓰고, 그 아래 h1 \"가운데 제목\" 을 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "fragments": [
+    "}",
+    "<h1>가운데 제목</h1>",
+    "h1 {",
+    "<style>",
+    "</style>",
+    "  text-align: center;"
+   ],
+   "answer_order": [
+    3,
+    2,
+    5,
+    0,
+    4,
+    1
+   ]
+  },
+  "explanation": "text-align 규칙은 아래 h1 의 글자를 가운데로 옮깁니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   text-align: center;\n4) }\n5) </style>\n6) <h1>가운데 제목</h1>"
+ },
+ {
+  "id": "html-16-5-parsons-3",
+  "type": "parsons",
+  "title": "text-align 순서 맞추기 3",
+  "description": "h1 은 center, date 클래스는 right, p 는 left 순서로 정렬 규칙을 쓰고, h1 \"일기\", class=\"date\" 인 div \"5월 1일\", p \"오늘은 맑음\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<div class=\"date\">5월 1일</div>",
+    "<p>오늘은 맑음</p>",
+    "<style>",
+    "p { text-align: left; }",
+    ".date { text-align: right; }",
+    "<h1>일기</h1>",
+    "h1 { text-align: center; }"
+   ],
+   "answer_order": [
+    3,
+    7,
+    5,
+    4,
+    0,
+    6,
+    1,
+    2
+   ]
+  },
+  "explanation": "요소마다 text-align 을 다르게 주면 제목, 날짜, 본문을 서로 다른 쪽으로 정렬할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) h1 { text-align: center; }\n3) .date { text-align: right; }\n4) p { text-align: left; }\n5) </style>\n6) <h1>일기</h1>\n7) <div class=\"date\">5월 1일</div>\n8) <p>오늘은 맑음</p>"
+ },
+ {
+  "id": "html-16-5-blank-1",
+  "type": "blank",
+  "title": "text-align 빈칸",
+  "description": "h1 을 가운데 정렬하도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 { {{1}}: center; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "text-align"
+     ],
+     "hint": "글자 정렬을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"text-align\"이에요. text-align 은 글자 정렬을 정하는 속성입니다."
+ },
+ {
+  "id": "html-16-5-short-2",
+  "type": "short",
+  "title": "부제 정렬 위치",
+  "description": "다음 코드를 브라우저로 열면 \"부제\" 는 어느 쪽에 정렬될까요? left, center, right 중 하나로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\nh1, h2 { text-align: center; }\np { text-align: right; }\n</style>\n<h1>제목</h1>\n<h2>부제</h2>\n<p>안내</p>",
+   "answer": [
+    "center"
+   ]
+  },
+  "explanation": "정답은 \"center\"예요. h2 는 그룹 선택자 h1, h2 에 들어 있으므로 가운데 정렬됩니다."
+ },
+ {
+  "id": "html-16-5-short-3",
+  "type": "short",
+  "title": "오른쪽 정렬 값 쓰기",
+  "description": "날짜 문단을 오른쪽으로 정렬하도록 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "caseSensitive": false,
+  "content": {
+   "code": "p {\n  text-align: ___;\n}",
+   "answer": [
+    "right"
+   ]
+  },
+  "explanation": "정답은 \"right\"예요. text-align: right 는 글자를 오른쪽으로 정렬합니다."
+ },
+ {
+  "id": "html-16-5-code-1",
+  "type": "code",
+  "title": "h1 가운데 정렬",
+  "description": "style 요소에서 text-align 으로 h1 을 가운데(center) 정렬하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-5",
+  "content": {
+   "starter_code": "<!-- style 요소에서 h1 을 가운데 정렬하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?text-align\\s*:\\s*center\\b",
+     "message": "h1 { text-align: center; } 로 h1 을 가운데 정렬해요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh1 { text-align: center; }\n</style>\n<h1>가운데 제목</h1>"
+  },
+  "explanation": "text-align 은 left, center, right 로 글자를 정렬합니다.\n\n모범 답안:\n<style>\nh1 { text-align: center; }\n</style>\n<h1>가운데 제목</h1>"
+ },
+ {
+  "id": "html-16-6-mcq-1",
+  "type": "mcq",
+  "title": "text-decoration 개념",
+  "description": "text-decoration 으로 정할 수 있는 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "choices": [
+    "글자 크기",
+    "글자 정렬",
+    "글꼴 종류",
+    "밑줄이나 취소선 같은 선"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"밑줄이나 취소선 같은 선\"이에요. text-decoration 은 underline(밑줄), line-through(취소선), none(없음) 같은 값을 씁니다."
+ },
+ {
+  "id": "html-16-6-mcq-2",
+  "type": "mcq",
+  "title": "text-decoration 올바른 코드",
+  "description": "링크(a)의 밑줄을 없애는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "choices": [
+    "<style>\na { text-decoration: none; }\n</style>",
+    "<style>\na { text-decoration: no-underline; }\n</style>",
+    "<style>\na { underline: none; }\n</style>",
+    "<style>\na { text-decoration: 0; }\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 장식 선을 없애는 값은 none 이고, 속성 이름은 text-decoration 입니다."
+ },
+ {
+  "id": "html-16-6-mcq-3",
+  "type": "mcq",
+  "title": "text-decoration 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 어떻게 보일까요?\n<style>\na { text-decoration: none; }\n.old { text-decoration: line-through; }\n</style>\n<a href=\"#\">홈</a>\n<p class=\"old\">10000원</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "choices": [
+    "\"홈\" 은 밑줄이 있고, \"10000원\" 은 가운데 줄이 그어진다",
+    "\"홈\" 은 밑줄 없이, \"10000원\" 은 가운데 줄이 그어진다",
+    "둘 다 아무 줄 없이 보인다",
+    "\"홈\" 은 밑줄 없이, \"10000원\" 은 밑줄이 그어진다"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"'홈' 은 밑줄 없이, '10000원' 은 가운데 줄이 그어진다\"예요. none 은 링크의 기본 밑줄을 없애고, line-through 는 글자 가운데에 줄을 긋습니다."
+ },
+ {
+  "id": "html-16-6-parsons-1",
+  "type": "parsons",
+  "title": "text-decoration 순서 맞추기 1",
+  "description": "style 요소에서 링크(a)의 밑줄을 없애도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "fragments": [
+    "</style>",
+    "<style>",
+    "a { text-decoration: none; }"
+   ],
+   "answer_order": [
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "text-decoration: none 으로 링크의 기본 밑줄을 없앱니다.\n\n올바른 순서:\n1) <style>\n2) a { text-decoration: none; }\n3) </style>"
+ },
+ {
+  "id": "html-16-6-parsons-2",
+  "type": "parsons",
+  "title": "text-decoration 순서 맞추기 2",
+  "description": "링크 밑줄을 없애는 여러 줄 규칙을 style 에 쓰고, 그 아래 링크 \"밑줄 없는 링크\" 를 두도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "fragments": [
+    "<a href=\"#\">밑줄 없는 링크</a>",
+    "<style>",
+    "</style>",
+    "}",
+    "a {",
+    "  text-decoration: none;"
+   ],
+   "answer_order": [
+    1,
+    4,
+    5,
+    3,
+    2,
+    0
+   ]
+  },
+  "explanation": "a 규칙은 아래에 있는 모든 링크에 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) a {\n3)   text-decoration: none;\n4) }\n5) </style>\n6) <a href=\"#\">밑줄 없는 링크</a>"
+ },
+ {
+  "id": "html-16-6-parsons-3",
+  "type": "parsons",
+  "title": "text-decoration 순서 맞추기 3",
+  "description": "a 규칙에 밑줄 없애기와 글자색 navy 를 차례로 쓰고, old 클래스에 취소선을 주는 한 줄 규칙을 쓴 뒤, 링크 \"메뉴\" 와 class=\"old\" 인 문단 \"지난 공지\" 를 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "fragments": [
+    "<a href=\"#\">메뉴</a>",
+    "<p class=\"old\">지난 공지</p>",
+    "</style>",
+    "}",
+    "  text-decoration: none;",
+    "<style>",
+    "  color: navy;",
+    ".old { text-decoration: line-through; }",
+    "a {"
+   ],
+   "answer_order": [
+    5,
+    8,
+    4,
+    6,
+    3,
+    7,
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "text-decoration 은 none 으로 선을 없애거나, line-through 처럼 선을 새로 그을 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) a {\n3)   text-decoration: none;\n4)   color: navy;\n5) }\n6) .old { text-decoration: line-through; }\n7) </style>\n8) <a href=\"#\">메뉴</a>\n9) <p class=\"old\">지난 공지</p>"
+ },
+ {
+  "id": "html-16-6-blank-1",
+  "type": "blank",
+  "title": "text-decoration 빈칸",
+  "description": "링크의 밑줄을 없애도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\na { {{1}}: none; }\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "text-decoration"
+     ],
+     "hint": "밑줄·취소선을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"text-decoration\"이에요. text-decoration 은 밑줄, 취소선 같은 장식 선을 정합니다."
+ },
+ {
+  "id": "html-16-6-short-2",
+  "type": "short",
+  "title": "취소선 글자",
+  "description": "다음 코드를 브라우저로 열면 가운데 줄(취소선)이 그어지는 글자는 무엇일까요? 보이는 글자 그대로 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "caseSensitive": false,
+  "content": {
+   "code": "<style>\n.sale { text-decoration: line-through; }\n</style>\n<p>정가 <span class=\"sale\">20000원</span> 할인가 15000원</p>",
+   "answer": [
+    "20000원"
+   ]
+  },
+  "explanation": "정답은 \"20000원\"이에요. class=\"sale\" 인 span 에만 line-through 가 적용되어 가운데 줄이 그어집니다."
+ },
+ {
+  "id": "html-16-6-short-3",
+  "type": "short",
+  "title": "밑줄 값 쓰기",
+  "description": "h2 제목에 밑줄이 생기도록 값을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "caseSensitive": false,
+  "content": {
+   "code": "h2 {\n  text-decoration: ___;\n}",
+   "answer": [
+    "underline"
+   ]
+  },
+  "explanation": "정답은 \"underline\"이에요. text-decoration: underline 은 글자 아래에 밑줄을 긋습니다."
+ },
+ {
+  "id": "html-16-6-code-1",
+  "type": "code",
+  "title": "링크 밑줄 없애기",
+  "description": "style 요소에서 text-decoration 으로 a(링크)의 밑줄을 없애세요(none). 링크도 하나 만드세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-6",
+  "content": {
+   "starter_code": "<!-- style 요소에서 링크의 밑줄을 없애고 링크를 하나 만드세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])a\\s*\\{([^}]*[;\\s])?text-decoration\\s*:\\s*none\\b",
+     "message": "a { text-decoration: none; } 으로 링크 밑줄을 없애요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "<a\\b[^>]*\\shref\\s*=",
+     "message": "<a href=\"...\"> 링크를 하나 만들어요",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\na { text-decoration: none; }\n</style>\n<a href=\"#\">밑줄 없는 링크</a>"
+  },
+  "explanation": "text-decoration 은 밑줄, 취소선 등을 정합니다. none 을 주면 링크의 기본 밑줄이 사라집니다.\n\n모범 답안:\n<style>\na { text-decoration: none; }\n</style>\n<a href=\"#\">밑줄 없는 링크</a>"
+ },
+ {
+  "id": "html-16-7-mcq-1",
+  "type": "mcq",
+  "title": "글자 속성 개념",
+  "description": "글자 관련 속성과 하는 일을 바르게 짝지은 것은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "choices": [
+    "color — 글자 크기",
+    "font-size — 글자 굵기",
+    "font-weight — 글자 굵기",
+    "font-family — 글자색"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"font-weight — 글자 굵기\"예요. color 는 글자색, font-size 는 글자 크기, font-weight 는 글자 굵기, font-family 는 글꼴을 정합니다."
+ },
+ {
+  "id": "html-16-7-mcq-2",
+  "type": "mcq",
+  "title": "글자 속성 올바른 코드",
+  "description": "h1 을 navy 색, 28px 크기, 굵게 만드는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "choices": [
+    "<style>\nh1 {\n  color: navy,\n  font-size: 28px,\n  font-weight: bold,\n}\n</style>",
+    "<style>\nh1 {\n  color: navy;\n  font-size: 28;\n  font-weight: bold;\n}\n</style>",
+    "<style>\nh1 {\n  font-color: navy;\n  font-size: 28px;\n  font-weight: bold;\n}\n</style>",
+    "<style>\nh1 {\n  color: navy;\n  font-size: 28px;\n  font-weight: bold;\n}\n</style>"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 네 번째 코드예요. 선언은 쉼표가 아니라 세미콜론(;)으로 끝내고, 크기에는 px 단위를 붙이며, 글자색 속성은 color 입니다."
+ },
+ {
+  "id": "html-16-7-mcq-3",
+  "type": "mcq",
+  "title": "글자 속성 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"제목\" 은 어떻게 보일까요?\n<style>\nh1 {\n  color: navy\n  font-size: 28px;\n  font-weight: normal;\n}\n</style>\n<h1>제목</h1>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "choices": [
+    "navy 색, 28px, 보통 굵기",
+    "기본 검은색, 기본 h1 크기, 보통 굵기",
+    "navy 색, 기본 h1 크기, 굵게",
+    "기본 검은색, 28px, 굵게"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"기본 검은색, 기본 h1 크기, 보통 굵기\"예요. color: navy 뒤에 ; 가 없어 다음 줄 font-size 까지 하나의 잘못된 선언이 되어 둘 다 무시되고, font-weight: normal 만 적용됩니다."
+ },
+ {
+  "id": "html-16-7-parsons-1",
+  "type": "parsons",
+  "title": "글자 속성 순서 맞추기 1",
+  "description": "h1 규칙에 color, font-size, font-weight 순서로 navy, 28px, bold 를 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "fragments": [
+    "  color: navy;",
+    "h1 {",
+    "}",
+    "  font-size: 28px;",
+    "  font-weight: bold;"
+   ],
+   "answer_order": [
+    1,
+    0,
+    3,
+    4,
+    2
+   ]
+  },
+  "explanation": "한 규칙 안에 글자 관련 선언을 여러 개 이어 쓸 수 있습니다.\n\n올바른 순서:\n1) h1 {\n2)   color: navy;\n3)   font-size: 28px;\n4)   font-weight: bold;\n5) }"
+ },
+ {
+  "id": "html-16-7-parsons-2",
+  "type": "parsons",
+  "title": "글자 속성 순서 맞추기 2",
+  "description": "style 요소 안에 h1 규칙을 쓰고 color, font-size, font-weight 순서로 navy, 28px, bold 를 지정하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "fragments": [
+    "}",
+    "</style>",
+    "  color: navy;",
+    "  font-size: 28px;",
+    "  font-weight: bold;",
+    "h1 {",
+    "<style>"
+   ],
+   "answer_order": [
+    6,
+    5,
+    2,
+    3,
+    4,
+    0,
+    1
+   ]
+  },
+  "explanation": "각 선언은 ; 로 끝내야 다음 선언과 구분됩니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   color: navy;\n4)   font-size: 28px;\n5)   font-weight: bold;\n6) }\n7) </style>"
+ },
+ {
+  "id": "html-16-7-parsons-3",
+  "type": "parsons",
+  "title": "글자 속성 순서 맞추기 3",
+  "description": "h1 규칙에 글자색 navy 와 크기 28px 를 차례로 쓰고, p 를 굵게 만드는 한 줄 규칙을 쓴 뒤, h1 \"제목\" 과 p \"굵은 본문\" 을 차례로 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "fragments": [
+    "<p>굵은 본문</p>",
+    "p { font-weight: bold; }",
+    "  color: navy;",
+    "</style>",
+    "<h1>제목</h1>",
+    "h1 {",
+    "}",
+    "  font-size: 28px;",
+    "<style>"
+   ],
+   "answer_order": [
+    8,
+    5,
+    2,
+    7,
+    6,
+    1,
+    3,
+    4,
+    0
+   ]
+  },
+  "explanation": "글자색, 크기, 굵기를 요소마다 필요한 만큼 조합해 씁니다.\n\n올바른 순서:\n1) <style>\n2) h1 {\n3)   color: navy;\n4)   font-size: 28px;\n5) }\n6) p { font-weight: bold; }\n7) </style>\n8) <h1>제목</h1>\n9) <p>굵은 본문</p>"
+ },
+ {
+  "id": "html-16-7-blank-1",
+  "type": "blank",
+  "title": "color 빈칸",
+  "description": "h1 의 글자색이 navy 가 되도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 {\n  {{1}}: navy;\n  font-size: 28px;\n  font-weight: bold;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color"
+     ],
+     "hint": "글자색을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"color\"예요. color 는 글자색을 정합니다."
+ },
+ {
+  "id": "html-16-7-blank-2",
+  "type": "blank",
+  "title": "font-size 빈칸",
+  "description": "h1 의 글자 크기가 28px 가 되도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 {\n  color: navy;\n  {{1}}: 28px;\n  font-weight: bold;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-size"
+     ],
+     "hint": "글자 크기를 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-size\"예요. font-size 는 글자 크기를 정합니다."
+ },
+ {
+  "id": "html-16-7-blank-3",
+  "type": "blank",
+  "title": "font-weight 빈칸",
+  "description": "h1 이 굵게 보이도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 {\n  color: navy;\n  font-size: 28px;\n  {{1}}: bold;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-weight"
+     ],
+     "hint": "글자 굵기를 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-weight\"예요. font-weight 는 글자 굵기를 정합니다."
+ },
+ {
+  "id": "html-16-7-code-1",
+  "type": "code",
+  "title": "h1 글자 속성 조합",
+  "description": "style 요소에서 h1 에 글자색 navy, 글자 크기 28px, 글자 굵기 bold 를 함께 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-7",
+  "content": {
+   "starter_code": "<!-- style 요소에서 h1 의 color, font-size, font-weight 를 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?color\\s*:\\s*navy\\b",
+     "message": "h1 규칙에 color: navy; 를 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?font-size\\s*:\\s*28px\\b",
+     "message": "h1 규칙에 font-size: 28px; 를 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?font-weight\\s*:\\s*(bold|700)\\b",
+     "message": "h1 규칙에 font-weight: bold; 를 써요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh1 {\n  color: navy;\n  font-size: 28px;\n  font-weight: bold;\n}\n</style>\n<h1>제목</h1>"
+  },
+  "explanation": "color, font-size, font-weight 를 한 규칙에 함께 써서 글자색, 크기, 굵기를 한 번에 정합니다.\n\n모범 답안:\n<style>\nh1 {\n  color: navy;\n  font-size: 28px;\n  font-weight: bold;\n}\n</style>\n<h1>제목</h1>"
+ },
+ {
+  "id": "html-16-8-mcq-1",
+  "type": "mcq",
+  "title": "글자 속성 종합 개념",
+  "description": "링크의 밑줄을 없애려면 어떤 속성을 써야 할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "choices": [
+    "text-align",
+    "font-family",
+    "text-decoration",
+    "font-weight"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"text-decoration\"이에요. text-align 은 정렬, font-family 는 글꼴, font-weight 는 굵기를 정하고, 밑줄은 text-decoration 으로 다룹니다."
+ },
+ {
+  "id": "html-16-8-mcq-2",
+  "type": "mcq",
+  "title": "글자 속성 종합 올바른 코드",
+  "description": "h1 을 가운데 정렬하고, 밑줄을 긋고, 글꼴을 Arial 로 하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "choices": [
+    "<style>\nh1 {\n  text-align: center;\n  text-decoration: underline;\n  font-family: Arial;\n}\n</style>",
+    "<style>\nh1 {\n  align: center;\n  text-decoration: underline;\n  font-family: Arial;\n}\n</style>",
+    "<style>\nh1 {\n  text-align: center;\n  decoration: underline;\n  font-family: Arial;\n}\n</style>",
+    "<style>\nh1 {\n  text-align: center;\n  text-decoration: underline;\n  font-type: Arial;\n}\n</style>"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. 정렬은 text-align, 밑줄은 text-decoration, 글꼴은 font-family 로 정합니다."
+ },
+ {
+  "id": "html-16-8-mcq-3",
+  "type": "mcq",
+  "title": "글자 속성 종합 실행 결과",
+  "description": "다음 코드를 브라우저로 열면 \"품절\" 은 어떻게 보일까요?\n<style>\np {\n  text-align: right;\n  text-decoration: line-through;\n}\n</style>\n<p>품절</p>",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "choices": [
+    "왼쪽에 밑줄이 그어져 보인다",
+    "가운데에 가운데 줄이 그어져 보인다",
+    "오른쪽에 아무 줄 없이 보인다",
+    "오른쪽에 가운데 줄이 그어져 보인다"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"오른쪽에 가운데 줄이 그어져 보인다\"예요. text-align: right 로 오른쪽 정렬되고, line-through 로 글자 가운데에 줄이 그어집니다."
+ },
+ {
+  "id": "html-16-8-parsons-1",
+  "type": "parsons",
+  "title": "글자 속성 종합 순서 맞추기 1",
+  "description": "h1 규칙에 text-align, text-decoration, font-family 순서로 center, underline, Arial 을 지정하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "fragments": [
+    "  font-family: Arial;",
+    "h1 {",
+    "}",
+    "  text-decoration: underline;",
+    "  text-align: center;"
+   ],
+   "answer_order": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ]
+  },
+  "explanation": "정렬, 장식 선, 글꼴을 한 규칙 안에 함께 정할 수 있습니다.\n\n올바른 순서:\n1) h1 {\n2)   text-align: center;\n3)   text-decoration: underline;\n4)   font-family: Arial;\n5) }"
+ },
+ {
+  "id": "html-16-8-parsons-2",
+  "type": "parsons",
+  "title": "글자 속성 종합 순서 맞추기 2",
+  "description": "menu 클래스 규칙에 가운데 정렬과 글꼴 Arial 을 차례로 쓰고, 그 뒤에 링크 밑줄을 없애는 한 줄 규칙을 두어 style 요소를 완성하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "fragments": [
+    "<style>",
+    "  text-align: center;",
+    "</style>",
+    ".menu {",
+    "  font-family: Arial;",
+    "a { text-decoration: none; }",
+    "}"
+   ],
+   "answer_order": [
+    0,
+    3,
+    1,
+    4,
+    6,
+    5,
+    2
+   ]
+  },
+  "explanation": "정렬과 글꼴은 감싸는 요소에 주면 안쪽 링크에도 적용되고, 링크 밑줄은 a 에 직접 없앱니다.\n\n올바른 순서:\n1) <style>\n2) .menu {\n3)   text-align: center;\n4)   font-family: Arial;\n5) }\n6) a { text-decoration: none; }\n7) </style>"
+ },
+ {
+  "id": "html-16-8-parsons-3",
+  "type": "parsons",
+  "title": "글자 속성 종합 순서 맞추기 3",
+  "description": "menu 클래스는 가운데 정렬하는 한 줄 규칙, a 는 밑줄 없음과 글꼴 Arial, sans-serif 를 차례로 쓰는 여러 줄 규칙으로 만들고, 그 아래 링크 \"홈\" 이 든 menu div 를 두도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "fragments": [
+    "a {",
+    "  font-family: Arial, sans-serif;",
+    "<style>",
+    ".menu { text-align: center; }",
+    "<div class=\"menu\"><a href=\"#\">홈</a></div>",
+    "  text-decoration: none;",
+    "}",
+    "</style>"
+   ],
+   "answer_order": [
+    2,
+    3,
+    0,
+    5,
+    1,
+    6,
+    7,
+    4
+   ]
+  },
+  "explanation": "text-align 은 링크를 감싼 블록 요소에 주어야 안쪽 링크가 가운데로 옵니다.\n\n올바른 순서:\n1) <style>\n2) .menu { text-align: center; }\n3) a {\n4)   text-decoration: none;\n5)   font-family: Arial, sans-serif;\n6) }\n7) </style>\n8) <div class=\"menu\"><a href=\"#\">홈</a></div>"
+ },
+ {
+  "id": "html-16-8-blank-1",
+  "type": "blank",
+  "title": "text-align 빈칸",
+  "description": "h1 을 가운데 정렬하도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 {\n  {{1}}: center;\n  text-decoration: underline;\n  font-family: Arial;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "text-align"
+     ],
+     "hint": "글자 정렬을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"text-align\"이에요. text-align 은 글자를 left, center, right 로 정렬합니다."
+ },
+ {
+  "id": "html-16-8-blank-2",
+  "type": "blank",
+  "title": "text-decoration 빈칸",
+  "description": "메뉴 안 링크의 밑줄을 없애도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\n.menu { text-align: center; }\na {\n  {{1}}: none;\n  font-family: Arial;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "text-decoration"
+     ],
+     "hint": "밑줄·취소선을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"text-decoration\"이에요. text-decoration: none 으로 링크 밑줄을 없앱니다."
+ },
+ {
+  "id": "html-16-8-blank-3",
+  "type": "blank",
+  "title": "font-family 빈칸",
+  "description": "h1 의 글꼴을 Arial, sans-serif 로 지정하도록 속성 이름으로 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "caseSensitive": false,
+  "content": {
+   "template": "<style>\nh1 {\n  text-align: center;\n  {{1}}: Arial, sans-serif;\n}\n</style>",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "font-family"
+     ],
+     "hint": "글꼴을 정하는 속성"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"font-family\"예요. font-family 는 글꼴을 정하며 대체 글꼴을 쉼표로 나열합니다."
+ },
+ {
+  "id": "html-16-8-code-1",
+  "type": "code",
+  "title": "h1 정렬·장식·글꼴 조합",
+  "description": "style 요소에서 h1 에 text-align: center, text-decoration: underline, font-family: Arial 을 함께 지정하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-16-8",
+  "content": {
+   "starter_code": "<!-- style 요소에서 h1 의 text-align, text-decoration, font-family 를 지정하세요 -->\n",
+   "checks": [
+    {
+     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "message": "<style> ... </style> 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?text-align\\s*:\\s*center\\b",
+     "message": "h1 규칙에 text-align: center; 를 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?text-decoration\\s*:\\s*underline\\b",
+     "message": "h1 규칙에 text-decoration: underline; 을 써요",
+     "in": "style",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])h1\\s*\\{([^}]*[;\\s])?font-family\\s*:\\s*[\"\\']?Arial\\b",
+     "message": "h1 규칙에 font-family: Arial; 을 써요",
+     "in": "style",
+     "flags": "i"
+    }
+   ],
+   "solution": "<style>\nh1 {\n  text-align: center;\n  text-decoration: underline;\n  font-family: Arial;\n}\n</style>\n<h1>제목</h1>"
+  },
+  "explanation": "text-align 은 정렬, text-decoration 은 밑줄·취소선, font-family 는 글꼴을 정합니다. 한 규칙에 함께 쓸 수 있습니다.\n\n모범 답안:\n<style>\nh1 {\n  text-align: center;\n  text-decoration: underline;\n  font-family: Arial;\n}\n</style>\n<h1>제목</h1>"
+ }
+]

@@ -1773,7 +1773,7 @@
       "starter_code": "let name = \"Mina\";\n// 템플릿 리터럴로 출력하세요\n",
       "checks": [
         {
-          "pattern": "console\\.log\\s*\\(\\s*``\\s*\\)",
+          "pattern": "console\\.log\\s*\\(\\s*`[^`]*`\\s*\\)",
           "message": "백틱(`)으로 감싼 문자열을 console.log() 로 출력해요"
         },
         {

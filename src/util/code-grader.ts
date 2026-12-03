@@ -12,13 +12,16 @@ export type CodeCheck = {
   // code: 주석을 지우고 문자열 안을 비운 코드에서 찾는다 (기본값)
   // source: 주석만 지운 코드에서 찾는다. 출력할 문자열("Hello")을 확인할 때 쓴다
   // comment: 주석 내용만 모은 글에서 찾는다. 주석을 쓰는 문제에서 쓴다
-  in?: 'code' | 'source' | 'comment'
+  // style: HTML 의 <style> 안과 style="" 속성에 쓴 CSS 만 모아서 찾는다 (CSS 주석은 /**/ 만 남긴다)
+  // script: HTML 의 <script> 안에 쓴 JS 만 모아서 찾는다. source 처럼 문자열 안에서 시작하는 일치는 세지 않는다
+  in?: 'code' | 'source' | 'comment' | 'style' | 'script'
 }
 
-type Views = { code: string; source: string; comment: string }
-// strings: source 안에서 문자열 내용이 차지하는 [시작, 끝) 위치
+type Views = { code: string; source: string; comment: string; style: string; script: string }
+type Ranges = [number, number][]
+// strings: 그 뷰 안에서 문자열 내용이 차지하는 [시작, 끝) 위치. source, script 에만 있다
 type Prepared =
-  | { ok: true; views: Views; strings: [number, number][] }
+  | { ok: true; views: Views; strings: Partial<Record<keyof Views, Ranges>> }
   | { ok: false; error: string }
 
 const lineOf = (text: string, index: number) => text.slice(0, index).split('\n').length
@@ -34,7 +37,36 @@ const QUOTES: Record<ScriptLanguage, string[]> = {
   python: ['"""', "'''", '"', "'"],
 }
 
+// 문자열 안에 코드를 넣는 표시: JS 템플릿 문자열은 ${, 파이썬 f-string 은 {
+function interpolationOpener(src: string, i: number, quote: string, language: ScriptLanguage) {
+  if (language === 'javascript') return quote === '`' ? '${' : null
+  if (language !== 'python') return null
+  // 따옴표 바로 앞이 f, rf, fr (대소문자 무관) 이면 f-string
+  return /(^|\W)(f|rf|fr)$/i.test(src.slice(Math.max(0, i - 3), i)) ? '{' : null
+}
+
+// from 부터 짝이 맞는 } 의 위치. 안에 든 문자열은 건너뛴다. 없으면 -1
+function findClosingBrace(src: string, from: number, language: ScriptLanguage): number {
+  let depth = 0
+  for (let j = from; j < src.length; j++) {
+    const quote = QUOTES[language].find((q) => src.startsWith(q, j))
+    if (quote) {
+      j += quote.length
+      while (j < src.length && !src.startsWith(quote, j)) j += src[j] === '\\' ? 2 : 1
+      j += quote.length - 1
+      continue
+    }
+    if (src[j] === '{') depth++
+    else if (src[j] === '}') {
+      if (depth === 0) return j
+      depth--
+    }
+  }
+  return -1
+}
+
 // 주석을 지우고, 문자열은 source 에는 그대로, code 에는 따옴표만 남기고 비운다
+// 템플릿 문자열·f-string 의 중괄호 안은 코드로 다룬다
 function scan(src: string, language: ScriptLanguage): Prepared {
   const lineComment = language === 'python' ? '#' : '//'
   let code = ''
@@ -66,8 +98,19 @@ function scan(src: string, language: ScriptLanguage): Prepared {
     const quote = QUOTES[language].find((q) => src.startsWith(q, i))
     if (quote) {
       const multiline = quote.length === 3 || quote === '`'
+      // 템플릿 문자열 `${x}` 와 파이썬 f"{x}" 의 중괄호 안은 문자열이 아니라 코드다
+      const opener = interpolationOpener(src, i, quote, language)
+      code += quote
+      source += quote
       let j = i + quote.length
+      let start = j
       let closed = false
+      const flush = (end: number) => {
+        const text = src.slice(start, end)
+        code += blank(text)
+        strings.push([source.length, source.length + text.length])
+        source += text
+      }
       while (j < src.length) {
         if (src[j] === '\\') {
           j += 2
@@ -78,15 +121,34 @@ function scan(src: string, language: ScriptLanguage): Prepared {
           break
         }
         if (src[j] === '\n' && !multiline) break
+        if (opener === '{' && src.startsWith('{{', j)) {
+          j += 2 // f-string 의 {{ 는 글자 { 이다
+          continue
+        }
+        if (opener && src.startsWith(opener, j)) {
+          const from = j + opener.length
+          const to = findClosingBrace(src, from, language)
+          if (to === -1) break
+          const inner = scan(src.slice(from, to), language)
+          if (!inner.ok) return inner
+          flush(j)
+          code += `${opener}${inner.views.code}}`
+          const offset = source.length + opener.length
+          for (const [a, b] of inner.strings.source ?? []) strings.push([a + offset, b + offset])
+          source += `${opener}${inner.views.source}}`
+          comment += inner.views.comment
+          j = to + 1
+          start = j
+          continue
+        }
         j++
       }
       if (!closed) {
         return { ok: false, error: `${lineOf(src, i)}번째 줄: 문자열 ${quote} 이 닫히지 않았어요` }
       }
-      const inner = src.slice(i + quote.length, j)
-      code += quote + blank(inner) + quote
-      strings.push([source.length + quote.length, source.length + quote.length + inner.length])
-      source += quote + inner + quote
+      flush(j)
+      code += quote
+      source += quote
       i = j + quote.length
       continue
     }
@@ -96,7 +158,11 @@ function scan(src: string, language: ScriptLanguage): Prepared {
     i++
   }
 
-  return { ok: true, views: { code, source, comment }, strings }
+  return {
+    ok: true,
+    views: { code, source, comment, style: '', script: '' },
+    strings: { source: strings },
+  }
 }
 
 const CLOSE_TO_OPEN: Record<string, string> = { ')': '(', ']': '[', '}': '{' }
@@ -146,7 +212,8 @@ function checkPythonBlocks(code: string): string | null {
 function checkJavaScriptSyntax(src: string): string | null {
   try {
     // 코드를 실행하지 않고 문법만 읽어 본다
-    new Bun.Transpiler({ loader: 'js' }).transformSync(src)
+    // TypeScript 레슨도 javascript 로 채점하므로 ts 로 읽는다. JS 는 그대로 통과한다
+    new Bun.Transpiler({ loader: 'ts' }).transformSync(src)
     return null
   } catch (error) {
     const reason = error instanceof Error && error.message ? error.message : '알 수 없는 오류'
@@ -191,9 +258,12 @@ function prepareHtml(src: string): Prepared {
   const unclosedComment = src.replace(/<!--[\s\S]*?-->/g, '').indexOf('<!--')
   if (unclosedComment !== -1) return { ok: false, error: '주석 <!-- 이 --> 로 닫히지 않았어요' }
 
+  const styles: string[] = []
+  const scripts: string[] = []
   const source = src
     .replace(/<!--[\s\S]*?-->/g, blank)
-    .replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi, (_, open, _n, body, close) => {
+    .replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi, (_, open, name, body, close) => {
+      ;(name.toLowerCase() === 'style' ? styles : scripts).push(body)
       return open + blank(body) + close
     })
 
@@ -226,8 +296,36 @@ function prepareHtml(src: string): Prepared {
   if (left)
     return { ok: false, error: `${left.line}번째 줄: <${left.name}> 태그가 닫히지 않았어요` }
 
-  const comment = [...src.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1]).join('\n')
-  return { ok: true, views: { code: source, source, comment }, strings: [] }
+  const comments = [...src.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1])
+
+  // CSS: <style> 안 + style="" 속성. /* */ 주석은 comment 로 옮긴다
+  for (const match of source.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    styles.push(match[1] ?? match[2] ?? '')
+  }
+  const css = styles.join('\n')
+  if (css.replace(/\/\*[\s\S]*?\*\//g, '').includes('/*')) {
+    return { ok: false, error: 'CSS 주석 /* 이 */ 로 닫히지 않았어요' }
+  }
+  for (const match of css.matchAll(/\/\*([\s\S]*?)\*\//g)) comments.push(match[1])
+  // 주석 안 글자는 지우고 /**/ 표시만 남긴다. CSS 주석을 썼는지는 style 에서 /\*\s*\*\/ 로 본다
+  const style = css.replace(/\/\*([\s\S]*?)\*\//g, (_, inner) => `/*${blank(inner)}*/`)
+
+  // JS: <script> 안. 문법 검사와 문자열 위치는 JS 와 똑같이 본다
+  let script = ''
+  let scriptStrings: Ranges = []
+  if (scripts.length > 0) {
+    const js = prepareScript(scripts.join('\n'), 'javascript')
+    if (!js.ok) return { ok: false, error: `<script> 안 ${js.error}` }
+    script = js.views.source
+    scriptStrings = js.strings.source ?? []
+    comments.push(js.views.comment)
+  }
+
+  return {
+    ok: true,
+    views: { code: source, source, comment: comments.join('\n'), style, script },
+    strings: { script: scriptStrings },
+  }
 }
 
 // ---------- 채점 ----------
@@ -264,7 +362,11 @@ export function gradeCode(
       ? prepareHtml(submitted)
       : language === 'javascript' || language === 'java' || language === 'python'
         ? prepareScript(submitted, language)
-        : { ok: true, views: { code: submitted, source: submitted, comment: '' }, strings: [] }
+        : {
+            ok: true,
+            views: { code: submitted, source: submitted, comment: '', style: '', script: '' },
+            strings: {},
+          }
 
   if (!prepared.ok) {
     return {
@@ -277,12 +379,14 @@ export function gradeCode(
   }
 
   const { views, strings } = prepared
-  const insideString = (index: number) =>
-    strings.some(([start, end]) => start <= index && index < end)
   const passes = (check: CompiledCheck) => {
     const where = check.in ?? 'code'
-    if (where !== 'source' || strings.length === 0) return check.regex.test(views[where])
-    for (const match of views.source.matchAll(check.all)) {
+    const ranges = strings[where] ?? []
+    if (ranges.length === 0) return check.regex.test(views[where])
+    // 문자열 안에서 시작하는 일치는 세지 않는다
+    const insideString = (index: number) =>
+      ranges.some(([start, end]) => start <= index && index < end)
+    for (const match of views[where].matchAll(check.all)) {
       if (!insideString(match.index ?? 0)) return true
     }
     return false
