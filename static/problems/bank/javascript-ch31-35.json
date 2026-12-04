@@ -6050,8 +6050,8 @@
  {
   "id": "js-35-2-mcq-1",
   "type": "mcq",
-  "title": "in 과 instanceof 개념",
-  "description": "타입 가드 in 과 instanceof 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "title": "in 연산자 개념",
+  "description": "타입 가드에서 \"fly\" in pet 은 무엇을 검사할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6059,20 +6059,20 @@
   "lessonId": "js-35-2",
   "content": {
    "choices": [
-    "in 은 배열에만, instanceof 는 문자열에만 쓴다",
-    "둘 다 값을 다른 타입으로 변환한다",
-    "in 은 숫자 범위를 검사한다",
-    "in 은 속성이 있는지로, instanceof 는 어떤 클래스로 만든 객체인지로 타입을 좁힌다"
+    "pet 의 값이 \"fly\" 와 같은지",
+    "pet 객체에 fly 라는 속성이 있는지",
+    "pet 이 배열 안에 있는지",
+    "pet 의 타입 이름이 fly 인지"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 \"in 은 속성이 있는지로, instanceof 는 어떤 클래스로 만든 객체인지로 타입을 좁힌다\"예요. 조건 안에서는 좁혀진 타입의 속성과 메서드를 안전하게 쓸 수 있어요."
+  "explanation": "정답은 \"pet 객체에 fly 라는 속성이 있는지\"예요. in 은 속성 이름이 객체에 있는지 확인하고, TypeScript 는 그 결과로 타입을 좁혀요."
  },
  {
   "id": "js-35-2-mcq-2",
   "type": "mcq",
   "title": "in 타입 가드 올바른 코드",
-  "description": "a 에 fly 가 있으면 a.fly(), 없으면 a.swim() 을 호출하는 올바른 코드는 무엇일까요?",
+  "description": "\"fly\" 속성으로 Bird 와 Fish 를 구분하는 올바른 타입 가드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6080,20 +6080,20 @@
   "lessonId": "js-35-2",
   "content": {
    "choices": [
-    "function move(a: { fly: () => void } | { swim: () => void }) {\n  if (\"fly\" in a) a.fly();\n  else a.swim();\n}",
-    "function move(a: { fly: () => void } | { swim: () => void }) {\n  if (fly in a) a.fly();\n  else a.swim();\n}",
-    "function move(a: { fly: () => void } | { swim: () => void }) {\n  if (\"fly\" in a) a.swim();\n  else a.fly();\n}",
-    "function move(a: { fly: () => void } | { swim: () => void }) {\n  if (a.fly) a.fly();\n  else a.swim();\n}"
+    "if (pet in \"fly\") { pet.fly(); }",
+    "if (pet.fly in pet) { pet.fly(); }",
+    "if (\"fly\" in pet) { pet.fly(); }",
+    "if (fly in pet) { pet.fly(); }"
    ],
-   "answer": 0
+   "answer": 2
   },
-  "explanation": "정답은 첫 번째 코드예요. in 앞의 속성 이름은 \"fly\" 처럼 문자열로 써요. \"fly\" in a 가 참이면 a 는 fly 가 있는 타입으로 좁혀지고, else 에서는 swim 이 있는 타입이 됩니다."
+  "explanation": "정답은 세 번째 코드예요. 속성 이름을 문자열로 왼쪽에, 객체를 오른쪽에 써서 \"fly\" in pet 으로 검사해요."
  },
  {
   "id": "js-35-2-mcq-3",
   "type": "mcq",
-  "title": "in 타입 가드 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction move(a: { fly: () => string } | { swim: () => string }): string {\n  if (\"fly\" in a) return a.fly();\n  else return a.swim();\n}\nconst bird = { fly: () => \"날아요\" };\nconst fish = { swim: () => \"헤엄쳐요\" };\nconsole.log(move(fish), move(bird));",
+  "title": "in 분기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ntype Bird = { fly: () => void };\ntype Fish = { swim: () => void };\nfunction act(pet: Bird | Fish) {\n  if (\"fly\" in pet) {\n    pet.fly();\n  } else {\n    pet.swim();\n  }\n}\nact({ fly: () => console.log(\"날아요\") });",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6101,20 +6101,20 @@
   "lessonId": "js-35-2",
   "content": {
    "choices": [
-    "날아요 헤엄쳐요",
-    "헤엄쳐요 날아요",
-    "날아요 날아요",
+    "헤엄쳐요",
+    "날아요",
+    "아무것도 출력되지 않는다",
     "오류가 난다"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"헤엄쳐요 날아요\"예요. fish 에는 fly 속성이 없어서 else 로 가 swim() 을 부르고, bird 는 fly 가 있어서 fly() 를 부릅니다."
+  "explanation": "정답은 \"날아요\"예요. 객체에 fly 속성이 있으므로 \"fly\" in pet 이 true 가 되어 참 분기에서 fly() 가 호출돼요."
  },
  {
   "id": "js-35-2-parsons-1",
   "type": "parsons",
   "title": "in 타입 가드 순서 맞추기 1",
-  "description": "a 에 fly 가 있으면 fly(), 아니면 swim() 을 호출하는 move 함수를 완성하도록 조각을 놓으세요.",
+  "description": "두 객체 타입과 유니온 매개변수를 받는 함수 머리가 되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -6122,25 +6122,23 @@
   "lessonId": "js-35-2",
   "content": {
    "fragments": [
-    "  else a.swim();",
-    "  if (\"fly\" in a) a.fly();",
-    "}",
-    "function move(a: { fly: () => void } | { swim: () => void }) {"
+    "type Fish = { swim: () => void };",
+    "type Bird = { fly: () => void };",
+    "function act(pet: Bird | Fish) {"
    ],
    "answer_order": [
-    3,
     1,
     0,
     2
    ]
   },
-  "explanation": "\"fly\" in a 로 속성이 있는지 확인하면 if 와 else 안에서 a 의 타입이 각각 좁혀져요.\n\n올바른 순서:\n1) function move(a: { fly: () => void } | { swim: () => void }) {\n2)   if (\"fly\" in a) a.fly();\n3)   else a.swim();\n4) }"
+  "explanation": "타입을 먼저 선언해야 매개변수에서 Bird | Fish 로 쓸 수 있어요.\n\n올바른 순서:\n1) type Bird = { fly: () => void };\n2) type Fish = { swim: () => void };\n3) function act(pet: Bird | Fish) {"
  },
  {
   "id": "js-35-2-parsons-2",
   "type": "parsons",
   "title": "in 타입 가드 순서 맞추기 2",
-  "description": "name 이 있으면 \"사람: 이름\", 아니면 \"책: 제목\" 을 돌려주는 describe 함수를 만들고 책 객체로 호출한 결과를 출력하도록 조각을 놓으세요.",
+  "description": "in 분기와 else 분기가 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -6148,27 +6146,27 @@
   "lessonId": "js-35-2",
   "content": {
    "fragments": [
-    "console.log(describe({ title: \"TS\" }));",
-    "  else return \"책: \" + p.title;",
-    "function describe(p: { name: string } | { title: string }): string {",
-    "  if (\"name\" in p) return \"사람: \" + p.name;",
-    "}"
+    "  if (\"fly\" in pet) {",
+    "  } else {",
+    "    pet.fly();",
+    "function act(pet: Bird | Fish) {",
+    "    pet.swim();\n  }\n}"
    ],
    "answer_order": [
-    2,
     3,
+    0,
+    2,
     1,
-    4,
-    0
+    4
    ]
   },
-  "explanation": "in 은 메서드뿐 아니라 일반 속성이 있는지로도 타입을 좁힐 수 있어요.\n\n올바른 순서:\n1) function describe(p: { name: string } | { title: string }): string {\n2)   if (\"name\" in p) return \"사람: \" + p.name;\n3)   else return \"책: \" + p.title;\n4) }\n5) console.log(describe({ title: \"TS\" }));"
+  "explanation": "참 분기에서는 pet 이 Bird, else 분기에서는 Fish 로 좁혀져요.\n\n올바른 순서:\n1) function act(pet: Bird | Fish) {\n2)   if (\"fly\" in pet) {\n3)     pet.fly();\n4)   } else {\n5)     pet.swim();\n  }\n}"
  },
  {
   "id": "js-35-2-parsons-3",
   "type": "parsons",
-  "title": "instanceof 순서 맞추기 3",
-  "description": "값이 배열이면 \", \" 로 이어 붙이고, 문자열이면 대문자로 바꿔 돌려주는 show 함수를 만든 뒤 show([\"a\", \"b\"]), show(\"hi\") 순서로 출력하도록 조각을 놓으세요.",
+  "title": "in 타입 가드 순서 맞추기 3",
+  "description": "타입과 함수를 정의한 뒤 두 객체로 호출하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -6176,136 +6174,138 @@
   "lessonId": "js-35-2",
   "content": {
    "fragments": [
-    "  if (v instanceof Array) return v.join(\", \");",
-    "function show(v: string[] | string): string {",
-    "console.log(show(\"hi\"));",
-    "console.log(show([\"a\", \"b\"]));",
-    "}",
-    "  else return v.toUpperCase();"
+    "type Bird = { fly: () => void };",
+    "function act(pet: Bird | Fish) {",
+    "type Fish = { swim: () => void };",
+    "act({ swim: () => console.log(\"헤엄쳐요\") });",
+    "  else pet.swim();\n}",
+    "act({ fly: () => console.log(\"날아요\") });",
+    "  if (\"fly\" in pet) pet.fly();"
    ],
    "answer_order": [
-    1,
     0,
-    5,
+    2,
+    1,
+    6,
     4,
-    3,
-    2
+    5,
+    3
    ]
   },
-  "explanation": "v instanceof Array 가 참이면 v 는 string[] 로, else 에서는 string 으로 좁혀져요.\n\n올바른 순서:\n1) function show(v: string[] | string): string {\n2)   if (v instanceof Array) return v.join(\", \");\n3)   else return v.toUpperCase();\n4) }\n5) console.log(show([\"a\", \"b\"]));\n6) console.log(show(\"hi\"));"
+  "explanation": "fly 가 있는 객체는 참 분기, swim 만 있는 객체는 else 분기로 가요.\n\n올바른 순서:\n1) type Bird = { fly: () => void };\n2) type Fish = { swim: () => void };\n3) function act(pet: Bird | Fish) {\n4)   if (\"fly\" in pet) pet.fly();\n5)   else pet.swim();\n}\n6) act({ fly: () => console.log(\"날아요\") });\n7) act({ swim: () => console.log(\"헤엄쳐요\") });"
  },
  {
   "id": "js-35-2-blank-1",
   "type": "blank",
   "title": "in 연산자 빈칸",
-  "description": "a 에 fly 속성이 있는지 검사해 타입을 좁히도록 빈칸을 채우세요.",
+  "description": "pet 에 fly 속성이 있는지 검사하도록 빈칸에 알맞은 연산자를 쓰세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-2",
   "content": {
-   "template": "function move(a: { fly: () => void } | { swim: () => void }) {\n  if ({{1}} a) a.fly();\n  else a.swim();\n}",
+   "template": "if (\"fly\" {{1}} pet) {\n  pet.fly();\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "\"fly\" in",
-      "'fly' in"
+      "in"
      ],
-     "hint": "속성 이름 문자열과 in"
+     "hint": "속성이 있는지 확인하는 연산자"
     }
    ]
   },
-  "explanation": "정답은 \"fly\" in 이에요. \"속성 이름\" in 객체 는 그 속성이 있으면 true 가 되어 타입을 좁혀 줍니다."
+  "explanation": "정답은 \"in\"이에요. \"속성이름\" in 객체 로 그 속성이 있는지 검사해요."
  },
  {
-  "id": "js-35-2-blank-2",
-  "type": "blank",
-  "title": "else 빈칸",
-  "description": "fly 가 없는 경우에는 swim() 을 호출하도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-35-2",
-  "content": {
-   "template": "function move(a: { fly: () => void } | { swim: () => void }) {\n  if (\"fly\" in a) a.fly();\n  {{1}} a.swim();\n}",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "else"
-     ],
-     "hint": "조건이 거짓일 때"
-    }
-   ]
-  },
-  "explanation": "정답은 \"else\"예요. \"fly\" in a 가 거짓이면 a 는 swim 이 있는 타입으로 좁혀져서 else 안에서 a.swim() 을 쓸 수 있어요."
- },
- {
-  "id": "js-35-2-short-3",
+  "id": "js-35-2-short-2",
   "type": "short",
-  "title": "instanceof 쓰기",
-  "description": "값이 배열(Array)로 만든 객체인지 검사해 타입을 좁히도록 빈칸(___)에 알맞은 연산자 이름을 쓰세요.",
+  "title": "참 분기 속성 이름 쓰기",
+  "description": "\"fly\" in pet 이 true 인 분기에서 호출할 속성 이름을 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-2",
   "content": {
-   "code": "function show(v: string[] | string): string {\n  if (v ___ Array) return v.join(\", \");\n  else return v.toUpperCase();\n}",
+   "code": "type Bird = { fly: () => void };\ntype Fish = { swim: () => void };\nfunction act(pet: Bird | Fish) {\n  if (\"fly\" in pet) {\n    pet.___();\n  } else {\n    pet.swim();\n  }\n}",
    "answer": [
-    "instanceof"
+    "fly"
    ]
   },
-  "explanation": "정답은 \"instanceof\"예요. 값 instanceof 클래스 는 그 클래스로 만든 객체인지 검사해 타입을 좁힙니다."
+  "explanation": "정답은 \"fly\"예요. 참 분기에서는 pet 이 Bird 로 좁혀져 fly() 를 부를 수 있어요."
+ },
+ {
+  "id": "js-35-2-short-3",
+  "type": "short",
+  "title": "거짓 분기 속성 이름 쓰기",
+  "description": "\"fly\" in pet 이 false 인 분기에서 호출할 속성 이름을 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-35-2",
+  "content": {
+   "code": "type Bird = { fly: () => void };\ntype Fish = { swim: () => void };\nfunction act(pet: Bird | Fish) {\n  if (\"fly\" in pet) {\n    pet.fly();\n  } else {\n    pet.___();\n  }\n}",
+   "answer": [
+    "swim"
+   ]
+  },
+  "explanation": "정답은 \"swim\"이에요. else 분기에서는 pet 이 Fish 로 좁혀져 swim() 을 부를 수 있어요."
  },
  {
   "id": "js-35-2-code-1",
   "type": "code",
-  "title": "in 으로 타입 좁히기",
-  "description": "{ fly: () => void } 또는 { swim: () => void } 타입의 a 를 받는 함수 move(a) 를 만드세요. \"fly\" in a 로 타입을 좁혀 fly 가 있으면 a.fly(), 없으면 a.swim() 을 호출하세요. 마지막에 move({ swim: () => console.log(\"헤엄쳐요\") }) 로 확인하세요.",
+  "title": "in 으로 동물 구분하기",
+  "description": "Bird 는 fly(), Fish 는 swim() 을 갖는 객체 타입으로 선언하세요. act(pet: Bird | Fish) 함수에서 \"fly\" in pet 으로 구분해 맞는 메서드를 호출하세요. fly 를 가진 객체 리터럴과 swim 을 가진 객체 리터럴로 act 를 각각 호출하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-2",
   "content": {
-   "starter_code": "// in 연산자로 타입을 좁히는 move 함수를 만드세요\n",
+   "starter_code": "// Bird, Fish 타입과 act 함수를 작성하세요\n",
    "checks": [
     {
-     "pattern": "\\bfunction\\s+move\\s*\\(\\s*a\\s*:",
-     "message": "function move(a: ...) 로 함수를 만들어요"
+     "pattern": "\\b(type\\s+Bird\\s*=|interface\\s+Bird\\b)[^;}]*\\bfly\\b",
+     "message": "Bird 타입에 fly 를 적어요"
     },
     {
-     "pattern": "[\"\\'`]fly[\"\\'`]\\s+in\\s+a\\b",
-     "message": "\"fly\" in a 로 타입을 좁혀요",
+     "pattern": "\\b(type\\s+Fish\\s*=|interface\\s+Fish\\b)[^;}]*\\bswim\\b",
+     "message": "Fish 타입에 swim 을 적어요"
+    },
+    {
+     "pattern": "function\\s+act\\s*\\(\\s*pet\\s*:\\s*(Bird\\s*\\|\\s*Fish|Fish\\s*\\|\\s*Bird)\\s*\\)",
+     "message": "act(pet: Bird | Fish) 로 유니온 매개변수를 받아요"
+    },
+    {
+     "pattern": "[\"'`](fly|swim)[\"'`]\\s+in\\s+pet\\b",
+     "message": "\"fly\" in pet 으로 구분해요",
      "in": "source"
     },
     {
-     "pattern": "\\ba\\.fly\\s*\\(\\s*\\)",
-     "message": "fly 가 있으면 a.fly() 를 호출해요"
+     "pattern": "pet\\.fly\\s*\\(\\s*\\)[\\s\\S]*pet\\.swim\\s*\\(\\s*\\)|pet\\.swim\\s*\\(\\s*\\)[\\s\\S]*pet\\.fly\\s*\\(\\s*\\)",
+     "message": "분기마다 pet.fly() 와 pet.swim() 을 호출해요"
     },
     {
-     "pattern": "\\ba\\.swim\\s*\\(\\s*\\)",
-     "message": "아니면 a.swim() 을 호출해요"
+     "pattern": "act\\s*\\(\\s*\\{\\s*fly\\b",
+     "message": "fly 를 가진 객체로 act 를 호출해요"
     },
     {
-     "pattern": "^\\s*move\\s*\\(",
-     "message": "move(...) 로 함수를 호출해요",
-     "flags": "m"
+     "pattern": "act\\s*\\(\\s*\\{\\s*swim\\b",
+     "message": "swim 을 가진 객체로 act 를 호출해요"
     }
    ],
-   "solution": "function move(a: { fly: () => void } | { swim: () => void }): void {\n  if (\"fly\" in a) a.fly();\n  else a.swim();\n}\nmove({ swim: () => console.log(\"헤엄쳐요\") });"
+   "solution": "type Bird = { fly: () => void };\ntype Fish = { swim: () => void };\nfunction act(pet: Bird | Fish) {\n  if (\"fly\" in pet) {\n    pet.fly();\n  } else {\n    pet.swim();\n  }\n}\nact({ fly: () => console.log(\"날아요\") });\nact({ swim: () => console.log(\"헤엄쳐요\") });"
   },
-  "explanation": "\"속성\" in 객체 로 속성이 있는지 확인하면, 조건 안과 else 안에서 각각 알맞은 타입으로 좁혀져 메서드를 안전하게 호출할 수 있어요.\n\n모범 답안:\nfunction move(a: { fly: () => void } | { swim: () => void }): void {\n  if (\"fly\" in a) a.fly();\n  else a.swim();\n}\nmove({ swim: () => console.log(\"헤엄쳐요\") });"
+  "explanation": "in 연산자로 속성이 있는지 검사하면 TypeScript 가 각 분기에서 타입을 좁혀 주어 맞는 메서드를 안전하게 부를 수 있어요.\n\n모범 답안:\ntype Bird = { fly: () => void };\ntype Fish = { swim: () => void };\nfunction act(pet: Bird | Fish) {\n  if (\"fly\" in pet) {\n    pet.fly();\n  } else {\n    pet.swim();\n  }\n}\nact({ fly: () => console.log(\"날아요\") });\nact({ swim: () => console.log(\"헤엄쳐요\") });"
  },
  {
   "id": "js-35-3-mcq-1",
   "type": "mcq",
-  "title": "never 타입 개념",
-  "description": "never 타입에 대한 설명으로 옳은 것은 무엇일까요?",
+  "title": "never 개념",
+  "description": "never 반환형은 어떤 함수에 쓰일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6313,20 +6313,20 @@
   "lessonId": "js-35-3",
   "content": {
    "choices": [
-    "아무 값이나 담을 수 있는 타입",
-    "도달할 수 없는 값의 타입으로, 항상 예외를 던지는 함수의 반환 타입에 쓴다",
-    "undefined 를 돌려주는 함수의 반환 타입",
-    "null 만 담을 수 있는 타입"
+    "아무 값도 없는 undefined 를 반환하는 함수",
+    "정상적으로 끝나서 값을 반환하는 일이 절대 없는 함수",
+    "숫자를 반환하는 함수",
+    "가끔만 값을 반환하는 함수"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"도달할 수 없는 값의 타입으로, 항상 예외를 던지는 함수의 반환 타입에 쓴다\"예요. 함수가 정상적으로 끝나 값을 돌려주는 일이 절대 없을 때 never 를 씁니다."
+  "explanation": "정답은 \"정상적으로 끝나서 값을 반환하는 일이 절대 없는 함수\"예요. 항상 오류를 던지는 함수처럼 끝까지 도달하지 않는 함수에 never 를 써요."
  },
  {
   "id": "js-35-3-mcq-2",
   "type": "mcq",
-  "title": "never 함수 올바른 코드",
-  "description": "항상 예외를 던지는 함수 fail 을 올바르게 만든 코드는 무엇일까요?",
+  "title": "never 올바른 코드",
+  "description": "항상 오류를 던져 정상 반환하지 않는 함수의 반환 타입으로 알맞은 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6334,20 +6334,20 @@
   "lessonId": "js-35-3",
   "content": {
    "choices": [
-    "function fail(msg: string): never {\n  console.log(msg);\n}",
-    "function fail(msg: string): never {\n  return new Error(msg);\n}",
-    "function fail(msg: string): never {\n  throw Error = msg;\n}",
-    "function fail(msg: string): never {\n  throw new Error(msg);\n}"
+    "function fail(message: string): string {\n  throw new Error(message);\n}",
+    "function fail(message: string): never {\n  throw new Error(message);\n}",
+    "function fail(message: string): never {\n  return message;\n}",
+    "function fail(message: string): null {\n  throw new Error(message);\n}"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 마지막 코드예요. never 함수는 끝까지 실행되어 돌아오면 안 되므로 throw new Error(msg) 로 예외를 던져야 해요. 출력만 하거나 값을 return 하면 오류입니다."
+  "explanation": "정답은 두 번째 코드예요. 항상 throw 하는 함수는 never 로 적어요. never 함수가 값을 return 하면 타입 오류가 나요."
  },
  {
   "id": "js-35-3-mcq-3",
   "type": "mcq",
   "title": "never 함수 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction fail(msg: string): never {\n  throw new Error(msg);\n}\nfunction check(stock: number): number {\n  if (stock <= 0) fail(\"재고 없음\");\n  return stock;\n}\ntry {\n  check(0);\n  console.log(\"통과\");\n} catch (e) {\n  console.log(\"오류:\", (e as Error).message);\n}",
+  "description": "다음 코드를 실행하면 어떻게 될까요?\nfunction fail(message: string): never {\n  throw new Error(message);\n}\nfail(\"오류\");\nconsole.log(\"끝\");",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6355,20 +6355,20 @@
   "lessonId": "js-35-3",
   "content": {
    "choices": [
-    "통과",
-    "0",
-    "오류: 재고 없음",
-    "오류: undefined"
+    "\"끝\" 이 출력된다",
+    "undefined 를 반환하고 \"끝\" 이 출력된다",
+    "\"오류\" 오류가 던져지고 \"끝\" 은 출력되지 않는다",
+    "아무 일도 일어나지 않는다"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"오류: 재고 없음\"이에요. stock 이 0 이라 fail 이 예외를 던지고, 그 아래 코드는 실행되지 않은 채 catch 로 넘어가 메시지를 출력합니다."
+  "explanation": "정답은 \"\"오류\" 오류가 던져지고 \"끝\" 은 출력되지 않는다\"예요. fail 은 정상 반환하지 않고 오류를 던지므로 다음 줄로 가지 못해요."
  },
  {
   "id": "js-35-3-parsons-1",
   "type": "parsons",
-  "title": "never 함수 순서 맞추기 1",
-  "description": "받은 메시지로 항상 예외를 던지는 fail 함수를 완성하도록 조각을 놓으세요.",
+  "title": "never 순서 맞추기 1",
+  "description": "메시지를 받고 반환형이 never 인 함수 선언이 되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -6376,23 +6376,23 @@
   "lessonId": "js-35-3",
   "content": {
    "fragments": [
-    "  throw new Error(msg);",
-    "function fail(msg: string): never {",
-    "}"
+    "function fail",
+    ": never {",
+    "(message: string)"
    ],
    "answer_order": [
-    1,
     0,
-    2
+    2,
+    1
    ]
   },
-  "explanation": "항상 throw 로 끝나서 값을 돌려주지 않는 함수의 반환 타입은 never 예요.\n\n올바른 순서:\n1) function fail(msg: string): never {\n2)   throw new Error(msg);\n3) }"
+  "explanation": "매개변수 괄호 뒤에 : never 로 반환형을 적어요.\n\n올바른 순서:\n1) function fail\n2) (message: string)\n3) : never {"
  },
  {
   "id": "js-35-3-parsons-2",
   "type": "parsons",
-  "title": "never 함수 순서 맞추기 2",
-  "description": "fail 함수를 만들고, 재고가 0 이하이면 fail 을 부르고 아니면 재고를 돌려주는 check 함수를 만든 뒤 check(5) 를 출력하도록 조각을 놓으세요.",
+  "title": "never 순서 맞추기 2",
+  "description": "Error 를 만들어 던지도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -6400,29 +6400,25 @@
   "lessonId": "js-35-3",
   "content": {
    "fragments": [
-    "  return stock;",
-    "}",
-    "  if (stock <= 0) fail(\"재고 없음\");",
-    "function check(stock: number): number {",
-    "function fail(msg: string): never { throw new Error(msg); }",
-    "console.log(check(5));"
+    "  throw error;\n}",
+    "  const error = new Error(text);",
+    "function fail(message: string): never {",
+    "  const text = `실패: ${message}`;"
    ],
    "answer_order": [
-    4,
-    3,
     2,
-    0,
+    3,
     1,
-    5
+    0
    ]
   },
-  "explanation": "never 함수는 다른 함수 안에서 \"여기서 멈춘다\" 는 뜻으로 쓸 수 있어요.\n\n올바른 순서:\n1) function fail(msg: string): never { throw new Error(msg); }\n2) function check(stock: number): number {\n3)   if (stock <= 0) fail(\"재고 없음\");\n4)   return stock;\n5) }\n6) console.log(check(5));"
+  "explanation": "new Error(message) 로 오류 객체를 만들고 throw 로 던져요.\n\n올바른 순서:\n1) function fail(message: string): never {\n2)   const text = `실패: ${message}`;\n3)   const error = new Error(text);\n4)   throw error;\n}"
  },
  {
   "id": "js-35-3-parsons-3",
   "type": "parsons",
-  "title": "never 함수 순서 맞추기 3",
-  "description": "fail 과 check 는 이미 있어요. try 안에서 check(2) 를 출력하고 check(0) 을 부른 뒤, catch 에서 오류 메시지를 출력하도록 조각을 놓으세요.",
+  "title": "never 순서 맞추기 3",
+  "description": "함수를 정의하고 오류를 확인하는 호출을 따로 배치하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -6430,124 +6426,115 @@
   "lessonId": "js-35-3",
   "content": {
    "fragments": [
-    "  console.log(check(2));",
-    "  check(0);",
-    "  console.log(\"오류:\", (e as Error).message);",
+    "  console.log(\"오류를 잡았어요\");\n}",
+    "  throw new Error(message);\n}",
+    "  fail(\"오류\");",
     "try {",
     "} catch (e) {",
-    "}"
+    "function fail(message: string): never {"
    ],
    "answer_order": [
-    3,
-    0,
+    5,
     1,
-    4,
+    3,
     2,
-    5
+    4,
+    0
    ]
   },
-  "explanation": "never 함수가 던진 예외는 try...catch 로 잡아서 처리할 수 있어요.\n\n올바른 순서:\n1) try {\n2)   console.log(check(2));\n3)   check(0);\n4) } catch (e) {\n5)   console.log(\"오류:\", (e as Error).message);\n6) }"
+  "explanation": "never 함수는 항상 오류를 던지므로 호출은 try 안에서 하고 catch 로 확인해요.\n\n올바른 순서:\n1) function fail(message: string): never {\n2)   throw new Error(message);\n}\n3) try {\n4)   fail(\"오류\");\n5) } catch (e) {\n6)   console.log(\"오류를 잡았어요\");\n}"
  },
  {
   "id": "js-35-3-blank-1",
   "type": "blank",
-  "title": "never 반환 타입 빈칸",
-  "description": "항상 예외를 던지는 fail 의 반환 타입을 적도록 빈칸을 채우세요.",
+  "title": "never 반환형 빈칸",
+  "description": "항상 오류를 던지는 함수의 반환형을 빈칸에 쓰세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-3",
   "content": {
-   "template": "function fail(msg: string){{1}} {\n  throw new Error(msg);\n}",
+   "template": "function fail(message: string): {{1}} {\n  throw new Error(message);\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ": never",
-      ":never"
+      "never"
      ],
-     "hint": "콜론과 도달할 수 없는 타입"
+     "hint": "절대 반환하지 않음"
     }
    ]
   },
-  "explanation": "정답은 \": never\"예요. 절대 정상적으로 돌아오지 않는 함수의 반환 타입은 never 입니다."
+  "explanation": "정답은 \"never\"예요. 정상적으로 값을 돌려주는 일이 없는 함수의 반환형이에요."
  },
  {
   "id": "js-35-3-blank-2",
   "type": "blank",
-  "title": "throw 빈칸",
-  "description": "fail 이 예외를 던지도록 빈칸을 채우세요.",
+  "title": "오류 발생 빈칸",
+  "description": "오류를 던지도록 빈칸에 알맞은 키워드를 쓰세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-3",
   "content": {
-   "template": "function fail(msg: string): never {\n  {{1}} new Error(msg);\n}",
+   "template": "function fail(message: string): never {\n  {{1}} new Error(message);\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
       "throw"
      ],
-     "hint": "예외를 던지는 키워드"
+     "hint": "오류를 던지는 키워드"
     }
    ]
   },
-  "explanation": "정답은 \"throw\"예요. throw 로 예외를 던지면 함수는 거기서 멈추고 값을 돌려주지 않아요."
+  "explanation": "정답은 \"throw\"예요. throw 로 오류를 던지면 함수가 정상적으로 끝나지 않아요."
  },
  {
   "id": "js-35-3-short-3",
   "type": "short",
-  "title": "Error 이름 쓰기",
-  "description": "메시지를 담은 오류 객체를 만들도록 빈칸(___)에 알맞은 이름을 쓰세요.",
+  "title": "매개변수 이름 쓰기",
+  "description": "Error 에 전달할 매개변수 이름을 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-3",
   "content": {
-   "code": "function fail(msg: string): never {\n  throw new ___(msg);\n}",
+   "code": "function fail(message: string): never {\n  throw new Error(___);\n}",
    "answer": [
-    "Error"
+    "message"
    ]
   },
-  "explanation": "정답은 \"Error\"예요. new Error(메시지) 로 오류 객체를 만들고 throw 로 던집니다."
+  "explanation": "정답은 \"message\"예요. 받은 매개변수 message 를 Error 에 넘겨 오류 내용으로 써요."
  },
  {
   "id": "js-35-3-code-1",
   "type": "code",
-  "title": "never 를 돌려주는 fail 함수",
-  "description": "메시지를 받아 항상 예외를 던지는 함수 fail(msg: string): never 를 만드세요 (throw new Error(msg) 사용). 그리고 try { fail(\"오류\"); } catch (e) { console.log(\"잡았어요\"); } 로 호출해 확인하세요.",
+  "title": "never 함수 정의하기",
+  "description": "fail(message: string): never 함수를 정의하고 함수 안에서 new Error(message) 를 던지세요. 함수 정의만 작성하세요 (fail(\"오류\") 호출은 별도 실행에서 확인해요).",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-35-3",
   "content": {
-   "starter_code": "// 항상 예외를 던지는 fail 함수를 만드세요\n",
+   "starter_code": "// fail(message: string): never 를 정의하세요\n",
    "checks": [
     {
-     "pattern": "\\bfunction\\s+fail\\s*\\(\\s*msg\\s*:\\s*string\\s*\\)\\s*:\\s*never\\b",
-     "message": "function fail(msg: string): never 로 함수를 만들어요"
+     "pattern": "function\\s+fail\\s*\\(\\s*message\\s*:\\s*string\\s*\\)\\s*:\\s*never\\b",
+     "message": "fail(message: string): never 로 선언해요"
     },
     {
-     "pattern": "\\bthrow\\s+new\\s+Error\\s*\\(",
-     "message": "throw new Error(msg) 로 예외를 던져요"
-    },
-    {
-     "pattern": "\\btry\\s*\\{[\\s\\S]*\\bfail\\s*\\(",
-     "message": "try 안에서 fail(...) 을 호출해요"
-    },
-    {
-     "pattern": "\\bcatch\\b",
-     "message": "catch 로 예외를 잡아요"
+     "pattern": "\\bthrow\\s+new\\s+Error\\s*\\(\\s*message\\s*\\)",
+     "message": "throw new Error(message) 로 오류를 던져요"
     }
    ],
-   "solution": "function fail(msg: string): never {\n  throw new Error(msg);\n}\ntry {\n  fail(\"오류\");\n} catch (e) {\n  console.log(\"잡았어요\");\n}"
+   "solution": "function fail(message: string): never {\n  throw new Error(message);\n}"
   },
-  "explanation": "항상 예외를 던져 정상적으로 돌아오지 않는 함수는 반환 타입을 never 로 적어요.\n\n모범 답안:\nfunction fail(msg: string): never {\n  throw new Error(msg);\n}\ntry {\n  fail(\"오류\");\n} catch (e) {\n  console.log(\"잡았어요\");\n}"
+  "explanation": "never 는 항상 오류를 던지는 함수처럼 정상적으로 끝나지 않는 함수의 반환형이에요.\n\n모범 답안:\nfunction fail(message: string): never {\n  throw new Error(message);\n}"
  },
  {
   "id": "js-35-4-mcq-1",

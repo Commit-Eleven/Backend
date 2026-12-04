@@ -2145,8 +2145,8 @@
  {
   "id": "py-37-4-mcq-1",
   "type": "mcq",
-  "title": "커스텀 리스트 개념",
-  "description": "MyList 클래스에 append, __len__, __getitem__ 을 만들면 어떤 점이 좋을까요?",
+  "title": "인덱스 매직 메서드 개념",
+  "description": "obj[0] 처럼 대괄호로 값을 꺼낼 때 파이썬이 부르는 매직 메서드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2154,20 +2154,20 @@
   "lessonId": "py-37-4",
   "content": {
    "choices": [
-    "MyList 가 자동으로 파이썬의 list 로 바뀐다",
-    "다른 메서드는 더 만들 수 없게 된다",
-    "append(), len(), [인덱스] 를 리스트처럼 쓸 수 있는 객체가 된다",
-    "print() 로 객체를 출력할 수 없게 된다"
+    "__len__",
+    "__getitem__",
+    "__index__",
+    "__init__"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 \"append(), len(), [인덱스] 를 리스트처럼 쓸 수 있는 객체가 된다\"예요. 매직 메서드를 정의하면 직접 만든 클래스도 파이썬 기본 문법과 함께 쓸 수 있어요."
+  "explanation": "정답은 \"__getitem__\"이에요. obj[0] 은 내부적으로 obj.__getitem__(0) 을 호출합니다."
  },
  {
   "id": "py-37-4-mcq-2",
   "type": "mcq",
-  "title": "MyList 올바른 코드",
-  "description": "MyList 에 데이터 리스트를 만들고 len() 으로 개수를 알 수 있게 한 올바른 코드는 무엇일까요?",
+  "title": "__len__ 올바른 코드",
+  "description": "len(obj) 가 내부 리스트 self.items 의 길이를 반환하게 하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2175,20 +2175,20 @@
   "lessonId": "py-37-4",
   "content": {
    "choices": [
-    "class MyList:\n    def __init__(self):\n        self.data = []\n\n    def __len__(self):\n        return len(data)",
-    "class MyList:\n    def __init__(self):\n        data = []\n\n    def __len__(self):\n        return len(self.data)",
-    "class MyList:\n    def __init__(self):\n        self.data = []\n\n    def __len__():\n        return len(self.data)",
-    "class MyList:\n    def __init__(self):\n        self.data = []\n\n    def __len__(self):\n        return len(self.data)"
+    "def __len__(self):\n    return self.items",
+    "def len(self):\n    return len(self.items)",
+    "def __len__(self):\n    return len(self)",
+    "def __len__(self):\n    return len(self.items)"
    ],
    "answer": 3
   },
-  "explanation": "정답은 마지막 코드예요. 속성은 self.data 로 만들고 써야 하며, 메서드는 첫 매개변수로 self 를 받아야 해요. data 만 쓰면 메서드 안의 지역 변수가 되어 다른 메서드에서 찾을 수 없어요."
+  "explanation": "정답은 네 번째 코드예요. len(obj) 는 __len__ 을 부르므로 이름이 정확해야 하고, 정수인 len(self.items) 를 돌려줘야 합니다. len(self) 는 자기 자신을 다시 불러 끝나지 않아요."
  },
  {
   "id": "py-37-4-mcq-3",
   "type": "mcq",
   "title": "커스텀 리스트 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass MyList:\n    def __init__(self):\n        self.data = []\n\n    def append(self, v):\n        self.data.append(v)\n\n    def __len__(self):\n        return len(self.data)\n\n    def __getitem__(self, i):\n        return self.data[i]\n\nm = MyList()\nm.append(10)\nm.append(20)\nm.append(30)\nprint(len(m), m[0] + m[2])",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass MyList:\n    def __init__(self):\n        self.items = []\n    def append(self, value):\n        self.items.append(value)\n    def __getitem__(self, index):\n        return self.items[index]\n\nobj = MyList()\nobj.append(7)\nobj.append(9)\nprint(obj[1])",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2196,20 +2196,20 @@
   "lessonId": "py-37-4",
   "content": {
    "choices": [
-    "2 40",
-    "3 40",
-    "3 30",
-    "3 1030"
+    "7",
+    "2",
+    "9",
+    "오류가 난다"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"3 40\"이에요. append 를 세 번 해서 len(m) 은 3 이고, m[0] 은 10, m[2] 는 30 이라 더하면 40 이에요."
+  "explanation": "정답은 \"9\"예요. 인덱스는 0 부터 시작하므로 obj[1] 은 두 번째로 넣은 9 입니다."
  },
  {
   "id": "py-37-4-parsons-1",
   "type": "parsons",
-  "title": "커스텀 리스트 순서 맞추기 1",
-  "description": "MyList 클래스가 빈 리스트 data 를 만들고, append 메서드로 값을 추가하도록 조각을 놓으세요.",
+  "title": "내부 리스트 순서 맞추기 1",
+  "description": "MyList 가 내부 리스트를 만들고 append 로 값을 추가하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2217,11 +2217,11 @@
   "lessonId": "py-37-4",
   "content": {
    "fragments": [
-    "        self.data.append(v)",
-    "        self.data = []",
+    "        self.items.append(value)",
+    "        self.items = []",
     "    def __init__(self):",
     "class MyList:",
-    "    def append(self, v):"
+    "    def append(self, value):"
    ],
    "answer_order": [
     3,
@@ -2231,13 +2231,13 @@
     0
    ]
   },
-  "explanation": "MyList 의 append 는 안쪽 리스트 self.data 의 append 를 대신 불러 줘요.\n\n올바른 순서:\n1) class MyList:\n2)     def __init__(self):\n3)         self.data = []\n4)     def append(self, v):\n5)         self.data.append(v)"
+  "explanation": "생성자에서 빈 리스트를 만들고, append 는 그 리스트에 값을 넣습니다.\n\n올바른 순서:\n1) class MyList:\n2)     def __init__(self):\n3)         self.items = []\n4)     def append(self, value):\n5)         self.items.append(value)"
  },
  {
   "id": "py-37-4-parsons-2",
   "type": "parsons",
-  "title": "커스텀 리스트 순서 맞추기 2",
-  "description": "append, __len__ 순서로 메서드를 가진 MyList 클래스를 완성하도록 조각을 놓으세요.",
+  "title": "매직 메서드 순서 맞추기 2",
+  "description": "생성자, __len__, __getitem__ 순서로 MyList 를 완성하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -2245,13 +2245,13 @@
   "lessonId": "py-37-4",
   "content": {
    "fragments": [
-    "    def append(self, v):",
-    "        return len(self.data)",
     "    def __len__(self):",
+    "        return self.items[index]",
+    "    def __getitem__(self, index):",
     "class MyList:",
-    "        self.data.append(v)",
+    "        return len(self.items)",
     "    def __init__(self):",
-    "        self.data = []"
+    "        self.items = []"
    ],
    "answer_order": [
     3,
@@ -2263,13 +2263,13 @@
     1
    ]
   },
-  "explanation": "일반 메서드(append)와 매직 메서드(__len__)를 함께 두면 리스트처럼 쓰는 클래스가 돼요.\n\n올바른 순서:\n1) class MyList:\n2)     def __init__(self):\n3)         self.data = []\n4)     def append(self, v):\n5)         self.data.append(v)\n6)     def __len__(self):\n7)         return len(self.data)"
+  "explanation": "각 매직 메서드는 내부 리스트에 일을 맡겨 길이와 값을 돌려줍니다.\n\n올바른 순서:\n1) class MyList:\n2)     def __init__(self):\n3)         self.items = []\n4)     def __len__(self):\n5)         return len(self.items)\n6)     def __getitem__(self, index):\n7)         return self.items[index]"
  },
  {
   "id": "py-37-4-parsons-3",
   "type": "parsons",
-  "title": "커스텀 리스트 순서 맞추기 3",
-  "description": "append, __len__, __getitem__ 순서로 메서드를 가진 MyList 클래스를 완성하도록 조각을 놓으세요.",
+  "title": "MyList 사용 순서 맞추기 3",
+  "description": "MyList 는 이미 있어요. 객체를 만들고 7, 9 순서로 추가한 뒤 길이와 obj[1] 을 차례로 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -2277,152 +2277,137 @@
   "lessonId": "py-37-4",
   "content": {
    "fragments": [
-    "    def append(self, v):",
-    "class MyList:",
-    "    def __len__(self):",
-    "        return len(self.data)",
-    "        self.data = []",
-    "        self.data.append(v)",
-    "    def __init__(self):",
-    "    def __getitem__(self, i):",
-    "        return self.data[i]"
+    "obj.append(9)",
+    "obj.append(7)",
+    "obj = MyList()",
+    "print(len(obj))",
+    "print(obj[1])"
    ],
    "answer_order": [
-    1,
-    6,
-    4,
-    0,
-    5,
     2,
+    1,
+    0,
     3,
-    7,
-    8
+    4
    ]
   },
-  "explanation": "세 메서드가 모두 안쪽 리스트 self.data 를 써서 추가, 개수, 인덱싱을 처리해요.\n\n올바른 순서:\n1) class MyList:\n2)     def __init__(self):\n3)         self.data = []\n4)     def append(self, v):\n5)         self.data.append(v)\n6)     def __len__(self):\n7)         return len(self.data)\n8)     def __getitem__(self, i):\n9)         return self.data[i]"
+  "explanation": "매직 메서드를 구현하면 len(obj), obj[1] 처럼 리스트와 같은 문법을 쓸 수 있어요.\n\n올바른 순서:\n1) obj = MyList()\n2) obj.append(7)\n3) obj.append(9)\n4) print(len(obj))\n5) print(obj[1])"
  },
  {
-  "id": "py-37-4-blank-1",
-  "type": "blank",
-  "title": "MyList 클래스 빈칸",
-  "description": "MyList 라는 이름의 클래스를 만들도록 빈칸을 채우세요.",
-  "reward": 20,
+  "id": "py-37-4-short-1",
+  "type": "short",
+  "title": "인덱스 매직 메서드 이름 쓰기",
+  "description": "obj[index] 로 값을 꺼낼 수 있게 하는 매직 메서드 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-37-4",
   "content": {
-   "template": "{{1}}:\n    def __init__(self):\n        self.data = []\n\n    def __len__(self):\n        return len(self.data)",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "class MyList"
-     ],
-     "hint": "클래스를 만드는 키워드 + 클래스 이름"
-    }
+   "code": "class MyList:\n    def ___(self, index):\n        return self.items[index]",
+   "answer": [
+    "__getitem__"
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"class MyList\"예요. 클래스는 class 키워드 뒤에 이름을 쓰고 콜론으로 시작해요."
+  "explanation": "정답은 \"__getitem__\"이에요. 대괄호 접근 obj[i] 는 __getitem__ 을 호출합니다."
  },
  {
   "id": "py-37-4-blank-2",
   "type": "blank",
-  "title": "append 정의 빈칸",
-  "description": "값을 추가하는 append 메서드를 정의하도록 빈칸을 채우세요.",
+  "title": "길이 반환 빈칸",
+  "description": "len(obj) 가 내부 리스트 길이를 돌려주도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-37-4",
   "content": {
-   "template": "class MyList:\n    def __init__(self):\n        self.data = []\n\n    {{1}}, v):\n        self.data.append(v)",
+   "template": "class MyList:\n    def __init__(self):\n        self.items = []\n    def __len__(self):\n        return {{1}}(self.items)",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "def append(self",
-      "def append( self",
-      "def append (self"
+      "len"
      ],
-     "hint": "def + 메서드 이름 + 첫 매개변수"
+     "hint": "길이를 구하는 함수"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"def append(self\"예요. 메서드 이름을 리스트와 같은 append 로 지으면 m.append(값) 처럼 리스트와 똑같이 쓸 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"len\"이에요. 내부 리스트의 길이를 len() 으로 구해 돌려줍니다."
  },
  {
   "id": "py-37-4-blank-3",
   "type": "blank",
-  "title": "__len__ 정의 빈칸",
-  "description": "len(m) 으로 개수를 알 수 있도록 __len__ 메서드를 정의하는 빈칸을 채우세요.",
+  "title": "인덱스 반환 빈칸",
+  "description": "obj[index] 가 내부 리스트의 값을 돌려주도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-37-4",
   "content": {
-   "template": "class MyList:\n    def __init__(self):\n        self.data = []\n\n    {{1}}):\n        return len(self.data)",
+   "template": "class MyList:\n    def __init__(self):\n        self.items = []\n    def __getitem__(self, index):\n        return self.items[{{1}}]",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "def __len__(self",
-      "def __len__( self",
-      "def __len__ (self"
+      "index"
      ],
-     "hint": "def + 밑줄 두 개로 감싼 len + 첫 매개변수"
+     "hint": "받은 매개변수"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"def __len__(self\"예요. len(m) 을 쓰면 파이썬이 m.__len__() 을 자동으로 불러요."
+  "explanation": "빈칸에 들어갈 답은 \"index\"예요. 받은 인덱스를 그대로 내부 리스트에 넘겨 값을 꺼냅니다."
  },
  {
   "id": "py-37-4-code-1",
   "type": "code",
-  "title": "리스트처럼 쓰는 MyList 만들기",
-  "description": "MyList 클래스를 만들고 __init__ 에서 self.data = [] 를 만드세요. 값 v 를 self.data 에 추가하는 append(self, v), 개수를 돌려주는 __len__(self), self.data[i] 를 돌려주는 __getitem__(self, i) 메서드를 만드세요.",
+  "title": "커스텀 리스트 만들기",
+  "description": "내부 리스트 self.items 를 가진 MyList 를 작성하고 append(value), __len__, __getitem__(index) 를 구현하세요. obj = MyList() 에 7 과 9 를 추가한 뒤 print(len(obj)) 와 print(obj[1]) 로 2 와 9 를 확인하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-37-4",
   "content": {
-   "starter_code": "# append, __len__, __getitem__ 을 가진 MyList 클래스를 만드세요\n",
+   "starter_code": "# MyList 클래스를 만들고 len(obj), obj[1] 을 출력하세요\n",
    "checks": [
     {
-     "pattern": "^\\s*class\\s+MyList\\b",
-     "message": "class MyList 로 클래스를 만들어요",
-     "flags": "m"
+     "pattern": "class\\s+MyList\\s*(\\(\\s*\\))?\\s*:",
+     "message": "class MyList: 를 정의해요"
     },
     {
-     "pattern": "self\\.data\\s*=\\s*\\[\\s*\\]",
-     "message": "self.data = [] 로 빈 리스트를 만들어요"
+     "pattern": "self\\s*\\.\\s*items\\s*=\\s*\\[\\s*\\]",
+     "message": "생성자에서 self.items = [] 로 내부 리스트를 만들어요"
     },
     {
      "pattern": "def\\s+append\\s*\\(\\s*self\\s*,\\s*\\w+\\s*\\)",
-     "message": "def append(self, v): 를 만들어요"
-    },
-    {
-     "pattern": "self\\.data\\.append\\s*\\(",
-     "message": "self.data.append() 로 값을 추가해요"
+     "message": "def append(self, value): 를 구현해요"
     },
     {
      "pattern": "def\\s+__len__\\s*\\(\\s*self\\s*\\)",
-     "message": "def __len__(self): 를 만들어요"
+     "message": "def __len__(self): 를 구현해요"
     },
     {
      "pattern": "def\\s+__getitem__\\s*\\(\\s*self\\s*,\\s*\\w+\\s*\\)",
-     "message": "def __getitem__(self, i): 를 만들어요"
+     "message": "def __getitem__(self, index): 를 구현해요"
     },
     {
-     "pattern": "return\\s+self\\.data\\s*\\[",
-     "message": "__getitem__ 에서 return self.data[i] 로 값을 돌려줘요"
+     "pattern": "obj\\s*\\.\\s*append\\s*\\(\\s*7\\s*\\)[\\s\\S]*obj\\s*\\.\\s*append\\s*\\(\\s*9\\s*\\)",
+     "message": "obj.append(7), obj.append(9) 로 값을 넣어요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*len\\s*\\(\\s*obj\\s*\\)\\s*\\)",
+     "message": "print(len(obj)) 로 길이를 출력해요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*obj\\s*\\[\\s*1\\s*\\]\\s*\\)",
+     "message": "print(obj[1]) 로 값을 출력해요"
     }
    ],
-   "solution": "class MyList:\n    def __init__(self):\n        self.data = []\n\n    def append(self, v):\n        self.data.append(v)\n\n    def __len__(self):\n        return len(self.data)\n\n    def __getitem__(self, i):\n        return self.data[i]\n\nm = MyList()\nm.append(1)\nm.append(2)\nprint(len(m), m[1])"
+   "solution": "class MyList:\n    def __init__(self):\n        self.items = []\n    def append(self, value):\n        self.items.append(value)\n    def __len__(self):\n        return len(self.items)\n    def __getitem__(self, index):\n        return self.items[index]\n\nobj = MyList()\nobj.append(7)\nobj.append(9)\nprint(len(obj))\nprint(obj[1])"
   },
-  "explanation": "일반 메서드와 매직 메서드를 함께 정의하면 직접 만든 클래스를 리스트처럼 자연스럽게 쓸 수 있어요.\n\n모범 답안:\nclass MyList:\n    def __init__(self):\n        self.data = []\n\n    def append(self, v):\n        self.data.append(v)\n\n    def __len__(self):\n        return len(self.data)\n\n    def __getitem__(self, i):\n        return self.data[i]\n\nm = MyList()\nm.append(1)\nm.append(2)\nprint(len(m), m[1])"
+  "explanation": "__len__ 과 __getitem__ 을 구현하면 내가 만든 클래스도 len() 과 대괄호 접근을 쓸 수 있어요.\n\n모범 답안:\nclass MyList:\n    def __init__(self):\n        self.items = []\n    def append(self, value):\n        self.items.append(value)\n    def __len__(self):\n        return len(self.items)\n    def __getitem__(self, index):\n        return self.items[index]\n\nobj = MyList()\nobj.append(7)\nobj.append(9)\nprint(len(obj))\nprint(obj[1])"
  },
  {
   "id": "py-38-1-mcq-1",
@@ -6669,7 +6654,7 @@
   "id": "py-41-5-mcq-1",
   "type": "mcq",
   "title": "상태 패턴 개념",
-  "description": "상태 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "description": "상태 패턴에서 '상태별 행동'을 담당하는 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6677,20 +6662,20 @@
   "lessonId": "py-41-5",
   "content": {
    "choices": [
-    "객체를 딱 하나만 만들어 재사용한다",
-    "객체의 상태에 따라 같은 메서드라도 다르게 동작하도록 상태별 동작을 나눈다",
-    "요청을 객체로 만들어 리스트에 모은다",
-    "객체 생성을 함수 한곳에 모은다"
+    "Light 안의 긴 if 문",
+    "상태마다 만든 객체 (Off, On)",
+    "print 함수",
+    "상태 이름을 담은 문자열 리스트"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"객체의 상태에 따라 같은 메서드라도 다르게 동작하도록 상태별 동작을 나눈다\"예요. 같은 toggle() 이라도 지금 상태가 off 면 켜고, on 이면 꺼요."
+  "explanation": "정답은 \"상태마다 만든 객체 (Off, On)\"예요. 상태 패턴은 상태별 행동을 각 상태 객체에 나눠 담고, Light 는 현재 상태 객체에 일을 맡깁니다."
  },
  {
   "id": "py-41-5-mcq-2",
   "type": "mcq",
-  "title": "toggle 올바른 코드",
-  "description": "상태가 \"off\" 이면 \"on\" 으로, 아니면 \"off\" 로 바꾸는 toggle 메서드로 올바른 코드는 무엇일까요?",
+  "title": "위임 올바른 코드",
+  "description": "Light.toggle() 이 현재 상태 객체의 toggle() 에 일을 맡기는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6698,20 +6683,20 @@
   "lessonId": "py-41-5",
   "content": {
    "choices": [
-    "def toggle(self):\n    state = \"on\" if self.state == \"off\" else \"off\"",
-    "def toggle(self):\n    self.state = \"on\" if self.state = \"off\" else \"off\"",
-    "def toggle(self):\n    self.state = \"on\" if self.state == \"off\" else \"off\"",
-    "def toggle(self):\n    if self.state == \"off\":\n        self.state = \"on\""
+    "def toggle(self):\n    self.state = self.state.toggle()",
+    "def toggle(self):\n    self.state = On()",
+    "def toggle(self):\n    self.toggle()",
+    "def toggle(self):\n    self.state = self.state.toggle"
    ],
-   "answer": 2
+   "answer": 0
   },
-  "explanation": "정답은 세 번째 코드예요. 상태는 self.state 에 저장해야 하고, 비교는 == 로 해요. 마지막 코드는 켜기만 하고 다시 끄지 못해요."
+  "explanation": "정답은 첫 번째 코드예요. 현재 상태의 toggle() 을 호출하고, 돌려받은 새 상태 객체로 self.state 를 바꿉니다. 괄호를 빼면 메서드 자체가 저장되고, self.toggle() 은 자기 자신을 끝없이 불러요."
  },
  {
   "id": "py-41-5-mcq-3",
   "type": "mcq",
-  "title": "상태 전환 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Light:\n    def __init__(self):\n        self.state = \"off\"\n\n    def toggle(self):\n        self.state = \"on\" if self.state == \"off\" else \"off\"\n\nlight = Light()\nlight.toggle()\nlight.toggle()\nlight.toggle()\nprint(light.state)",
+  "title": "두 번 토글 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Off:\n    def toggle(self):\n        return On()\n\nclass On:\n    def toggle(self):\n        return Off()\n\nclass Light:\n    def __init__(self):\n        self.state = Off()\n    def toggle(self):\n        self.state = self.state.toggle()\n\nlight = Light()\nlight.toggle()\nlight.toggle()\nprint(type(light.state).__name__)",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6719,20 +6704,20 @@
   "lessonId": "py-41-5",
   "content": {
    "choices": [
-    "off",
+    "On",
     "None",
-    "오류가 난다",
-    "on"
+    "Light",
+    "Off"
    ],
    "answer": 3
   },
-  "explanation": "정답은 \"on\"이에요. off 에서 시작해 toggle 을 세 번 하면 on → off → on 으로 바뀌어요."
+  "explanation": "정답은 \"Off\"예요. Off 에서 한 번 토글하면 On, 다시 토글하면 Off 로 돌아옵니다."
  },
  {
   "id": "py-41-5-parsons-1",
   "type": "parsons",
-  "title": "상태 순서 맞추기 1",
-  "description": "Light 가 \"off\" 상태로 시작하고, toggle() 로 상태를 on/off 로 바꾸도록 조각을 놓으세요.",
+  "title": "Off 상태 순서 맞추기 1",
+  "description": "Off 상태 클래스가 toggle() 에서 새 On 상태를 반환하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -6740,27 +6725,23 @@
   "lessonId": "py-41-5",
   "content": {
    "fragments": [
-    "class Light:",
-    "        self.state = \"off\"",
-    "        self.state = \"on\" if self.state == \"off\" else \"off\"",
-    "    def __init__(self):",
+    "        return On()",
+    "class Off:",
     "    def toggle(self):"
    ],
    "answer_order": [
-    0,
-    3,
     1,
-    4,
-    2
+    2,
+    0
    ]
   },
-  "explanation": "상태를 속성에 저장해 두면, 메서드가 지금 상태를 보고 다음 상태를 정할 수 있어요.\n\n올바른 순서:\n1) class Light:\n2)     def __init__(self):\n3)         self.state = \"off\"\n4)     def toggle(self):\n5)         self.state = \"on\" if self.state == \"off\" else \"off\""
+  "explanation": "상태 객체의 toggle() 은 다음 상태 객체를 새로 만들어 돌려줍니다.\n\n올바른 순서:\n1) class Off:\n2)     def toggle(self):\n3)         return On()"
  },
  {
   "id": "py-41-5-parsons-2",
   "type": "parsons",
-  "title": "상태 순서 맞추기 2",
-  "description": "클래스 변수 state = \"off\" 를 가진 Light 의 toggle 이, 상태가 \"off\" 이면 \"on\" 으로, 아니면 \"off\" 로 바꾸도록 if-else 로 조각을 놓으세요.",
+  "title": "상태 클래스 순서 맞추기 2",
+  "description": "Off, On, Light 순서로 클래스를 정의하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -6768,13 +6749,13 @@
   "lessonId": "py-41-5",
   "content": {
    "fragments": [
-    "            self.state = \"on\"",
     "class Light:",
-    "        if self.state == \"off\":",
-    "    def toggle(self):",
-    "        else:",
-    "            self.state = \"off\"",
-    "    state = \"off\""
+    "class Off:",
+    "    def toggle(self): return Off()",
+    "class On:",
+    "    def __init__(self): self.state = Off()",
+    "    def toggle(self): self.state = self.state.toggle()",
+    "    def toggle(self): return On()"
    ],
    "answer_order": [
     1,
@@ -6786,13 +6767,13 @@
     5
    ]
   },
-  "explanation": "같은 toggle() 이지만 지금 상태에 따라 하는 일이 달라져요.\n\n올바른 순서:\n1) class Light:\n2)     state = \"off\"\n3)     def toggle(self):\n4)         if self.state == \"off\":\n5)             self.state = \"on\"\n6)         else:\n7)             self.state = \"off\""
+  "explanation": "두 상태 클래스는 서로 반대 상태를 돌려주고, Light 는 Off 로 시작해 상태 객체에 일을 맡겨요.\n\n올바른 순서:\n1) class Off:\n2)     def toggle(self): return On()\n3) class On:\n4)     def toggle(self): return Off()\n5) class Light:\n6)     def __init__(self): self.state = Off()\n7)     def toggle(self): self.state = self.state.toggle()"
  },
  {
   "id": "py-41-5-parsons-3",
   "type": "parsons",
-  "title": "상태 순서 맞추기 3",
-  "description": "신호등 TrafficLight 가 \"red\" 로 시작하고, next() 를 부를 때마다 red → green → yellow → red 순서로 상태가 바뀌도록 조각을 놓으세요.",
+  "title": "토글 확인 순서 맞추기 3",
+  "description": "클래스들은 이미 있어요. Light 를 만들고 처음 상태를 출력한 뒤, 두 번 토글하고 상태를 다시 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -6800,139 +6781,141 @@
   "lessonId": "py-41-5",
   "content": {
    "fragments": [
-    "            self.state = \"yellow\"",
-    "        else:",
-    "class TrafficLight:",
-    "            self.state = \"red\"",
-    "        elif self.state == \"green\":",
-    "        if self.state == \"red\":",
-    "    def next(self):",
-    "    state = \"red\"",
-    "            self.state = \"green\""
+    "    light.toggle()",
+    "print(\"두 번 뒤:\", type(light.state).__name__)",
+    "print(\"처음:\", type(light.state).__name__)",
+    "light = Light()",
+    "for _ in range(2):"
    ],
    "answer_order": [
+    3,
     2,
-    7,
-    6,
-    5,
-    8,
     4,
     0,
-    1,
-    3
+    1
    ]
   },
-  "explanation": "상태가 여러 개여도 지금 상태를 보고 다음 상태를 정하는 방식은 같아요.\n\n올바른 순서:\n1) class TrafficLight:\n2)     state = \"red\"\n3)     def next(self):\n4)         if self.state == \"red\":\n5)             self.state = \"green\"\n6)         elif self.state == \"green\":\n7)             self.state = \"yellow\"\n8)         else:\n9)             self.state = \"red\""
+  "explanation": "Light 는 매번 현재 상태 객체에 toggle 을 맡기고, 돌려받은 객체로 상태를 바꿔요.\n\n올바른 순서:\n1) light = Light()\n2) print(\"처음:\", type(light.state).__name__)\n3) for _ in range(2):\n4)     light.toggle()\n5) print(\"두 번 뒤:\", type(light.state).__name__)"
  },
  {
   "id": "py-41-5-blank-1",
   "type": "blank",
-  "title": "toggle 정의 빈칸",
-  "description": "상태를 바꾸는 toggle 메서드를 정의하도록 빈칸을 채우세요.",
+  "title": "현재 상태 빈칸",
+  "description": "Light 가 현재 상태 객체를 보관하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-41-5",
   "content": {
-   "template": "class Light:\n    def __init__(self):\n        self.state = \"off\"\n\n    {{1}}):\n        self.state = \"on\" if self.state == \"off\" else \"off\"",
+   "template": "class Light:\n    def __init__(self):\n        self.{{1}} = Off()\n    def toggle(self):\n        self.state = self.state.toggle()",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "def toggle(self",
-      "def toggle( self",
-      "def toggle (self"
+      "state"
      ],
-     "hint": "def + 메서드 이름 + 첫 매개변수"
+     "hint": "상태를 담는 속성 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"def toggle(self\"예요. toggle 은 지금 상태를 보고 반대 상태로 바꿔요."
+  "explanation": "빈칸에 들어갈 답은 \"state\"예요. Light 는 현재 상태 객체를 self.state 에 담아 둡니다."
  },
  {
   "id": "py-41-5-blank-2",
   "type": "blank",
-  "title": "상태 속성 빈칸",
-  "description": "Light 가 처음에 \"off\" 상태를 갖도록 빈칸을 채우세요.",
+  "title": "상태 교체 빈칸",
+  "description": "현재 상태 객체에 일을 맡겨 상태를 바꾸도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-41-5",
   "content": {
-   "template": "class Light:\n    def __init__(self):\n        {{1}} = \"off\"\n\n    def toggle(self):\n        self.state = \"on\" if self.state == \"off\" else \"off\"",
+   "template": "class Light:\n    def __init__(self):\n        self.state = Off()\n    def toggle(self):\n        self.state = self.state.{{1}}()",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "self.state"
+      "toggle"
      ],
-     "hint": "self. + 상태 속성 이름"
+     "hint": "상태 객체의 메서드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"self.state\"예요. 객체의 지금 상태를 속성에 저장해 두어야 메서드가 상태에 따라 다르게 동작할 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"toggle\"이에요. 상태 객체의 toggle() 이 돌려준 새 상태로 self.state 를 바꿉니다."
  },
  {
   "id": "py-41-5-short-3",
   "type": "short",
-  "title": "조건 표현식 키워드 쓰기",
-  "description": "상태가 \"off\" 가 아닐 때는 \"off\" 가 되도록, 빈칸(___)에 알맞은 키워드를 쓰세요.",
+  "title": "다음 상태 클래스 이름 쓰기",
+  "description": "Off.toggle() 이 돌려주는 상태 클래스 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-41-5",
   "content": {
-   "code": "class Light:\n    def __init__(self):\n        self.state = \"off\"\n\n    def toggle(self):\n        self.state = \"on\" if self.state == \"off\" ___ \"off\"",
+   "code": "class Off:\n    def toggle(self):\n        return ___()",
    "answer": [
-    "else"
+    "On"
    ]
   },
-  "explanation": "정답은 \"else\"예요. 값1 if 조건 else 값2 는 조건이 참이면 값1, 거짓이면 값2 가 돼요."
+  "explanation": "정답은 \"On\"이에요. 꺼진 상태에서 토글하면 켜진 상태 On 이 됩니다."
  },
  {
   "id": "py-41-5-code-1",
   "type": "code",
-  "title": "상태가 바뀌는 Light 만들기",
-  "description": "Light 클래스의 __init__ 에서 self.state = \"off\" 로 시작하고, toggle(self) 메서드가 상태가 \"off\" 이면 \"on\" 으로, 아니면 \"off\" 로 바꾸게 만드세요.",
+  "title": "상태 패턴으로 전등 만들기",
+  "description": "Off 와 On 클래스를 만들고 각 toggle() 이 반대 상태의 새 객체(On(), Off())를 반환하게 하세요. Light 는 self.state = Off() 로 시작하고 toggle() 에서 self.state = self.state.toggle() 로 상태를 갱신하세요. light.toggle() 을 두 번 호출한 뒤 print(type(light.state).__name__) 으로 Off 가 나오는지 확인하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-41-5",
   "content": {
-   "starter_code": "# 상태에 따라 동작이 바뀌는 Light 클래스를 만드세요\n",
+   "starter_code": "# Off, On, Light 클래스를 만들고 두 번 토글한 뒤 상태를 출력하세요\n",
    "checks": [
     {
-     "pattern": "^\\s*class\\s+Light\\b",
-     "message": "class Light 로 클래스를 만들어요",
-     "flags": "m"
+     "pattern": "class\\s+Off\\b",
+     "message": "class Off: 를 만들어요"
     },
     {
-     "pattern": "self\\.state\\s*=\\s*[\"\\']off[\"\\']",
-     "message": "__init__ 에서 self.state = \"off\" 로 시작해요",
-     "in": "source"
+     "pattern": "class\\s+On\\b",
+     "message": "class On: 을 만들어요"
     },
     {
-     "pattern": "def\\s+toggle\\s*\\(\\s*self\\s*\\)",
-     "message": "def toggle(self): 를 만들어요"
+     "pattern": "class\\s+Light\\b",
+     "message": "class Light: 를 만들어요"
     },
     {
-     "pattern": "self\\.state\\s*==\\s*[\"\\'](off|on)[\"\\']",
-     "message": "self.state == \"off\" 처럼 지금 상태를 검사해요",
-     "in": "source"
+     "pattern": "return\\s+On\\s*\\(\\s*\\)",
+     "message": "Off 의 toggle() 은 return On() 을 해요"
     },
     {
-     "pattern": "=\\s*[\"\\']on[\"\\']",
-     "message": "상태를 \"on\" 으로 바꾸는 코드를 써요",
-     "in": "source"
+     "pattern": "return\\s+Off\\s*\\(\\s*\\)",
+     "message": "On 의 toggle() 은 return Off() 를 해요"
+    },
+    {
+     "pattern": "self\\s*\\.\\s*state\\s*=\\s*Off\\s*\\(\\s*\\)",
+     "message": "Light 는 self.state = Off() 로 시작해요"
+    },
+    {
+     "pattern": "self\\s*\\.\\s*state\\s*=\\s*self\\s*\\.\\s*state\\s*\\.\\s*toggle\\s*\\(\\s*\\)",
+     "message": "self.state = self.state.toggle() 로 상태 객체에 맡겨요"
+    },
+    {
+     "pattern": "(\\.\\s*toggle\\s*\\(\\s*\\)[\\s\\S]*){3}|range\\s*\\(\\s*2\\s*\\)",
+     "message": "light.toggle() 을 두 번 호출해요"
+    },
+    {
+     "pattern": "print\\s*\\(",
+     "message": "print() 로 상태를 출력해요"
     }
    ],
-   "solution": "class Light:\n    def __init__(self):\n        self.state = \"off\"\n\n    def toggle(self):\n        self.state = \"on\" if self.state == \"off\" else \"off\"\n\nlight = Light()\nlight.toggle()\nprint(light.state)"
+   "solution": "class Off:\n    def toggle(self):\n        return On()\n\nclass On:\n    def toggle(self):\n        return Off()\n\nclass Light:\n    def __init__(self):\n        self.state = Off()\n    def toggle(self):\n        self.state = self.state.toggle()\n\nlight = Light()\nlight.toggle()\nlight.toggle()\nprint(type(light.state).__name__)"
   },
-  "explanation": "상태 패턴은 객체의 지금 상태를 보고, 같은 메서드라도 상태에 맞게 다르게 동작하게 만들어요.\n\n모범 답안:\nclass Light:\n    def __init__(self):\n        self.state = \"off\"\n\n    def toggle(self):\n        self.state = \"on\" if self.state == \"off\" else \"off\"\n\nlight = Light()\nlight.toggle()\nprint(light.state)"
+  "explanation": "상태 패턴에서는 상태별 행동을 상태 객체에 나눠 두고, Light 는 현재 상태 객체에 일을 맡겨 다음 상태로 바꿔요.\n\n모범 답안:\nclass Off:\n    def toggle(self):\n        return On()\n\nclass On:\n    def toggle(self):\n        return Off()\n\nclass Light:\n    def __init__(self):\n        self.state = Off()\n    def toggle(self):\n        self.state = self.state.toggle()\n\nlight = Light()\nlight.toggle()\nlight.toggle()\nprint(type(light.state).__name__)"
  },
  {
   "id": "py-41-6-mcq-1",

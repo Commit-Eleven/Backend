@@ -758,7 +758,7 @@
   "id": "js-42-4-mcq-1",
   "type": "mcq",
   "title": "super() 개념",
-  "description": "자식 클래스의 constructor 안에서 super() 는 언제 호출해야 할까요?",
+  "description": "자식 클래스 생성자에서 this 를 쓰기 전에 반드시 호출해야 하는 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -766,20 +766,20 @@
   "lessonId": "js-42-4",
   "content": {
    "choices": [
-    "constructor 의 맨 마지막 줄에서",
-    "메서드를 호출할 때마다",
-    "this 를 쓰기 전에 먼저",
-    "부모 클래스 안에서만"
+    "this()",
+    "Animal.call()",
+    "super()",
+    "new Animal()"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"this 를 쓰기 전에 먼저\"예요. 자식 생성자에서는 super() 로 부모 생성자를 먼저 실행해야 this 를 쓸 수 있어요. 그 전에 this 를 쓰면 오류가 나요."
+  "explanation": "정답은 \"super()\"예요. 자식 생성자는 super() 로 부모 생성자를 먼저 실행해야 this 를 쓸 수 있어요."
  },
  {
   "id": "js-42-4-mcq-2",
   "type": "mcq",
   "title": "super() 올바른 코드",
-  "description": "Animal 을 상속한 Dog 의 constructor 에서 부모 constructor 에 name 을 올바르게 넘긴 코드는 무엇일까요?",
+  "description": "name 을 부모에게 전달하고 breed 를 저장하는 올바른 Dog 생성자는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -787,20 +787,20 @@
   "lessonId": "js-42-4",
   "content": {
    "choices": [
-    "class Dog extends Animal {\n  constructor(name) {\n    this.name = name;\n    super(name);\n  }\n}",
-    "class Dog extends Animal {\n  constructor(name) {\n    Animal(name);\n  }\n}",
-    "class Dog extends Animal {\n  constructor(name) {\n    Super(name);\n  }\n}",
-    "class Dog extends Animal {\n  constructor(name) {\n    super(name);\n  }\n}"
+    "constructor(name, breed) {\n  super(name);\n  this.breed = breed;\n}",
+    "constructor(name, breed) {\n  this.breed = breed;\n  super(name);\n}",
+    "constructor(name, breed) {\n  super();\n  this.breed = name;\n}",
+    "constructor(name, breed) {\n  Animal(name);\n  this.breed = breed;\n}"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 마지막 코드예요. 부모 생성자는 소문자 super(name) 으로 호출해요. super() 보다 this 를 먼저 쓰면 오류가 나고, Animal(name) 처럼 클래스를 함수처럼 부를 수도 없어요."
+  "explanation": "정답은 첫 번째 코드예요. super(name) 을 먼저 부른 뒤 this.breed 에 저장해야 해요. super() 보다 this 를 먼저 쓰면 오류가 나요."
  },
  {
   "id": "js-42-4-mcq-3",
   "type": "mcq",
   "title": "super() 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name) {\n    super(name);\n    this.sound = \"멍멍\";\n  }\n}\nconst dog = new Dog(\"Rex\");\nconsole.log(dog.name, dog.sound);",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n}\nconsole.log(new Dog(\"보리\", \"진돗개\").name);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -808,20 +808,20 @@
   "lessonId": "js-42-4",
   "content": {
    "choices": [
-    "Rex 멍멍",
-    "undefined 멍멍",
-    "Rex undefined",
-    "오류가 난다"
+    "진돗개",
+    "보리",
+    "undefined",
+    "Dog"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"Rex 멍멍\"이에요. super(name) 이 부모 constructor 를 실행해 this.name 에 \"Rex\" 를 넣고, 그다음 자식이 this.sound 를 추가해요."
+  "explanation": "정답은 \"보리\"예요. super(name) 이 부모 생성자를 실행해 this.name 에 \"보리\"를 저장해요."
  },
  {
   "id": "js-42-4-parsons-1",
   "type": "parsons",
   "title": "super() 순서 맞추기 1",
-  "description": "부모 Animal 을 만든 뒤, Dog 의 constructor 에서 super(name) 으로 부모 constructor 를 호출하도록 조각을 놓으세요.",
+  "description": "name 을 받아 저장하는 Animal 클래스를 만드세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -829,25 +829,23 @@
   "lessonId": "js-42-4",
   "content": {
    "fragments": [
-    "}",
-    "class Dog extends Animal {",
-    "  constructor(name) { super(name); }",
-    "class Animal { constructor(name) { this.name = name; } }"
+    "class Animal {",
+    "    this.name = name;\n  }\n}",
+    "  constructor(name) {"
    ],
    "answer_order": [
-    3,
-    1,
+    0,
     2,
-    0
+    1
    ]
   },
-  "explanation": "자식 constructor 에서 super(name) 을 호출하면 부모 constructor 가 name 을 받아 저장해요.\n\n올바른 순서:\n1) class Animal { constructor(name) { this.name = name; } }\n2) class Dog extends Animal {\n3)   constructor(name) { super(name); }\n4) }"
+  "explanation": "부모 생성자가 공통 속성 name 을 저장해요.\n\n올바른 순서:\n1) class Animal {\n2)   constructor(name) {\n3)     this.name = name;\n  }\n}"
  },
  {
   "id": "js-42-4-parsons-2",
   "type": "parsons",
   "title": "super() 순서 맞추기 2",
-  "description": "Dog 의 constructor 에서 super(name) 을 먼저 호출하고, 그다음 this.sound 에 \"멍멍\" 을 저장하도록 조각을 놓으세요.",
+  "description": "Dog 생성자에서 super(name) 을 먼저 부르고 breed 를 저장하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -855,31 +853,25 @@
   "lessonId": "js-42-4",
   "content": {
    "fragments": [
-    "    this.sound = \"멍멍\";",
-    "    super(name);",
-    "  constructor(name) {",
     "class Dog extends Animal {",
-    "class Animal { constructor(name) { this.name = name; } }",
-    "  } // constructor 끝",
-    "}"
+    "    this.breed = breed;\n  }\n}",
+    "  constructor(name, breed) {",
+    "    super(name);"
    ],
    "answer_order": [
-    4,
-    3,
-    2,
-    1,
     0,
-    5,
-    6
+    2,
+    3,
+    1
    ]
   },
-  "explanation": "자식 constructor 에서는 super() 가 this 보다 먼저 와야 해요.\n\n올바른 순서:\n1) class Animal { constructor(name) { this.name = name; } }\n2) class Dog extends Animal {\n3)   constructor(name) {\n4)     super(name);\n5)     this.sound = \"멍멍\";\n6)   } // constructor 끝\n7) }"
+  "explanation": "자식 생성자는 super() 를 this 보다 먼저 호출해야 해요.\n\n올바른 순서:\n1) class Dog extends Animal {\n2)   constructor(name, breed) {\n3)     super(name);\n4)     this.breed = breed;\n  }\n}"
  },
  {
   "id": "js-42-4-parsons-3",
   "type": "parsons",
   "title": "super() 순서 맞추기 3",
-  "description": "Dog 가 이름과 품종을 받아 이름은 super 로 부모에게 넘기고, 품종은 this.breed 에 저장한 뒤 둘 다 출력하도록 조각을 놓으세요.",
+  "description": "두 클래스를 정의한 뒤 Dog 를 만들고 이름과 품종을 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -887,139 +879,152 @@
   "lessonId": "js-42-4",
   "content": {
    "fragments": [
-    "}",
+    "class Animal {",
     "console.log(dog.name, dog.breed);",
+    "  constructor(name, breed) { super(name); this.breed = breed; }\n}",
+    "const dog = new Dog(\"보리\", \"진돗개\");",
     "class Dog extends Animal {",
-    "class Animal { constructor(name) { this.name = name; } }",
-    "  } // constructor 끝",
-    "    super(name);",
-    "    this.breed = breed;",
-    "const dog = new Dog(\"Rex\", \"진돗개\");",
-    "  constructor(name, breed) {"
+    "  constructor(name) { this.name = name; }\n}"
    ],
    "answer_order": [
-    3,
-    2,
-    8,
-    5,
-    6,
-    4,
     0,
-    7,
+    5,
+    4,
+    2,
+    3,
     1
    ]
   },
-  "explanation": "부모가 맡은 값(name)은 super 로 넘기고, 자식에게만 있는 값(breed)은 super 다음에 this 로 저장해요.\n\n올바른 순서:\n1) class Animal { constructor(name) { this.name = name; } }\n2) class Dog extends Animal {\n3)   constructor(name, breed) {\n4)     super(name);\n5)     this.breed = breed;\n6)   } // constructor 끝\n7) }\n8) const dog = new Dog(\"Rex\", \"진돗개\");\n9) console.log(dog.name, dog.breed);"
+  "explanation": "부모 클래스를 먼저 정의해야 자식이 상속할 수 있고, 객체는 클래스 정의 뒤에 만들어요.\n\n올바른 순서:\n1) class Animal {\n2)   constructor(name) { this.name = name; }\n}\n3) class Dog extends Animal {\n4)   constructor(name, breed) { super(name); this.breed = breed; }\n}\n5) const dog = new Dog(\"보리\", \"진돗개\");\n6) console.log(dog.name, dog.breed);"
  },
  {
   "id": "js-42-4-blank-1",
   "type": "blank",
-  "title": "super 호출 빈칸",
-  "description": "Dog 의 constructor 에서 부모 constructor 에 name 을 넘기도록 빈칸을 채우세요.",
+  "title": "상속 빈칸",
+  "description": "Dog 가 Animal 을 상속하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-4",
   "content": {
-   "template": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name) {\n    {{1}};\n  }\n}\nconsole.log(new Dog(\"Rex\").name);",
+   "template": "class Dog {{1}} Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "super(name)",
-      "super( name )"
+      "extends"
      ],
-     "hint": "부모 constructor 를 호출하며 name 전달"
+     "hint": "상속 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"super(name)\"이에요. super(name) 은 부모 Animal 의 constructor(name) 을 실행해서 this.name 을 만들어요."
+  "explanation": "정답은 \"extends\"예요. class 자식 extends 부모 로 상속을 선언해요."
  },
  {
-  "id": "js-42-4-short-2",
-  "type": "short",
-  "title": "super() 실행 결과 쓰기",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
-  "reward": 30,
+  "id": "js-42-4-blank-2",
+  "type": "blank",
+  "title": "부모 호출 빈칸",
+  "description": "부모 생성자에 name 을 전달하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-4",
   "content": {
-   "code": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Cat extends Animal {\n  constructor(name, age) {\n    super(name);\n    this.age = age;\n  }\n}\nconst cat = new Cat(\"나비\", 3);\nconsole.log(`${cat.name} ${cat.age}살`);",
-   "answer": [
-    "나비 3살"
+   "template": "class Dog extends Animal {\n  constructor(name, breed) {\n    {{1}}(name);\n    this.breed = breed;\n  }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "super"
+     ],
+     "hint": "부모 생성자를 부르는 키워드"
+    }
    ]
   },
-  "explanation": "정답은 \"나비 3살\"이에요. super(name) 으로 부모가 name 을 저장하고, 자식이 this.age 를 추가로 저장했어요."
+  "explanation": "정답은 \"super\"예요. super(name) 은 부모의 constructor(name) 을 실행해요."
  },
  {
-  "id": "js-42-4-short-3",
-  "type": "short",
-  "title": "부모 생성자 호출 키워드 쓰기",
-  "description": "자식 constructor 에서 부모 constructor 를 호출하려고 해요. 빈칸(___)에 알맞은 키워드를 쓰세요.",
-  "reward": 30,
+  "id": "js-42-4-blank-3",
+  "type": "blank",
+  "title": "자식 속성 저장 빈칸",
+  "description": "받은 품종을 breed 속성에 저장하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-4",
   "content": {
-   "code": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name) {\n    ___(name);\n  }\n}",
-   "answer": [
-    "super"
+   "template": "class Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.{{1}} = breed;\n  }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "breed"
+     ],
+     "hint": "품종 속성 이름"
+    }
    ]
   },
-  "explanation": "정답은 \"super\"예요. super() 는 부모 클래스의 constructor 를 호출하고, 자식 생성자에서 this 보다 먼저 써야 해요."
+  "explanation": "정답은 \"breed\"예요. 자식만 가진 속성은 super() 다음에 this.breed 처럼 저장해요."
  },
  {
   "id": "js-42-4-code-1",
   "type": "code",
-  "title": "super(name) 호출하기",
-  "description": "constructor(name) 에서 this.name = name 을 저장하는 Animal 클래스와, Animal 을 상속하는 Dog 클래스를 만드세요. Dog 의 constructor(name) 에서 super(name) 을 호출하고, new Dog(\"Rex\") 로 만든 객체의 name 을 console.log 로 출력하세요.",
+  "title": "super() 로 Dog 만들기",
+  "description": "name 을 저장하는 Animal 클래스와 이를 상속하는 Dog 클래스를 같은 파일에 만드세요. Dog 의 constructor(name, breed) 는 super(name) 을 먼저 부르고 this.breed 에 breed 를 저장하세요. new Dog(\"보리\", \"진돗개\") 로 만든 객체의 name 과 breed 를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-4",
   "content": {
-   "starter_code": "// Animal, Dog 클래스를 만들고 super(name) 을 호출하세요\n",
+   "starter_code": "// Animal 과 Dog 클래스를 만들어 보세요\n",
    "checks": [
     {
-     "pattern": "\\bclass\\s+Animal\\s*\\{",
-     "message": "class Animal { } 을 만들어요"
+     "pattern": "\\bclass\\s+Animal\\b",
+     "message": "class Animal 을 선언해요"
     },
     {
-     "pattern": "this\\.name\\s*=\\s*name\\b",
-     "message": "Animal 의 constructor 에서 this.name = name 으로 저장해요"
+     "pattern": "this\\.name\\s*=\\s*name",
+     "message": "Animal 생성자에서 this.name = name 으로 저장해요"
     },
     {
-     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\s*\\{",
+     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\b",
      "message": "class Dog extends Animal 로 상속해요"
     },
     {
-     "pattern": "\\bsuper\\s*\\(\\s*name\\s*\\)",
-     "message": "Dog 의 constructor 에서 super(name) 을 호출해요"
+     "pattern": "\\bsuper\\s*\\(\\s*name\\s*\\)\\s*;?\\s*this\\.breed\\s*=\\s*breed",
+     "message": "super(name) 다음에 this.breed = breed 를 써요"
     },
     {
-     "pattern": "new\\s+Dog\\s*\\(\\s*[\"\\'`]Rex[\"\\'`]\\s*\\)",
+     "pattern": "new\\s+Dog\\s*\\(",
+     "message": "new Dog(...) 로 객체를 만들어요"
+    },
+    {
+     "pattern": "new\\s+Dog\\s*\\(\\s*([\"'])보리\\1\\s*,\\s*([\"'])진돗개\\2\\s*\\)",
      "in": "source",
-     "message": "new Dog(\"Rex\") 로 객체를 만들어요"
+     "message": "new Dog(\"보리\", \"진돗개\") 로 만들어요"
     },
     {
-     "pattern": "console\\.log\\s*\\(",
-     "message": "console.log 로 name 을 출력해요"
+     "pattern": "console\\.log\\s*\\([^)]*\\.name",
+     "message": "name 을 출력해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\([^)]*\\.breed",
+     "message": "breed 를 출력해요"
     }
    ],
-   "solution": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name) {\n    super(name);\n  }\n}\nconst dog = new Dog(\"Rex\");\nconsole.log(dog.name);"
+   "solution": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n}\nconst dog = new Dog(\"보리\", \"진돗개\");\nconsole.log(dog.name);\nconsole.log(dog.breed);"
   },
-  "explanation": "자식 constructor 에서는 this 를 쓰기 전에 super() 로 부모 constructor 를 먼저 호출해요. 받은 값을 super(name) 으로 넘기면 부모가 저장해 줘요.\n\n모범 답안:\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name) {\n    super(name);\n  }\n}\nconst dog = new Dog(\"Rex\");\nconsole.log(dog.name);"
+  "explanation": "자식 생성자는 super() 로 부모의 초기화를 먼저 끝낸 뒤 자기만의 속성을 저장해요.\n\n모범 답안:\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n}\nconst dog = new Dog(\"보리\", \"진돗개\");\nconsole.log(dog.name);\nconsole.log(dog.breed);"
  },
  {
   "id": "js-42-5-mcq-1",
   "type": "mcq",
   "title": "메서드 상속 개념",
-  "description": "Dog 가 Animal 을 상속했고, eat() 메서드는 Animal 에만 있어요. new Dog() 로 만든 객체에서 eat() 를 호출하면 어떻게 될까요?",
+  "description": "Dog 가 Animal 을 상속하고 eat() 을 재정의하지 않았어요. dog.eat() 을 호출하면 eat() 을 어디에서 찾나요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1027,20 +1032,20 @@
   "lessonId": "js-42-5",
   "content": {
    "choices": [
-    "Dog 에 eat() 가 없어서 오류가 난다",
-    "부모 Animal 의 eat() 가 그대로 실행된다",
-    "아무 일도 일어나지 않는다",
-    "Dog 에 eat() 를 다시 써야만 실행된다"
+    "찾지 못해 오류가 나요",
+    "전역 함수 eat() 에서 찾아요",
+    "Dog 의 constructor 안에서 찾아요",
+    "부모 클래스 Animal 에서 찾아요"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 \"부모 Animal 의 eat() 가 그대로 실행된다\"예요. 자식 인스턴스는 부모의 메서드를 따로 만들지 않아도 그대로 사용할 수 있어요."
+  "explanation": "정답은 \"부모 클래스 Animal 에서 찾아요\"예요. 자식에 없는 메서드는 상속 관계를 따라 부모에서 찾아 실행해요."
  },
  {
   "id": "js-42-5-mcq-2",
   "type": "mcq",
   "title": "메서드 상속 올바른 코드",
-  "description": "Animal 에 eat() 가 있고 Dog 가 Animal 을 상속했어요. Dog 객체 d 를 만들고 부모 메서드 eat() 를 올바르게 호출한 코드는 무엇일까요?",
+  "description": "Animal 을 상속한 Dog 객체로 부모의 eat() 을 호출하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1048,20 +1053,20 @@
   "lessonId": "js-42-5",
   "content": {
    "choices": [
-    "const d = Dog(\"Rex\");\nd.eat();",
-    "const d = new Dog(\"Rex\");\nd.eat;",
-    "const d = new Dog(\"Rex\");\nd.eat();",
-    "const d = new Dog(\"Rex\");\nAnimal.eat();"
+    "const dog = new Dog();\nconsole.log(Dog.eat());",
+    "const dog = new Dog();\nconsole.log(dog.eat());",
+    "const dog = Dog();\nconsole.log(dog.eat());",
+    "const dog = new Dog();\nconsole.log(dog.eat);"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 세 번째 코드예요. 클래스로 객체를 만들 때는 new 가 필요하고, 메서드는 괄호 ( ) 를 붙여야 실행돼요. eat() 는 클래스 Animal 이 아니라 만든 객체 d 에서 호출해요."
+  "explanation": "정답은 두 번째 코드예요. new 로 인스턴스를 만들고 dog.eat() 처럼 괄호를 붙여 호출해요."
  },
  {
   "id": "js-42-5-mcq-3",
   "type": "mcq",
   "title": "메서드 상속 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  eat() {\n    console.log(`${this.name} 먹는 중`);\n  }\n}\nclass Dog extends Animal {}\nconst d = new Dog(\"Rex\");\nd.eat();",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Animal {\n  eat() {\n    return \"먹기\";\n  }\n}\nclass Dog extends Animal {}\nconsole.log(new Dog().eat());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1069,20 +1074,20 @@
   "lessonId": "js-42-5",
   "content": {
    "choices": [
-    "undefined 먹는 중",
-    "먹는 중",
-    "오류가 난다",
-    "Rex 먹는 중"
+    "undefined",
+    "eat",
+    "먹기",
+    "오류가 나요"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 \"Rex 먹는 중\"이에요. Dog 는 부모의 constructor 와 eat() 를 모두 물려받아서, this.name 에 \"Rex\" 가 저장되고 eat() 가 그 이름을 출력해요."
+  "explanation": "정답은 \"먹기\"예요. Dog 에 eat() 이 없어도 Animal 에서 물려받은 eat() 이 실행돼요."
  },
  {
   "id": "js-42-5-parsons-1",
   "type": "parsons",
   "title": "메서드 상속 순서 맞추기 1",
-  "description": "Animal 과 Dog 클래스를 만든 뒤, Dog 객체 d 에서 부모 메서드 eat() 를 호출하도록 조각을 놓으세요.",
+  "description": "\"먹기\"를 반환하는 eat() 을 가진 Animal 클래스를 만드세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -1090,25 +1095,23 @@
   "lessonId": "js-42-5",
   "content": {
    "fragments": [
-    "class Animal { eat() { console.log(\"냠냠\"); } }",
-    "class Dog extends Animal {}",
-    "d.eat();",
-    "const d = new Dog();"
+    "class Animal {",
+    "    return \"먹기\";\n  }\n}",
+    "  eat() {"
    ],
    "answer_order": [
     0,
-    1,
-    3,
-    2
+    2,
+    1
    ]
   },
-  "explanation": "클래스를 먼저 만들고, 객체를 만든 다음 메서드를 호출해요.\n\n올바른 순서:\n1) class Animal { eat() { console.log(\"냠냠\"); } }\n2) class Dog extends Animal {}\n3) const d = new Dog();\n4) d.eat();"
+  "explanation": "메서드는 클래스 본문 안에 이름() { } 형태로 정의해요.\n\n올바른 순서:\n1) class Animal {\n2)   eat() {\n3)     return \"먹기\";\n  }\n}"
  },
  {
   "id": "js-42-5-parsons-2",
   "type": "parsons",
   "title": "메서드 상속 순서 맞추기 2",
-  "description": "Animal(constructor 다음에 eat)을 상속한 Dog 로 \"Rex\" 객체를 만들고 eat() 를 호출하도록 조각을 놓으세요.",
+  "description": "Animal 을 먼저 정의한 뒤 Dog 가 상속하도록 배치하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -1116,31 +1119,25 @@
   "lessonId": "js-42-5",
   "content": {
    "fragments": [
-    "  eat() { console.log(`${this.name} 냠냠`); }",
-    "}",
     "class Dog extends Animal {}",
-    "  constructor(name) { this.name = name; }",
-    "const d = new Dog(\"Rex\");",
     "class Animal {",
-    "d.eat();"
+    "  eat() {",
+    "    return \"먹기\";\n  }\n}"
    ],
    "answer_order": [
-    5,
-    3,
-    0,
     1,
     2,
-    4,
-    6
+    3,
+    0
    ]
   },
-  "explanation": "자식 객체는 부모가 만든 속성(name)과 메서드(eat)를 모두 쓸 수 있어요.\n\n올바른 순서:\n1) class Animal {\n2)   constructor(name) { this.name = name; }\n3)   eat() { console.log(`${this.name} 냠냠`); }\n4) }\n5) class Dog extends Animal {}\n6) const d = new Dog(\"Rex\");\n7) d.eat();"
+  "explanation": "부모 클래스가 먼저 정의되어 있어야 extends 로 상속할 수 있어요.\n\n올바른 순서:\n1) class Animal {\n2)   eat() {\n3)     return \"먹기\";\n  }\n}\n4) class Dog extends Animal {}"
  },
  {
   "id": "js-42-5-parsons-3",
   "type": "parsons",
   "title": "메서드 상속 순서 맞추기 3",
-  "description": "Animal 이 만든 name 속성을 자식 Dog 의 bark() 메서드에서 사용하도록 조각을 놓으세요. 그다음 \"Rex\" 객체로 bark() 를 호출해요.",
+  "description": "두 클래스가 위에 정의되어 있어요. dog 를 만들어 eat() 결과를 result 에 담아 출력한 뒤, dog2 를 만들어 eat() 결과를 바로 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -1148,134 +1145,140 @@
   "lessonId": "js-42-5",
   "content": {
    "fragments": [
-    "} // Animal 끝",
-    "class Dog extends Animal {",
-    "  bark() { console.log(`${this.name}: 멍멍`); }",
-    "  constructor(name) { this.name = name; }",
-    "class Animal {",
-    "d.bark();",
-    "}",
-    "const d = new Dog(\"Rex\");"
+    "const dog = new Dog();",
+    "console.log(dog2.eat());",
+    "const dog2 = new Dog();",
+    "console.log(result);",
+    "const result = dog.eat();"
    ],
    "answer_order": [
+    0,
     4,
     3,
-    0,
-    1,
     2,
-    6,
-    7,
-    5
+    1
    ]
   },
-  "explanation": "부모가 만든 속성도 자식에게 이어져서, 자식의 메서드 안에서 this.name 으로 쓸 수 있어요.\n\n올바른 순서:\n1) class Animal {\n2)   constructor(name) { this.name = name; }\n3) } // Animal 끝\n4) class Dog extends Animal {\n5)   bark() { console.log(`${this.name}: 멍멍`); }\n6) }\n7) const d = new Dog(\"Rex\");\n8) d.bark();"
+  "explanation": "객체를 만든 뒤 물려받은 메서드를 호출하고, 결과를 출력해요.\n\n올바른 순서:\n1) const dog = new Dog();\n2) const result = dog.eat();\n3) console.log(result);\n4) const dog2 = new Dog();\n5) console.log(dog2.eat());"
  },
  {
   "id": "js-42-5-blank-1",
   "type": "blank",
-  "title": "자식 객체 만들기 빈칸",
-  "description": "Dog 객체 d 를 만들도록 빈칸을 채우세요.",
+  "title": "상속 키워드 빈칸",
+  "description": "Dog 가 Animal 을 상속하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-5",
   "content": {
-   "template": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  eat() {\n    console.log(`${this.name} 냠냠`);\n  }\n}\nclass Dog extends Animal {}\nconst d = {{1}}\"Rex\");\nd.eat();",
+   "template": "class Dog {{1}} Animal {}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "new Dog(",
-      "new Dog ("
+      "extends"
      ],
-     "hint": "new, 클래스 이름, 여는 괄호"
+     "hint": "상속 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"new Dog(\"예요. new 로 자식 클래스의 객체를 만들면 부모의 속성과 메서드도 함께 가지고 있어요."
+  "explanation": "정답은 \"extends\"예요. extends 로 부모의 메서드를 물려받아요."
  },
  {
   "id": "js-42-5-blank-2",
   "type": "blank",
-  "title": "부모 메서드 호출 빈칸",
-  "description": "Dog 객체 d 에서 부모 메서드 eat() 를 호출하도록 빈칸을 채우세요.",
+  "title": "객체 생성 빈칸",
+  "description": "Dog 인스턴스를 만들도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-5",
   "content": {
-   "template": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  eat() {\n    console.log(`${this.name} 냠냠`);\n  }\n}\nclass Dog extends Animal {}\nconst d = new Dog(\"Rex\");\nd{{1}});",
+   "template": "const dog = {{1}} Dog();\nconsole.log(dog.eat());",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ".eat(",
-      ".eat ("
+      "new"
      ],
-     "hint": "점, 메서드 이름, 여는 괄호"
+     "hint": "인스턴스를 만드는 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \".eat(\"예요. Dog 에 eat() 가 없어도 부모 Animal 의 eat() 를 d.eat() 로 호출할 수 있어요."
+  "explanation": "정답은 \"new\"예요. new 클래스() 로 인스턴스를 만들어요."
  },
  {
-  "id": "js-42-5-short-3",
-  "type": "short",
-  "title": "상속된 속성 이름 쓰기",
-  "description": "Animal 의 constructor 가 만든 이름 속성을 Dog 객체 d 에서 출력하려고 해요. 빈칸(___)에 속성 이름을 쓰세요.",
-  "reward": 30,
+  "id": "js-42-5-blank-3",
+  "type": "blank",
+  "title": "호출 빈칸",
+  "description": "상속된 먹기 메서드를 호출하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-5",
   "content": {
-   "code": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Dog extends Animal {}\nconst d = new Dog(\"Rex\");\nconsole.log(d.___);",
-   "answer": [
-    "name"
+   "template": "const dog = new Dog();\nconsole.log(dog.{{1}}());",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "eat"
+     ],
+     "hint": "Animal 에 정의된 메서드 이름"
+    }
    ]
   },
-  "explanation": "정답은 \"name\"이에요. 부모 constructor 가 this.name 으로 만든 속성은 자식 객체에도 그대로 생겨서 d.name 으로 읽을 수 있어요."
+  "explanation": "정답은 \"eat\"예요. Dog 는 Animal 의 eat() 을 물려받아 그대로 호출할 수 있어요."
  },
  {
   "id": "js-42-5-code-1",
   "type": "code",
-  "title": "자식 객체로 부모 메서드 호출하기",
-  "description": "Animal 클래스의 constructor(name) 에서 this.name 을 저장하고, eat() 메서드에서 `${this.name} 냠냠` 을 출력하세요. Dog 는 Animal 을 상속만 하고(본문은 비워 둠), const d = new Dog(\"Rex\") 로 만든 뒤 d.eat() 를 호출하세요.",
+  "title": "상속된 eat() 호출하기",
+  "description": "eat() 이 \"먹기\"를 반환하는 Animal 클래스와 이를 상속하는 Dog 클래스를 같은 파일에 만드세요. Dog 에는 eat() 을 따로 만들지 말고, Dog 인스턴스에서 eat() 을 호출해 결과를 출력하세요. (출력: 먹기)",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-42-5",
   "content": {
-   "starter_code": "// Animal, Dog 를 만들고 Dog 객체로 eat() 를 호출하세요\n",
+   "starter_code": "// Animal 과 Dog 를 만들고 eat() 을 호출해 보세요\n",
    "checks": [
     {
-     "pattern": "\\bclass\\s+Animal\\s*\\{",
-     "message": "class Animal { } 을 만들어요"
+     "pattern": "\\bclass\\s+Animal\\b",
+     "message": "class Animal 을 선언해요"
     },
     {
-     "pattern": "\\beat\\s*\\(\\s*\\)\\s*\\{",
-     "message": "Animal 안에 eat() { } 메서드를 만들어요"
+     "pattern": "\\beat\\s*\\(\\s*\\)\\s*\\{\\s*return\\b",
+     "message": "eat() 메서드에서 값을 return 해요"
     },
     {
-     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\s*\\{",
+     "pattern": "return\\s*([\"'`])먹기\\1",
+     "in": "source",
+     "message": "eat() 은 \"먹기\"를 반환해요"
+    },
+    {
+     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\b",
      "message": "class Dog extends Animal 로 상속해요"
     },
     {
-     "pattern": "new\\s+Dog\\s*\\(\\s*[\"\\'`]Rex[\"\\'`]\\s*\\)",
-     "in": "source",
-     "message": "new Dog(\"Rex\") 로 자식 객체를 만들어요"
+     "pattern": "new\\s+Dog\\s*\\(\\s*\\)",
+     "message": "new Dog() 로 인스턴스를 만들어요"
     },
     {
-     "pattern": "\\bd\\s*\\.\\s*eat\\s*\\(\\s*\\)",
-     "message": "d.eat() 로 부모 메서드를 호출해요"
+     "pattern": "\\.eat\\s*\\(\\s*\\)",
+     "message": "인스턴스에서 eat() 을 호출해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(",
+     "message": "console.log 로 결과를 출력해요"
     }
    ],
-   "solution": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  eat() {\n    console.log(`${this.name} 냠냠`);\n  }\n}\nclass Dog extends Animal {}\nconst d = new Dog(\"Rex\");\nd.eat();"
+   "solution": "class Animal {\n  eat() {\n    return \"먹기\";\n  }\n}\nclass Dog extends Animal {}\nconst dog = new Dog();\nconsole.log(dog.eat());"
   },
-  "explanation": "자식 인스턴스는 부모의 constructor 와 메서드를 그대로 물려받아요. 그래서 Dog 에 아무것도 쓰지 않아도 d.eat() 가 동작해요.\n\n모범 답안:\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  eat() {\n    console.log(`${this.name} 냠냠`);\n  }\n}\nclass Dog extends Animal {}\nconst d = new Dog(\"Rex\");\nd.eat();"
+  "explanation": "자식 클래스는 부모의 메서드를 따로 쓰지 않아도 물려받아 사용할 수 있어요.\n\n모범 답안:\nclass Animal {\n  eat() {\n    return \"먹기\";\n  }\n}\nclass Dog extends Animal {}\nconst dog = new Dog();\nconsole.log(dog.eat());"
  },
  {
   "id": "js-42-6-mcq-1",
@@ -3412,8 +3415,8 @@
  {
   "id": "js-45-3-mcq-1",
   "type": "mcq",
-  "title": "super.메서드() 개념",
-  "description": "오버라이딩한 메서드 안에서 super.speak() 는 무엇을 할까요?",
+  "title": "super 메서드 호출 개념",
+  "description": "자식이 재정의한 메서드 안에서 부모의 원래 구현을 부를 때 쓰는 키워드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3421,20 +3424,20 @@
   "lessonId": "js-45-3",
   "content": {
    "choices": [
-    "자식의 speak() 를 다시 호출한다",
-    "부모 클래스의 speak() 를 호출해 그 결과를 함께 쓴다",
-    "부모의 constructor 를 호출한다",
-    "speak() 메서드를 지운다"
+    "super",
+    "this",
+    "parent",
+    "extends"
    ],
-   "answer": 1
+   "answer": 0
   },
-  "explanation": "정답은 \"부모 클래스의 speak() 를 호출해 그 결과를 함께 쓴다\"예요. super.메서드() 를 쓰면 오버라이딩하면서도 부모의 구현을 그대로 가져다 쓸 수 있어요."
+  "explanation": "정답은 \"super\"예요. super.메서드() 로 부모 클래스의 메서드를 호출해요."
  },
  {
   "id": "js-45-3-mcq-2",
   "type": "mcq",
-  "title": "super.메서드() 올바른 코드",
-  "description": "Animal 의 speak() 는 \"...\" 을 돌려줘요. Animal 을 상속한 Dog 의 speak() 가 부모 결과 뒤에 \" Woof\" 를 붙여 돌려주는 올바른 코드는 무엇일까요?",
+  "title": "super 메서드 올바른 코드",
+  "description": "부모 speak() 의 반환값에 \" 소리\"를 붙여 반환하는 올바른 Dog 메서드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3442,20 +3445,20 @@
   "lessonId": "js-45-3",
   "content": {
    "choices": [
-    "speak() {\n  return speak() + \" Woof\";\n}",
-    "speak() {\n  return this.speak() + \" Woof\";\n}",
-    "speak() {\n  return super() + \" Woof\";\n}",
-    "speak() {\n  return super.speak() + \" Woof\";\n}"
+    "speak() {\n  return this.speak() + \" 소리\";\n}",
+    "speak() {\n  super.speak() + \" 소리\";\n}",
+    "speak() {\n  return super.speak() + \" 소리\";\n}",
+    "speak() {\n  return super.speak + \" 소리\";\n}"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 마지막 코드예요. 부모의 메서드는 super.speak() 로 불러요. this.speak() 는 자기 자신을 계속 다시 부르게 되고, super() 는 constructor 에서만 쓸 수 있어요."
+  "explanation": "정답은 세 번째 코드예요. this.speak() 는 자기 자신을 계속 부르고, return 이 없으면 undefined 가 되며, 괄호가 없으면 호출되지 않아요."
  },
  {
   "id": "js-45-3-mcq-3",
   "type": "mcq",
-  "title": "super.메서드() 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Animal {\n  speak() {\n    return \"...\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" Woof\";\n  }\n}\nconsole.log(new Dog().speak());",
+  "title": "super 메서드 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Animal {\n  speak() {\n    return \"동물\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" 소리\";\n  }\n}\nconsole.log(new Dog().speak());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3463,20 +3466,20 @@
   "lessonId": "js-45-3",
   "content": {
    "choices": [
-    "... Woof",
-    "Woof",
-    "...",
-    "Woof ..."
+    "동물",
+    " 소리",
+    "undefined 소리",
+    "동물 소리"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 \"... Woof\"예요. super.speak() 가 부모의 \"...\" 을 돌려주고, 그 뒤에 \" Woof\" 가 붙어요."
+  "explanation": "정답은 \"동물 소리\"예요. super.speak() 가 \"동물\"을 돌려주고 거기에 \" 소리\"가 붙어요."
  },
  {
   "id": "js-45-3-parsons-1",
   "type": "parsons",
-  "title": "super.메서드() 순서 맞추기 1",
-  "description": "Dog 가 speak() 를 오버라이딩하면서 super.speak() 결과에 \" Woof\" 를 붙이게 하고, 그 결과를 출력하도록 조각을 놓으세요.",
+  "title": "super 메서드 순서 맞추기 1",
+  "description": "\"동물\"을 반환하는 speak() 을 가진 Animal 클래스를 만드세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -3484,27 +3487,23 @@
   "lessonId": "js-45-3",
   "content": {
    "fragments": [
-    "class Animal { speak() { return \"...\"; } }",
-    "console.log(new Dog().speak());",
-    "}",
-    "class Dog extends Animal {",
-    "  speak() { return super.speak() + \" Woof\"; }"
+    "    return \"동물\";\n  }\n}",
+    "class Animal {",
+    "  speak() {"
    ],
    "answer_order": [
-    0,
-    3,
-    4,
+    1,
     2,
-    1
+    0
    ]
   },
-  "explanation": "super.speak() 로 부모의 결과를 받아 와서 자식의 내용을 덧붙일 수 있어요.\n\n올바른 순서:\n1) class Animal { speak() { return \"...\"; } }\n2) class Dog extends Animal {\n3)   speak() { return super.speak() + \" Woof\"; }\n4) }\n5) console.log(new Dog().speak());"
+  "explanation": "부모 클래스의 speak() 은 기본 결과를 반환해요.\n\n올바른 순서:\n1) class Animal {\n2)   speak() {\n3)     return \"동물\";\n  }\n}"
  },
  {
   "id": "js-45-3-parsons-2",
   "type": "parsons",
-  "title": "super.메서드() 순서 맞추기 2",
-  "description": "Cat 의 speak() 에서 부모 결과를 base 에 먼저 저장하고, 그 뒤에 \" Meow\" 를 붙여 돌려주도록 조각을 놓으세요.",
+  "title": "super 메서드 순서 맞추기 2",
+  "description": "Dog 의 speak() 에서 부모 결과를 받아 \" 소리\"를 붙여 반환하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -3512,31 +3511,25 @@
   "lessonId": "js-45-3",
   "content": {
    "fragments": [
-    "}",
-    "class Cat extends Animal {",
-    "class Animal { speak() { return \"소리:\"; } }",
+    "    return base + \" 소리\";\n  }\n}",
     "    const base = super.speak();",
-    "  } // speak 끝",
-    "    return `${base} Meow`;",
+    "class Dog extends Animal {",
     "  speak() {"
    ],
    "answer_order": [
     2,
-    1,
-    6,
     3,
-    5,
-    4,
+    1,
     0
    ]
   },
-  "explanation": "부모 메서드의 결과를 변수에 받아 두고, 그 값을 이용해 자식만의 결과를 만들 수 있어요.\n\n올바른 순서:\n1) class Animal { speak() { return \"소리:\"; } }\n2) class Cat extends Animal {\n3)   speak() {\n4)     const base = super.speak();\n5)     return `${base} Meow`;\n6)   } // speak 끝\n7) }"
+  "explanation": "super.speak() 로 부모 결과를 먼저 받은 뒤 자식이 내용을 덧붙여요.\n\n올바른 순서:\n1) class Dog extends Animal {\n2)   speak() {\n3)     const base = super.speak();\n4)     return base + \" 소리\";\n  }\n}"
  },
  {
   "id": "js-45-3-parsons-3",
   "type": "parsons",
-  "title": "super.메서드() 순서 맞추기 3",
-  "description": "Animal(constructor 다음에 speak)의 speak() 는 \"이름:\" 을 돌려줘요. Dog 가 speak() 를 오버라이딩해 부모 결과 뒤에 \" 멍멍\" 을 붙이게 하고, \"Rex\" 객체로 출력하도록 조각을 놓으세요.",
+  "title": "super 메서드 순서 맞추기 3",
+  "description": "두 클래스를 정의한 뒤 Dog 의 speak() 결과를 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -3544,399 +3537,392 @@
   "lessonId": "js-45-3",
   "content": {
    "fragments": [
+    "  speak() { return \"동물\"; }\n}",
+    "  speak() { return super.speak() + \" 소리\"; }\n}",
     "class Dog extends Animal {",
-    "console.log(d.speak());",
-    "const d = new Dog(\"Rex\");",
-    "}",
-    "  speak() { return `${this.name}:`; }",
-    "  constructor(name) { this.name = name; }",
-    "  speak() { return `${super.speak()} 멍멍`; }",
-    "} // Animal 끝",
-    "class Animal {"
+    "class Animal {",
+    "console.log(new Dog().speak());"
    ],
    "answer_order": [
-    8,
-    5,
-    4,
-    7,
-    0,
-    6,
     3,
+    0,
     2,
-    1
+    1,
+    4
    ]
   },
-  "explanation": "super.speak() 안의 this 도 지금 객체를 가리켜서, 부모 메서드가 자식 객체의 name 을 그대로 써요.\n\n올바른 순서:\n1) class Animal {\n2)   constructor(name) { this.name = name; }\n3)   speak() { return `${this.name}:`; }\n4) } // Animal 끝\n5) class Dog extends Animal {\n6)   speak() { return `${super.speak()} 멍멍`; }\n7) }\n8) const d = new Dog(\"Rex\");\n9) console.log(d.speak());"
+  "explanation": "부모를 먼저 정의하고, 자식에서 재정의한 뒤 호출해요.\n\n올바른 순서:\n1) class Animal {\n2)   speak() { return \"동물\"; }\n}\n3) class Dog extends Animal {\n4)   speak() { return super.speak() + \" 소리\"; }\n}\n5) console.log(new Dog().speak());"
  },
  {
   "id": "js-45-3-blank-1",
   "type": "blank",
-  "title": "부모 메서드 호출 빈칸",
-  "description": "Dog 의 speak() 가 부모의 speak() 결과 뒤에 \" Woof\" 를 붙이도록 빈칸을 채우세요.",
+  "title": "부모 호출 빈칸",
+  "description": "부모의 speak() 를 호출하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-45-3",
   "content": {
-   "template": "class Animal {\n  speak() {\n    return \"...\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return {{1}} + \" Woof\";\n  }\n}\nconsole.log(new Dog().speak());",
+   "template": "class Dog extends Animal {\n  speak() {\n    return {{1}}.speak() + \" 소리\";\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "super.speak()",
-      "super.speak ()"
+      "super"
      ],
-     "hint": "super, 점, 부모 메서드 이름과 괄호"
+     "hint": "부모를 가리키는 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"super.speak()\"예요. 오버라이딩한 메서드 안에서 super.speak() 로 부모의 구현을 함께 쓸 수 있어요."
+  "explanation": "정답은 \"super\"예요. super.speak() 는 부모 클래스의 speak() 를 실행해요."
  },
  {
-  "id": "js-45-3-short-2",
+  "id": "js-45-3-blank-2",
+  "type": "blank",
+  "title": "메서드 반환 빈칸",
+  "description": "조합한 문자열을 메서드 결과로 돌려주도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-3",
+  "content": {
+   "template": "class Dog extends Animal {\n  speak() {\n    {{1}} super.speak() + \" 소리\";\n  }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "return"
+     ],
+     "hint": "값을 돌려주는 키워드"
+    }
+   ]
+  },
+  "explanation": "정답은 \"return\"이에요. return 이 없으면 메서드 결과는 undefined 가 돼요."
+ },
+ {
+  "id": "js-45-3-short-3",
   "type": "short",
-  "title": "super.메서드() 실행 결과 쓰기",
+  "title": "부모 클래스 이름 쓰기",
+  "description": "다음 코드에서 Dog 의 부모 클래스 이름은 무엇일까요? 이름만 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-3",
+  "content": {
+   "code": "class Animal {\n  speak() {\n    return \"동물\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" 소리\";\n  }\n}",
+   "answer": [
+    "Animal"
+   ]
+  },
+  "explanation": "정답은 \"Animal\"이에요. extends 뒤에 오는 클래스가 부모 클래스예요."
+ },
+ {
+  "id": "js-45-3-code-1",
+  "type": "code",
+  "title": "super.speak() 로 소리 붙이기",
+  "description": "speak() 가 \"동물\"을 반환하는 Animal 클래스를 만드세요. Animal 을 상속한 Dog 의 speak() 는 super.speak() 결과에 \" 소리\"를 붙여 반환하게 하고, new Dog().speak() 결과를 출력하세요. (출력: 동물 소리)",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-3",
+  "content": {
+   "starter_code": "// Animal 과 Dog 를 만들고 speak() 결과를 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "\\bclass\\s+Animal\\b",
+     "message": "class Animal 을 선언해요"
+    },
+    {
+     "pattern": "return\\s*([\"'`])동물\\1",
+     "in": "source",
+     "message": "Animal 의 speak() 는 \"동물\"을 반환해요"
+    },
+    {
+     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\b",
+     "message": "class Dog extends Animal 로 상속해요"
+    },
+    {
+     "pattern": "\\bsuper\\.speak\\s*\\(\\s*\\)",
+     "message": "Dog 의 speak() 에서 super.speak() 를 호출해요"
+    },
+    {
+     "pattern": "super\\.speak\\s*\\(\\s*\\)\\s*\\+\\s*([\"'`]) 소리\\1",
+     "in": "source",
+     "message": "super.speak() 결과에 \" 소리\"를 붙여요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\([^;]*\\.speak\\s*\\(",
+     "message": "speak() 결과를 console.log 로 출력해요"
+    }
+   ],
+   "solution": "class Animal {\n  speak() {\n    return \"동물\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" 소리\";\n  }\n}\nconsole.log(new Dog().speak());"
+  },
+  "explanation": "super.메서드() 를 쓰면 부모의 동작을 그대로 활용하면서 자식이 내용을 더할 수 있어요.\n\n모범 답안:\nclass Animal {\n  speak() {\n    return \"동물\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" 소리\";\n  }\n}\nconsole.log(new Dog().speak());"
+ },
+ {
+  "id": "js-45-4-mcq-1",
+  "type": "mcq",
+  "title": "다형성 개념",
+  "description": "서로 다른 도형 객체에 같은 이름의 area() 를 호출해도 각자 알맞은 넓이를 계산하는 개념은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "choices": [
+    "캡슐화",
+    "다형성",
+    "반복문",
+    "생성자"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"다형성\"이에요. 같은 메서드 이름으로 불러도 객체의 클래스에 따라 다른 구현이 실행돼요."
+ },
+ {
+  "id": "js-45-4-mcq-2",
+  "type": "mcq",
+  "title": "다형성 올바른 코드",
+  "description": "shapes 배열의 각 원소마다 area() 를 호출해 출력하는 올바른 코드는 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "choices": [
+    "for (const shape of shapes) {\n  console.log(shape.area());\n}",
+    "for (const shape in shapes) {\n  console.log(shape.area());\n}",
+    "for (const shape of shapes) {\n  console.log(shapes.area());\n}",
+    "for (const shape of shapes) {\n  console.log(shape.area);\n}"
+   ],
+   "answer": 0
+  },
+  "explanation": "정답은 첫 번째 코드예요. for...of 로 원소를 꺼내고 shape.area() 처럼 괄호를 붙여 호출해요. for...in 은 인덱스를 꺼내요."
+ },
+ {
+  "id": "js-45-4-mcq-3",
+  "type": "mcq",
+  "title": "다형성 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Shape {\n  area() {\n    return 0;\n  }\n}\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rectangle extends Shape {\n  constructor(width, height) {\n    super();\n    this.width = width;\n    this.height = height;\n  }\n  area() {\n    return this.width * this.height;\n  }\n}\nconst shapes = [new Square(3), new Rectangle(2, 4)];\nfor (const shape of shapes) {\n  console.log(shape.area());\n}",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "choices": [
+    "8\n9",
+    "0\n0",
+    "9\n8",
+    "6\n8"
+   ],
+   "answer": 2
+  },
+  "explanation": "정답은 \"9, 8\" 순서예요. 배열 순서대로 정사각형(3×3=9), 직사각형(2×4=8)의 area() 가 실행돼요."
+ },
+ {
+  "id": "js-45-4-parsons-1",
+  "type": "parsons",
+  "title": "다형성 순서 맞추기 1",
+  "description": "Shape 를 먼저 선언하고 Square 가 상속해 area() 를 재정의하도록 배치하세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "fragments": [
+    "class Square extends Shape {",
+    "  area() { return 0; }\n}",
+    "class Shape {",
+    "  area() { return this.side * this.side; }"
+   ],
+   "answer_order": [
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  "explanation": "부모 Shape 를 먼저 정의하고, 자식 클래스들이 각자 area() 를 재정의해요.\n\n올바른 순서:\n1) class Shape {\n2)   area() { return 0; }\n}\n3) class Square extends Shape {\n4)   area() { return this.side * this.side; }"
+ },
+ {
+  "id": "js-45-4-parsons-2",
+  "type": "parsons",
+  "title": "다형성 순서 맞추기 2",
+  "description": "세 클래스가 위에 정의되어 있어요. 두 도형을 만들고 배열에 담으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "fragments": [
+    "const rect = new Rectangle(2, 4);",
+    "console.log(shapes.length);",
+    "const shapes = [square, rect];",
+    "const square = new Square(3);"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "객체를 먼저 만든 뒤 배열에 넣으면 같은 방식으로 다룰 수 있어요.\n\n올바른 순서:\n1) const square = new Square(3);\n2) const rect = new Rectangle(2, 4);\n3) const shapes = [square, rect];\n4) console.log(shapes.length);"
+ },
+ {
+  "id": "js-45-4-parsons-3",
+  "type": "parsons",
+  "title": "다형성 순서 맞추기 3",
+  "description": "배열을 만든 뒤 반복하며 각 도형의 넓이를 출력하세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "fragments": [
+    "];",
+    "for (const shape of shapes) {",
+    "  console.log(shape.area());\n}",
+    "const shapes = [",
+    "  new Square(3),",
+    "  new Rectangle(2, 4),"
+   ],
+   "answer_order": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2
+   ]
+  },
+  "explanation": "반복문 안에서는 객체 종류를 몰라도 area() 하나로 넓이를 얻을 수 있어요.\n\n올바른 순서:\n1) const shapes = [\n2)   new Square(3),\n3)   new Rectangle(2, 4),\n4) ];\n5) for (const shape of shapes) {\n6)   console.log(shape.area());\n}"
+ },
+ {
+  "id": "js-45-4-blank-1",
+  "type": "blank",
+  "title": "반복 빈칸",
+  "description": "shapes 배열의 원소를 하나씩 꺼내도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "template": "for (const shape {{1}} shapes) {\n  console.log(shape.area());\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "of"
+     ],
+     "hint": "원소를 꺼내는 for 키워드"
+    }
+   ]
+  },
+  "explanation": "정답은 \"of\"예요. for...of 는 배열의 원소를 차례로 꺼내요."
+ },
+ {
+  "id": "js-45-4-blank-2",
+  "type": "blank",
+  "title": "호출 빈칸",
+  "description": "각 도형의 넓이 메서드를 호출하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-45-4",
+  "content": {
+   "template": "for (const shape of shapes) {\n  console.log(shape.{{1}}());\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "area"
+     ],
+     "hint": "넓이를 구하는 메서드 이름"
+    }
+   ]
+  },
+  "explanation": "정답은 \"area\"예요. 모든 도형이 area() 를 가지고 있어서 같은 이름으로 부를 수 있어요."
+ },
+ {
+  "id": "js-45-4-short-3",
+  "type": "short",
+  "title": "정사각형 넓이 실행 결과",
   "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
-  "lessonId": "js-45-3",
+  "lessonId": "js-45-4",
   "content": {
-   "code": "class Animal {\n  describe() {\n    return \"동물\";\n  }\n}\nclass Bird extends Animal {\n  describe() {\n    return super.describe() + \" - 새\";\n  }\n}\nconsole.log(new Bird().describe());",
+   "code": "class Shape {\n  area() {\n    return 0;\n  }\n}\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rectangle extends Shape {\n  constructor(width, height) {\n    super();\n    this.width = width;\n    this.height = height;\n  }\n  area() {\n    return this.width * this.height;\n  }\n}\nconsole.log(new Square(3).area());",
    "answer": [
-    "동물 - 새"
+    "9"
    ]
   },
-  "explanation": "정답은 \"동물 - 새\"예요. super.describe() 가 부모의 \"동물\" 을 돌려주고, 자식이 그 뒤에 \" - 새\" 를 붙였어요."
- },
- {
-  "id": "js-45-3-short-3",
-  "type": "short",
-  "title": "super 키워드 쓰기",
-  "description": "Dog 의 speak() 안에서 부모 Animal 의 speak() 를 호출하려고 해요. 빈칸(___)에 알맞은 키워드를 쓰세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-3",
-  "content": {
-   "code": "class Animal {\n  speak() {\n    return \"...\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return ___.speak() + \" Woof\";\n  }\n}\nconsole.log(new Dog().speak());",
-   "answer": [
-    "super"
-   ]
-  },
-  "explanation": "정답은 \"super\"예요. super.메서드() 는 부모 클래스의 메서드를 불러요. this.speak() 를 쓰면 자기 자신을 다시 불러서 끝나지 않아요."
- },
- {
-  "id": "js-45-3-code-1",
-  "type": "code",
-  "title": "super.speak() 로 부모 구현 함께 쓰기",
-  "description": "Animal 클래스에 \"...\" 을 돌려주는 speak() 를 만들고, Animal 을 상속한 Dog 에서 speak() 를 오버라이딩하세요. Dog 의 speak() 는 super.speak() 를 호출해 그 뒤에 \" Woof\" 를 붙여 돌려줘야 해요. 그리고 new Dog().speak() 결과(\"... Woof\")를 console.log 로 출력하세요.",
-  "reward": 40,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-3",
-  "content": {
-   "starter_code": "// Dog 의 speak() 에서 super.speak() 를 호출하세요\n",
-   "checks": [
-    {
-     "pattern": "\\bclass\\s+Animal\\s*\\{",
-     "message": "class Animal { } 을 만들어요"
-    },
-    {
-     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\s*\\{",
-     "message": "class Dog extends Animal 로 상속해요"
-    },
-    {
-     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\s*\\{[\\s\\S]*\\bspeak\\s*\\(\\s*\\)\\s*\\{",
-     "message": "Dog 안에 speak() 를 오버라이딩해요"
-    },
-    {
-     "pattern": "\\bsuper\\s*\\.\\s*speak\\s*\\(\\s*\\)|(\\breturn|=|\\()\\s*`[^`]*\\$\\{\\s*super\\s*\\.\\s*speak\\s*\\(\\s*\\)",
-     "in": "source",
-     "message": "Dog 의 speak() 에서 super.speak() 를 호출해요"
-    },
-    {
-     "pattern": "console\\.log\\s*\\(",
-     "message": "console.log 로 결과를 출력해요"
-    }
-   ],
-   "solution": "class Animal {\n  speak() {\n    return \"...\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" Woof\";\n  }\n}\nconsole.log(new Dog().speak());"
-  },
-  "explanation": "오버라이딩한 메서드에서 super.메서드() 를 부르면 부모의 구현을 그대로 쓰고, 거기에 자식만의 내용을 덧붙일 수 있어요.\n\n모범 답안:\nclass Animal {\n  speak() {\n    return \"...\";\n  }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + \" Woof\";\n  }\n}\nconsole.log(new Dog().speak());"
- },
- {
-  "id": "js-45-4-mcq-1",
-  "type": "mcq",
-  "title": "다형성 복습 개념",
-  "description": "shapes 배열에 Square 와 Rect 객체가 섞여 있어요. for 문에서 s.area() 를 똑같이 호출해도 도형마다 알맞은 넓이가 나오는 이유는 무엇일까요?",
-  "reward": 10,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "choices": [
-    "area() 가 static 메서드이기 때문에",
-    "배열에는 한 종류의 객체만 넣을 수 있기 때문에",
-    "각 클래스가 같은 이름의 area() 를 자기 방식으로 구현했기 때문에",
-    "for 문이 클래스 이름을 보고 계산해 주기 때문에"
-   ],
-   "answer": 2
-  },
-  "explanation": "정답은 \"각 클래스가 같은 이름의 area() 를 자기 방식으로 구현했기 때문에\"예요. 서로 다른 클래스를 같은 방식으로 호출해도 객체마다 알맞게 동작하는 것이 다형성이에요."
- },
- {
-  "id": "js-45-4-mcq-2",
-  "type": "mcq",
-  "title": "다형성 복습 올바른 코드",
-  "description": "shapes 배열에 든 모든 도형의 area() 결과를 출력하는 올바른 코드는 무엇일까요?",
-  "reward": 10,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "choices": [
-    "for (const s of shapes) {\n  console.log(s.area);\n}",
-    "for (const s of shapes) {\n  console.log(s.area());\n}",
-    "for (const s in shapes) {\n  console.log(s.area());\n}",
-    "for (const s of shapes) {\n  console.log(shapes.area());\n}"
-   ],
-   "answer": 1
-  },
-  "explanation": "정답은 두 번째 코드예요. for...of 는 배열의 요소(도형 객체)를 하나씩 꺼내고, s.area() 처럼 괄호를 붙여야 메서드가 실행돼요. for...in 은 요소가 아니라 번호를 꺼내고, 배열 shapes 에는 area() 가 없어요."
- },
- {
-  "id": "js-45-4-mcq-3",
-  "type": "mcq",
-  "title": "다형성 복습 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Shape {\n  area() {\n    return 0;\n  }\n}\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nconst shapes = [new Square(3), new Shape()];\nfor (const s of shapes) {\n  console.log(s.area());\n}",
-  "reward": 10,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "choices": [
-    "9\n9",
-    "0\n0",
-    "3\n0",
-    "9\n0"
-   ],
-   "answer": 3
-  },
-  "explanation": "정답은 \"9\", \"0\"이 차례로 두 줄 출력되는 것이에요. Square 는 area() 를 오버라이딩해서 3 * 3 = 9 를, Shape 는 부모의 area() 그대로 0 을 돌려줘요."
- },
- {
-  "id": "js-45-4-parsons-1",
-  "type": "parsons",
-  "title": "다형성 복습 순서 맞추기 1",
-  "description": "Square 클래스를 만들고, 한 변이 2, 5 인 정사각형을 담은 shapes 배열을 for...of 로 돌며 area() 를 출력하도록 조각을 놓으세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "fragments": [
-    "  console.log(s.area());",
-    "class Square { constructor(side) { this.side = side; } area() { return this.side * this.side; } }",
-    "const shapes = [new Square(2), new Square(5)];",
-    "for (const s of shapes) {",
-    "}"
-   ],
-   "answer_order": [
-    1,
-    2,
-    3,
-    0,
-    4
-   ]
-  },
-  "explanation": "for...of 로 배열의 객체를 하나씩 꺼내 같은 방식으로 area() 를 호출해요.\n\n올바른 순서:\n1) class Square { constructor(side) { this.side = side; } area() { return this.side * this.side; } }\n2) const shapes = [new Square(2), new Square(5)];\n3) for (const s of shapes) {\n4)   console.log(s.area());\n5) }"
- },
- {
-  "id": "js-45-4-parsons-2",
-  "type": "parsons",
-  "title": "다형성 복습 순서 맞추기 2",
-  "description": "Square, Rect 클래스를 차례로 만들고, Square(3) 과 Rect(2, 5) 를 담은 배열을 for...of 로 돌며 area() 를 출력하도록 조각을 놓으세요.",
-  "reward": 35,
-  "difficulty": 2,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "fragments": [
-    "class Square { constructor(s) { this.s = s; } area() { return this.s * this.s; } }",
-    "}",
-    "const shapes = [new Square(3), new Rect(2, 5)];",
-    "class Rect { constructor(w, h) { this.w = w; this.h = h; } area() { return this.w * this.h; } }",
-    "for (const s of shapes) {",
-    "  console.log(s.area());"
-   ],
-   "answer_order": [
-    0,
-    3,
-    2,
-    4,
-    5,
-    1
-   ]
-  },
-  "explanation": "서로 다른 클래스라도 같은 이름의 area() 가 있으면 한 반복문에서 똑같이 호출할 수 있어요.\n\n올바른 순서:\n1) class Square { constructor(s) { this.s = s; } area() { return this.s * this.s; } }\n2) class Rect { constructor(w, h) { this.w = w; this.h = h; } area() { return this.w * this.h; } }\n3) const shapes = [new Square(3), new Rect(2, 5)];\n4) for (const s of shapes) {\n5)   console.log(s.area());\n6) }"
- },
- {
-  "id": "js-45-4-parsons-3",
-  "type": "parsons",
-  "title": "다형성 복습 순서 맞추기 3",
-  "description": "Square, Triangle 클래스를 차례로 만들고, 두 도형을 담은 배열을 for...of 로 돌며 넓이를 total 에 더한 뒤 합계를 출력하도록 조각을 놓으세요.",
-  "reward": 40,
-  "difficulty": 3,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "fragments": [
-    "}",
-    "class Square { constructor(side) { this.side = side; } area() { return this.side * this.side; } }",
-    "console.log(total);",
-    "const shapes = [new Square(3), new Triangle(4, 5)];",
-    "class Triangle { constructor(b, h) { this.b = b; this.h = h; } area() { return this.b * this.h / 2; } }",
-    "  total += s.area();",
-    "let total = 0;",
-    "for (const s of shapes) {"
-   ],
-   "answer_order": [
-    1,
-    4,
-    3,
-    6,
-    7,
-    5,
-    0,
-    2
-   ]
-  },
-  "explanation": "도형 종류를 따지지 않고 area() 만 부르면 되니까, 새 도형 클래스가 생겨도 반복문은 그대로 쓸 수 있어요.\n\n올바른 순서:\n1) class Square { constructor(side) { this.side = side; } area() { return this.side * this.side; } }\n2) class Triangle { constructor(b, h) { this.b = b; this.h = h; } area() { return this.b * this.h / 2; } }\n3) const shapes = [new Square(3), new Triangle(4, 5)];\n4) let total = 0;\n5) for (const s of shapes) {\n6)   total += s.area();\n7) }\n8) console.log(total);"
- },
- {
-  "id": "js-45-4-blank-1",
-  "type": "blank",
-  "title": "for...of 빈칸",
-  "description": "shapes 배열의 도형을 하나씩 꺼내는 반복문이 되도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "template": "class Square {\n  constructor(side) {\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}\nconst shapes = [new Square(2), new Rect(3, 4)];\n{{1}} s of shapes) {\n  console.log(s.area());\n}",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "for (const",
-      "for(const",
-      "for ( const"
-     ],
-     "hint": "for, 여는 괄호, 상수 선언 키워드"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \"for (const\"예요. for (const s of shapes) 는 배열의 요소를 하나씩 s 에 담아 반복해요."
- },
- {
-  "id": "js-45-4-blank-2",
-  "type": "blank",
-  "title": "area() 호출 빈칸",
-  "description": "꺼낸 도형 s 의 넓이를 출력하도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "template": "class Square {\n  constructor(side) {\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}\nconst shapes = [new Square(2), new Rect(3, 4)];\nfor (const s of shapes) {\n  console.log(s{{1}});\n}",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      ".area()",
-      ".area ()"
-     ],
-     "hint": "점, 메서드 이름, 괄호"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \".area()\"예요. 도형이 Square 든 Rect 든 똑같이 s.area() 로 부르면 각자 알맞은 넓이를 돌려줘요."
- },
- {
-  "id": "js-45-4-short-3",
-  "type": "short",
-  "title": "for...of 키워드 쓰기",
-  "description": "배열의 요소를 하나씩 꺼내는 for 문이 되도록 빈칸(___)에 알맞은 키워드를 쓰세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-45-4",
-  "content": {
-   "code": "class Square {\n  constructor(side) {\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}\nconst shapes = [new Square(2), new Rect(3, 4)];\nfor (const s ___ shapes) {\n  console.log(s.area());\n}",
-   "answer": [
-    "of"
-   ]
-  },
-  "explanation": "정답은 \"of\"예요. for (const s of shapes) 는 배열의 요소를 차례로 꺼내요. in 을 쓰면 요소가 아니라 번호(\"0\", \"1\")가 나와서 area() 를 부를 수 없어요."
+  "explanation": "정답은 \"9\"예요. Square 의 area() 가 side * side = 3 * 3 을 반환해요."
  },
  {
   "id": "js-45-4-code-1",
   "type": "code",
-  "title": "도형 배열의 area() 반복 호출하기",
-  "description": "Square(한 변 side, area() 는 side * side)와 Rect(가로 w, 세로 h, area() 는 w * h) 클래스를 만드세요. const shapes = [new Square(2), new Rect(3, 4)]; 배열을 만들고, for...of 문으로 각 도형의 area() 결과를 console.log 로 출력하세요.",
+  "title": "도형 넓이 반복 출력하기",
+  "description": "Shape 클래스와 이를 상속해 area() 를 재정의하는 Square(side), Rectangle(width, height) 클래스를 같은 파일에 만드세요. new Square(3) 과 new Rectangle(2, 4) 를 shapes 배열에 넣고, for...of 로 각 도형의 area() 를 호출해 9 와 8 을 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-45-4",
   "content": {
-   "starter_code": "// Square, Rect 를 만들고 shapes 배열의 area() 를 반복 호출하세요\n",
+   "starter_code": "// Shape, Square, Rectangle 을 만들고 넓이를 출력하세요\n",
    "checks": [
     {
-     "pattern": "\\bclass\\s+Square\\b",
-     "message": "class Square 를 만들어요"
+     "pattern": "\\bclass\\s+Shape\\b",
+     "message": "class Shape 를 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+Rect\\b",
-     "message": "class Rect 를 만들어요"
+     "pattern": "\\bclass\\s+Square\\s+extends\\s+Shape\\b",
+     "message": "Square 가 Shape 를 상속해요"
     },
     {
-     "pattern": "\\barea\\s*\\(\\s*\\)\\s*\\{[\\s\\S]*\\barea\\s*\\(\\s*\\)\\s*\\{",
-     "message": "두 클래스에 모두 area() { } 메서드를 만들어요"
+     "pattern": "\\bclass\\s+Rectangle\\s+extends\\s+Shape\\b",
+     "message": "Rectangle 이 Shape 를 상속해요"
     },
     {
-     "pattern": "\\bshapes\\s*=\\s*\\[",
-     "message": "shapes 배열을 만들어요"
+     "pattern": "(\\barea\\s*\\(\\s*\\)\\s*\\{[\\s\\S]*){3}",
+     "message": "Shape, Square, Rectangle 에 각각 area() 를 만들어요"
     },
     {
-     "pattern": "\\bfor\\s*\\(\\s*(const|let|var)\\s+\\w+\\s+of\\s+shapes\\s*\\)",
-     "message": "for (const s of shapes) 로 배열을 반복해요"
+     "pattern": "new\\s+Square\\s*\\(\\s*3\\s*\\)",
+     "message": "new Square(3) 을 만들어요"
     },
     {
-     "pattern": "\\b\\w+\\s*\\.\\s*area\\s*\\(\\s*\\)",
-     "message": "반복문 안에서 area() 를 호출해요"
+     "pattern": "new\\s+Rectangle\\s*\\(\\s*2\\s*,\\s*4\\s*\\)",
+     "message": "new Rectangle(2, 4) 를 만들어요"
     },
     {
-     "pattern": "console\\.log\\s*\\(",
-     "message": "console.log 로 넓이를 출력해요"
+     "pattern": "for\\s*\\(\\s*(const|let)\\s+\\w+\\s+of\\s+\\w+\\s*\\)",
+     "message": "for...of 로 배열을 반복해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*\\w+\\.area\\s*\\(\\s*\\)\\s*\\)",
+     "message": "반복문 안에서 area() 결과를 출력해요"
     }
    ],
-   "solution": "class Square {\n  constructor(side) {\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}\nconst shapes = [new Square(2), new Rect(3, 4)];\nfor (const s of shapes) {\n  console.log(s.area());\n}"
+   "solution": "class Shape {\n  area() {\n    return 0;\n  }\n}\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rectangle extends Shape {\n  constructor(width, height) {\n    super();\n    this.width = width;\n    this.height = height;\n  }\n  area() {\n    return this.width * this.height;\n  }\n}\nconst shapes = [new Square(3), new Rectangle(2, 4)];\nfor (const shape of shapes) {\n  console.log(shape.area());\n}"
   },
-  "explanation": "서로 다른 클래스라도 같은 이름의 메서드를 가지고 있으면 반복문에서 같은 방식으로 호출할 수 있어요. 이것이 다형성이에요.\n\n모범 답안:\nclass Square {\n  constructor(side) {\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}\nconst shapes = [new Square(2), new Rect(3, 4)];\nfor (const s of shapes) {\n  console.log(s.area());\n}"
+  "explanation": "부모가 정한 메서드 이름을 자식들이 각자 재정의하면, 종류가 다른 객체도 한 반복문에서 똑같이 다룰 수 있어요.\n\n모범 답안:\nclass Shape {\n  area() {\n    return 0;\n  }\n}\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n  area() {\n    return this.side * this.side;\n  }\n}\nclass Rectangle extends Shape {\n  constructor(width, height) {\n    super();\n    this.width = width;\n    this.height = height;\n  }\n  area() {\n    return this.width * this.height;\n  }\n}\nconst shapes = [new Square(3), new Rectangle(2, 4)];\nfor (const shape of shapes) {\n  console.log(shape.area());\n}"
  },
  {
   "id": "js-46-1-mcq-1",
@@ -4195,8 +4181,8 @@
  {
   "id": "js-46-2-mcq-1",
   "type": "mcq",
-  "title": "radius 저장 개념",
-  "description": "Circle 클래스가 생성자에서 받은 radius 를 this.radius 에 저장하는 이유로 알맞은 것은 무엇일까요?",
+  "title": "Circle 상속 개념",
+  "description": "Circle 이 Shape 를 상속하는 올바른 선언은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4204,20 +4190,20 @@
   "lessonId": "js-46-2",
   "content": {
    "choices": [
-    "area() 같은 다른 메서드에서도 this.radius 로 반지름을 쓰려고",
-    "radius 를 전역 변수로 만들려고",
-    "부모 Shape 의 생성자를 대신 실행하려고",
-    "반지름 값을 다시는 바꿀 수 없게 하려고"
+    "class Circle extend Shape {}",
+    "class Circle : Shape {}",
+    "class Shape extends Circle {}",
+    "class Circle extends Shape {}"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 \"area() 같은 다른 메서드에서도 this.radius 로 반지름을 쓰려고\"예요. 매개변수 radius 는 생성자 안에서만 쓸 수 있으니, this.radius 에 저장해야 객체의 다른 메서드에서도 쓸 수 있어요."
+  "explanation": "정답은 \"class Circle extends Shape {}\"예요. class 자식 extends 부모 순서로 써요."
  },
  {
   "id": "js-46-2-mcq-2",
   "type": "mcq",
   "title": "Circle 상속 올바른 코드",
-  "description": "Shape 클래스가 이미 있을 때, Shape 를 상속하고 radius 를 받아 저장하는 Circle 클래스의 올바른 코드는 무엇일까요?",
+  "description": "부모 생성자를 부른 뒤 반지름을 저장하는 올바른 Circle 생성자는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4225,20 +4211,20 @@
   "lessonId": "js-46-2",
   "content": {
    "choices": [
-    "class Circle extends Shape {\n  constructor(radius) {\n    this.radius = radius;\n    super();\n  }\n}",
-    "class Circle extends Shape {\n  constructor(radius) {\n    super();\n    radius = this.radius;\n  }\n}",
-    "class Circle inherits Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}",
-    "class Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}"
+    "constructor(radius) {\n  this.radius = radius;\n  super();\n}",
+    "constructor(radius) {\n  super();\n  this.radius = radius;\n}",
+    "constructor(radius) {\n  super();\n  radius = this.radius;\n}",
+    "constructor(radius) {\n  Shape();\n  this.radius = radius;\n}"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 네 번째 코드예요. 상속 키워드는 extends 이고, 자식 생성자에서는 this 를 쓰기 전에 super() 를 먼저 불러야 해요. 받은 값은 this.radius = radius 처럼 객체에 저장해요."
+  "explanation": "정답은 두 번째 코드예요. super() 를 먼저 부르고 this.radius = radius 로 저장해요."
  },
  {
   "id": "js-46-2-mcq-3",
   "type": "mcq",
   "title": "Circle 상속 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Shape {\n  area() {\n    return 0;\n  }\n}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\nconst c = new Circle(3);\nconsole.log(c.radius, c.area());",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Shape {}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\nconsole.log(new Circle(4).radius);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4246,20 +4232,20 @@
   "lessonId": "js-46-2",
   "content": {
    "choices": [
-    "0 3",
-    "3 0",
-    "3 undefined",
-    "오류가 난다"
+    "undefined",
+    "0",
+    "4",
+    "16"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"3 0\"이에요. c.radius 에는 생성자에서 저장한 3 이 들어 있고, Circle 에 area() 가 없으니 부모 Shape 의 area() 가 불려 0 이 나와요."
+  "explanation": "정답은 \"4\"예요. 생성자에서 받은 4 가 this.radius 에 저장돼요."
  },
  {
   "id": "js-46-2-parsons-1",
   "type": "parsons",
   "title": "Circle 상속 순서 맞추기 1",
-  "description": "Shape 클래스가 이미 있을 때, Shape 를 상속하고 radius 를 받아 저장하는 Circle 클래스를 만들도록 조각을 놓으세요.",
+  "description": "Shape 를 먼저 선언하고 Circle 이 상속하도록 배치하세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4268,26 +4254,22 @@
   "content": {
    "fragments": [
     "class Circle extends Shape {",
-    "    this.radius = radius;",
-    "  }\n}",
-    "  constructor(radius) {",
-    "    super();"
+    "class Shape {\n}",
+    "  // 원의 내용"
    ],
    "answer_order": [
-    0,
-    3,
-    4,
     1,
+    0,
     2
    ]
   },
-  "explanation": "자식 클래스의 생성자에서는 super() 로 부모 생성자를 먼저 부른 다음 this 에 값을 저장해요.\n\n올바른 순서:\n1) class Circle extends Shape {\n2)   constructor(radius) {\n3)     super();\n4)     this.radius = radius;\n5)   }\n}"
+  "explanation": "부모 클래스를 먼저 선언해야 extends 로 상속할 수 있어요.\n\n올바른 순서:\n1) class Shape {\n}\n2) class Circle extends Shape {\n3)   // 원의 내용"
  },
  {
   "id": "js-46-2-parsons-2",
   "type": "parsons",
   "title": "Circle 상속 순서 맞추기 2",
-  "description": "Shape 클래스를 만들고, Shape 를 상속한 Circle 클래스로 반지름 5 인 원을 만들어 반지름을 출력하도록 조각을 놓으세요.",
+  "description": "Circle 생성자에서 super() 를 먼저 부르고 반지름을 저장하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4295,31 +4277,25 @@
   "lessonId": "js-46-2",
   "content": {
    "fragments": [
-    "class Circle extends Shape {",
-    "  }\n}",
-    "class Shape { area() { return 0; } }",
-    "    this.radius = radius;",
+    "    this.radius = radius;\n  }\n}",
+    "    super();",
     "  constructor(radius) {",
-    "console.log(new Circle(5).radius);",
-    "    super();"
+    "class Circle extends Shape {"
    ],
    "answer_order": [
-    2,
-    0,
-    4,
-    6,
     3,
+    2,
     1,
-    5
+    0
    ]
   },
-  "explanation": "부모 클래스를 먼저 선언해야 extends 로 상속할 수 있어요.\n\n올바른 순서:\n1) class Shape { area() { return 0; } }\n2) class Circle extends Shape {\n3)   constructor(radius) {\n4)     super();\n5)     this.radius = radius;\n6)   }\n}\n7) console.log(new Circle(5).radius);"
+  "explanation": "자식 생성자는 super() 를 this 보다 먼저 호출해요.\n\n올바른 순서:\n1) class Circle extends Shape {\n2)   constructor(radius) {\n3)     super();\n4)     this.radius = radius;\n  }\n}"
  },
  {
   "id": "js-46-2-parsons-3",
   "type": "parsons",
   "title": "Circle 상속 순서 맞추기 3",
-  "description": "Shape 생성자는 이름을 받아요. Circle 을 export 하고, 생성자에서 super(\"원\") 으로 이름을 넘긴 뒤 반지름을 저장해 \"원 반지름: 2\" 를 출력하도록 조각을 놓으세요.",
+  "description": "두 클래스를 정의한 뒤 반지름 4 인 원을 만들고 반지름을 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4327,144 +4303,141 @@
   "lessonId": "js-46-2",
   "content": {
    "fragments": [
-    "  }\n}",
+    "    super();",
+    "class Circle extends Shape {",
+    "const circle = new Circle(4);",
     "  constructor(radius) {",
-    "class Shape { constructor(name) { this.name = name; } }",
-    "const c = new Circle(2);",
-    "console.log(`${c.name} 반지름: ${c.radius}`);",
-    "export class Circle extends Shape {",
-    "    this.radius = radius;",
-    "    super(\"원\");"
+    "    this.radius = radius;\n  }\n}",
+    "console.log(circle.radius);",
+    "class Shape {}"
    ],
    "answer_order": [
-    2,
-    5,
-    1,
-    7,
     6,
-    0,
+    1,
     3,
-    4
+    0,
+    4,
+    2,
+    5
    ]
   },
-  "explanation": "super(값) 으로 부모 생성자에 값을 넘기면 부모가 그 값을 this.name 에 저장해 줘요. 자식은 자기 속성(radius)만 저장하면 돼요.\n\n올바른 순서:\n1) class Shape { constructor(name) { this.name = name; } }\n2) export class Circle extends Shape {\n3)   constructor(radius) {\n4)     super(\"원\");\n5)     this.radius = radius;\n6)   }\n}\n7) const c = new Circle(2);\n8) console.log(`${c.name} 반지름: ${c.radius}`);"
+  "explanation": "클래스를 정의한 뒤 객체를 만들고 속성을 읽어요.\n\n올바른 순서:\n1) class Shape {}\n2) class Circle extends Shape {\n3)   constructor(radius) {\n4)     super();\n5)     this.radius = radius;\n  }\n}\n6) const circle = new Circle(4);\n7) console.log(circle.radius);"
  },
  {
   "id": "js-46-2-blank-1",
   "type": "blank",
-  "title": "상속 빈칸",
-  "description": "Circle 클래스가 Shape 를 상속하도록 빈칸을 채우세요.",
+  "title": "상속 키워드 빈칸",
+  "description": "Circle 이 Shape 를 상속하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-2",
   "content": {
-   "template": "class Shape {\n  area() {\n    return 0;\n  }\n}\nclass Circle {{1}} {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\nconsole.log(new Circle(1).area());",
+   "template": "class Circle {{1}} Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "extends Shape"
+      "extends"
      ],
-     "hint": "상속 키워드와 부모 클래스 이름"
+     "hint": "상속 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"extends Shape\"예요. class 자식 extends 부모 로 쓰면 부모의 메서드를 물려받아요."
+  "explanation": "정답은 \"extends\"예요."
  },
  {
   "id": "js-46-2-blank-2",
   "type": "blank",
-  "title": "부모 생성자 호출 빈칸",
-  "description": "Circle 생성자에서 this 를 쓰기 전에 부모 생성자를 부르도록 빈칸을 채우세요.",
+  "title": "부모 호출 빈칸",
+  "description": "부모 생성자를 호출하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-2",
   "content": {
-   "template": "class Shape {}\nclass Circle extends Shape {\n  constructor(radius) {\n    {{1}};\n    this.radius = radius;\n  }\n}\nconsole.log(new Circle(4).radius);",
+   "template": "class Circle extends Shape {\n  constructor(radius) {\n    {{1}}();\n    this.radius = radius;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "super()",
-      "super ()"
+      "super"
      ],
-     "hint": "부모 생성자를 부르는 키워드와 괄호"
+     "hint": "부모 생성자를 부르는 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"super()\"예요. 상속한 클래스의 생성자에서는 this 를 쓰기 전에 반드시 super() 를 불러야 해요."
+  "explanation": "정답은 \"super\"예요. 자식 생성자에서 this 를 쓰기 전에 super() 를 불러야 해요."
  },
  {
   "id": "js-46-2-blank-3",
   "type": "blank",
-  "title": "반지름 저장 빈칸",
-  "description": "받은 radius 를 객체의 속성으로 저장하도록 빈칸을 채우세요.",
+  "title": "저장 빈칸",
+  "description": "받은 반지름을 radius 속성에 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-2",
   "content": {
-   "template": "class Shape {}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    {{1}} = radius;\n  }\n}\nconsole.log(new Circle(4).radius);",
+   "template": "class Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.{{1}} = radius;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "this.radius"
+      "radius"
      ],
-     "hint": "객체 자신을 가리키는 키워드와 속성 이름"
+     "hint": "반지름 속성 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"this.radius\"예요. this.속성 = 값 으로 만들고 있는 객체에 값을 저장해요."
+  "explanation": "정답은 \"radius\"예요. this.radius 에 저장해야 나중에 circle.radius 로 읽을 수 있어요."
  },
  {
   "id": "js-46-2-code-1",
   "type": "code",
-  "title": "Shape 를 상속하는 Circle 만들기",
-  "description": "area() 가 0 을 돌려주는 Shape 클래스를 만들고, Shape 를 상속하는 Circle 클래스를 만드세요. Circle 의 constructor(radius) 에서 super() 를 부른 뒤 this.radius 에 radius 를 저장하세요. 마지막으로 new Circle(3) 으로 원을 만들어 radius 를 출력하세요.",
+  "title": "Shape 를 상속한 Circle 만들기",
+  "description": "Shape 클래스를 먼저 선언하세요. Circle 이 Shape 를 상속하고 constructor(radius) 에서 super() 를 부른 다음 this.radius 에 radius 를 저장하게 하세요. new Circle(4) 로 만든 객체의 radius 를 출력하세요. (출력: 4)",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-2",
   "content": {
-   "starter_code": "// Shape 와 Circle 클래스를 만드세요\n",
+   "starter_code": "// Shape 와 Circle 클래스를 만들어 보세요\n",
    "checks": [
     {
      "pattern": "\\bclass\\s+Shape\\b",
-     "message": "부모 클래스 Shape 를 먼저 만들어요"
+     "message": "class Shape 를 선언해요"
     },
     {
      "pattern": "\\bclass\\s+Circle\\s+extends\\s+Shape\\b",
-     "message": "class Circle extends Shape 로 Shape 를 상속해요"
+     "message": "class Circle extends Shape 로 상속해요"
     },
     {
-     "pattern": "constructor\\s*\\(\\s*radius\\s*\\)\\s*\\{[^}]*\\bsuper\\s*\\(\\s*\\)",
-     "message": "constructor(radius) 안에서 super() 를 불러요"
+     "pattern": "\\bsuper\\s*\\(\\s*\\)\\s*;?\\s*this\\.radius\\s*=\\s*radius",
+     "message": "super() 다음에 this.radius = radius 를 써요"
     },
     {
-     "pattern": "this\\.radius\\s*=\\s*radius\\b",
-     "message": "this.radius = radius 로 반지름을 저장해요"
+     "pattern": "new\\s+Circle\\s*\\(\\s*4\\s*\\)",
+     "message": "new Circle(4) 로 객체를 만들어요"
     },
     {
-     "pattern": "\\bnew\\s+Circle\\s*\\(\\s*3\\s*\\)",
-     "message": "new Circle(3) 으로 원을 만들어요"
+     "pattern": "console\\.log\\s*\\([^)]*\\.radius",
+     "message": "radius 를 출력해요"
     }
    ],
-   "solution": "class Shape {\n  area() {\n    return 0;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\n\nconst circle = new Circle(3);\nconsole.log(circle.radius);"
+   "solution": "class Shape {}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\nconst circle = new Circle(4);\nconsole.log(circle.radius);"
   },
-  "explanation": "extends 로 부모 클래스를 상속하고, 자식 생성자에서는 super() 를 먼저 부른 다음 자기 속성을 this 에 저장해요.\n\n모범 답안:\nclass Shape {\n  area() {\n    return 0;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\n\nconst circle = new Circle(3);\nconsole.log(circle.radius);"
+  "explanation": "자식 클래스 생성자는 super() 로 부모 초기화를 마친 뒤 자기 속성을 저장해요.\n\n모범 답안:\nclass Shape {}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n}\nconst circle = new Circle(4);\nconsole.log(circle.radius);"
  },
  {
   "id": "js-46-3-mcq-1",
   "type": "mcq",
-  "title": "원의 넓이 개념",
-  "description": "Circle 클래스에서 area() 를 오버라이딩해 원의 넓이를 돌려주려고 해요. 반지름이 r 인 원의 넓이를 구하는 식은 무엇일까요?",
+  "title": "오버라이딩 개념",
+  "description": "Circle 이 부모 Shape 의 area() 와 같은 이름으로 area() 를 다시 정의해 부모 구현을 대체하는 것을 무엇이라고 할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4472,20 +4445,20 @@
   "lessonId": "js-46-3",
   "content": {
    "choices": [
-    "2 × π × r",
-    "r × r",
-    "π + r²",
-    "π × r²"
+    "오버라이딩(재정의)",
+    "오버로딩",
+    "캡슐화",
+    "인스턴스화"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 \"π × r²\"예요. 원의 넓이는 원주율 π 에 반지름의 제곱을 곱해요. 2 × π × r 은 원의 둘레예요."
+  "explanation": "정답은 \"오버라이딩(재정의)\"예요. 자식이 같은 이름의 메서드를 정의하면 자식 객체에서는 자식의 메서드가 실행돼요."
  },
  {
   "id": "js-46-3-mcq-2",
   "type": "mcq",
-  "title": "area 오버라이딩 올바른 코드",
-  "description": "Circle 클래스 안에서 area() 를 오버라이딩해 원의 넓이를 돌려주는 올바른 코드는 무엇일까요? (반지름은 this.radius 에 저장되어 있어요)",
+  "title": "원의 넓이 올바른 식",
+  "description": "Math.PI 와 반지름으로 원의 넓이를 계산하는 올바른 식은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4493,20 +4466,20 @@
   "lessonId": "js-46-3",
   "content": {
    "choices": [
-    "area() {\n  return Math.PI * this.radius ** 2;\n}",
-    "area() {\n  return Math.PI * radius ** 2;\n}",
-    "area() {\n  Math.PI * this.radius ** 2;\n}",
-    "area() {\n  return math.pi * this.radius ** 2;\n}"
+    "Math.PI * this.radius * 2",
+    "Math.pi * this.radius ** 2",
+    "Math.PI * radius ** 2",
+    "Math.PI * this.radius ** 2"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 첫 번째 코드예요. 저장한 반지름은 this.radius 로 읽고, 계산한 값은 return 으로 돌려줘야 해요. 원주율은 대소문자를 지켜 Math.PI 로 써요."
+  "explanation": "정답은 \"Math.PI * this.radius ** 2\"예요. 넓이는 π×r² 이고, ** 2 가 제곱이에요. Math.pi 는 없고, 메서드 안에서 반지름은 this.radius 로 읽어요."
  },
  {
   "id": "js-46-3-mcq-3",
   "type": "mcq",
-  "title": "area 오버라이딩 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Shape {\n  area() {\n    return 0;\n  }\n}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n  area() {\n    return Math.PI * this.radius ** 2;\n  }\n}\nconsole.log(new Shape().area(), Math.round(new Circle(2).area()));",
+  "title": "원의 넓이 반환식",
+  "description": "반지름 2 인 원 new Circle(2) 의 area() 는 어떤 식의 값을 반환하나요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4514,20 +4487,20 @@
   "lessonId": "js-46-3",
   "content": {
    "choices": [
-    "0 0",
-    "13 13",
-    "0 13",
-    "0 6"
+    "Math.PI * 2 * 2 * 2",
+    "Math.PI * 2",
+    "Math.PI * 2 ** 2",
+    "2 ** 2"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"0 13\"이에요. Shape 객체는 부모의 area() 로 0 을, Circle 객체는 오버라이딩한 area() 로 π × 2² ≈ 12.57 을 돌려주고 Math.round 로 반올림해 13 이 돼요."
+  "explanation": "정답은 \"Math.PI * 2 ** 2\"예요. this.radius 가 2 이므로 π×2² 를 반환해요. 실제 값은 약 12.566 이에요."
  },
  {
   "id": "js-46-3-parsons-1",
   "type": "parsons",
-  "title": "area 오버라이딩 순서 맞추기 1",
-  "description": "Shape 클래스가 이미 있을 때, Shape 를 상속한 Circle 에서 area() 를 오버라이딩해 원의 넓이를 돌려주도록 조각을 놓으세요.",
+  "title": "오버라이딩 순서 맞추기 1",
+  "description": "Shape 의 area() 를 먼저 두고, Circle 이 같은 이름의 area() 로 재정의하도록 배치하세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4535,25 +4508,25 @@
   "lessonId": "js-46-3",
   "content": {
    "fragments": [
-    "  }\n}",
     "class Circle extends Shape {",
-    "  area() {",
-    "    return Math.PI * this.radius ** 2;"
+    "class Shape {",
+    "  area() { return 0; }\n}",
+    "  area() { return Math.PI * this.radius ** 2; }\n}"
    ],
    "answer_order": [
     1,
     2,
-    3,
-    0
+    0,
+    3
    ]
   },
-  "explanation": "자식 클래스에 부모와 같은 이름의 메서드를 만들면 부모의 메서드 대신 자식의 메서드가 실행돼요. 이것을 오버라이딩이라고 해요.\n\n올바른 순서:\n1) class Circle extends Shape {\n2)   area() {\n3)     return Math.PI * this.radius ** 2;\n4)   }\n}"
+  "explanation": "부모의 area() 와 같은 이름으로 자식에 다시 정의하면 재정의가 돼요.\n\n올바른 순서:\n1) class Shape {\n2)   area() { return 0; }\n}\n3) class Circle extends Shape {\n4)   area() { return Math.PI * this.radius ** 2; }\n}"
  },
  {
   "id": "js-46-3-parsons-2",
   "type": "parsons",
-  "title": "area 오버라이딩 순서 맞추기 2",
-  "description": "Shape 클래스가 이미 있을 때, constructor 다음에 area() 가 오는 Circle 클래스를 만들고 반지름 1 인 원의 넓이를 출력하도록 조각을 놓으세요.",
+  "title": "오버라이딩 순서 맞추기 2",
+  "description": "Circle 의 생성자와 넓이 반환 메서드를 완성하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4562,28 +4535,28 @@
   "content": {
    "fragments": [
     "class Circle extends Shape {",
-    "  constructor(radius) { super(); this.radius = radius; }",
-    "  }\n}",
-    "console.log(new Circle(1).area());",
+    "    return Math.PI * this.radius ** 2;",
     "  area() {",
-    "    return Math.PI * this.radius ** 2;"
+    "  constructor(radius) {",
+    "    this.radius = radius;\n  }",
+    "    super();"
    ],
    "answer_order": [
     0,
-    1,
-    4,
+    3,
     5,
+    4,
     2,
-    3
+    1
    ]
   },
-  "explanation": "반지름이 1 이면 넓이는 π 와 같아요. 오버라이딩한 area() 가 부모의 area() 대신 불려요.\n\n올바른 순서:\n1) class Circle extends Shape {\n2)   constructor(radius) { super(); this.radius = radius; }\n3)   area() {\n4)     return Math.PI * this.radius ** 2;\n5)   }\n}\n6) console.log(new Circle(1).area());"
+  "explanation": "생성자에서 저장한 반지름을 area() 에서 this.radius 로 읽어 넓이를 계산해요.\n\n올바른 순서:\n1) class Circle extends Shape {\n2)   constructor(radius) {\n3)     super();\n4)     this.radius = radius;\n  }\n5)   area() {\n6)     return Math.PI * this.radius ** 2;"
  },
  {
   "id": "js-46-3-parsons-3",
   "type": "parsons",
-  "title": "area 오버라이딩 순서 맞추기 3",
-  "description": "Shape 와 Circle 클래스를 만들고, 두 도형을 담은 배열을 돌며 넓이를 반올림해 출력(0, 13)하도록 조각을 놓으세요. Circle 안에는 constructor 다음에 area() 가 와요.",
+  "title": "오버라이딩 순서 맞추기 3",
+  "description": "Shape 와 Circle 이 정의되어 있어요. 반지름 2 인 원의 넓이를 result 에 담아 출력하고, 이어서 반지름 3 인 원 big 의 넓이를 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4591,130 +4564,139 @@
   "lessonId": "js-46-3",
   "content": {
    "fragments": [
-    "class Circle extends Shape {",
-    "for (const s of shapes) console.log(Math.round(s.area()));",
-    "class Shape { area() { return 0; } }",
-    "  constructor(radius) { super(); this.radius = radius; }",
-    "const shapes = [new Shape(), new Circle(2)];",
-    "  area() { return Math.PI * this.radius ** 2; }",
-    "}"
+    "const result = circle.area();",
+    "console.log(big.area().toFixed(2));",
+    "const big = new Circle(3);",
+    "const circle = new Circle(2);",
+    "console.log(result.toFixed(2));"
    ],
    "answer_order": [
-    2,
-    0,
     3,
-    5,
-    6,
+    0,
     4,
+    2,
     1
    ]
   },
-  "explanation": "같은 s.area() 호출이라도 객체가 어떤 클래스인지에 따라 다른 area() 가 실행돼요.\n\n올바른 순서:\n1) class Shape { area() { return 0; } }\n2) class Circle extends Shape {\n3)   constructor(radius) { super(); this.radius = radius; }\n4)   area() { return Math.PI * this.radius ** 2; }\n5) }\n6) const shapes = [new Shape(), new Circle(2)];\n7) for (const s of shapes) console.log(Math.round(s.area()));"
+  "explanation": "객체를 만들고 재정의된 area() 를 호출하면 원의 넓이가 계산돼요.\n\n올바른 순서:\n1) const circle = new Circle(2);\n2) const result = circle.area();\n3) console.log(result.toFixed(2));\n4) const big = new Circle(3);\n5) console.log(big.area().toFixed(2));"
  },
  {
   "id": "js-46-3-blank-1",
   "type": "blank",
-  "title": "area 오버라이딩 빈칸",
-  "description": "Circle 에서 부모의 area() 를 오버라이딩하도록 빈칸을 채우세요.",
+  "title": "원주율 빈칸",
+  "description": "원주율 값을 쓰도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-3",
   "content": {
-   "template": "class Shape {\n  area() {\n    return 0;\n  }\n}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n  {{1}} {\n    return Math.PI * this.radius ** 2;\n  }\n}\nconsole.log(new Circle(1).area());",
+   "template": "area() {\n  return Math.{{1}} * this.radius ** 2;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "area()",
-      "area ()"
+      "PI"
      ],
-     "hint": "부모와 같은 메서드 이름과 빈 괄호"
+     "hint": "Math 의 원주율 상수(대문자)"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"area()\"예요. 부모와 같은 이름으로 메서드를 다시 만들면 자식 객체에서는 자식의 메서드가 실행돼요."
+  "explanation": "정답은 \"PI\"예요. Math.PI 는 원주율 3.14159... 값이에요."
  },
  {
   "id": "js-46-3-blank-2",
   "type": "blank",
-  "title": "원주율 빈칸",
-  "description": "원의 넓이(π × r²)를 계산하도록 빈칸에 원주율을 채우세요.",
+  "title": "반지름 빈칸",
+  "description": "저장된 반지름을 읽도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-3",
   "content": {
-   "template": "class Circle {\n  constructor(radius) {\n    this.radius = radius;\n  }\n  area() {\n    return {{1}} * this.radius ** 2;\n  }\n}\nconsole.log(new Circle(1).area());",
+   "template": "area() {\n  return Math.PI * this.{{1}} ** 2;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "Math.PI"
+      "radius"
      ],
-     "hint": "Math 객체에 들어 있는 원주율 상수"
+     "hint": "생성자에서 저장한 속성 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"Math.PI\"예요. Math.PI 에는 원주율 3.141592653589793 이 들어 있어요."
+  "explanation": "정답은 \"radius\"예요. 생성자에서 this.radius 에 저장했으므로 같은 이름으로 읽어요."
  },
  {
-  "id": "js-46-3-short-3",
-  "type": "short",
-  "title": "거듭제곱 연산자 쓰기",
-  "description": "반지름의 제곱을 구하도록 빈칸(___)에 거듭제곱 연산자를 쓰세요.",
-  "reward": 30,
+  "id": "js-46-3-blank-3",
+  "type": "blank",
+  "title": "넓이 식 빈칸",
+  "description": "반지름을 제곱하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-3",
   "content": {
-   "code": "class Circle {\n  constructor(radius) {\n    this.radius = radius;\n  }\n  area() {\n    return Math.PI * this.radius ___ 2;\n  }\n}\nconsole.log(new Circle(2).area());",
-   "answer": [
-    "**"
+   "template": "area() {\n  return Math.PI * this.radius ** {{1}};\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "2"
+     ],
+     "hint": "제곱할 횟수"
+    }
    ]
   },
-  "explanation": "정답은 \"**\"예요. a ** b 는 a 의 b 제곱이라서 this.radius ** 2 는 반지름의 제곱이에요."
+  "explanation": "정답은 \"2\"예요. ** 2 는 제곱이라서 π×r² 가 돼요."
  },
  {
   "id": "js-46-3-code-1",
   "type": "code",
-  "title": "Circle 에서 area() 오버라이딩하기",
-  "description": "area() 가 0 을 돌려주는 Shape 클래스와, Shape 를 상속하고 constructor(radius) 에서 this.radius 를 저장하는 Circle 클래스를 만드세요. Circle 에서 area() 를 오버라이딩해 Math.PI * this.radius ** 2 를 돌려주고, new Circle(2).area() 를 출력하세요.",
+  "title": "Circle 의 area() 재정의하기",
+  "description": "area() 가 0 을 반환하는 Shape 클래스와 이를 상속하는 Circle 클래스를 같은 파일에 만드세요. Circle 의 constructor(radius) 는 super() 다음에 this.radius 에 반지름을 저장하고, area() 는 Math.PI * this.radius ** 2 를 반환하게 하세요. new Circle(2) 의 area() 결과를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-46-3",
   "content": {
-   "starter_code": "// Circle 에서 area() 를 오버라이딩하세요\n",
+   "starter_code": "// Shape 와 Circle 을 만들고 넓이를 출력하세요\n",
    "checks": [
     {
+     "pattern": "\\bclass\\s+Shape\\b",
+     "message": "class Shape 를 선언해요"
+    },
+    {
      "pattern": "\\bclass\\s+Circle\\s+extends\\s+Shape\\b",
-     "message": "class Circle extends Shape 로 Shape 를 상속해요"
+     "message": "class Circle extends Shape 로 상속해요"
     },
     {
-     "pattern": "\\breturn\\s+0\\b",
-     "message": "Shape 의 area() 는 0 을 돌려줘요"
+     "pattern": "this\\.radius\\s*=\\s*\\w+",
+     "message": "생성자에서 this.radius 에 반지름을 저장해요"
     },
     {
-     "pattern": "\\barea\\s*\\(\\s*\\)\\s*\\{[^}]*\\bMath\\.PI\\b",
-     "message": "Circle 의 area() 에서 Math.PI 로 넓이를 계산해요"
+     "pattern": "(\\barea\\s*\\(\\s*\\)\\s*\\{[\\s\\S]*){2}",
+     "message": "Shape 와 Circle 에 각각 area() 를 만들어요"
     },
     {
-     "pattern": "this\\.radius\\s*\\*\\*\\s*2\\b|this\\.radius\\s*\\*\\s*this\\.radius\\b|Math\\.pow\\s*\\(\\s*this\\.radius\\s*,\\s*2\\s*\\)",
-     "message": "반지름을 제곱해요 (this.radius ** 2)"
+     "pattern": "return\\s+Math\\.PI\\s*\\*\\s*this\\.radius\\s*\\*\\*\\s*2",
+     "message": "area() 에서 Math.PI * this.radius ** 2 를 반환해요"
     },
     {
-     "pattern": "\\bnew\\s+Circle\\s*\\(\\s*2\\s*\\)",
-     "message": "new Circle(2) 로 원을 만들어 넓이를 출력해요"
+     "pattern": "new\\s+Circle\\s*\\(\\s*2\\s*\\)",
+     "message": "new Circle(2) 로 원을 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\([^;]*\\.area\\s*\\(",
+     "message": "area() 결과를 출력해요"
     }
    ],
-   "solution": "class Shape {\n  area() {\n    return 0;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n  area() {\n    return Math.PI * this.radius ** 2;\n  }\n}\n\nconsole.log(new Circle(2).area());"
+   "solution": "class Shape {\n  area() {\n    return 0;\n  }\n}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n  area() {\n    return Math.PI * this.radius ** 2;\n  }\n}\nconst circle = new Circle(2);\nconsole.log(circle.area());"
   },
-  "explanation": "자식 클래스에서 부모와 같은 이름의 메서드를 다시 만들면(오버라이딩) 그 도형에 맞는 계산을 할 수 있어요. 원의 넓이는 π × r² 이에요.\n\n모범 답안:\nclass Shape {\n  area() {\n    return 0;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n  area() {\n    return Math.PI * this.radius ** 2;\n  }\n}\n\nconsole.log(new Circle(2).area());"
+  "explanation": "자식이 부모와 같은 이름의 메서드를 재정의하면, 그 자식 객체에서는 자식의 계산 방식이 쓰여요.\n\n모범 답안:\nclass Shape {\n  area() {\n    return 0;\n  }\n}\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n  area() {\n    return Math.PI * this.radius ** 2;\n  }\n}\nconst circle = new Circle(2);\nconsole.log(circle.area());"
  },
  {
   "id": "js-46-4-mcq-1",
@@ -5243,7 +5225,7 @@
   "id": "js-47-2-mcq-1",
   "type": "mcq",
   "title": "계산된 속성 개념",
-  "description": "get area() 처럼 만든 계산된 속성에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "description": "get area() 로 만든 getter 는 넓이를 언제 계산하나요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5251,20 +5233,20 @@
   "lessonId": "js-47-2",
   "content": {
    "choices": [
-    "처음 계산한 넓이를 저장해 두고 계속 같은 값을 돌려준다",
-    "r.area() 처럼 괄호를 붙여 불러야 한다",
-    "값을 따로 저장하지 않고, r.area 를 읽을 때마다 그때의 w, h 로 다시 계산한다",
-    "w 나 h 를 바꾸면 오류가 난다"
+    "객체를 만들 때 한 번만 계산해요",
+    "rect.area 를 읽을 때마다 계산해요",
+    "rect.area() 처럼 호출해야만 계산해요",
+    "값을 대입할 때만 계산해요"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 \"값을 따로 저장하지 않고, r.area 를 읽을 때마다 그때의 w, h 로 다시 계산한다\"예요. 계산된 속성은 읽는 순간 getter 가 실행되니 언제나 최신 값으로 계산돼요."
+  "explanation": "정답은 \"rect.area 를 읽을 때마다 계산해요\"예요. getter 는 속성처럼 읽는 순간 함수가 실행돼 최신 값을 돌려줘요."
  },
  {
   "id": "js-47-2-mcq-2",
   "type": "mcq",
   "title": "계산된 속성 올바른 코드",
-  "description": "가로 w 와 세로 h 를 곱해 넓이를 계산하는 getter area 를 올바르게 만든 코드는 무엇일까요?",
+  "description": "width 와 height 를 곱해 넓이를 돌려주는 올바른 getter 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5272,20 +5254,20 @@
   "lessonId": "js-47-2",
   "content": {
    "choices": [
-    "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area {\n    return this.w * this.h;\n  }\n}",
-    "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area() {\n    return w * h;\n  }\n}",
-    "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area() {\n    this.w * this.h;\n  }\n}",
-    "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area() {\n    return this.w * this.h;\n  }\n}"
+    "get area() {\n  return this.width * this.height;\n}",
+    "get area {\n  return this.width * this.height;\n}",
+    "get area() {\n  this.width * this.height;\n}",
+    "get area() {\n  return width * height;\n}"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 네 번째 코드예요. getter 는 get area() 처럼 빈 괄호를 쓰고, 객체에 저장한 값은 this.w, this.h 로 읽어서 return 으로 돌려줘야 해요."
+  "explanation": "정답은 첫 번째 코드예요. getter 도 area() 처럼 괄호를 쓰고, return 으로 값을 돌려주며, 속성은 this 로 읽어요."
  },
  {
   "id": "js-47-2-mcq-3",
   "type": "mcq",
   "title": "계산된 속성 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area() {\n    return this.w * this.h;\n  }\n}\nconst r = new Rect(2, 3);\nr.w = 5;\nconsole.log(r.area);",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Rectangle {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  get area() {\n    return this.width * this.height;\n  }\n}\nconst rect = new Rectangle(3, 4);\nconsole.log(rect.area);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5293,20 +5275,20 @@
   "lessonId": "js-47-2",
   "content": {
    "choices": [
-    "6",
-    "15",
-    "10",
-    "undefined"
+    "7",
+    "undefined",
+    "[Function: area]",
+    "12"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 \"15\"예요. area 는 저장된 값이 아니라 읽을 때마다 계산돼요. r.w 를 5 로 바꾼 뒤 읽었으니 5 × 3 = 15 예요."
+  "explanation": "정답은 \"12\"예요. rect.area 를 읽으면 getter 가 3 * 4 를 계산해 돌려줘요."
  },
  {
   "id": "js-47-2-parsons-1",
   "type": "parsons",
   "title": "계산된 속성 순서 맞추기 1",
-  "description": "가로 w, 세로 h 를 저장하고 넓이를 계산하는 getter area 를 가진 Rect 클래스를 만들도록 조각을 놓으세요.",
+  "description": "Rectangle 생성자에서 width 와 height 를 저장하세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5314,25 +5296,25 @@
   "lessonId": "js-47-2",
   "content": {
    "fragments": [
-    "  get area() { return this.w * this.h; }",
-    "}",
-    "class Rect {",
-    "  constructor(w, h) { this.w = w; this.h = h; }"
+    "class Rectangle {",
+    "    this.width = width;",
+    "    this.height = height;\n  }",
+    "  constructor(width, height) {"
    ],
    "answer_order": [
-    2,
-    3,
     0,
-    1
+    3,
+    1,
+    2
    ]
   },
-  "explanation": "넓이는 따로 저장하지 않고 getter 에서 필요할 때 계산해요.\n\n올바른 순서:\n1) class Rect {\n2)   constructor(w, h) { this.w = w; this.h = h; }\n3)   get area() { return this.w * this.h; }\n4) }"
+  "explanation": "생성자에서 받은 값을 this 의 속성으로 저장해요.\n\n올바른 순서:\n1) class Rectangle {\n2)   constructor(width, height) {\n3)     this.width = width;\n4)     this.height = height;\n  }"
  },
  {
   "id": "js-47-2-parsons-2",
   "type": "parsons",
   "title": "계산된 속성 순서 맞추기 2",
-  "description": "getter area 를 가진 Rect 클래스를 만들고, 가로 4 세로 5 인 사각형의 넓이를 출력하도록 조각을 놓으세요.",
+  "description": "생성자 다음에 area getter 를 정의하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -5340,31 +5322,29 @@
   "lessonId": "js-47-2",
   "content": {
    "fragments": [
-    "    return this.w * this.h;",
-    "  constructor(w, h) { this.w = w; this.h = h; }",
-    "const r = new Rect(4, 5);",
-    "  }\n}",
-    "console.log(r.area);",
-    "class Rect {",
-    "  get area() {"
+    "    this.width = width;",
+    "  constructor(width, height) {",
+    "    return this.width * this.height;",
+    "class Rectangle {",
+    "  get area() {",
+    "    this.height = height;\n  }"
    ],
    "answer_order": [
-    5,
-    1,
-    6,
-    0,
     3,
-    2,
-    4
+    1,
+    0,
+    5,
+    4,
+    2
    ]
   },
-  "explanation": "getter 는 r.area 처럼 괄호 없이 속성처럼 읽어요.\n\n올바른 순서:\n1) class Rect {\n2)   constructor(w, h) { this.w = w; this.h = h; }\n3)   get area() {\n4)     return this.w * this.h;\n5)   }\n}\n6) const r = new Rect(4, 5);\n7) console.log(r.area);"
+  "explanation": "getter 는 get 키워드를 붙인 메서드로, 저장된 값으로 새 값을 계산해요.\n\n올바른 순서:\n1) class Rectangle {\n2)   constructor(width, height) {\n3)     this.width = width;\n4)     this.height = height;\n  }\n5)   get area() {\n6)     return this.width * this.height;"
  },
  {
   "id": "js-47-2-parsons-3",
   "type": "parsons",
   "title": "계산된 속성 순서 맞추기 3",
-  "description": "area, perimeter 순서로 getter 두 개를 가진 Rect 클래스를 만들고, 2 × 3 사각형의 세로를 10 으로 바꾼 뒤 넓이와 둘레(20 24)를 출력하도록 조각을 놓으세요.",
+  "description": "Rectangle 이 위에 정의되어 있어요. 3×4 사각형의 넓이를 출력하고, width 를 5 로 바꾼 뒤 넓이를 after 에 담아 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -5372,141 +5352,139 @@
   "lessonId": "js-47-2",
   "content": {
    "fragments": [
-    "const r = new Rect(2, 3);",
-    "  get area() { return this.w * this.h; }",
-    "r.h = 10;",
-    "}",
-    "console.log(r.area, r.perimeter);",
-    "class Rect {",
-    "  constructor(w, h) { this.w = w; this.h = h; }",
-    "  get perimeter() { return 2 * (this.w + this.h); }"
+    "console.log(after);",
+    "const rect = new Rectangle(3, 4);",
+    "console.log(rect.area);",
+    "rect.width = 5;",
+    "const after = rect.area;"
    ],
    "answer_order": [
-    5,
-    6,
     1,
-    7,
-    3,
-    0,
     2,
-    4
+    3,
+    4,
+    0
    ]
   },
-  "explanation": "값을 바꾼 다음에 읽어도 계산된 속성은 바뀐 값으로 다시 계산돼요.\n\n올바른 순서:\n1) class Rect {\n2)   constructor(w, h) { this.w = w; this.h = h; }\n3)   get area() { return this.w * this.h; }\n4)   get perimeter() { return 2 * (this.w + this.h); }\n5) }\n6) const r = new Rect(2, 3);\n7) r.h = 10;\n8) console.log(r.area, r.perimeter);"
+  "explanation": "getter 는 괄호 없이 rect.area 처럼 읽고, 읽을 때마다 새로 계산하므로 width 를 바꾸면 결과도 바뀌어요.\n\n올바른 순서:\n1) const rect = new Rectangle(3, 4);\n2) console.log(rect.area);\n3) rect.width = 5;\n4) const after = rect.area;\n5) console.log(after);"
  },
  {
   "id": "js-47-2-blank-1",
   "type": "blank",
-  "title": "계산된 속성 빈칸",
-  "description": "넓이를 계산하는 getter area 를 만들도록 빈칸을 채우세요.",
+  "title": "접근자 빈칸",
+  "description": "area 를 getter 로 만들도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-2",
   "content": {
-   "template": "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  {{1}}) {\n    return this.w * this.h;\n  }\n}\nconsole.log(new Rect(2, 3).area);",
+   "template": "class Rectangle {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  {{1}} area() {\n    return this.width * this.height;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "get area(",
-      "get area ("
+      "get"
      ],
-     "hint": "읽을 때 실행되는 키워드, 속성 이름, 여는 괄호"
+     "hint": "읽기 접근자 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"get area(\"예요. get 을 붙이면 area 를 읽을 때마다 메서드가 실행되어 넓이를 계산해요."
+  "explanation": "정답은 \"get\"이에요. get 을 붙이면 메서드를 속성처럼 읽을 수 있어요."
  },
  {
   "id": "js-47-2-blank-2",
   "type": "blank",
-  "title": "넓이 계산식 빈칸",
-  "description": "저장된 가로와 세로를 곱해 넓이를 돌려주도록 빈칸을 채우세요.",
+  "title": "넓이 빈칸",
+  "description": "가로와 세로를 곱하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-2",
   "content": {
-   "template": "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area() {\n    return {{1}};\n  }\n}\nconsole.log(new Rect(2, 3).area);",
+   "template": "get area() {\n  return this.width * this.{{1}};\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "this.w * this.h",
-      "this.w*this.h",
-      "this.h * this.w",
-      "this.h*this.w"
+      "height"
      ],
-     "hint": "this 로 w 와 h 를 읽어 곱하기"
+     "hint": "세로 속성 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"this.w * this.h\"예요. 생성자에서 저장한 값은 this.w, this.h 로 읽어요."
+  "explanation": "정답은 \"height\"예요. 넓이는 width * height 예요."
  },
  {
   "id": "js-47-2-short-3",
   "type": "short",
-  "title": "계산된 속성 읽기",
-  "description": "getter 로 만든 넓이를 속성처럼 읽어 출력하도록 빈칸(___)에 알맞은 것을 쓰세요.",
+  "title": "getter 읽는 식 쓰기",
+  "description": "rect 객체의 area getter 를 호출 괄호 없이 읽는 식을 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-2",
   "content": {
-   "code": "class Rect {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  get area() {\n    return this.w * this.h;\n  }\n}\nconst r = new Rect(4, 5);\nconsole.log(r.___);",
+   "code": "class Rectangle {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  get area() {\n    return this.width * this.height;\n  }\n}\nconst rect = new Rectangle(3, 4);\nconsole.log(___);",
    "answer": [
-    "area"
+    "rect.area"
    ]
   },
-  "explanation": "정답은 \"area\"예요. getter 는 메서드처럼 만들지만 r.area 처럼 괄호 없이 속성처럼 읽어요. r.area() 로 부르면 오류가 나요."
+  "explanation": "정답은 \"rect.area\"예요. getter 는 속성처럼 괄호 없이 읽어요. rect.area() 로 부르면 오류가 나요."
  },
  {
   "id": "js-47-2-code-1",
   "type": "code",
-  "title": "넓이를 계산하는 getter 만들기",
-  "description": "Rect 클래스의 constructor(width, height) 에서 this.width 와 this.height 를 저장하고, 두 값을 곱해 넓이를 돌려주는 getter area 를 만드세요. new Rect(4, 5) 로 사각형을 만들어 area 를 괄호 없이 읽어 출력하세요. (20 이 출력돼요)",
+  "title": "area getter 만들기",
+  "description": "Rectangle 클래스의 constructor(width, height) 에서 this.width 와 this.height 를 저장하세요. get area() 에서 두 값을 곱해 반환하고, new Rectangle(3, 4) 로 만든 rect 의 rect.area 를 출력하세요. (출력: 12)",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-2",
   "content": {
-   "starter_code": "// width 와 height 로 넓이를 계산하는 getter 를 만드세요\n",
+   "starter_code": "// Rectangle 클래스에 area getter 를 만들어 보세요\n",
    "checks": [
     {
-     "pattern": "this\\.width\\s*=[\\s\\S]*this\\.height\\s*=|this\\.height\\s*=[\\s\\S]*this\\.width\\s*=",
-     "message": "생성자에서 this.width 와 this.height 를 저장해요"
+     "pattern": "\\bclass\\s+Rectangle\\b",
+     "message": "class Rectangle 을 선언해요"
     },
     {
-     "pattern": "\\bget\\s+area\\s*\\(\\s*\\)",
-     "message": "get area() 로 getter 를 만들어요"
+     "pattern": "this\\.width\\s*=\\s*width",
+     "message": "this.width 에 width 를 저장해요"
     },
     {
-     "pattern": "return\\s+\\(?\\s*(this\\.width\\s*\\*\\s*this\\.height|this\\.height\\s*\\*\\s*this\\.width)",
-     "message": "this.width * this.height 를 돌려줘요"
+     "pattern": "this\\.height\\s*=\\s*height",
+     "message": "this.height 에 height 를 저장해요"
     },
     {
-     "pattern": "\\bnew\\s+Rect\\s*\\(\\s*4\\s*,\\s*5\\s*\\)",
-     "message": "new Rect(4, 5) 로 사각형을 만들어요"
+     "pattern": "\\bget\\s+area\\s*\\(\\s*\\)\\s*\\{",
+     "message": "get area() { ... } 로 getter 를 만들어요"
     },
     {
-     "pattern": "\\.area\\b(?!\\s*\\()",
-     "message": "area 는 괄호 없이 속성처럼 읽어요"
+     "pattern": "return\\s+this\\.(width\\s*\\*\\s*this\\.height|height\\s*\\*\\s*this\\.width)",
+     "message": "getter 에서 this.width * this.height 를 반환해요"
+    },
+    {
+     "pattern": "new\\s+Rectangle\\s*\\(\\s*3\\s*,\\s*4\\s*\\)",
+     "message": "new Rectangle(3, 4) 로 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*\\w+\\.area\\s*\\)",
+     "message": "괄호 없이 rect.area 를 출력해요"
     }
    ],
-   "solution": "class Rect {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  get area() {\n    return this.width * this.height;\n  }\n}\n\nconst r = new Rect(4, 5);\nconsole.log(r.area);"
+   "solution": "class Rectangle {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  get area() {\n    return this.width * this.height;\n  }\n}\nconst rect = new Rectangle(3, 4);\nconsole.log(rect.area);"
   },
-  "explanation": "넓이처럼 다른 값으로 구할 수 있는 값은 저장하지 않고 getter 로 필요할 때 계산하면, 가로나 세로가 바뀌어도 항상 맞는 값을 얻어요.\n\n모범 답안:\nclass Rect {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  get area() {\n    return this.width * this.height;\n  }\n}\n\nconst r = new Rect(4, 5);\nconsole.log(r.area);"
+  "explanation": "getter 는 저장된 값으로 계산한 결과를 속성처럼 보여 줘서, 따로 넓이를 저장하지 않아도 돼요.\n\n모범 답안:\nclass Rectangle {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n  get area() {\n    return this.width * this.height;\n  }\n}\nconst rect = new Rectangle(3, 4);\nconsole.log(rect.area);"
  },
  {
   "id": "js-47-3-mcq-1",
   "type": "mcq",
-  "title": "setter 검사 개념",
-  "description": "setter 안에서 할 수 있는 일로 알맞은 것은 무엇일까요?",
+  "title": "유효성 검사 개념",
+  "description": "setter 가 음수 입력을 무시하도록 만들었을 때, 음수를 대입하면 기존 값은 어떻게 되나요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5514,20 +5492,20 @@
   "lessonId": "js-47-3",
   "content": {
    "choices": [
-    "넣으려는 값을 검사해 잘못되면 오류를 던지거나, 값을 바꿀 때 기록을 남기는 등 다른 동작을 함께 할 수 있다",
-    "setter 안에서는 if 문을 쓸 수 없다",
-    "setter 에는 값을 저장하는 한 줄만 쓸 수 있다",
-    "setter 에서 오류를 던지면 값이 자동으로 0 으로 저장된다"
+    "음수로 바뀌어요",
+    "0 으로 바뀌어요",
+    "기존 값이 그대로 유지돼요",
+    "undefined 가 돼요"
    ],
-   "answer": 0
+   "answer": 2
   },
-  "explanation": "정답은 \"넣으려는 값을 검사해 잘못되면 오류를 던지거나, 값을 바꿀 때 기록을 남기는 등 다른 동작을 함께 할 수 있다\"예요. setter 도 메서드라서 저장하기 전에 검사하거나 다른 일을 함께 할 수 있어요."
+  "explanation": "정답은 \"기존 값이 그대로 유지돼요\"예요. 검사를 통과하지 못하면 저장 코드가 실행되지 않아요."
  },
  {
   "id": "js-47-3-mcq-2",
   "type": "mcq",
-  "title": "음수 막는 setter 올바른 코드",
-  "description": "age 에 음수를 넣으면 오류를 던지고, 아니면 this._age 에 저장하는 올바른 setter 는 무엇일까요?",
+  "title": "유효성 검사 올바른 코드",
+  "description": "값이 0 이상일 때만 _age 에 저장하는 올바른 setter 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5535,20 +5513,20 @@
   "lessonId": "js-47-3",
   "content": {
    "choices": [
-    "set age(v) {\n  if (v < 0) throw new Error(\"음수 불가\");\n  this.age = v;\n}",
-    "set age(v) {\n  this._age = v;\n  if (v < 0) throw new Error(\"음수 불가\");\n}",
-    "set age(v) {\n  if (v < 0) throw new Error(\"음수 불가\");\n  this._age = v;\n}",
-    "set age(v) {\n  if (v > 0) throw new Error(\"음수 불가\");\n  this._age = v;\n}"
+    "set age(value) {\n  if (value >= 0) this.age = value;\n}",
+    "set age() {\n  if (value >= 0) this._age = value;\n}",
+    "set age(value) {\n  if (value < 0) this._age = value;\n}",
+    "set age(value) {\n  if (value >= 0) this._age = value;\n}"
    ],
-   "answer": 2
+   "answer": 3
   },
-  "explanation": "정답은 세 번째 코드예요. 저장하기 전에 먼저 검사해야 음수가 들어가지 않아요. setter 안에서 this.age = v 를 쓰면 setter 가 자기 자신을 계속 불러서 오류가 나니, 실제 값은 _age 처럼 다른 이름에 저장해요."
+  "explanation": "정답은 네 번째 코드예요. setter 는 값 하나를 매개변수로 받고, 실제 값은 _age 에 저장해요. this.age 에 대입하면 setter 가 자기 자신을 계속 불러요."
  },
  {
   "id": "js-47-3-mcq-3",
   "type": "mcq",
-  "title": "음수 막는 setter 실행 결과",
-  "description": "다음 코드를 실행하면 어떻게 될까요?\nclass Person {\n  set age(v) {\n    if (v < 0) throw new Error(\"음수 불가\");\n    this._age = v;\n  }\n  get age() {\n    return this._age;\n  }\n}\nconst p = new Person();\np.age = 10;\nconsole.log(p.age);\np.age = -5;\nconsole.log(p.age);",
+  "title": "유효성 검사 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Profile {\n  constructor() {\n    this._age = 0;\n  }\n  get age() {\n    return this._age;\n  }\n  set age(value) {\n    if (value >= 0) {\n      this._age = value;\n    }\n  }\n}\nconst p = new Profile();\np.age = 20;\np.age = -1;\nconsole.log(p.age);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5556,20 +5534,20 @@
   "lessonId": "js-47-3",
   "content": {
    "choices": [
-    "10, -5 가 차례로 출력된다",
-    "10 이 두 번 출력된다",
-    "아무것도 출력되지 않고 바로 오류가 난다",
-    "10 이 출력된 뒤 \"음수 불가\" 오류가 나며 멈춘다"
+    "20",
+    "-1",
+    "0",
+    "undefined"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 \"10 이 출력된 뒤 \"음수 불가\" 오류가 나며 멈춘다\"예요. 10 은 검사를 통과해 저장되고 출력돼요. -5 를 넣을 때 setter 가 throw 로 오류를 던지면 프로그램이 그 자리에서 멈춰요."
+  "explanation": "정답은 \"20\"이에요. 20 은 저장되고, -1 은 0 이상이 아니라서 무시돼요."
  },
  {
   "id": "js-47-3-parsons-1",
   "type": "parsons",
-  "title": "음수 막는 setter 순서 맞추기 1",
-  "description": "음수가 들어오면 오류를 던지고, 아니면 _age 에 저장하는 setter age 를 만들도록 조각을 놓으세요.",
+  "title": "유효성 검사 순서 맞추기 1",
+  "description": "생성자에서 초깃값 0 을 두고 age getter 를 만드세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5577,10 +5555,38 @@
   "lessonId": "js-47-3",
   "content": {
    "fragments": [
-    "  if (v < 0) throw new Error(\"음수 불가\");",
-    "set age(v) {",
-    "}",
-    "  this._age = v;"
+    "class Profile {",
+    "    this._age = 0;\n  }",
+    "    return this._age;",
+    "  get age() {",
+    "  constructor() {"
+   ],
+   "answer_order": [
+    0,
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  "explanation": "실제 값은 _age 에 두고, getter 가 그 값을 돌려줘요.\n\n올바른 순서:\n1) class Profile {\n2)   constructor() {\n3)     this._age = 0;\n  }\n4)   get age() {\n5)     return this._age;"
+ },
+ {
+  "id": "js-47-3-parsons-2",
+  "type": "parsons",
+  "title": "유효성 검사 순서 맞추기 2",
+  "description": "setter 에서 음수면 먼저 return 하고, 아니면 저장하세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-47-3",
+  "content": {
+   "fragments": [
+    "    if (value < 0) {",
+    "  set age(value) {",
+    "    this._age = value;\n  }",
+    "      return;\n    }"
    ],
    "answer_order": [
     1,
@@ -5589,45 +5595,13 @@
     2
    ]
   },
-  "explanation": "값을 저장하기 전에 먼저 검사해야 잘못된 값이 들어가지 않아요.\n\n올바른 순서:\n1) set age(v) {\n2)   if (v < 0) throw new Error(\"음수 불가\");\n3)   this._age = v;\n4) }"
- },
- {
-  "id": "js-47-3-parsons-2",
-  "type": "parsons",
-  "title": "부수 효과 순서 맞추기 2",
-  "description": "나이를 바꿀 때마다 \"나이 변경: 30\" 처럼 기록을 출력한 뒤 저장하는 setter 를 가진 Person 클래스를 만들고, 나이에 30 을 넣도록 조각을 놓으세요.",
-  "reward": 35,
-  "difficulty": 2,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-47-3",
-  "content": {
-   "fragments": [
-    "const p = new Person();",
-    "p.age = 30;",
-    "  set age(v) {",
-    "    console.log(`나이 변경: ${v}`);",
-    "  }\n}",
-    "class Person {",
-    "    this._age = v;"
-   ],
-   "answer_order": [
-    5,
-    2,
-    3,
-    6,
-    4,
-    0,
-    1
-   ]
-  },
-  "explanation": "p.age = 30 만 했는데도 setter 가 실행되어 출력까지 함께 해요. 이렇게 값 저장과 함께 일어나는 동작을 부수 효과라고 해요.\n\n올바른 순서:\n1) class Person {\n2)   set age(v) {\n3)     console.log(`나이 변경: ${v}`);\n4)     this._age = v;\n5)   }\n}\n6) const p = new Person();\n7) p.age = 30;"
+  "explanation": "저장하기 전에 검사해야 잘못된 값이 들어가지 않아요.\n\n올바른 순서:\n1)   set age(value) {\n2)     if (value < 0) {\n3)       return;\n    }\n4)     this._age = value;\n  }"
  },
  {
   "id": "js-47-3-parsons-3",
   "type": "parsons",
-  "title": "음수 막는 setter 순서 맞추기 3",
-  "description": "_age = 0 으로 시작하는 Person 클래스에서, setter 가 음수면 오류를 던지고, 아니면 \"나이 변경: 0 → 20\" 처럼 바뀌기 전 값과 새 값을 출력한 다음 저장하게 하세요. 그리고 나이에 20 을 넣도록 조각을 놓으세요.",
+  "title": "유효성 검사 순서 맞추기 3",
+  "description": "Profile 이 위에 정의되어 있어요. 정상 값 대입과 출력, 음수 대입, 최종 값 출력 순서로 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -5635,139 +5609,143 @@
   "lessonId": "js-47-3",
   "content": {
    "fragments": [
-    "class Person {",
-    "    this._age = v;",
-    "    if (v < 0) throw new Error(\"음수 불가\");",
-    "  set age(v) {",
-    "const p = new Person();",
-    "  }\n}",
+    "console.log(\"최종\", p.age);",
+    "console.log(p.age);",
+    "p.age = -1;",
     "p.age = 20;",
-    "  _age = 0;",
-    "    console.log(`나이 변경: ${this._age} → ${v}`);"
+    "const p = new Profile();"
    ],
    "answer_order": [
-    0,
-    7,
-    3,
-    2,
-    8,
-    1,
-    5,
     4,
-    6
+    3,
+    1,
+    2,
+    0
    ]
   },
-  "explanation": "검사를 맨 앞에 두면 잘못된 값일 때 기록도 저장도 하지 않아요. 바뀌기 전 값을 출력하려면 저장하기 전에 출력해야 해요.\n\n올바른 순서:\n1) class Person {\n2)   _age = 0;\n3)   set age(v) {\n4)     if (v < 0) throw new Error(\"음수 불가\");\n5)     console.log(`나이 변경: ${this._age} → ${v}`);\n6)     this._age = v;\n7)   }\n}\n8) const p = new Person();\n9) p.age = 20;"
+  "explanation": "음수 대입은 setter 가 무시하므로 마지막에 20 이 출력돼요.\n\n올바른 순서:\n1) const p = new Profile();\n2) p.age = 20;\n3) console.log(p.age);\n4) p.age = -1;\n5) console.log(\"최종\", p.age);"
  },
  {
   "id": "js-47-3-blank-1",
   "type": "blank",
-  "title": "나이 setter 빈칸",
-  "description": "p.age 에 값을 넣을 때 실행되는 setter 를 만들도록 빈칸을 채우세요.",
+  "title": "선언 빈칸",
+  "description": "age 를 setter 로 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-3",
   "content": {
-   "template": "class Person {\n  {{1}}v) {\n    if (v < 0) throw new Error(\"음수 불가\");\n    this._age = v;\n  }\n}\nconst p = new Person();\np.age = 20;\nconsole.log(p._age);",
+   "template": "{{1}} age(value) {\n  if (value >= 0) {\n    this._age = value;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "set age(",
-      "set age ("
+      "set"
      ],
-     "hint": "쓸 때 실행되는 키워드, 속성 이름, 여는 괄호"
+     "hint": "쓰기 접근자 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"set age(\"예요. set 을 붙이면 p.age = 값 을 할 때 이 메서드가 실행되어 값을 검사할 수 있어요."
+  "explanation": "정답은 \"set\"이에요. set 을 붙이면 p.age = 값 처럼 대입할 때 이 메서드가 실행돼요."
  },
  {
   "id": "js-47-3-blank-2",
   "type": "blank",
-  "title": "오류 던지기 빈칸",
-  "description": "음수가 들어오면 오류를 일으켜 멈추도록 빈칸을 채우세요.",
+  "title": "검사 빈칸",
+  "description": "0 이상인 값만 통과하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-3",
   "content": {
-   "template": "class Person {\n  set age(v) {\n    if (v < 0) {{1}} new Error(\"음수 불가\");\n    this._age = v;\n  }\n}\nconst p = new Person();\np.age = 15;\nconsole.log(p._age);",
+   "template": "set age(value) {\n  if (value >= {{1}}) {\n    this._age = value;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "throw"
+      "0"
      ],
-     "hint": "오류를 던지는 키워드"
+     "hint": "허용하는 가장 작은 나이"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"throw\"예요. throw new Error(\"메시지\") 를 실행하면 오류가 나서 그 아래 저장 코드는 실행되지 않아요."
+  "explanation": "정답은 \"0\"이에요. value >= 0 이면 음수는 걸러져요."
  },
  {
-  "id": "js-47-3-short-3",
-  "type": "short",
-  "title": "오류 클래스 이름 쓰기",
-  "description": "음수가 들어오면 오류 객체를 만들어 던지려고 해요. 빈칸(___)에 오류 객체를 만드는 기본 클래스 이름을 쓰세요.",
-  "reward": 30,
+  "id": "js-47-3-blank-3",
+  "type": "blank",
+  "title": "저장 빈칸",
+  "description": "검사를 통과한 값을 저장하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-3",
   "content": {
-   "code": "class Person {\n  set age(v) {\n    if (v < 0) throw new ___(\"음수 불가\");\n    this._age = v;\n  }\n}\nconst p = new Person();\np.age = 7;\nconsole.log(p._age);",
-   "answer": [
-    "Error",
-    "RangeError"
+   "template": "set age(value) {\n  if (value >= 0) {\n    this._age = {{1}};\n  }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "value"
+     ],
+     "hint": "setter 가 받은 매개변수"
+    }
    ]
   },
-  "explanation": "정답은 \"Error\"예요. new Error(\"메시지\") 로 오류 객체를 만들고 throw 로 던지면, 메시지와 함께 프로그램이 멈춰요."
+  "explanation": "정답은 \"value\"예요. 대입한 값이 setter 의 매개변수 value 로 들어와요."
  },
  {
   "id": "js-47-3-code-1",
   "type": "code",
-  "title": "setter 에서 음수 막기",
-  "description": "Person 클래스에 set age(v) 를 만들어, v 가 0 보다 작으면 throw new Error(\"음수 불가\") 로 오류를 던지고, 아니면 this._age 에 저장하세요. get age() 는 this._age 를 돌려주게 하세요. 객체를 만들어 age 에 20 을 넣고 age 를 출력하세요.",
+  "title": "나이 setter 로 검사하기",
+  "description": "Profile 클래스의 constructor 에서 this._age 를 0 으로 두세요. get age() 는 this._age 를 반환하고, set age(value) 는 value 가 0 이상일 때만 this._age 에 저장하세요. p.age = 20 을 넣은 뒤 p.age = -1 을 대입하고 p.age 를 출력하세요. (출력: 20)",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-47-3",
   "content": {
-   "starter_code": "// setter 에서 음수를 막으세요\n",
+   "starter_code": "// Profile 클래스에 age getter 와 setter 를 만들어 보세요\n",
    "checks": [
     {
-     "pattern": "\\bset\\s+age\\s*\\(\\s*\\w+\\s*\\)",
-     "message": "set age(v) 로 setter 를 만들어요"
+     "pattern": "\\bclass\\s+Profile\\b",
+     "message": "class Profile 을 선언해요"
     },
     {
-     "pattern": "\\bif\\s*\\(\\s*\\w+\\s*<\\s*0\\s*\\)|\\bif\\s*\\(\\s*0\\s*>\\s*\\w+\\s*\\)",
-     "message": "if (v < 0) 로 음수인지 검사해요"
+     "pattern": "this\\._age\\s*=\\s*0\\b",
+     "message": "this._age 를 0 으로 시작해요"
     },
     {
-     "pattern": "\\bthrow\\s+new\\s+\\w*Error\\s*\\(",
-     "message": "throw new Error(...) 로 오류를 던져요"
+     "pattern": "\\bget\\s+age\\s*\\(\\s*\\)\\s*\\{\\s*return\\s+this\\._age",
+     "message": "get age() 에서 this._age 를 반환해요"
     },
     {
-     "pattern": "this\\._age\\s*=[^=]",
-     "message": "검사를 통과한 값은 this._age 에 저장해요"
+     "pattern": "\\bset\\s+age\\s*\\(\\s*\\w+\\s*\\)\\s*\\{",
+     "message": "set age(value) { ... } 로 setter 를 만들어요"
     },
     {
-     "pattern": "\\bget\\s+age\\s*\\(\\s*\\)\\s*\\{[^}]*\\breturn\\s+this\\._age\\b",
-     "message": "get age() 에서 this._age 를 돌려줘요"
+     "pattern": "\\bif\\s*\\(\\s*\\w+\\s*>=\\s*0\\s*\\)|\\bif\\s*\\(\\s*0\\s*<=\\s*\\w+\\s*\\)",
+     "message": "setter 에서 if 로 0 이상인지 검사해요"
     },
     {
      "pattern": "\\.age\\s*=\\s*20\\b",
-     "message": "age 에 20 을 넣어요"
+     "message": "age 에 20 을 대입해요"
+    },
+    {
+     "pattern": "\\.age\\s*=\\s*-\\s*1\\b",
+     "message": "age 에 -1 을 대입해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*\\w+\\.age\\s*\\)",
+     "message": "age 를 출력해요"
     }
    ],
-   "solution": "class Person {\n  set age(v) {\n    if (v < 0) throw new Error(\"음수 불가\");\n    this._age = v;\n  }\n  get age() {\n    return this._age;\n  }\n}\n\nconst p = new Person();\np.age = 20;\nconsole.log(p.age);"
+   "solution": "class Profile {\n  constructor() {\n    this._age = 0;\n  }\n  get age() {\n    return this._age;\n  }\n  set age(value) {\n    if (value >= 0) {\n      this._age = value;\n    }\n  }\n}\nconst p = new Profile();\np.age = 20;\np.age = -1;\nconsole.log(p.age);"
   },
-  "explanation": "setter 안에서 값을 먼저 검사하면, 잘못된 값이 객체에 저장되는 것을 막을 수 있어요.\n\n모범 답안:\nclass Person {\n  set age(v) {\n    if (v < 0) throw new Error(\"음수 불가\");\n    this._age = v;\n  }\n  get age() {\n    return this._age;\n  }\n}\n\nconst p = new Person();\np.age = 20;\nconsole.log(p.age);"
+  "explanation": "setter 에서 값을 검사하면 객체에 잘못된 값이 저장되는 것을 막을 수 있어요.\n\n모범 답안:\nclass Profile {\n  constructor() {\n    this._age = 0;\n  }\n  get age() {\n    return this._age;\n  }\n  set age(value) {\n    if (value >= 0) {\n      this._age = value;\n    }\n  }\n}\nconst p = new Profile();\np.age = 20;\np.age = -1;\nconsole.log(p.age);"
  },
  {
   "id": "js-47-4-mcq-1",
@@ -6538,8 +6516,8 @@
  {
   "id": "js-48-3-mcq-1",
   "type": "mcq",
-  "title": "객체 조합 개념",
-  "description": "Robot 이 Arm, Leg 같은 작은 객체를 속성으로 조합해 만들어질 때의 장점으로 알맞은 것은 무엇일까요?",
+  "title": "객체 구성 개념",
+  "description": "Robot 이 Arm 객체와 Leg 객체를 속성으로 가지는 관계는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6547,20 +6525,20 @@
   "lessonId": "js-48-3",
   "content": {
    "choices": [
-    "팔이나 다리 객체만 다른 것으로 바꿔 끼워 기능을 쉽게 바꿀 수 있다",
-    "Robot 은 Arm 과 Leg 를 모두 extends 로 상속해야 한다",
-    "작은 객체를 쓰면 메서드를 만들 수 없다",
-    "조합한 객체는 나중에 바꿀 수 없다"
+    "상속(is-a) 관계",
+    "구성(has-a) 관계",
+    "오버라이딩 관계",
+    "관계가 없어요"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"팔이나 다리 객체만 다른 것으로 바꿔 끼워 기능을 쉽게 바꿀 수 있다\"예요. 작은 객체를 조합하면 부품을 갈아 끼우듯 기능을 유연하게 바꿀 수 있어요. JavaScript 클래스는 두 개를 동시에 extends 할 수도 없어요."
+  "explanation": "정답은 \"구성(has-a) 관계\"예요. 로봇은 팔과 다리를 \"가지고\" 있으므로 다른 객체를 속성으로 저장해요."
  },
  {
   "id": "js-48-3-mcq-2",
   "type": "mcq",
-  "title": "객체 조합 올바른 코드",
-  "description": "Arm 과 Leg 클래스가 이미 있을 때, 둘을 조합해 Robot 을 만드는 올바른 코드는 무엇일까요?",
+  "title": "객체 구성 올바른 코드",
+  "description": "완성된 Arm 과 Leg 객체를 Robot 에 전달하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6568,20 +6546,20 @@
   "lessonId": "js-48-3",
   "content": {
    "choices": [
-    "class Robot extends Arm, Leg {}",
-    "class Robot {\n  constructor() {\n    this.arm = Arm();\n    this.leg = Leg();\n  }\n}",
-    "class Robot {\n  constructor() {\n    arm = new Arm();\n    leg = new Leg();\n  }\n}",
-    "class Robot {\n  constructor() {\n    this.arm = new Arm();\n    this.leg = new Leg();\n  }\n}"
+    "const robot = new Robot(Arm, Leg);",
+    "const robot = new Robot(new Arm, \"Leg\");",
+    "const robot = new Robot(new Arm(), new Leg());",
+    "const robot = Robot(new Arm(), new Leg());"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 네 번째 코드예요. 부품 객체는 new 로 만들어 this.arm, this.leg 속성에 넣어요. 클래스는 new 없이 부를 수 없고, extends 뒤에는 클래스를 하나만 쓸 수 있어요."
+  "explanation": "정답은 세 번째 코드예요. new 로 만든 인스턴스를 넘겨야 하고, Robot 도 new 로 만들어요."
  },
  {
   "id": "js-48-3-mcq-3",
   "type": "mcq",
-  "title": "객체 조합 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Arm {\n  use() {\n    return \"잡기\";\n  }\n}\nclass Leg {\n  use() {\n    return \"걷기\";\n  }\n}\nclass Robot {\n  constructor() {\n    this.arm = new Arm();\n    this.leg = new Leg();\n  }\n  act() {\n    return `${this.leg.use()} 후 ${this.arm.use()}`;\n  }\n}\nconsole.log(new Robot().act());",
+  "title": "객체 구성 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Arm {\n  move() {\n    return \"팔\";\n  }\n}\nclass Leg {\n  move() {\n    return \"다리\";\n  }\n}\nclass Robot {\n  constructor(arm, leg) {\n    this.arm = arm;\n    this.leg = leg;\n  }\n}\nconst robot = new Robot(new Arm(), new Leg());\nconsole.log(robot.arm.move());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -6589,20 +6567,20 @@
   "lessonId": "js-48-3",
   "content": {
    "choices": [
-    "잡기 후 걷기",
-    "걷기 후 잡기",
-    "undefined 후 undefined",
-    "오류가 난다"
+    "다리",
+    "undefined",
+    "Robot",
+    "팔"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 \"걷기 후 잡기\"예요. act() 는 먼저 다리 객체의 use() 로 \"걷기\", 그다음 팔 객체의 use() 로 \"잡기\" 를 받아 이어 붙여요."
+  "explanation": "정답은 \"팔\"이에요. robot.arm 은 Arm 인스턴스라서 Arm 의 move() 가 실행돼요."
  },
  {
   "id": "js-48-3-parsons-1",
   "type": "parsons",
-  "title": "객체 조합 순서 맞추기 1",
-  "description": "Arm 과 Leg 클래스가 이미 있을 때, 생성자에서 팔(arm)을 먼저, 다리(leg)를 다음에 만들어 가지는 Robot 클래스를 만들도록 조각을 놓으세요.",
+  "title": "객체 구성 순서 맞추기 1",
+  "description": "Arm 과 Leg 를 정의한 뒤 각각 인스턴스를 만드세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -6610,27 +6588,27 @@
   "lessonId": "js-48-3",
   "content": {
    "fragments": [
-    "    this.leg = new Leg();",
-    "  constructor() {",
-    "class Robot {",
-    "  }\n}",
-    "    this.arm = new Arm();"
+    "class Leg {",
+    "class Arm {",
+    "  move() { return \"다리\"; }\n}",
+    "const arm = new Arm();",
+    "  move() { return \"팔\"; }\n}"
    ],
    "answer_order": [
-    2,
     1,
     4,
     0,
+    2,
     3
    ]
   },
-  "explanation": "Robot 은 Arm 과 Leg 객체를 속성으로 가져서 여러 부품을 하나로 조합해요.\n\n올바른 순서:\n1) class Robot {\n2)   constructor() {\n3)     this.arm = new Arm();\n4)     this.leg = new Leg();\n5)   }\n}"
+  "explanation": "부품 클래스를 먼저 정의해야 인스턴스를 만들 수 있어요.\n\n올바른 순서:\n1) class Arm {\n2)   move() { return \"팔\"; }\n}\n3) class Leg {\n4)   move() { return \"다리\"; }\n}\n5) const arm = new Arm();"
  },
  {
   "id": "js-48-3-parsons-2",
   "type": "parsons",
-  "title": "객체 조합 순서 맞추기 2",
-  "description": "Arm, Leg 순서로 부품 클래스를 만들고, 두 부품을 가지는 Robot 을 만든 뒤 팔과 다리의 use() 결과를 출력하도록 조각을 놓으세요.",
+  "title": "객체 구성 순서 맞추기 2",
+  "description": "Robot 생성자에서 받은 두 객체를 저장하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -6638,31 +6616,25 @@
   "lessonId": "js-48-3",
   "content": {
    "fragments": [
-    "const robot = new Robot();",
-    "class Arm { use() { return \"잡기\"; } }",
-    "class Leg { use() { return \"걷기\"; } }",
     "class Robot {",
-    "}",
-    "console.log(robot.arm.use(), robot.leg.use());",
-    "  constructor() { this.arm = new Arm(); this.leg = new Leg(); }"
+    "    this.leg = leg;\n  }\n}",
+    "  constructor(arm, leg) {",
+    "    this.arm = arm;"
    ],
    "answer_order": [
-    1,
+    0,
     2,
     3,
-    6,
-    4,
-    0,
-    5
+    1
    ]
   },
-  "explanation": "robot.arm, robot.leg 로 조합된 부품 객체를 꺼내 각자의 메서드를 불러요.\n\n올바른 순서:\n1) class Arm { use() { return \"잡기\"; } }\n2) class Leg { use() { return \"걷기\"; } }\n3) class Robot {\n4)   constructor() { this.arm = new Arm(); this.leg = new Leg(); }\n5) }\n6) const robot = new Robot();\n7) console.log(robot.arm.use(), robot.leg.use());"
+  "explanation": "다른 객체를 속성에 저장하면 그 객체의 메서드를 나중에 쓸 수 있어요.\n\n올바른 순서:\n1) class Robot {\n2)   constructor(arm, leg) {\n3)     this.arm = arm;\n4)     this.leg = leg;\n  }\n}"
  },
  {
   "id": "js-48-3-parsons-3",
   "type": "parsons",
-  "title": "객체 조합 순서 맞추기 3",
-  "description": "Arm, LaserArm 순서로 부품 클래스를 만들고, 기본 팔을 가진 Robot 을 만든 다음 팔을 LaserArm 으로 바꿔 끼워 \"레이저 발사\" 를 출력하도록 조각을 놓으세요.",
+  "title": "객체 구성 순서 맞추기 3",
+  "description": "세 클래스가 위에 정의되어 있어요. 부품을 만들고 Robot 을 조립한 뒤 두 move() 를 호출하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -6670,135 +6642,153 @@
   "lessonId": "js-48-3",
   "content": {
    "fragments": [
-    "robot.arm = new LaserArm();",
-    "class LaserArm { use() { return \"레이저 발사\"; } }",
-    "class Robot {",
-    "class Arm { use() { return \"잡기\"; } }",
-    "const robot = new Robot();",
-    "  constructor() { this.arm = new Arm(); }",
-    "console.log(robot.arm.use());",
-    "}"
+    "const leg = new Leg();",
+    "console.log(robot.leg.move());",
+    "const robot = new Robot(arm, leg);",
+    "console.log(robot.arm.move());",
+    "const arm = new Arm();"
    ],
    "answer_order": [
-    3,
-    1,
-    2,
-    5,
-    7,
     4,
     0,
-    6
+    2,
+    3,
+    1
    ]
   },
-  "explanation": "조합한 부품은 속성이라서 나중에 다른 객체로 바꿔 끼울 수 있어요. 상속이라면 이렇게 실행 중에 기능을 바꾸기 어려워요.\n\n올바른 순서:\n1) class Arm { use() { return \"잡기\"; } }\n2) class LaserArm { use() { return \"레이저 발사\"; } }\n3) class Robot {\n4)   constructor() { this.arm = new Arm(); }\n5) }\n6) const robot = new Robot();\n7) robot.arm = new LaserArm();\n8) console.log(robot.arm.use());"
+  "explanation": "부품을 먼저 만들어야 Robot 에 전달할 수 있어요.\n\n올바른 순서:\n1) const arm = new Arm();\n2) const leg = new Leg();\n3) const robot = new Robot(arm, leg);\n4) console.log(robot.arm.move());\n5) console.log(robot.leg.move());"
  },
  {
   "id": "js-48-3-blank-1",
   "type": "blank",
-  "title": "팔 속성 빈칸",
-  "description": "Robot 이 Arm 객체를 arm 속성으로 가지도록 빈칸을 채우세요.",
+  "title": "팔 저장 빈칸",
+  "description": "받은 팔 객체를 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-48-3",
   "content": {
-   "template": "class Arm {\n  use() {\n    return \"잡기\";\n  }\n}\nclass Leg {\n  use() {\n    return \"걷기\";\n  }\n}\nclass Robot {\n  constructor() {\n    {{1}} = new Arm();\n    this.leg = new Leg();\n  }\n}\nconsole.log(new Robot().arm.use());",
+   "template": "class Robot {\n  constructor(arm, leg) {\n    this.arm = {{1}};\n    this.leg = leg;\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "this.arm"
+      "arm"
      ],
-     "hint": "객체 자신을 가리키는 키워드와 속성 이름 arm"
+     "hint": "팔 매개변수 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"this.arm\"예요. this.arm 에 Arm 객체를 넣어야 robot.arm 으로 꺼내 쓸 수 있어요."
+  "explanation": "정답은 \"arm\"이에요. 매개변수로 받은 Arm 객체를 this.arm 에 저장해요."
  },
  {
   "id": "js-48-3-blank-2",
   "type": "blank",
-  "title": "다리 속성 빈칸",
-  "description": "Robot 이 Leg 객체를 leg 속성으로 가지도록 빈칸을 채우세요.",
+  "title": "다리 저장 빈칸",
+  "description": "받은 다리 객체를 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-48-3",
   "content": {
-   "template": "class Arm {\n  use() {\n    return \"잡기\";\n  }\n}\nclass Leg {\n  use() {\n    return \"걷기\";\n  }\n}\nclass Robot {\n  constructor() {\n    this.arm = new Arm();\n    {{1}} = new Leg();\n  }\n}\nconsole.log(new Robot().leg.use());",
+   "template": "class Robot {\n  constructor(arm, leg) {\n    this.arm = arm;\n    this.leg = {{1}};\n  }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "this.leg"
+      "leg"
      ],
-     "hint": "객체 자신을 가리키는 키워드와 속성 이름 leg"
+     "hint": "다리 매개변수 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"this.leg\"예요. 여러 부품 객체를 각각 다른 속성에 넣어 하나의 로봇으로 조합해요."
+  "explanation": "정답은 \"leg\"예요. 매개변수로 받은 Leg 객체를 this.leg 에 저장해요."
  },
  {
-  "id": "js-48-3-short-3",
-  "type": "short",
-  "title": "객체 생성 키워드 쓰기",
-  "description": "Robot 이 가질 다리 객체를 만들도록 빈칸(___)에 객체를 만드는 키워드를 쓰세요.",
-  "reward": 30,
+  "id": "js-48-3-blank-3",
+  "type": "blank",
+  "title": "Leg 움직임 호출 빈칸",
+  "description": "로봇 다리의 움직임 메서드를 호출하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-48-3",
   "content": {
-   "code": "class Arm {\n  use() {\n    return \"잡기\";\n  }\n}\nclass Leg {\n  use() {\n    return \"걷기\";\n  }\n}\nclass Robot {\n  constructor() {\n    this.arm = new Arm();\n    this.leg = ___ Leg();\n  }\n}\nconsole.log(new Robot().leg.use());",
-   "answer": [
-    "new"
+   "template": "const robot = new Robot(new Arm(), new Leg());\nconsole.log(robot.leg.{{1}}());",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "move"
+     ],
+     "hint": "Leg 에 정의된 메서드 이름"
+    }
    ]
   },
-  "explanation": "정답은 \"new\"예요. new 클래스이름() 으로 부품 객체를 만들어 속성에 넣어요."
+  "explanation": "정답은 \"move\"예요. robot.leg 는 Leg 객체라서 그 move() 를 호출할 수 있어요."
  },
  {
   "id": "js-48-3-code-1",
   "type": "code",
-  "title": "팔과 다리로 로봇 조합하기",
-  "description": "use() 가 \"잡기\" 를 돌려주는 Arm 클래스와 \"걷기\" 를 돌려주는 Leg 클래스를 만드세요. Robot 클래스의 생성자에서 this.arm = new Arm(), this.leg = new Leg() 로 두 객체를 조합하고, Robot 객체를 만들어 arm.use() 와 leg.use() 결과를 출력하세요.",
+  "title": "부품으로 Robot 조립하기",
+  "description": "move() 가 \"팔\"을 반환하는 Arm 클래스와 \"다리\"를 반환하는 Leg 클래스를 같은 파일에 만드세요. Robot 의 constructor(arm, leg) 는 두 객체를 this.arm, this.leg 에 저장하게 하세요. new Robot(new Arm(), new Leg()) 로 조립한 뒤 robot.arm.move() 와 robot.leg.move() 결과를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-48-3",
   "content": {
-   "starter_code": "// Arm 과 Leg 를 조합한 Robot 을 만드세요\n",
+   "starter_code": "// Arm, Leg, Robot 클래스를 만들어 보세요\n",
    "checks": [
     {
      "pattern": "\\bclass\\s+Arm\\b",
-     "message": "Arm 클래스를 만들어요"
+     "message": "class Arm 을 선언해요"
     },
     {
      "pattern": "\\bclass\\s+Leg\\b",
-     "message": "Leg 클래스를 만들어요"
+     "message": "class Leg 를 선언해요"
     },
     {
-     "pattern": "this\\.arm\\s*=\\s*new\\s+Arm\\s*\\(",
-     "message": "this.arm = new Arm() 으로 팔을 가져요"
+     "pattern": "\\bclass\\s+Robot\\b",
+     "message": "class Robot 을 선언해요"
     },
     {
-     "pattern": "this\\.leg\\s*=\\s*new\\s+Leg\\s*\\(",
-     "message": "this.leg = new Leg() 로 다리를 가져요"
+     "pattern": "return\\s*([\"'`])팔\\1",
+     "in": "source",
+     "message": "Arm 의 move() 는 \"팔\"을 반환해요"
     },
     {
-     "pattern": "\\bnew\\s+Robot\\s*\\(",
-     "message": "new Robot() 으로 로봇을 만들어요"
+     "pattern": "return\\s*([\"'`])다리\\1",
+     "in": "source",
+     "message": "Leg 의 move() 는 \"다리\"를 반환해요"
     },
     {
-     "pattern": "\\.arm\\s*\\.\\s*use\\s*\\([\\s\\S]*\\.leg\\s*\\.\\s*use\\s*\\(|\\.leg\\s*\\.\\s*use\\s*\\([\\s\\S]*\\.arm\\s*\\.\\s*use\\s*\\(",
-     "message": "arm.use() 와 leg.use() 를 불러 출력해요"
+     "pattern": "this\\.arm\\s*=\\s*\\w+",
+     "message": "Robot 생성자에서 this.arm 에 저장해요"
+    },
+    {
+     "pattern": "this\\.leg\\s*=\\s*\\w+",
+     "message": "Robot 생성자에서 this.leg 에 저장해요"
+    },
+    {
+     "pattern": "new\\s+Robot\\s*\\(",
+     "message": "new Robot(...) 으로 조립해요"
+    },
+    {
+     "pattern": "\\.arm\\.move\\s*\\(\\s*\\)",
+     "message": "robot.arm.move() 를 호출해요"
+    },
+    {
+     "pattern": "\\.leg\\.move\\s*\\(\\s*\\)",
+     "message": "robot.leg.move() 를 호출해요"
     }
    ],
-   "solution": "class Arm {\n  use() {\n    return \"잡기\";\n  }\n}\nclass Leg {\n  use() {\n    return \"걷기\";\n  }\n}\n\nclass Robot {\n  constructor() {\n    this.arm = new Arm();\n    this.leg = new Leg();\n  }\n}\n\nconst robot = new Robot();\nconsole.log(robot.arm.use(), robot.leg.use());"
+   "solution": "class Arm {\n  move() {\n    return \"팔\";\n  }\n}\nclass Leg {\n  move() {\n    return \"다리\";\n  }\n}\nclass Robot {\n  constructor(arm, leg) {\n    this.arm = arm;\n    this.leg = leg;\n  }\n}\nconst robot = new Robot(new Arm(), new Leg());\nconsole.log(robot.arm.move());\nconsole.log(robot.leg.move());"
   },
-  "explanation": "작은 객체를 속성으로 조합하면, 부품을 바꾸듯 필요한 기능만 쉽게 바꿀 수 있어요.\n\n모범 답안:\nclass Arm {\n  use() {\n    return \"잡기\";\n  }\n}\nclass Leg {\n  use() {\n    return \"걷기\";\n  }\n}\n\nclass Robot {\n  constructor() {\n    this.arm = new Arm();\n    this.leg = new Leg();\n  }\n}\n\nconst robot = new Robot();\nconsole.log(robot.arm.use(), robot.leg.use());"
+  "explanation": "객체를 다른 객체의 속성으로 넣어 조립하면, 각 부품이 맡은 일을 그대로 쓸 수 있어요.\n\n모범 답안:\nclass Arm {\n  move() {\n    return \"팔\";\n  }\n}\nclass Leg {\n  move() {\n    return \"다리\";\n  }\n}\nclass Robot {\n  constructor(arm, leg) {\n    this.arm = arm;\n    this.leg = leg;\n  }\n}\nconst robot = new Robot(new Arm(), new Leg());\nconsole.log(robot.arm.move());\nconsole.log(robot.leg.move());"
  },
  {
   "id": "js-49-1-mcq-1",
@@ -7334,8 +7324,8 @@
  {
   "id": "js-49-3-mcq-1",
   "type": "mcq",
-  "title": "필수 값 검사 개념",
-  "description": "Book 생성자에서 if (!author) throw new Error(\"저자 필수\"); 로 검사하는 이유로 알맞은 것은 무엇일까요?",
+  "title": "저자 검사 개념",
+  "description": "Book 생성자에서 저자 객체가 있는지 먼저 검사하는 이유는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -7343,20 +7333,20 @@
   "lessonId": "js-49-3",
   "content": {
    "choices": [
-    "저자 이름을 자동으로 만들어 주려고",
-    "저자가 있을 때 오류를 내려고",
+    "저자 없는 잘못된 Book 객체가 만들어지는 것을 막으려고",
     "책 제목을 대문자로 바꾸려고",
-    "저자 없는 잘못된 Book 객체가 만들어지는 것을 처음부터 막으려고"
+    "Author 클래스를 상속하려고",
+    "실행 속도를 빠르게 하려고"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 \"저자 없는 잘못된 Book 객체가 만들어지는 것을 처음부터 막으려고\"예요. 생성자에서 필수 값을 검사하고 오류를 던지면, 잘못된 값으로는 객체가 아예 만들어지지 않아요."
+  "explanation": "정답은 \"저자 없는 잘못된 Book 객체가 만들어지는 것을 막으려고\"예요. 생성자에서 검사하면 처음부터 올바른 객체만 만들어져요."
  },
  {
   "id": "js-49-3-mcq-2",
   "type": "mcq",
   "title": "저자 검사 올바른 코드",
-  "description": "Book 생성자 안에서 author 가 없으면(undefined, 빈 문자열 등) 오류를 던져 객체를 만들지 못하게 하는 올바른 코드는 무엇일까요?",
+  "description": "author 가 null 또는 undefined 일 때만 오류를 던지는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -7364,20 +7354,20 @@
   "lessonId": "js-49-3",
   "content": {
    "choices": [
-    "if (author) throw new Error(\"저자 필수\");",
-    "if (!author) throw new Error(\"저자 필수\");",
-    "if (!author) new Error(\"저자 필수\");",
-    "if (!author) return \"저자 필수\";"
+    "if (author === null && author === undefined) {\n  throw new Error(\"저자 필요\");\n}",
+    "if (author !== null || author !== undefined) {\n  throw new Error(\"저자 필요\");\n}",
+    "if (author === null || author === undefined) {\n  throw new Error(\"저자 필요\");\n}",
+    "if (author === null || author === undefined) {\n  return new Error(\"저자 필요\");\n}"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 두 번째 코드예요. !author 는 저자가 비어 있을 때 참이 돼요. new Error() 만 만들고 throw 하지 않으면 멈추지 않고, 생성자에서 문자열을 return 해도 객체는 그대로 만들어져요."
+  "explanation": "정답은 세 번째 코드예요. 둘 중 하나만 해당해도 되므로 || 로 묶고, 오류는 throw 로 던져요. && 는 절대 참이 될 수 없어요."
  },
  {
   "id": "js-49-3-mcq-3",
   "type": "mcq",
   "title": "저자 검사 실행 결과",
-  "description": "다음 코드를 실행하면 어떻게 될까요?\nclass Book {\n  constructor(title, author) {\n    if (!author) throw new Error(\"저자 필수\");\n    this.title = title;\n    this.author = author;\n  }\n}\nconst a = new Book(\"데미안\", \"헤세\");\nconsole.log(a.author);\nconst b = new Book(\"무제\", \"\");\nconsole.log(b.title);",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Author {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Book {\n  constructor(title, author) {\n    if (author === null || author === undefined) {\n      throw new Error(\"저자 필요\");\n    }\n    this.title = title;\n    this.author = author;\n  }\n}\nconst book = new Book(\"코딩\", new Author(\"민지\"));\nconsole.log(book.author.name);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -7385,20 +7375,20 @@
   "lessonId": "js-49-3",
   "content": {
    "choices": [
-    "헤세, 무제 가 차례로 출력된다",
-    "헤세 가 출력된 뒤 빈 줄이 출력된다",
-    "헤세 가 출력된 뒤 \"저자 필수\" 오류가 나며 멈춘다",
-    "아무것도 출력되지 않는다"
+    "코딩",
+    "민지",
+    "저자 필요",
+    "undefined"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 \"헤세 가 출력된 뒤 \"저자 필수\" 오류가 나며 멈춘다\"예요. 빈 문자열 \"\" 도 !author 가 참이 되는 값이라서, 두 번째 책을 만들 때 오류가 나고 그 아래 코드는 실행되지 않아요."
+  "explanation": "정답은 \"민지\"예요. 유효한 Author 를 넘겼으니 오류 없이 저장되고, book.author.name 은 \"민지\"예요."
  },
  {
   "id": "js-49-3-parsons-1",
   "type": "parsons",
   "title": "저자 검사 순서 맞추기 1",
-  "description": "저자를 받는 Book 클래스의 생성자에서, 저자가 없으면 오류를 던지고 있으면 저장하도록 조각을 놓으세요.",
+  "description": "Author 를 먼저 선언하고 Book 클래스를 선언하세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -7406,27 +7396,25 @@
   "lessonId": "js-49-3",
   "content": {
    "fragments": [
-    "  constructor(author) {",
-    "  }\n}",
-    "    this.author = author;",
-    "class Book {",
-    "    if (!author) throw new Error(\"저자 필수\");"
+    "  constructor(title, author) { this.author = author; }\n}",
+    "  constructor(name) { this.name = name; }\n}",
+    "class Author {",
+    "class Book {"
    ],
    "answer_order": [
-    3,
-    0,
-    4,
     2,
-    1
+    1,
+    3,
+    0
    ]
   },
-  "explanation": "검사를 저장보다 먼저 해야 잘못된 값이 저장되지 않아요.\n\n올바른 순서:\n1) class Book {\n2)   constructor(author) {\n3)     if (!author) throw new Error(\"저자 필수\");\n4)     this.author = author;\n5)   }\n}"
+  "explanation": "Book 이 Author 객체를 받으므로 Author 를 먼저 정의해요.\n\n올바른 순서:\n1) class Author {\n2)   constructor(name) { this.name = name; }\n}\n3) class Book {\n4)   constructor(title, author) { this.author = author; }\n}"
  },
  {
   "id": "js-49-3-parsons-2",
   "type": "parsons",
   "title": "저자 검사 순서 맞추기 2",
-  "description": "Book 생성자에서 저자를 먼저 검사한 뒤 제목, 저자 순서로 저장하고, 책을 만들어 저자를 출력하도록 조각을 놓으세요.",
+  "description": "Book 생성자에서 저자를 먼저 검사한 뒤 저장하세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -7434,31 +7422,27 @@
   "lessonId": "js-49-3",
   "content": {
    "fragments": [
-    "console.log(new Book(\"데미안\", \"헤세\").author);",
-    "class Book {",
-    "  }\n}",
-    "    if (!author) throw new Error(\"저자 필수\");",
-    "    this.author = author;",
+    "    if (author === null || author === undefined) {",
+    "      throw new Error(\"저자 필요\");\n    }",
     "  constructor(title, author) {",
-    "    this.title = title;"
+    "    this.title = title;",
+    "    this.author = author;\n  }"
    ],
    "answer_order": [
-    1,
-    5,
-    3,
-    6,
-    4,
     2,
-    0
+    0,
+    1,
+    3,
+    4
    ]
   },
-  "explanation": "필수 값 검사를 통과한 경우에만 속성이 저장되고 객체가 만들어져요.\n\n올바른 순서:\n1) class Book {\n2)   constructor(title, author) {\n3)     if (!author) throw new Error(\"저자 필수\");\n4)     this.title = title;\n5)     this.author = author;\n6)   }\n}\n7) console.log(new Book(\"데미안\", \"헤세\").author);"
+  "explanation": "검사를 먼저 하고, 통과했을 때만 값을 저장해요.\n\n올바른 순서:\n1)   constructor(title, author) {\n2)     if (author === null || author === undefined) {\n3)       throw new Error(\"저자 필요\");\n    }\n4)     this.title = title;\n5)     this.author = author;\n  }"
  },
  {
   "id": "js-49-3-parsons-3",
   "type": "parsons",
   "title": "저자 검사 순서 맞추기 3",
-  "description": "Book 생성자에서 제목 검사, 저자 검사를 차례로 한 뒤 제목, 저자 순서로 저장하고, \"어린 왕자 / 생텍쥐페리\" 를 출력하도록 조각을 놓으세요.",
+  "description": "두 클래스가 위에 정의되어 있어요. 저자를 만들고 Book 에 전달한 뒤 책 제목과 저자 이름을 차례로 출력하세요. 이어서 저자 \"준호\"의 책 book2 를 만들어 저자 이름을 출력하세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -7466,132 +7450,151 @@
   "lessonId": "js-49-3",
   "content": {
    "fragments": [
-    "  constructor(title, author) {",
-    "const book = new Book(\"어린 왕자\", \"생텍쥐페리\");",
-    "    this.author = author;",
-    "  }\n}",
-    "class Book {",
-    "    if (!author) throw new Error(\"저자 필수\");",
-    "console.log(`${book.title} / ${book.author}`);",
-    "    if (!title) throw new Error(\"제목 필수\");",
-    "    this.title = title;"
+    "const book2 = new Book(\"수학\", new Author(\"준호\"));",
+    "console.log(book.author.name);",
+    "console.log(book2.author.name);",
+    "console.log(book.title);",
+    "const author = new Author(\"민지\");",
+    "const book = new Book(\"코딩\", author);"
    ],
    "answer_order": [
     4,
-    0,
-    7,
     5,
-    8,
-    2,
     3,
     1,
-    6
+    0,
+    2
    ]
   },
-  "explanation": "필수 값이 여러 개면 하나씩 검사하고, 어떤 값이 빠졌는지 오류 메시지로 알려 줘요.\n\n올바른 순서:\n1) class Book {\n2)   constructor(title, author) {\n3)     if (!title) throw new Error(\"제목 필수\");\n4)     if (!author) throw new Error(\"저자 필수\");\n5)     this.title = title;\n6)     this.author = author;\n7)   }\n}\n8) const book = new Book(\"어린 왕자\", \"생텍쥐페리\");\n9) console.log(`${book.title} / ${book.author}`);"
+  "explanation": "유효한 Author 를 먼저 만들어 Book 에 넘겨요.\n\n올바른 순서:\n1) const author = new Author(\"민지\");\n2) const book = new Book(\"코딩\", author);\n3) console.log(book.title);\n4) console.log(book.author.name);\n5) const book2 = new Book(\"수학\", new Author(\"준호\"));\n6) console.log(book2.author.name);"
  },
  {
   "id": "js-49-3-blank-1",
   "type": "blank",
-  "title": "오류 던지기 빈칸",
-  "description": "저자가 없으면 오류 객체를 만들어 던지도록 빈칸을 채우세요.",
+  "title": "오류 발생 빈칸",
+  "description": "저자가 없으면 오류를 던지도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-49-3",
   "content": {
-   "template": "class Book {\n  constructor(title, author) {\n    if (!author) {{1}}(\"저자 필수\");\n    this.title = title;\n    this.author = author;\n  }\n}\nconst book = new Book(\"데미안\", \"헤세\");\nconsole.log(book.author);",
+   "template": "if (author === null || author === undefined) {\n  {{1}} new Error(\"저자 필요\");\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "throw new Error"
+      "throw"
      ],
-     "hint": "던지는 키워드 + 새 오류 객체"
+     "hint": "오류를 던지는 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"throw new Error\"예요. throw new Error(\"메시지\") 로 오류를 던지면 생성자가 멈추고 객체가 만들어지지 않아요."
+  "explanation": "정답은 \"throw\"예요. throw 로 오류를 던지면 생성자가 멈추고 객체가 만들어지지 않아요."
  },
  {
-  "id": "js-49-3-short-2",
-  "type": "short",
-  "title": "빈 값 검사 출력 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
-  "reward": 30,
+  "id": "js-49-3-blank-2",
+  "type": "blank",
+  "title": "null 여부 비교 빈칸",
+  "description": "author 가 null 인지 비교하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-49-3",
   "content": {
-   "code": "function check(author) {\n  if (!author) return \"저자 필수\";\n  return \"통과\";\n}\nconsole.log(check(\"헤세\"), check(\"\"), check());",
-   "answer": [
-    "통과 저자 필수 저자 필수"
+   "template": "if (author === {{1}} || author === undefined) {\n  throw new Error(\"저자 필요\");\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "null"
+     ],
+     "hint": "값이 비어 있음을 뜻하는 값"
+    }
    ]
   },
-  "explanation": "정답은 \"통과 저자 필수 저자 필수\"예요. 빈 문자열 \"\" 과 값을 넘기지 않은 undefined 는 모두 !author 가 참이 되어 \"저자 필수\" 가 돼요."
+  "explanation": "정답은 \"null\"이에요. author === null 로 비어 있는지 확인해요."
  },
  {
-  "id": "js-49-3-short-3",
-  "type": "short",
-  "title": "부정 연산자 쓰기",
-  "description": "author 가 비어 있을 때 조건이 참이 되도록 빈칸(___)에 알맞은 연산자를 쓰세요.",
-  "reward": 30,
+  "id": "js-49-3-blank-3",
+  "type": "blank",
+  "title": "저자 보관 빈칸",
+  "description": "검사를 통과한 저자를 보관하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-49-3",
   "content": {
-   "code": "class Book {\n  constructor(title, author) {\n    if (___author) throw new Error(\"저자 필수\");\n    this.title = title;\n    this.author = author;\n  }\n}\nconst book = new Book(\"데미안\", \"헤세\");\nconsole.log(book.author);",
-   "answer": [
-    "!"
+   "template": "class Book {\n  constructor(title, author) {\n    if (author === null || author === undefined) {\n      throw new Error(\"저자 필요\");\n    }\n    this.{{1}} = author;\n  }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "author"
+     ],
+     "hint": "저자 속성 이름"
+    }
    ]
   },
-  "explanation": "정답은 \"!\"예요. ! 는 참과 거짓을 뒤집어서, author 가 undefined 나 빈 문자열이면 !author 가 참이 돼요."
+  "explanation": "정답은 \"author\"예요. this.author 에 저장해야 book.author.name 처럼 읽을 수 있어요."
  },
  {
   "id": "js-49-3-code-1",
   "type": "code",
-  "title": "저자가 없으면 오류 던지기",
-  "description": "Book 클래스의 constructor(title, author) 에서 author 가 없으면 throw new Error(\"저자 필수\") 로 오류를 던지고, 있으면 this.title 과 this.author 에 저장하세요. new Book(\"데미안\", \"헤세\") 로 책을 만들어 author 를 출력하세요.",
+  "title": "저자 검사하는 Book 만들기",
+  "description": "name 을 저장하는 Author 클래스와 Book 클래스를 같은 파일에 만드세요. Book 의 constructor(title, author) 는 author 가 null 또는 undefined 이면 throw new Error(\"저자 필요\") 로 오류를 던지고, 아니면 title 과 author 를 저장하세요. new Author(\"민지\") 로 만든 저자를 Book 에 전달하고 book.author.name 을 출력하세요. (누락 시 오류는 별도 실행에서 확인해요.)",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-49-3",
   "content": {
-   "starter_code": "// 저자가 없으면 오류를 던지는 Book 클래스를 만드세요\n",
+   "starter_code": "// Author 와 Book 클래스를 만들어 보세요\n",
    "checks": [
     {
+     "pattern": "\\bclass\\s+Author\\b",
+     "message": "class Author 를 선언해요"
+    },
+    {
      "pattern": "\\bclass\\s+Book\\b",
-     "message": "class Book 으로 클래스를 만들어요"
+     "message": "class Book 을 선언해요"
     },
     {
-     "pattern": "\\bif\\s*\\(\\s*!\\s*author\\s*\\)|\\bif\\s*\\(\\s*author\\s*===?\\s*(undefined|null|\"\"|'')\\s*\\)",
-     "message": "if (!author) 로 저자가 없는지 검사해요"
+     "pattern": "\\bif\\s*\\([^)]*\\bnull\\b[^)]*\\bundefined\\b|\\bif\\s*\\([^)]*\\bundefined\\b[^)]*\\bnull\\b|\\bif\\s*\\(\\s*\\w+\\s*==\\s*null\\s*\\)",
+     "message": "if 로 author 가 null 또는 undefined 인지 검사해요"
     },
     {
-     "pattern": "\\bthrow\\s+new\\s+Error\\s*\\(\\s*([\"'`])저자 필수\\1",
+     "pattern": "\\bthrow\\s+new\\s+Error\\s*\\(",
+     "message": "throw new Error(...) 로 오류를 던져요"
+    },
+    {
+     "pattern": "Error\\s*\\(\\s*([\"'`])저자 필요\\1",
      "in": "source",
-     "message": "throw new Error(\"저자 필수\") 로 오류를 던져요"
+     "message": "오류 메시지는 \"저자 필요\"예요"
     },
     {
-     "pattern": "this\\.title\\s*=\\s*title\\b",
-     "message": "this.title 에 제목을 저장해요"
-    },
-    {
-     "pattern": "this\\.author\\s*=\\s*author\\b",
+     "pattern": "this\\.author\\s*=\\s*author",
      "message": "this.author 에 저자를 저장해요"
     },
     {
-     "pattern": "\\bnew\\s+Book\\s*\\(",
-     "message": "new Book(\"데미안\", \"헤세\") 로 책을 만들어요"
+     "pattern": "new\\s+Author\\s*\\(\\s*([\"'`])민지\\1\\s*\\)",
+     "in": "source",
+     "message": "new Author(\"민지\") 로 저자를 만들어요"
+    },
+    {
+     "pattern": "new\\s+Book\\s*\\(",
+     "message": "new Book(...) 으로 책을 만들어요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\([^)]*\\.author\\.name",
+     "message": "book.author.name 을 출력해요"
     }
    ],
-   "solution": "class Book {\n  constructor(title, author) {\n    if (!author) throw new Error(\"저자 필수\");\n    this.title = title;\n    this.author = author;\n  }\n}\n\nconst book = new Book(\"데미안\", \"헤세\");\nconsole.log(book.author);"
+   "solution": "class Author {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Book {\n  constructor(title, author) {\n    if (author === null || author === undefined) {\n      throw new Error(\"저자 필요\");\n    }\n    this.title = title;\n    this.author = author;\n  }\n}\nconst book = new Book(\"코딩\", new Author(\"민지\"));\nconsole.log(book.author.name);"
   },
-  "explanation": "생성자에서 필수 값을 먼저 검사하고 없으면 오류를 던지면, 잘못된 객체가 만들어지는 것을 막을 수 있어요.\n\n모범 답안:\nclass Book {\n  constructor(title, author) {\n    if (!author) throw new Error(\"저자 필수\");\n    this.title = title;\n    this.author = author;\n  }\n}\n\nconst book = new Book(\"데미안\", \"헤세\");\nconsole.log(book.author);"
+  "explanation": "생성자에서 필요한 값을 검사하고 없으면 오류를 던지면, 잘못된 객체가 만들어지지 않아요.\n\n모범 답안:\nclass Author {\n  constructor(name) {\n    this.name = name;\n  }\n}\nclass Book {\n  constructor(title, author) {\n    if (author === null || author === undefined) {\n      throw new Error(\"저자 필요\");\n    }\n    this.title = title;\n    this.author = author;\n  }\n}\nconst book = new Book(\"코딩\", new Author(\"민지\"));\nconsole.log(book.author.name);"
  },
  {
   "id": "js-50-1-mcq-1",

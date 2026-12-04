@@ -3886,7 +3886,7 @@
   "id": "java-35-5-mcq-1",
   "type": "mcq",
   "title": "옵저버 개념",
-  "description": "옵저버 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "description": "옵저버 패턴에서 Subject 가 알림을 보내면, 그 알림을 받는 대상은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3894,20 +3894,20 @@
   "lessonId": "java-35-5",
   "content": {
    "choices": [
-    "객체를 만드는 코드를 한곳에 모은다",
-    "객체를 단 하나만 만들도록 제한한다",
-    "필드가 많은 객체를 단계적으로 만든다",
-    "상태가 바뀌면 미리 등록된 관찰자(구독자)들에게 알림을 보낸다"
+    "Subject 자신",
+    "등록된 구독자(옵저버)들",
+    "main 메서드",
+    "등록되지 않은 모든 객체"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 \"상태가 바뀌면 미리 등록된 관찰자(구독자)들에게 알림을 보낸다\"예요. 유튜브 구독처럼, 구독한 사람들에게만 새 소식이 한꺼번에 전달돼요."
+  "explanation": "정답은 \"등록된 구독자(옵저버)들\"이에요. Subject 는 구독자 목록을 들고 있다가, 알릴 때 목록에 등록된 옵저버만 차례로 호출합니다."
  },
  {
   "id": "java-35-5-mcq-2",
   "type": "mcq",
-  "title": "알림 메서드 올바른 코드",
-  "description": "subs 는 List<Runnable> 이에요. 등록된 구독자를 모두 실행하는 notifyObservers 메서드로 올바른 코드는 무엇일까요?",
+  "title": "알림 순회 올바른 코드",
+  "description": "List<Runnable> observers 에 등록된 콜백을 모두 실행하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3915,20 +3915,20 @@
   "lessonId": "java-35-5",
   "content": {
    "choices": [
-    "void notifyObservers() {\n    for (Runnable r : subs) r.run;\n}",
-    "void notifyObservers() {\n    for (Runnable r : subs) r.run();\n}",
-    "void notifyObservers() {\n    for (Runnable r : subs) run(r);\n}",
-    "void notifyObservers() {\n    for (r : subs) r.run();\n}"
+    "observers.run();",
+    "for (Runnable o : observers) {\n    o.start();\n}",
+    "for (Runnable o : observers) {\n    o();\n}",
+    "for (Runnable o : observers) {\n    o.run();\n}"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 두 번째 코드예요. for-each 문에서는 변수 타입(Runnable)을 꼭 써야 하고, Runnable 의 동작은 r.run() 처럼 괄호를 붙여 메서드로 실행해요."
+  "explanation": "정답은 네 번째 코드예요. 목록을 for 로 순회하면서 각 Runnable 의 run() 을 호출합니다. 리스트 자체에는 run() 이 없고, 자바는 o() 처럼 객체를 바로 호출할 수 없어요."
  },
  {
   "id": "java-35-5-mcq-3",
   "type": "mcq",
-  "title": "옵저버 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nimport java.util.*;\n\nclass Subject {\n    private List<Runnable> subs = new ArrayList<>();\n\n    void subscribe(Runnable r) {\n        subs.add(r);\n    }\n\n    void notifyObservers() {\n        for (Runnable r : subs) r.run();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Subject s = new Subject();\n        s.subscribe(() -> System.out.println(\"A\"));\n        s.notifyObservers();\n        s.subscribe(() -> System.out.println(\"B\"));\n        s.notifyObservers();\n    }\n}",
+  "title": "알림 실행 횟수",
+  "description": "다음 코드를 실행하면 count 는 얼마일까요?\nint[] count = {0};\nSubject subject = new Subject();\nsubject.subscribe(() -> count[0]++);\nsubject.subscribe(() -> count[0]++);\nsubject.notifyObservers();\nSystem.out.println(count[0]);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3936,20 +3936,20 @@
   "lessonId": "java-35-5",
   "content": {
    "choices": [
-    "A\nB",
-    "A\nB\nA\nB",
-    "A\nA\nB",
-    "B\nA\nB"
+    "0",
+    "1",
+    "2",
+    "4"
    ],
    "answer": 2
   },
-  "explanation": "정답은 A, A, B 순서로 출력되는 것이에요. 첫 번째 알림 때는 A 만 등록되어 있고, 두 번째 알림 때는 A 와 B 가 등록 순서대로 실행돼요."
+  "explanation": "정답은 \"2\"예요. 콜백 두 개가 등록되어 있고, 한 번 알리면 각 콜백이 한 번씩 실행됩니다."
  },
  {
   "id": "java-35-5-parsons-1",
   "type": "parsons",
-  "title": "옵저버 순서 맞추기 1",
-  "description": "Subject 에 구독자 목록 subs 를 먼저 만들고, 그다음 모든 구독자를 실행하는 notifyObservers 메서드를 넣도록 조각을 놓으세요.",
+  "title": "구독자 목록 순서 맞추기 1",
+  "description": "Subject 클래스 안에 구독자 목록을 만들도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -3957,25 +3957,23 @@
   "lessonId": "java-35-5",
   "content": {
    "fragments": [
-    "        for (Runnable r : subs) r.run();\n    }\n}",
-    "    private List<Runnable> subs = new ArrayList<>();",
-    "class Subject {",
-    "    void notifyObservers() {"
+    "}",
+    "    List<Runnable> observers = new ArrayList<>();",
+    "class Subject {"
    ],
    "answer_order": [
     2,
     1,
-    3,
     0
    ]
   },
-  "explanation": "구독자는 Runnable 로 목록에 담아 두고, 알릴 때 하나씩 run() 을 불러요.\n\n올바른 순서:\n1) class Subject {\n2)     private List<Runnable> subs = new ArrayList<>();\n3)     void notifyObservers() {\n4)         for (Runnable r : subs) r.run();\n    }\n}"
+  "explanation": "Subject 는 알림을 받을 구독자들을 목록에 보관합니다.\n\n올바른 순서:\n1) class Subject {\n2)     List<Runnable> observers = new ArrayList<>();\n3) }"
  },
  {
   "id": "java-35-5-parsons-2",
   "type": "parsons",
-  "title": "옵저버 순서 맞추기 2",
-  "description": "Subject 에 구독자 목록, 구독자를 추가하는 subscribe, 모두에게 알리는 notifyObservers 를 이 순서로 넣도록 조각을 놓으세요.",
+  "title": "등록과 알림 순서 맞추기 2",
+  "description": "Subject 안에 들어갈 코드예요. 목록, 등록 메서드, notifyObservers() 순서로 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -3983,29 +3981,27 @@
   "lessonId": "java-35-5",
   "content": {
    "fragments": [
-    "    void notifyObservers() {",
-    "    void subscribe(Runnable r) {",
-    "class Subject {",
-    "        subs.add(r);\n    }",
-    "        for (Runnable r : subs) r.run();\n    }\n}",
-    "    private List<Runnable> subs = new ArrayList<>();"
+    "    for (Runnable o : observers) o.run();",
+    "void subscribe(Runnable r) { observers.add(r); }",
+    "void notifyObservers() {",
+    "}",
+    "List<Runnable> observers = new ArrayList<>();"
    ],
    "answer_order": [
-    2,
-    5,
+    4,
     1,
-    3,
+    2,
     0,
-    4
+    3
    ]
   },
-  "explanation": "subscribe 로 관찰자를 등록하고, 상태가 바뀌면 notifyObservers 로 등록된 모두에게 알려요.\n\n올바른 순서:\n1) class Subject {\n2)     private List<Runnable> subs = new ArrayList<>();\n3)     void subscribe(Runnable r) {\n4)         subs.add(r);\n    }\n5)     void notifyObservers() {\n6)         for (Runnable r : subs) r.run();\n    }\n}"
+  "explanation": "등록할 때는 목록에 추가하고, 알릴 때는 목록을 돌며 run() 을 부릅니다.\n\n올바른 순서:\n1) List<Runnable> observers = new ArrayList<>();\n2) void subscribe(Runnable r) { observers.add(r); }\n3) void notifyObservers() {\n4)     for (Runnable o : observers) o.run();\n5) }"
  },
  {
   "id": "java-35-5-parsons-3",
   "type": "parsons",
-  "title": "옵저버 순서 맞추기 3",
-  "description": "import 와 Subject 클래스(목록, subscribe, notifyObservers 순서)를 만들고, Main 에서 람다 구독자 하나를 등록한 뒤 알림을 보내도록 조각을 놓으세요.",
+  "title": "콜백 등록 순서 맞추기 3",
+  "description": "Subject 를 만들고 \"첫째\", \"둘째\" 콜백 순서로 등록한 뒤, 안내 문구를 출력하고 알림을 보내도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4013,152 +4009,143 @@
   "lessonId": "java-35-5",
   "content": {
    "fragments": [
-    "class Subject {\n    private List<Runnable> subs = new ArrayList<>();",
-    "    void notifyObservers() {\n        for (Runnable r : subs) r.run();\n    }\n}",
-    "        s.subscribe(() -> System.out.println(\"알림 도착\"));",
-    "    void subscribe(Runnable r) { subs.add(r); }",
-    "        s.notifyObservers();\n    }\n}",
-    "        Subject s = new Subject();",
-    "public class Main {\n    public static void main(String[] args) {",
-    "import java.util.*;"
+    "subject.subscribe(() -> System.out.println(\"첫째\"));",
+    "subject.subscribe(() -> System.out.println(\"둘째\"));",
+    "Subject subject = new Subject();",
+    "System.out.println(\"알림 보내기\");",
+    "subject.notifyObservers();"
    ],
    "answer_order": [
-    7,
-    0,
-    3,
-    1,
-    6,
-    5,
     2,
+    0,
+    1,
+    3,
     4
    ]
   },
-  "explanation": "Runnable 은 함수형 인터페이스라 람다 () -> ... 로 구독자를 간단히 만들 수 있어요. 등록한 뒤에 알림을 보내야 실행돼요.\n\n올바른 순서:\n1) import java.util.*;\n2) class Subject {\n    private List<Runnable> subs = new ArrayList<>();\n3)     void subscribe(Runnable r) { subs.add(r); }\n4)     void notifyObservers() {\n        for (Runnable r : subs) r.run();\n    }\n}\n5) public class Main {\n    public static void main(String[] args) {\n6)         Subject s = new Subject();\n7)         s.subscribe(() -> System.out.println(\"알림 도착\"));\n8)         s.notifyObservers();\n    }\n}"
+  "explanation": "구독자를 먼저 등록해야 알림을 보낼 때 실행돼요. 등록한 순서대로 호출됩니다.\n\n올바른 순서:\n1) Subject subject = new Subject();\n2) subject.subscribe(() -> System.out.println(\"첫째\"));\n3) subject.subscribe(() -> System.out.println(\"둘째\"));\n4) System.out.println(\"알림 보내기\");\n5) subject.notifyObservers();"
  },
  {
   "id": "java-35-5-blank-1",
   "type": "blank",
-  "title": "구독자 목록 타입 빈칸",
-  "description": "실행할 수 있는 구독자(Runnable)들을 담는 리스트 타입이 되도록 빈칸을 채우세요.",
+  "title": "구독자 타입 빈칸",
+  "description": "실행할 수 있는 콜백을 담는 목록이 되도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-5",
   "content": {
-   "template": "class Subject {\n    private {{1}} subs = new ArrayList<>();\n    void notifyObservers() {\n        for (Runnable r : subs) r.run();\n    }\n}",
+   "template": "List<{{1}}> observers = new ArrayList<>();",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "List<Runnable>",
-      "List <Runnable>",
-      "List< Runnable >"
+      "Runnable"
      ],
-     "hint": "List 와 꺾쇠 안의 요소 타입 Runnable"
+     "hint": "run() 을 가진 인터페이스"
     }
    ]
   },
-  "explanation": "정답은 \"List<Runnable>\"이에요. 구독자를 Runnable 로 담아 두면 알릴 때 run() 으로 실행할 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"Runnable\"이에요. Runnable 은 run() 하나를 가진 인터페이스라 람다로 콜백을 만들 수 있습니다."
  },
  {
-  "id": "java-35-5-blank-2",
-  "type": "blank",
-  "title": "구독자 실행 빈칸",
-  "description": "등록된 구독자 r 을 하나씩 실행하도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "java",
-  "lessonId": "java-35-5",
-  "content": {
-   "template": "class Subject {\n    private List<Runnable> subs = new ArrayList<>();\n    void notifyObservers() {\n        for (Runnable r : subs) {{1}};\n    }\n}",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "r.run()",
-      "r.run ()"
-     ],
-     "hint": "Runnable 의 실행 메서드"
-    }
-   ]
-  },
-  "explanation": "정답은 \"r.run()\"이에요. Runnable 에 담긴 동작은 run() 을 불러 실행해요."
- },
- {
-  "id": "java-35-5-short-3",
+  "id": "java-35-5-short-2",
   "type": "short",
-  "title": "구독 추가 메서드 쓰기",
-  "description": "새 구독자 r 을 목록 subs 에 넣도록 빈칸(___)에 리스트 메서드 이름을 쓰세요.",
+  "title": "알림 메서드 이름 쓰기",
+  "description": "등록된 구독자 모두에게 알리는 Subject 의 메서드 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-5",
   "content": {
-   "code": "void subscribe(Runnable r) {\n    subs.___(r);\n}",
+   "code": "subject.subscribe(() -> System.out.println(\"알림!\"));\nsubject.___();",
    "answer": [
-    "add"
+    "notifyObservers"
    ]
   },
-  "explanation": "정답은 \"add\"예요. 리스트의 add() 로 구독자를 목록 끝에 추가해요. 알림은 추가한 순서대로 가요."
+  "explanation": "정답은 \"notifyObservers\"예요. 이 메서드가 구독자 목록을 돌며 각 콜백을 실행합니다."
+ },
+ {
+  "id": "java-35-5-blank-3",
+  "type": "blank",
+  "title": "콜백 호출 빈칸",
+  "description": "각 구독자를 실행하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "java",
+  "lessonId": "java-35-5",
+  "content": {
+   "template": "for (Runnable observer : observers) {\n    observer.{{1}}();\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "run"
+     ],
+     "hint": "Runnable 의 메서드"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"run\"이에요. Runnable 은 run() 으로 실행합니다."
  },
  {
   "id": "java-35-5-code-1",
   "type": "code",
-  "title": "구독자에게 알리는 Subject 만들기",
-  "description": "Main 위쪽에 Subject 클래스를 만드세요. private List<Runnable> subs = new ArrayList<>(); 필드, 구독자를 목록에 추가하는 void subscribe(Runnable r), 모든 구독자의 run() 을 부르는 void notifyObservers() 를 넣으세요. main 에서 람다로 구독자 두 개(\"A 알림\", \"B 알림\" 을 출력)를 등록한 뒤 notifyObservers() 를 부르세요.",
+  "title": "옵저버 패턴으로 알림 보내기",
+  "description": "Subject 에 List<Runnable> 구독자 목록, 구독자를 등록하는 메서드(예: subscribe(Runnable observer)), 목록을 돌며 run() 을 호출하는 notifyObservers() 를 만드세요. main 에서 \"첫째\", \"둘째\" 를 출력하는 콜백 둘을 등록하고 notifyObservers() 를 호출하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-5",
   "content": {
-   "starter_code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Subject 를 만들고, 여기서 구독자를 등록해 알림을 보내세요\n    }\n}",
+   "starter_code": "import java.util.ArrayList;\nimport java.util.List;\n\n// Subject 클래스를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // 콜백 둘을 등록하고 알림을 보내세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\bclass\\s+Subject\\b",
+     "pattern": "class\\s+Subject\\b",
      "message": "class Subject 를 만들어요"
     },
     {
-     "pattern": "\\bList\\s*<\\s*Runnable\\s*>\\s+\\w+\\s*=\\s*new\\s+ArrayList\\s*<",
-     "message": "List<Runnable> subs = new ArrayList<>(); 로 구독자 목록을 만들어요"
+     "pattern": "List\\s*<\\s*Runnable\\s*>",
+     "message": "구독자 목록을 List<Runnable> 로 만들어요"
     },
     {
-     "pattern": "\\bvoid\\s+subscribe\\s*\\(\\s*Runnable\\s+\\w+\\s*\\)",
-     "message": "void subscribe(Runnable r) 메서드를 만들어요"
+     "pattern": "void\\s+\\w+\\s*\\(\\s*Runnable\\s+\\w+\\s*\\)",
+     "message": "Runnable 을 받아 등록하는 메서드를 만들어요"
     },
     {
-     "pattern": "\\w+\\s*\\.\\s*add\\s*\\(\\s*\\w+\\s*\\)",
-     "message": "subscribe 안에서 subs.add(r) 로 목록에 추가해요"
+     "pattern": "void\\s+notifyObservers\\s*\\(\\s*\\)",
+     "message": "void notifyObservers() 를 만들어요"
     },
     {
-     "pattern": "\\bvoid\\s+notifyObservers\\s*\\(\\s*\\)",
-     "message": "void notifyObservers() 메서드를 만들어요"
+     "pattern": "for\\s*\\(\\s*Runnable\\s+\\w+\\s*:",
+     "message": "for (Runnable o : 목록) 으로 구독자를 순회해요"
     },
     {
-     "pattern": "\\.\\s*run\\s*\\(\\s*\\)|Runnable\\s*::\\s*run",
-     "message": "notifyObservers 에서 각 구독자의 run() 을 불러요"
+     "pattern": "\\w+\\s*\\.\\s*run\\s*\\(\\s*\\)",
+     "message": "각 구독자의 run() 을 호출해요"
     },
     {
-     "pattern": "subscribe\\s*\\(\\s*\\(\\s*\\)\\s*->[\\s\\S]*subscribe\\s*\\(\\s*\\(\\s*\\)\\s*->",
-     "message": "subscribe(() -> ...) 로 람다 구독자 두 개를 등록해요"
+     "pattern": "(\\.\\s*\\w+\\s*\\(\\s*\\(\\s*\\)\\s*->[\\s\\S]*){2}",
+     "message": "main 에서 콜백(람다) 두 개를 등록해요"
     },
     {
      "pattern": "\\w+\\s*\\.\\s*notifyObservers\\s*\\(\\s*\\)",
-     "message": "notifyObservers() 를 불러 알림을 보내요"
+     "message": "notifyObservers() 를 호출해 알림을 보내요"
     }
    ],
-   "solution": "import java.util.*;\n\nclass Subject {\n    private List<Runnable> subs = new ArrayList<>();\n\n    void subscribe(Runnable r) {\n        subs.add(r);\n    }\n\n    void notifyObservers() {\n        for (Runnable r : subs) r.run();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Subject s = new Subject();\n        s.subscribe(() -> System.out.println(\"A 알림\"));\n        s.subscribe(() -> System.out.println(\"B 알림\"));\n        s.notifyObservers();\n    }\n}"
+   "solution": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Subject {\n    private List<Runnable> observers = new ArrayList<>();\n\n    void subscribe(Runnable observer) {\n        observers.add(observer);\n    }\n\n    void notifyObservers() {\n        for (Runnable observer : observers) {\n            observer.run();\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Subject subject = new Subject();\n        subject.subscribe(() -> System.out.println(\"첫째\"));\n        subject.subscribe(() -> System.out.println(\"둘째\"));\n        subject.notifyObservers();\n    }\n}"
   },
-  "explanation": "옵저버 패턴은 관찰자들을 목록에 등록해 두고, 상태가 바뀌면 목록을 돌며 모두에게 알려요. Runnable 람다로 \"알림을 받으면 할 일\" 을 간단히 등록할 수 있어요.\n\n모범 답안:\nimport java.util.*;\n\nclass Subject {\n    private List<Runnable> subs = new ArrayList<>();\n\n    void subscribe(Runnable r) {\n        subs.add(r);\n    }\n\n    void notifyObservers() {\n        for (Runnable r : subs) r.run();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Subject s = new Subject();\n        s.subscribe(() -> System.out.println(\"A 알림\"));\n        s.subscribe(() -> System.out.println(\"B 알림\"));\n        s.notifyObservers();\n    }\n}"
+  "explanation": "Subject 는 구독자 목록을 들고 있다가 notifyObservers() 에서 등록 순서대로 각 콜백을 실행해요.\n\n모범 답안:\nimport java.util.ArrayList;\nimport java.util.List;\n\nclass Subject {\n    private List<Runnable> observers = new ArrayList<>();\n\n    void subscribe(Runnable observer) {\n        observers.add(observer);\n    }\n\n    void notifyObservers() {\n        for (Runnable observer : observers) {\n            observer.run();\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Subject subject = new Subject();\n        subject.subscribe(() -> System.out.println(\"첫째\"));\n        subject.subscribe(() -> System.out.println(\"둘째\"));\n        subject.notifyObservers();\n    }\n}"
  },
  {
   "id": "java-35-6-mcq-1",
   "type": "mcq",
-  "title": "전략 패턴 개념",
-  "description": "전략 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "title": "전략 교체 개념",
+  "description": "전략을 다른 것으로 바꿔도 Context 가 같은 방식으로 호출할 수 있는 이유는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4166,20 +4153,20 @@
   "lessonId": "java-35-6",
   "content": {
    "choices": [
-    "객체를 단 하나만 만들도록 제한한다",
-    "구독자 목록에 알림을 보낸다",
-    "계산 방법(알고리즘)을 인터페이스로 분리해, 실행 중에 다른 전략으로 바꿔 끼울 수 있게 한다",
-    "객체 생성을 문자열에 따라 한곳에서 처리한다"
+    "Context 가 전략마다 if 문으로 나눠 처리하기 때문에",
+    "모든 전략이 같은 Strategy 인터페이스(apply)를 구현하기 때문에",
+    "전략이 Context 를 상속하기 때문에",
+    "전략 객체가 하나만 존재하기 때문에"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 \"계산 방법(알고리즘)을 인터페이스로 분리해, 실행 중에 다른 전략으로 바꿔 끼울 수 있게 한다\"예요. Context 는 Strategy 인터페이스만 알고, 실제 계산은 넘겨받은 전략 객체가 해요."
+  "explanation": "정답은 \"모든 전략이 같은 Strategy 인터페이스(apply)를 구현하기 때문에\"예요. Context 는 Strategy 타입만 알고 apply() 를 부르므로, 어떤 구현이 들어와도 호출 방식이 같습니다."
  },
  {
   "id": "java-35-6-mcq-2",
   "type": "mcq",
-  "title": "Context 생성자 올바른 코드",
-  "description": "전략을 받아 필드 s 에 저장하는 Context 의 생성자로 올바른 코드는 무엇일까요?\ninterface Strategy {\n    int apply(int a, int b);\n}\nclass Context {\n    private Strategy s;\n    // 여기에 생성자\n}",
+  "title": "전략 호출 올바른 코드",
+  "description": "Context 가 저장한 strategy 필드의 apply() 를 호출해 결과를 돌려주는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4187,20 +4174,20 @@
   "lessonId": "java-35-6",
   "content": {
    "choices": [
-    "Context(s) { this.s = s; }",
-    "Context(Strategy) { this.s = s; }",
-    "Context(Strategy s) { this.s = Strategy; }",
-    "Context(Strategy s) { this.s = s; }"
+    "int run(int value) { return strategy(value); }",
+    "int run(int value) { return Strategy.apply(value); }",
+    "int run(int value) { return strategy.apply(value); }",
+    "int run(int value) { return apply(strategy); }"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 마지막 코드예요. 생성자 매개변수에는 타입과 이름(Strategy s)을 모두 쓰고, this.s = s; 로 받은 전략을 필드에 저장해요."
+  "explanation": "정답은 세 번째 코드예요. 필드에 저장한 전략 객체에 점(.)을 찍어 apply(value) 를 부릅니다. Strategy 는 타입 이름이라 객체가 아니에요."
  },
  {
   "id": "java-35-6-mcq-3",
   "type": "mcq",
-  "title": "전략 패턴 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Strategy {\n    int apply(int a, int b);\n}\n\nclass Context {\n    private Strategy s;\n    Context(Strategy s) { this.s = s; }\n    int run(int a, int b) { return s.apply(a, b); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Context add = new Context((a, b) -> a + b);\n        Context mul = new Context((a, b) -> a * b);\n        System.out.println(add.run(3, 4) + \" \" + mul.run(3, 4));\n    }\n}",
+  "title": "전략 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Strategy { int apply(int value); }\nclass Doubler implements Strategy {\n    public int apply(int value) { return value * 2; }\n}\nclass Context {\n    private Strategy strategy;\n    Context(Strategy strategy) { this.strategy = strategy; }\n    int run(int value) { return strategy.apply(value); }\n}\n\n// main 안에서\nContext context = new Context(new Doubler());\nSystem.out.println(context.run(4));",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4208,20 +4195,20 @@
   "lessonId": "java-35-6",
   "content": {
    "choices": [
-    "7 12",
-    "12 7",
-    "7 7",
-    "34 12"
+    "4",
+    "6",
+    "16",
+    "8"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 \"7 12\"예요. 같은 Context 클래스라도 넘겨받은 전략(더하기, 곱하기)에 따라 run 의 결과가 달라져요. Strategy 는 메서드가 하나라 람다로 만들 수 있어요."
+  "explanation": "정답은 \"8\"이에요. Context 가 Doubler 의 apply(4) 에 일을 맡겨 4 × 2 = 8 을 돌려줍니다."
  },
  {
   "id": "java-35-6-parsons-1",
   "type": "parsons",
-  "title": "전략 패턴 순서 맞추기 1",
-  "description": "Strategy 인터페이스를 먼저 만들고, 그다음 전략을 필드에 저장하는 Context 클래스를 만들도록 조각을 놓으세요.",
+  "title": "전략 선언 순서 맞추기 1",
+  "description": "Strategy 인터페이스를 먼저 선언하고, 두 배 전략 Doubler 를 구현하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4229,27 +4216,25 @@
   "lessonId": "java-35-6",
   "content": {
    "fragments": [
-    "    int apply(int a, int b);\n}",
-    "class Context {",
-    "interface Strategy {",
-    "    Context(Strategy s) { this.s = s; }\n}",
-    "    private Strategy s;"
+    "class Doubler implements Strategy {",
+    "}",
+    "    public int apply(int value) { return value * 2; }",
+    "interface Strategy { int apply(int value); }"
    ],
    "answer_order": [
-    2,
+    3,
     0,
-    1,
-    4,
-    3
+    2,
+    1
    ]
   },
-  "explanation": "Context 는 구체적인 계산 클래스가 아니라 Strategy 인터페이스 타입으로 전략을 받아 저장해요.\n\n올바른 순서:\n1) interface Strategy {\n2)     int apply(int a, int b);\n}\n3) class Context {\n4)     private Strategy s;\n5)     Context(Strategy s) { this.s = s; }\n}"
+  "explanation": "전략 인터페이스가 계약을 정하고, 구현 클래스가 실제 계산을 담당합니다.\n\n올바른 순서:\n1) interface Strategy { int apply(int value); }\n2) class Doubler implements Strategy {\n3)     public int apply(int value) { return value * 2; }\n4) }"
  },
  {
   "id": "java-35-6-parsons-2",
   "type": "parsons",
-  "title": "전략 패턴 순서 맞추기 2",
-  "description": "Strategy 를 구현해 두 수를 더하는 전략 클래스 Add 를 만들도록 조각을 놓으세요.",
+  "title": "Context 순서 맞추기 2",
+  "description": "Context 에 전략 필드, 생성자, run() 순서로 배치하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4257,25 +4242,27 @@
   "lessonId": "java-35-6",
   "content": {
    "fragments": [
-    "    public int apply(int a, int b) {",
-    "        return a + b;",
-    "    }\n}",
-    "class Add implements Strategy {"
+    "    Context(Strategy strategy) { this.strategy = strategy; }",
+    "}",
+    "    private Strategy strategy;",
+    "class Context {",
+    "    int run(int value) { return strategy.apply(value); }"
    ],
    "answer_order": [
     3,
+    2,
     0,
-    1,
-    2
+    4,
+    1
    ]
   },
-  "explanation": "전략 하나하나는 Strategy 인터페이스를 구현한 클래스예요. 인터페이스 메서드를 구현할 때는 public 을 붙여요.\n\n올바른 순서:\n1) class Add implements Strategy {\n2)     public int apply(int a, int b) {\n3)         return a + b;\n4)     }\n}"
+  "explanation": "생성자로 받은 전략을 필드에 저장해 두고, run() 은 그 전략에 일을 맡깁니다.\n\n올바른 순서:\n1) class Context {\n2)     private Strategy strategy;\n3)     Context(Strategy strategy) { this.strategy = strategy; }\n4)     int run(int value) { return strategy.apply(value); }\n5) }"
  },
  {
   "id": "java-35-6-parsons-3",
   "type": "parsons",
-  "title": "전략 패턴 순서 맞추기 3",
-  "description": "Add 전략으로 Context 를 만들어 run(2, 3) 을 출력한 뒤, 곱하기 람다 전략으로 바꿔 다시 run(2, 3) 을 출력하는 Main 이 되도록 조각을 놓으세요. (Strategy, Context, Add 는 이미 있어요)",
+  "title": "전략 주입 순서 맞추기 3",
+  "description": "전략을 만들어 Context 에 넣은 뒤, run(4), run(10) 순서로 계산하고 두 결과를 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4283,146 +4270,149 @@
   "lessonId": "java-35-6",
   "content": {
    "fragments": [
-    "        c = new Context((a, b) -> a * b);",
-    "        System.out.println(c.run(2, 3));\n    }\n}",
-    "        Context c = new Context(new Add());",
-    "        System.out.println(c.run(2, 3));",
-    "public class Main {",
-    "    public static void main(String[] args) {"
+    "System.out.println(a + \" \" + b);",
+    "int a = context.run(4);",
+    "Strategy s = new Doubler();",
+    "Context context = new Context(s);",
+    "int b = context.run(10);"
    ],
    "answer_order": [
-    4,
-    5,
     2,
     3,
-    0,
-    1
+    1,
+    4,
+    0
    ]
   },
-  "explanation": "전략만 바꿔 끼우면 Context 코드를 고치지 않고도 다른 계산을 할 수 있어요. 처음엔 5, 바꾼 뒤엔 6 이 출력돼요.\n\n올바른 순서:\n1) public class Main {\n2)     public static void main(String[] args) {\n3)         Context c = new Context(new Add());\n4)         System.out.println(c.run(2, 3));\n5)         c = new Context((a, b) -> a * b);\n6)         System.out.println(c.run(2, 3));\n    }\n}"
+  "explanation": "전략을 주입한 뒤에는 run() 만 부르면 됩니다.\n\n올바른 순서:\n1) Strategy s = new Doubler();\n2) Context context = new Context(s);\n3) int a = context.run(4);\n4) int b = context.run(10);\n5) System.out.println(a + \" \" + b);"
  },
  {
   "id": "java-35-6-blank-1",
   "type": "blank",
-  "title": "전략 인터페이스 빈칸",
-  "description": "계산 방법을 나타내는 Strategy 인터페이스를 선언하도록 빈칸을 채우세요.",
+  "title": "전략 계약 빈칸",
+  "description": "Strategy 를 메서드 약속만 담은 타입으로 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-6",
   "content": {
-   "template": "{{1}} {\n    int apply(int a, int b);\n}",
+   "template": "{{1}} Strategy {\n    int apply(int value);\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "interface Strategy"
+      "interface"
      ],
-     "hint": "인터페이스 키워드와 이름 Strategy"
+     "hint": "계약을 정하는 키워드"
     }
    ]
   },
-  "explanation": "정답은 \"interface Strategy\"예요. 계산 방법을 인터페이스로 정해 두면 여러 전략 클래스가 이것을 구현할 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"interface\"예요. 인터페이스는 구현 클래스들이 지켜야 할 메서드를 정합니다."
  },
  {
   "id": "java-35-6-blank-2",
   "type": "blank",
-  "title": "Context 생성자 빈칸",
-  "description": "전략을 받아 저장하는 Context 생성자를 만들도록 빈칸을 채우세요.",
+  "title": "생성자 저장 빈칸",
+  "description": "생성자로 받은 전략을 필드에 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-6",
   "content": {
-   "template": "class Context {\n    private Strategy s;\n    {{1}}Strategy s) { this.s = s; }\n    int run(int a, int b) { return s.apply(a, b); }\n}",
+   "template": "class Context {\n    private Strategy strategy;\n    Context(Strategy strategy) {\n        this.strategy = {{1}};\n    }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "Context(",
-      "Context ("
+      "strategy"
      ],
-     "hint": "클래스 이름과 같은 생성자 이름, 여는 괄호"
+     "hint": "매개변수 이름"
     }
    ]
   },
-  "explanation": "정답은 \"Context(\"예요. 생성자는 클래스 이름과 같고, 전략을 받아 필드에 저장해 둬요."
+  "explanation": "빈칸에 들어갈 답은 \"strategy\"예요. 매개변수 strategy 를 필드 this.strategy 에 대입합니다."
  },
  {
-  "id": "java-35-6-short-3",
-  "type": "short",
-  "title": "인터페이스 구현 키워드 쓰기",
-  "description": "Add 클래스가 Strategy 인터페이스를 구현하도록 빈칸(___)에 키워드를 쓰세요.",
-  "reward": 30,
+  "id": "java-35-6-blank-3",
+  "type": "blank",
+  "title": "실행 위임 빈칸",
+  "description": "run() 이 저장된 전략에 계산을 맡기도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-6",
   "content": {
-   "code": "class Add ___ Strategy {\n    public int apply(int a, int b) {\n        return a + b;\n    }\n}",
-   "answer": [
-    "implements"
+   "template": "int run(int value) {\n    return strategy.{{1}}(value);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "apply"
+     ],
+     "hint": "Strategy 의 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"implements\"예요. 클래스가 인터페이스를 구현할 때는 implements 를 써요."
+  "explanation": "빈칸에 들어갈 답은 \"apply\"예요. Context 는 계산을 직접 하지 않고 전략의 apply() 에 맡깁니다."
  },
  {
   "id": "java-35-6-code-1",
   "type": "code",
-  "title": "전략을 받아 실행하는 Context",
-  "description": "Main 위쪽에 int apply(int a, int b) 를 가진 Strategy 인터페이스를 만드세요. 그리고 Strategy 를 생성자로 받아 private 필드에 저장하고, int run(int a, int b) 에서 그 전략의 apply 를 실행해 돌려주는 Context 클래스를 만드세요. main 에서 더하기 전략과 빼기 전략(람다 또는 클래스)으로 Context 를 각각 만들어 run(10, 3) 결과를 출력하세요. (13, 7)",
+  "title": "전략 패턴으로 계산하기",
+  "description": "int apply(int value) 를 가진 인터페이스 Strategy 와, 두 배를 돌려주는 구현 클래스 Doubler 를 작성하세요. Context 는 생성자로 Strategy 를 받아 필드에 저장하고, int run(int value) 에서 strategy.apply(value) 의 결과를 반환하게 하세요. new Context(new Doubler()).run(4) 의 결과(8)를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-35-6",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Strategy 와 Context 를 만들고, 여기서 두 전략으로 실행하세요\n    }\n}",
+   "starter_code": "// Strategy, Doubler, Context 를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // Context 에 Doubler 를 넣고 run(4) 결과를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\binterface\\s+Strategy\\b",
-     "message": "interface Strategy 를 만들어요"
+     "pattern": "interface\\s+Strategy\\s*\\{\\s*(public\\s+)?int\\s+apply\\s*\\(\\s*int\\s+value\\s*\\)\\s*;",
+     "message": "interface Strategy 에 int apply(int value); 를 선언해요"
     },
     {
-     "pattern": "\\bint\\s+apply\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)\\s*;",
-     "message": "Strategy 에 int apply(int a, int b); 를 선언해요"
+     "pattern": "class\\s+\\w+\\s+implements\\s+Strategy\\b",
+     "message": "Strategy 를 구현(implements)하는 두 배 전략 클래스를 만들어요"
     },
     {
-     "pattern": "\\bclass\\s+Context\\b",
+     "pattern": "\\*\\s*2\\b|2\\s*\\*",
+     "message": "두 배 전략은 value * 2 를 반환해요"
+    },
+    {
+     "pattern": "class\\s+Context\\b",
      "message": "class Context 를 만들어요"
     },
     {
-     "pattern": "\\bStrategy\\s+\\w+\\s*;",
-     "message": "Context 에 Strategy 타입 필드를 만들어요"
+     "pattern": "Context\\s*\\(\\s*Strategy\\s+\\w+\\s*\\)",
+     "message": "생성자 Context(Strategy strategy) 로 전략을 받아요"
     },
     {
-     "pattern": "\\bContext\\s*\\(\\s*Strategy\\s+\\w+\\s*\\)",
-     "message": "Context(Strategy s) 생성자로 전략을 받아요"
+     "pattern": "this\\s*\\.\\s*\\w+\\s*=\\s*\\w+\\s*;",
+     "message": "생성자에서 받은 전략을 필드에 저장해요"
     },
     {
-     "pattern": "\\bint\\s+run\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)[\\s\\S]*\\.\\s*apply\\s*\\(",
-     "message": "int run(int a, int b) 에서 전략의 apply 를 실행해요"
+     "pattern": "int\\s+run\\s*\\(\\s*int\\s+\\w+\\s*\\)\\s*\\{\\s*return\\s+\\w+\\s*\\.\\s*apply\\s*\\(\\s*\\w+\\s*\\)",
+     "message": "run(value) 에서 return strategy.apply(value); 로 위임해요"
     },
     {
-     "pattern": "new\\s+Context\\s*\\([\\s\\S]*new\\s+Context\\s*\\(",
-     "message": "두 전략으로 Context 를 각각 만들어요"
-    },
-    {
-     "pattern": "\\.\\s*run\\s*\\(\\s*10\\s*,\\s*3\\s*\\)",
-     "message": "run(10, 3) 결과를 출력해요"
+     "pattern": "\\.\\s*run\\s*\\(\\s*4\\s*\\)",
+     "message": "run(4) 를 호출해 출력해요"
     }
    ],
-   "solution": "interface Strategy {\n    int apply(int a, int b);\n}\n\nclass Context {\n    private Strategy s;\n    Context(Strategy s) { this.s = s; }\n    int run(int a, int b) { return s.apply(a, b); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Context plus = new Context((a, b) -> a + b);\n        Context minus = new Context((a, b) -> a - b);\n        System.out.println(plus.run(10, 3));\n        System.out.println(minus.run(10, 3));\n    }\n}"
+   "solution": "interface Strategy {\n    int apply(int value);\n}\n\nclass Doubler implements Strategy {\n    public int apply(int value) {\n        return value * 2;\n    }\n}\n\nclass Context {\n    private Strategy strategy;\n\n    Context(Strategy strategy) {\n        this.strategy = strategy;\n    }\n\n    int run(int value) {\n        return strategy.apply(value);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Context context = new Context(new Doubler());\n        System.out.println(context.run(4));\n    }\n}"
   },
-  "explanation": "전략 패턴은 계산 방법을 인터페이스로 분리해서, Context 코드를 바꾸지 않고 전략만 바꿔 끼울 수 있게 해요. 메서드가 하나인 인터페이스는 람다로 전략을 쉽게 만들 수 있어요.\n\n모범 답안:\ninterface Strategy {\n    int apply(int a, int b);\n}\n\nclass Context {\n    private Strategy s;\n    Context(Strategy s) { this.s = s; }\n    int run(int a, int b) { return s.apply(a, b); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Context plus = new Context((a, b) -> a + b);\n        Context minus = new Context((a, b) -> a - b);\n        System.out.println(plus.run(10, 3));\n        System.out.println(minus.run(10, 3));\n    }\n}"
+  "explanation": "Context 는 Strategy 인터페이스에만 의존해서, 어떤 전략을 주입하든 run() 으로 같은 방식으로 실행해요.\n\n모범 답안:\ninterface Strategy {\n    int apply(int value);\n}\n\nclass Doubler implements Strategy {\n    public int apply(int value) {\n        return value * 2;\n    }\n}\n\nclass Context {\n    private Strategy strategy;\n\n    Context(Strategy strategy) {\n        this.strategy = strategy;\n    }\n\n    int run(int value) {\n        return strategy.apply(value);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Context context = new Context(new Doubler());\n        System.out.println(context.run(4));\n    }\n}"
  },
  {
   "id": "java-36-1-mcq-1",
   "type": "mcq",
-  "title": "커맨드 패턴 개념",
-  "description": "커맨드 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "title": "명령 객체 개념",
+  "description": "커맨드 패턴에서 명령 객체가 '실행'과 '취소'를 위해 제공하는 두 메서드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4430,20 +4420,20 @@
   "lessonId": "java-36-1",
   "content": {
    "choices": [
-    "객체를 단 하나만 만들도록 제한한다",
-    "요청(할 일)을 객체로 만들어 저장해 두고, 나중에 실행하거나 취소할 수 있게 한다",
-    "호환되지 않는 인터페이스를 감싸 연결한다",
-    "객체를 감싸 기능을 덧붙인다"
+    "start() 와 stop()",
+    "run() 과 cancel()",
+    "execute() 와 undo()",
+    "on() 과 off()"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"요청(할 일)을 객체로 만들어 저장해 두고, 나중에 실행하거나 취소할 수 있게 한다\"예요. 할 일을 Command 객체로 만들면 목록에 모아 두었다가 실행하거나, undo 같은 취소 기능도 붙일 수 있어요."
+  "explanation": "정답은 \"execute() 와 undo()\"예요. 명령 객체는 execute() 로 동작을 실행하고, undo() 로 실행 전 상태로 되돌립니다."
  },
  {
   "id": "java-36-1-mcq-2",
   "type": "mcq",
-  "title": "Command 인터페이스 올바른 코드",
-  "description": "execute 메서드를 가진 Command 인터페이스를 올바르게 만든 코드는 무엇일까요?",
+  "title": "켜기 명령 올바른 코드",
+  "description": "Light 를 켜고, 취소하면 켜기 전 상태로 되돌리는 올바른 명령 구현은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4451,20 +4441,20 @@
   "lessonId": "java-36-1",
   "content": {
    "choices": [
-    "interface Command {\n    void execute() {}\n}",
-    "class interface Command {\n    void execute();\n}",
-    "interface Command {\n    execute();\n}",
-    "interface Command {\n    void execute();\n}"
+    "public void execute() { light.on = true; }\npublic void undo() { light.on = false; }",
+    "public void execute() { prev = light.on; light.on = true; }\npublic void undo() { light.on = prev; }",
+    "public void execute() { light.on = true; prev = light.on; }\npublic void undo() { light.on = prev; }",
+    "public void execute() { prev = light.on; light.on = true; }\npublic void undo() { prev = light.on; }"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 마지막 코드예요. 인터페이스의 메서드는 몸통 없이 반환 타입과 이름만 적고 세미콜론으로 끝내요. 반환 타입(void)은 빼면 안 돼요."
+  "explanation": "정답은 두 번째 코드예요. 바꾸기 전에 이전 상태를 prev 에 저장하고, undo() 에서 그 값을 되돌려 놓습니다. 켠 뒤에 저장하면 prev 가 항상 true 가 돼요."
  },
  {
   "id": "java-36-1-mcq-3",
   "type": "mcq",
-  "title": "커맨드 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nimport java.util.*;\n\ninterface Command {\n    void execute();\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Command> queue = new ArrayList<>();\n        queue.add(() -> System.out.println(\"저장\"));\n        queue.add(() -> System.out.println(\"출력\"));\n        System.out.println(\"시작\");\n        for (Command c : queue) c.execute();\n    }\n}",
+  "title": "execute 와 undo 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nLight light = new Light();   // light.on 은 처음에 false\nCommand cmd = new LightOnCommand(light);\ncmd.execute();\ncmd.undo();\nSystem.out.println(light.on);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4472,20 +4462,20 @@
   "lessonId": "java-36-1",
   "content": {
    "choices": [
-    "시작\n저장\n출력",
-    "저장\n출력\n시작",
-    "시작",
-    "저장\n출력"
+    "true",
+    "null",
+    "오류가 난다",
+    "false"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 시작, 저장, 출력 순서예요. 람다로 만든 명령은 목록에 담길 때 실행되지 않고, 나중에 execute() 를 부를 때 실행돼요. 요청을 객체로 만들어 두었다가 원하는 때에 실행하는 것이 커맨드 패턴이에요."
+  "explanation": "정답은 \"false\"예요. execute() 가 켜기 전 상태 false 를 저장하고 켜지만, undo() 가 저장한 false 로 되돌립니다."
  },
  {
   "id": "java-36-1-parsons-1",
   "type": "parsons",
-  "title": "커맨드 순서 맞추기 1",
-  "description": "주석 아래에 execute 메서드를 가진 Command 인터페이스를 만들도록 조각을 놓으세요.",
+  "title": "명령 선언 순서 맞추기 1",
+  "description": "Light 클래스를 먼저, Command 인터페이스를 나중에 선언하고 execute, undo 순서로 메서드를 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4493,25 +4483,27 @@
   "lessonId": "java-36-1",
   "content": {
    "fragments": [
-    "// 요청을 객체로 만든다",
-    "interface Command {",
+    "    void undo();",
     "}",
-    "    void execute();"
+    "    void execute();",
+    "interface Command {",
+    "class Light { boolean on = false; }"
    ],
    "answer_order": [
-    0,
-    1,
+    4,
     3,
-    2
+    2,
+    0,
+    1
    ]
   },
-  "explanation": "Command 인터페이스는 \"실행한다\" 는 약속 하나만 가져요. 구체적인 할 일은 이것을 구현한 클래스나 람다가 정해요.\n\n올바른 순서:\n1) // 요청을 객체로 만든다\n2) interface Command {\n3)     void execute();\n4) }"
+  "explanation": "명령 객체가 지킬 약속(execute, undo)을 인터페이스로 정합니다.\n\n올바른 순서:\n1) class Light { boolean on = false; }\n2) interface Command {\n3)     void execute();\n4)     void undo();\n5) }"
  },
  {
   "id": "java-36-1-parsons-2",
   "type": "parsons",
-  "title": "커맨드 순서 맞추기 2",
-  "description": "Command 에 execute() 와 undo() 가 있어요. 볼륨을 올리는 명령 VolumeUp 을 execute, undo 순서로 구현하도록 조각을 놓으세요.",
+  "title": "execute 순서 맞추기 2",
+  "description": "execute() 가 이전 상태를 먼저 저장한 뒤 불을 켜도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4519,27 +4511,25 @@
   "lessonId": "java-36-1",
   "content": {
    "fragments": [
-    "        System.out.println(\"볼륨 +1\");\n    }",
-    "    public void execute() {",
-    "        System.out.println(\"볼륨 -1\");\n    }\n}",
-    "class VolumeUp implements Command {",
-    "    public void undo() {"
+    "    prev = light.on;",
+    "public void execute() {",
+    "}",
+    "    light.on = true;"
    ],
    "answer_order": [
-    3,
     1,
     0,
-    4,
+    3,
     2
    ]
   },
-  "explanation": "명령 객체에 실행(execute)과 취소(undo)를 함께 두면, 실행한 명령을 기억했다가 되돌릴 수 있어요.\n\n올바른 순서:\n1) class VolumeUp implements Command {\n2)     public void execute() {\n3)         System.out.println(\"볼륨 +1\");\n    }\n4)     public void undo() {\n5)         System.out.println(\"볼륨 -1\");\n    }\n}"
+  "explanation": "상태를 바꾸기 전에 저장해 두어야 undo() 에서 되돌릴 수 있어요.\n\n올바른 순서:\n1) public void execute() {\n2)     prev = light.on;\n3)     light.on = true;\n4) }"
  },
  {
   "id": "java-36-1-parsons-3",
   "type": "parsons",
-  "title": "커맨드 순서 맞추기 3",
-  "description": "Command 인터페이스, 명령을 받아 두었다가 버튼을 누르면 실행하는 Remote(필드, setCommand, press 순서)를 만들고, Main 에서 \"불 켜짐\" 명령을 설정한 뒤 버튼을 누르도록 조각을 놓으세요.",
+  "title": "실행과 취소 순서 맞추기 3",
+  "description": "Light 와 명령을 만든 뒤 실행 → 취소 → 상태 출력 순서가 되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4547,149 +4537,143 @@
   "lessonId": "java-36-1",
   "content": {
    "fragments": [
-    "public class Main {\n    public static void main(String[] args) {",
-    "    void press() { command.execute(); }\n}",
-    "interface Command {\n    void execute();\n}",
-    "        Remote remote = new Remote();",
-    "    void setCommand(Command c) { command = c; }",
-    "        remote.press();\n    }\n}",
-    "    private Command command;",
-    "class Remote {",
-    "        remote.setCommand(() -> System.out.println(\"불 켜짐\"));"
+    "Light light = new Light();",
+    "System.out.println(light.on);",
+    "Command cmd = new LightOnCommand(light);",
+    "cmd.execute();",
+    "cmd.undo();"
    ],
    "answer_order": [
-    2,
-    7,
-    6,
-    4,
-    1,
     0,
+    2,
     3,
-    8,
-    5
+    4,
+    1
    ]
   },
-  "explanation": "Remote 는 어떤 일을 하는지 몰라도 Command 의 execute() 만 부르면 돼요. 요청을 객체로 넘겨서 실행하는 쪽과 요청 내용을 분리해요.\n\n올바른 순서:\n1) interface Command {\n    void execute();\n}\n2) class Remote {\n3)     private Command command;\n4)     void setCommand(Command c) { command = c; }\n5)     void press() { command.execute(); }\n}\n6) public class Main {\n    public static void main(String[] args) {\n7)         Remote remote = new Remote();\n8)         remote.setCommand(() -> System.out.println(\"불 켜짐\"));\n9)         remote.press();\n    }\n}"
+  "explanation": "execute() 로 바꾼 상태를 undo() 가 원래대로 되돌립니다.\n\n올바른 순서:\n1) Light light = new Light();\n2) Command cmd = new LightOnCommand(light);\n3) cmd.execute();\n4) cmd.undo();\n5) System.out.println(light.on);"
  },
  {
   "id": "java-36-1-blank-1",
   "type": "blank",
-  "title": "Command 인터페이스 빈칸",
-  "description": "execute 메서드를 가진 Command 인터페이스를 선언하도록 빈칸을 채우세요.",
+  "title": "실행 메서드 빈칸",
+  "description": "Command 의 실행 메서드를 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-1",
   "content": {
-   "template": "{{1}} {\n    void execute();\n}",
+   "template": "interface Command {\n    void {{1}}();\n    void undo();\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "interface Command"
+      "execute"
      ],
-     "hint": "인터페이스 키워드와 이름 Command"
+     "hint": "실행을 뜻하는 메서드"
     }
    ]
   },
-  "explanation": "정답은 \"interface Command\"예요. 명령들이 지켜야 할 약속(execute)을 인터페이스로 정해요."
+  "explanation": "빈칸에 들어갈 답은 \"execute\"예요. 명령을 실행하는 메서드입니다."
  },
  {
   "id": "java-36-1-blank-2",
   "type": "blank",
-  "title": "execute 선언 빈칸",
-  "description": "Command 인터페이스에 값을 돌려주지 않는 execute 메서드를 선언하도록 빈칸을 채우세요.",
+  "title": "취소 메서드 빈칸",
+  "description": "Command 의 취소 메서드를 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-1",
   "content": {
-   "template": "interface Command {\n    {{1}};\n}",
+   "template": "interface Command {\n    void execute();\n    void {{1}}();\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "void execute()",
-      "void execute ()"
+      "undo"
      ],
-     "hint": "반환값 없는 실행 메서드"
+     "hint": "되돌리기를 뜻하는 메서드"
     }
    ]
   },
-  "explanation": "정답은 \"void execute()\"예요. 인터페이스 메서드는 몸통 없이 선언만 하고, 구현은 각 명령 클래스가 해요."
+  "explanation": "빈칸에 들어갈 답은 \"undo\"예요. 실행한 명령을 이전 상태로 되돌리는 메서드입니다."
  },
  {
   "id": "java-36-1-short-3",
   "type": "short",
-  "title": "명령 실행 메서드 쓰기",
-  "description": "람다로 만든 명령 c 를 실행하도록 빈칸(___)에 메서드 이름을 쓰세요.",
+  "title": "이전 상태 타입 쓰기",
+  "description": "켜짐/꺼짐 상태를 저장하는 필드 prev 에 알맞은 타입을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-1",
   "content": {
-   "code": "interface Command {\n    void execute();\n}\n\nCommand c = () -> System.out.println(\"안녕\");\nc.___();",
+   "code": "class LightOnCommand implements Command {\n    private Light light;\n    private ___ prev;\n}",
    "answer": [
-    "execute"
+    "boolean"
    ]
   },
-  "explanation": "정답은 \"execute\"예요. 명령 객체는 만들어 두기만 하면 실행되지 않고, execute() 를 불러야 실행돼요."
+  "explanation": "정답은 \"boolean\"이에요. 켜짐(true)/꺼짐(false) 두 가지 상태는 boolean 으로 저장합니다."
  },
  {
   "id": "java-36-1-code-1",
   "type": "code",
-  "title": "Command 인터페이스 만들기",
-  "description": "Main 위쪽에 void execute() 메서드를 가진 Command 인터페이스를 만드세요. 그리고 Command 를 구현해 execute() 에서 \"불 켜짐\" 을 출력하는 LightOnCommand 클래스를 만드세요. main 에서 Command c = new LightOnCommand(); 로 명령을 만들고 c.execute(); 로 실행하세요.",
+  "title": "켜기 명령과 취소 만들기",
+  "description": "void execute() 와 void undo() 가 있는 Command 인터페이스를 선언하고, boolean on 필드를 가진 Light 를 켜는 LightOnCommand 를 구현하세요. execute() 는 켜기 전 상태를 boolean prev 에 저장한 뒤 켜고, undo() 는 저장한 상태를 복구해야 해요. 꺼진 Light 에서 execute() 후, undo() 후의 light.on 을 각각 출력하세요. (true, false)",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-1",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Command 와 LightOnCommand 를 만들고, 여기서 실행하세요\n    }\n}",
+   "starter_code": "// Light, Command, LightOnCommand 를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // execute() 와 undo() 결과를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\binterface\\s+Command\\b",
-     "message": "interface Command 를 만들어요"
+     "pattern": "interface\\s+Command\\s*\\{",
+     "message": "interface Command 를 선언해요"
     },
     {
-     "pattern": "\\bvoid\\s+execute\\s*\\(\\s*\\)\\s*;",
+     "pattern": "void\\s+execute\\s*\\(\\s*\\)\\s*;",
      "message": "Command 에 void execute(); 를 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+LightOnCommand\\s+implements\\s+Command\\b",
-     "message": "class LightOnCommand implements Command 로 만들어요"
+     "pattern": "void\\s+undo\\s*\\(\\s*\\)\\s*;",
+     "message": "Command 에 void undo(); 를 선언해요"
     },
     {
-     "pattern": "\\bpublic\\s+void\\s+execute\\s*\\(\\s*\\)\\s*\\{",
-     "message": "LightOnCommand 에서 public void execute() 를 구현해요"
+     "pattern": "class\\s+\\w+\\s+implements\\s+Command\\b",
+     "message": "Command 를 구현하는 명령 클래스를 만들어요"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(\\s*\"불 켜짐\"\\s*\\)",
-     "in": "source",
-     "message": "execute() 에서 \"불 켜짐\" 을 출력해요"
+     "pattern": "boolean\\s+prev\\b",
+     "message": "이전 상태를 저장할 boolean prev 를 만들어요"
     },
     {
-     "pattern": "\\b(Command|LightOnCommand)\\s+\\w+\\s*=\\s*new\\s+LightOnCommand\\s*\\(\\s*\\)",
-     "message": "Command c = new LightOnCommand(); 로 명령을 만들어요"
+     "pattern": "execute\\s*\\(\\s*\\)\\s*\\{\\s*prev\\s*=\\s*[\\w.\\s]+;\\s*[\\w.\\s]+=\\s*true\\s*;",
+     "message": "execute() 에서 먼저 prev 에 저장한 뒤 켜요"
     },
     {
-     "pattern": "\\w+\\s*\\.\\s*execute\\s*\\(\\s*\\)\\s*;",
-     "message": "c.execute(); 로 명령을 실행해요"
+     "pattern": "undo\\s*\\(\\s*\\)\\s*\\{\\s*[\\w.\\s]+=\\s*prev\\s*;",
+     "message": "undo() 에서 저장한 prev 로 되돌려요"
+    },
+    {
+     "pattern": "\\.\\s*execute\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\.\\s*undo\\s*\\(\\s*\\)\\s*;",
+     "message": "main 에서 execute() 와 undo() 를 차례로 호출해요"
     }
    ],
-   "solution": "interface Command {\n    void execute();\n}\n\nclass LightOnCommand implements Command {\n    public void execute() {\n        System.out.println(\"불 켜짐\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Command c = new LightOnCommand();\n        c.execute();\n    }\n}"
+   "solution": "class Light {\n    boolean on = false;\n}\n\ninterface Command {\n    void execute();\n    void undo();\n}\n\nclass LightOnCommand implements Command {\n    private Light light;\n    private boolean prev;\n\n    LightOnCommand(Light light) {\n        this.light = light;\n    }\n\n    public void execute() {\n        prev = light.on;\n        light.on = true;\n    }\n\n    public void undo() {\n        light.on = prev;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Light light = new Light();\n        Command cmd = new LightOnCommand(light);\n        cmd.execute();\n        System.out.println(light.on);\n        cmd.undo();\n        System.out.println(light.on);\n    }\n}"
   },
-  "explanation": "커맨드 패턴은 요청을 객체로 만들어요. Command 인터페이스로 실행 방법을 통일하면, 명령을 변수나 목록에 담아 두었다가 원할 때 실행할 수 있어요.\n\n모범 답안:\ninterface Command {\n    void execute();\n}\n\nclass LightOnCommand implements Command {\n    public void execute() {\n        System.out.println(\"불 켜짐\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Command c = new LightOnCommand();\n        c.execute();\n    }\n}"
+  "explanation": "명령 객체는 실행 전에 이전 상태를 기억해 두었다가, undo() 에서 그 상태로 되돌려요.\n\n모범 답안:\nclass Light {\n    boolean on = false;\n}\n\ninterface Command {\n    void execute();\n    void undo();\n}\n\nclass LightOnCommand implements Command {\n    private Light light;\n    private boolean prev;\n\n    LightOnCommand(Light light) {\n        this.light = light;\n    }\n\n    public void execute() {\n        prev = light.on;\n        light.on = true;\n    }\n\n    public void undo() {\n        light.on = prev;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Light light = new Light();\n        Command cmd = new LightOnCommand(light);\n        cmd.execute();\n        System.out.println(light.on);\n        cmd.undo();\n        System.out.println(light.on);\n    }\n}"
  },
  {
   "id": "java-36-2-mcq-1",
   "type": "mcq",
-  "title": "어댑터 패턴 개념",
-  "description": "어댑터 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "title": "어댑터 개념",
+  "description": "어댑터 패턴에서 Adapter 는 기존 객체(Legacy)를 어떤 방식으로 연결할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4697,20 +4681,20 @@
   "lessonId": "java-36-2",
   "content": {
    "choices": [
-    "요청을 객체로 만들어 나중에 실행한다",
-    "객체를 단 하나만 만든다",
-    "부모가 실행 순서를 정하고 자식이 단계를 구현한다",
-    "호환되지 않는 기존 클래스를 감싸서, 원하는 인터페이스로 쓸 수 있게 연결한다"
+    "Legacy 의 코드를 복사해 고친다",
+    "Legacy 를 필드에 보관하고, 새 메서드 호출을 Legacy 의 메서드로 전달한다",
+    "Legacy 를 삭제하고 새로 만든다",
+    "Target 이 Legacy 를 상속한다"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 \"호환되지 않는 기존 클래스를 감싸서, 원하는 인터페이스로 쓸 수 있게 연결한다\"예요. 220V 플러그를 110V 콘센트에 꽂게 해 주는 변환 어댑터처럼, 기존 코드를 고치지 않고 새 인터페이스에 맞춰 줘요."
+  "explanation": "정답은 \"Legacy 를 필드에 보관하고, 새 메서드 호출을 Legacy 의 메서드로 전달한다\"예요. Adapter 는 Target 인터페이스를 구현하면서 안에 든 Legacy 에 일을 맡겨 두 모양을 이어 줍니다."
  },
  {
   "id": "java-36-2-mcq-2",
   "type": "mcq",
-  "title": "어댑터 메서드 올바른 코드",
-  "description": "Adapter 는 Target 을 구현하고 Legacy 객체를 필드 legacy 로 감싸고 있어요. Target 의 request() 를 Legacy 의 oldRequest() 로 연결하는 올바른 코드는 무엇일까요?",
+  "title": "Legacy 보관 올바른 코드",
+  "description": "Adapter 생성자에서 받은 Legacy 를 필드에 보관하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4718,20 +4702,20 @@
   "lessonId": "java-36-2",
   "content": {
    "choices": [
-    "public void request() {\n    legacy.oldRequest();\n}",
-    "public void request() {\n    Legacy.oldRequest();\n}",
-    "void request() {\n    legacy.oldRequest();\n}",
-    "public void request() {\n    legacy.request();\n}"
+    "Adapter(Legacy legacy) { legacy = legacy; }",
+    "Adapter(Legacy legacy) { Legacy legacy = legacy; }",
+    "Adapter() { this.legacy = legacy; }",
+    "Adapter(Legacy legacy) { this.legacy = legacy; }"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 첫 번째 코드예요. 감싼 객체(legacy 필드)의 oldRequest() 를 불러 연결해요. Legacy.oldRequest() 처럼 클래스 이름으로는 부를 수 없고, 인터페이스 메서드를 구현할 때는 public 이 필요해요. Legacy 에는 request() 가 없어요."
+  "explanation": "정답은 네 번째 코드예요. this.legacy 는 필드, legacy 는 매개변수입니다. this 없이 쓰면 매개변수에 자기 자신을 대입할 뿐이라 필드가 비어 있어요."
  },
  {
   "id": "java-36-2-mcq-3",
   "type": "mcq",
   "title": "어댑터 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Target {\n    void request();\n}\n\nclass Legacy {\n    void oldRequest() {\n        System.out.println(\"옛 시스템 동작\");\n    }\n}\n\nclass Adapter implements Target {\n    private Legacy legacy;\n\n    Adapter(Legacy legacy) {\n        this.legacy = legacy;\n    }\n\n    public void request() {\n        legacy.oldRequest();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Target t = new Adapter(new Legacy());\n        t.request();\n    }\n}",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Target { String request(); }\nclass Legacy {\n    String oldRequest() { return \"완료\"; }\n}\nclass Adapter implements Target {\n    private Legacy legacy;\n    Adapter(Legacy legacy) { this.legacy = legacy; }\n    public String request() { return legacy.oldRequest(); }\n}\n\n// main 안에서\nTarget adapter = new Adapter(new Legacy());\nSystem.out.println(adapter.request());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4739,20 +4723,20 @@
   "lessonId": "java-36-2",
   "content": {
    "choices": [
-    "request 실행",
-    "아무것도 출력되지 않는다",
-    "옛 시스템 동작",
-    "컴파일 오류가 난다"
+    "완료",
+    "request",
+    "null",
+    "oldRequest"
    ],
-   "answer": 2
+   "answer": 0
   },
-  "explanation": "정답은 \"옛 시스템 동작\"이에요. 쓰는 쪽은 Target 의 request() 만 부르지만, Adapter 가 안에서 Legacy 의 oldRequest() 로 연결해 줘요."
+  "explanation": "정답은 \"완료\"예요. request() 가 Legacy 의 oldRequest() 에 일을 넘기고, 그 결과를 그대로 돌려줍니다."
  },
  {
   "id": "java-36-2-parsons-1",
   "type": "parsons",
-  "title": "어댑터 순서 맞추기 1",
-  "description": "Target 을 구현하고 Legacy 를 필드로 가진 Adapter 에서, request() 가 legacy 의 oldRequest() 를 부르도록 조각을 놓으세요.",
+  "title": "Target 과 Legacy 순서 맞추기 1",
+  "description": "Target 인터페이스를 먼저, Legacy 클래스를 나중에 정의하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4760,27 +4744,25 @@
   "lessonId": "java-36-2",
   "content": {
    "fragments": [
-    "class Adapter implements Target {",
-    "        legacy.oldRequest();",
-    "    public void request() {",
-    "    private Legacy legacy;",
-    "    }\n}"
+    "    String oldRequest() { return \"완료\"; }",
+    "class Legacy {",
+    "interface Target { String request(); }",
+    "}"
    ],
    "answer_order": [
-    0,
-    3,
     2,
     1,
-    4
+    0,
+    3
    ]
   },
-  "explanation": "어댑터는 새 인터페이스(Target)를 구현하면서, 안에서는 기존 클래스(Legacy)의 메서드를 불러 연결해요.\n\n올바른 순서:\n1) class Adapter implements Target {\n2)     private Legacy legacy;\n3)     public void request() {\n4)         legacy.oldRequest();\n5)     }\n}"
+  "explanation": "Target 은 새로 원하는 모양, Legacy 는 이미 있는 기존 코드입니다.\n\n올바른 순서:\n1) interface Target { String request(); }\n2) class Legacy {\n3)     String oldRequest() { return \"완료\"; }\n4) }"
  },
  {
   "id": "java-36-2-parsons-2",
   "type": "parsons",
-  "title": "어댑터 순서 맞추기 2",
-  "description": "Adapter 에 필드, Legacy 를 받아 저장하는 생성자, request() 를 이 순서로 넣도록 조각을 놓으세요.",
+  "title": "Adapter 생성자 순서 맞추기 2",
+  "description": "Adapter 에 Legacy 필드, 생성자, request() 순서로 배치하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4788,29 +4770,27 @@
   "lessonId": "java-36-2",
   "content": {
    "fragments": [
-    "    public void request() {",
-    "    private Legacy legacy;",
-    "        this.legacy = legacy;\n    }",
-    "        legacy.oldRequest();\n    }\n}",
-    "    Adapter(Legacy legacy) {",
-    "class Adapter implements Target {"
+    "    public String request() { return legacy.oldRequest(); }",
+    "class Adapter implements Target {",
+    "}",
+    "    Adapter(Legacy legacy) { this.legacy = legacy; }",
+    "    private Legacy legacy;"
    ],
    "answer_order": [
-    5,
     1,
     4,
-    2,
+    3,
     0,
-    3
+    2
    ]
   },
-  "explanation": "생성자로 감쌀 Legacy 객체를 받아 저장해 둬야 request() 에서 쓸 수 있어요. 저장하지 않으면 legacy 가 null 이라 오류가 나요.\n\n올바른 순서:\n1) class Adapter implements Target {\n2)     private Legacy legacy;\n3)     Adapter(Legacy legacy) {\n4)         this.legacy = legacy;\n    }\n5)     public void request() {\n6)         legacy.oldRequest();\n    }\n}"
+  "explanation": "생성자로 받은 Legacy 를 필드에 담아 두고, request() 에서 그 객체에 일을 맡깁니다.\n\n올바른 순서:\n1) class Adapter implements Target {\n2)     private Legacy legacy;\n3)     Adapter(Legacy legacy) { this.legacy = legacy; }\n4)     public String request() { return legacy.oldRequest(); }\n5) }"
  },
  {
   "id": "java-36-2-parsons-3",
   "type": "parsons",
-  "title": "어댑터 순서 맞추기 3",
-  "description": "Target, Legacy, Adapter(필드, 생성자, request 순서)를 차례로 만들고, Main 에서 Adapter 로 Legacy 를 감싸 Target 처럼 쓰도록 조각을 놓으세요.",
+  "title": "Target 으로 호출 순서 맞추기 3",
+  "description": "Legacy 를 만들고 Adapter 로 감싼 뒤, Target 타입 변수로 request() 를 호출해 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4818,34 +4798,26 @@
   "lessonId": "java-36-2",
   "content": {
    "fragments": [
-    "    Adapter(Legacy legacy) { this.legacy = legacy; }",
-    "class Adapter implements Target {",
-    "        t.request();\n    }\n}",
-    "        Target t = new Adapter(new Legacy());",
-    "class Legacy {\n    void oldRequest() { System.out.println(\"옛 시스템 동작\"); }\n}",
-    "public class Main {\n    public static void main(String[] args) {",
-    "    private Legacy legacy;",
-    "interface Target { void request(); }",
-    "    public void request() { legacy.oldRequest(); }\n}"
+    "Target target = adapter;",
+    "Legacy legacy = new Legacy();",
+    "System.out.println(result);",
+    "Adapter adapter = new Adapter(legacy);",
+    "String result = target.request();"
    ],
    "answer_order": [
-    7,
-    4,
     1,
-    6,
-    0,
-    8,
-    5,
     3,
+    0,
+    4,
     2
    ]
   },
-  "explanation": "Main 은 Target 인터페이스만 알고 Legacy 를 직접 쓰지 않아요. 기존 클래스를 고치지 않고 어댑터로 감싸 연결해요.\n\n올바른 순서:\n1) interface Target { void request(); }\n2) class Legacy {\n    void oldRequest() { System.out.println(\"옛 시스템 동작\"); }\n}\n3) class Adapter implements Target {\n4)     private Legacy legacy;\n5)     Adapter(Legacy legacy) { this.legacy = legacy; }\n6)     public void request() { legacy.oldRequest(); }\n}\n7) public class Main {\n    public static void main(String[] args) {\n8)         Target t = new Adapter(new Legacy());\n9)         t.request();\n    }\n}"
+  "explanation": "Adapter 는 Target 을 구현하므로 Target 타입으로 다룰 수 있어요.\n\n올바른 순서:\n1) Legacy legacy = new Legacy();\n2) Adapter adapter = new Adapter(legacy);\n3) Target target = adapter;\n4) String result = target.request();\n5) System.out.println(result);"
  },
  {
   "id": "java-36-2-blank-1",
   "type": "blank",
-  "title": "인터페이스 구현 빈칸",
+  "title": "구현 선언 빈칸",
   "description": "Adapter 가 Target 인터페이스를 구현하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
@@ -4853,117 +4825,123 @@
   "language": "java",
   "lessonId": "java-36-2",
   "content": {
-   "template": "class Adapter {{1}} {\n    private Legacy legacy;\n    public void request() {\n        legacy.oldRequest();\n    }\n}",
+   "template": "class Adapter {{1}} Target {\n    public String request() { return legacy.oldRequest(); }\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "implements Target"
+      "implements"
      ],
-     "hint": "구현 키워드와 맞춰 줄 인터페이스 이름"
+     "hint": "인터페이스 구현 키워드"
     }
    ]
   },
-  "explanation": "정답은 \"implements Target\"이에요. 어댑터는 쓰는 쪽이 원하는 인터페이스(Target)를 구현해요."
+  "explanation": "빈칸에 들어갈 답은 \"implements\"예요. Adapter 는 Target 을 구현해 Target 처럼 쓰일 수 있습니다."
  },
  {
   "id": "java-36-2-blank-2",
   "type": "blank",
-  "title": "감싼 객체 호출 빈칸",
-  "description": "request() 가 감싼 Legacy 객체의 oldRequest() 를 부르도록 빈칸을 채우세요.",
+  "title": "참조 대입 빈칸",
+  "description": "생성자로 받은 Legacy 를 필드에 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-2",
   "content": {
-   "template": "class Adapter implements Target {\n    private Legacy legacy;\n    public void request() {\n        {{1}}oldRequest();\n    }\n}",
+   "template": "Adapter(Legacy legacy) {\n    this.legacy = {{1}};\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "legacy.",
-      "this.legacy."
+      "legacy"
      ],
-     "hint": "감싼 객체를 담은 필드 이름과 점"
+     "hint": "매개변수 이름"
     }
    ]
   },
-  "explanation": "정답은 \"legacy.\"이에요. 필드에 담아 둔 Legacy 객체의 메서드를 불러서 옛 기능을 새 인터페이스로 연결해요."
+  "explanation": "빈칸에 들어갈 답은 \"legacy\"예요. 매개변수로 받은 Legacy 객체를 필드에 보관합니다."
  },
  {
-  "id": "java-36-2-short-3",
-  "type": "short",
-  "title": "Target 메서드 이름 쓰기",
-  "description": "쓰는 쪽은 Target 인터페이스의 메서드만 알아요. 어댑터를 통해 기능을 실행하도록 빈칸(___)에 메서드 이름을 쓰세요.",
-  "reward": 30,
+  "id": "java-36-2-blank-3",
+  "type": "blank",
+  "title": "위임 빈칸",
+  "description": "request() 가 Legacy 의 기존 메서드에 일을 맡기도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-2",
   "content": {
-   "code": "Target t = new Adapter(new Legacy());\nt.___();",
-   "answer": [
-    "request"
+   "template": "public String request() {\n    return legacy.{{1}}();\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "oldRequest"
+     ],
+     "hint": "Legacy 의 기존 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"request\"예요. t 의 타입은 Target 이라 Target 의 request() 를 불러요. 안에서 Legacy 의 oldRequest() 로 연결되는 것은 Adapter 가 처리해요."
+  "explanation": "빈칸에 들어갈 답은 \"oldRequest\"예요. 새 메서드 request() 의 호출을 기존 메서드 oldRequest() 로 전달합니다."
  },
  {
   "id": "java-36-2-code-1",
   "type": "code",
-  "title": "Legacy 를 Target 에 맞추는 Adapter",
-  "description": "Main 위쪽에 void request() 를 가진 Target 인터페이스와, void oldRequest() 에서 \"옛 시스템 동작\" 을 출력하는 Legacy 클래스를 만드세요. 그리고 Target 을 구현하는 Adapter 를 만들어, 생성자로 Legacy 를 받아 필드에 저장하고 request() 에서 legacy.oldRequest() 를 부르세요. main 에서 Target t = new Adapter(new Legacy()); 로 만들고 t.request(); 를 부르세요.",
+  "title": "어댑터로 기존 코드 연결하기",
+  "description": "String request() 를 가진 인터페이스 Target 과, oldRequest() 가 \"완료\" 를 반환하는 Legacy 를 정의하세요. Adapter 는 Target 을 구현하고, 생성자로 Legacy 를 받아 필드에 저장한 뒤 request() 를 legacy.oldRequest() 에 위임하세요. main 에서 Target 타입 변수로 request() 결과를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-2",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Target, Legacy, Adapter 를 만들고, 여기서 사용하세요\n    }\n}",
+   "starter_code": "// Target, Legacy, Adapter 를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // Adapter 를 Target 으로 사용해 request() 결과를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\binterface\\s+Target\\b",
-     "message": "interface Target 을 만들어요"
+     "pattern": "interface\\s+Target\\s*\\{\\s*(public\\s+)?String\\s+request\\s*\\(\\s*\\)\\s*;",
+     "message": "interface Target 에 String request(); 를 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+Legacy\\b",
-     "message": "class Legacy 를 만들어요"
+     "pattern": "String\\s+oldRequest\\s*\\(\\s*\\)\\s*\\{\\s*return\\s*\\\"완료\\\"",
+     "message": "Legacy 의 oldRequest() 는 \"완료\" 를 반환해요",
+     "in": "source"
     },
     {
-     "pattern": "\\bvoid\\s+oldRequest\\s*\\(\\s*\\)\\s*\\{",
-     "message": "Legacy 에 void oldRequest() 메서드를 만들어요"
+     "pattern": "class\\s+Adapter\\s+implements\\s+Target\\b",
+     "message": "class Adapter implements Target 으로 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+Adapter\\s+implements\\s+Target\\b",
-     "message": "class Adapter implements Target 으로 만들어요"
+     "pattern": "Adapter\\s*\\(\\s*Legacy\\s+\\w+\\s*\\)",
+     "message": "생성자 Adapter(Legacy legacy) 로 Legacy 를 받아요"
     },
     {
-     "pattern": "\\bLegacy\\s+\\w+\\s*;",
-     "message": "Adapter 에 Legacy 타입 필드를 만들어요"
+     "pattern": "this\\s*\\.\\s*\\w+\\s*=\\s*\\w+\\s*;",
+     "message": "받은 Legacy 를 필드에 저장해요"
     },
     {
-     "pattern": "\\bAdapter\\s*\\(\\s*Legacy\\s+\\w+\\s*\\)",
-     "message": "Adapter(Legacy legacy) 생성자로 감쌀 객체를 받아요"
+     "pattern": "request\\s*\\(\\s*\\)\\s*\\{\\s*return\\s+\\w+\\s*\\.\\s*oldRequest\\s*\\(\\s*\\)",
+     "message": "request() 에서 legacy.oldRequest() 에 위임해요"
     },
     {
-     "pattern": "\\bpublic\\s+void\\s+request\\s*\\(\\s*\\)\\s*\\{[^}]*\\.\\s*oldRequest\\s*\\(\\s*\\)",
-     "message": "public void request() 에서 legacy.oldRequest() 를 불러요"
+     "pattern": "Target\\s+\\w+\\s*=\\s*new\\s+Adapter\\s*\\(|Target\\s+\\w+\\s*=\\s*\\w+\\s*;",
+     "message": "main 에서 Target 타입 변수에 Adapter 를 담아요"
     },
     {
-     "pattern": "\\bTarget\\s+\\w+\\s*=\\s*new\\s+Adapter\\s*\\([\\s\\S]*\\.\\s*request\\s*\\(\\s*\\)",
-     "message": "Target t = new Adapter(new Legacy()); 로 만들고 t.request() 를 불러요"
+     "pattern": "println\\s*\\([^;]*\\.\\s*request\\s*\\(\\s*\\)",
+     "message": "request() 결과를 출력해요"
     }
    ],
-   "solution": "interface Target {\n    void request();\n}\n\nclass Legacy {\n    void oldRequest() {\n        System.out.println(\"옛 시스템 동작\");\n    }\n}\n\nclass Adapter implements Target {\n    private Legacy legacy;\n\n    Adapter(Legacy legacy) {\n        this.legacy = legacy;\n    }\n\n    public void request() {\n        legacy.oldRequest();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Target t = new Adapter(new Legacy());\n        t.request();\n    }\n}"
+   "solution": "interface Target {\n    String request();\n}\n\nclass Legacy {\n    String oldRequest() {\n        return \"완료\";\n    }\n}\n\nclass Adapter implements Target {\n    private Legacy legacy;\n\n    Adapter(Legacy legacy) {\n        this.legacy = legacy;\n    }\n\n    public String request() {\n        return legacy.oldRequest();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Target target = new Adapter(new Legacy());\n        System.out.println(target.request());\n    }\n}"
   },
-  "explanation": "어댑터는 원하는 인터페이스를 구현하면서 기존 객체를 감싸고, 요청이 오면 기존 객체의 메서드로 바꿔 전달해요. 기존 클래스를 고치지 않고도 새 코드에 연결할 수 있어요.\n\n모범 답안:\ninterface Target {\n    void request();\n}\n\nclass Legacy {\n    void oldRequest() {\n        System.out.println(\"옛 시스템 동작\");\n    }\n}\n\nclass Adapter implements Target {\n    private Legacy legacy;\n\n    Adapter(Legacy legacy) {\n        this.legacy = legacy;\n    }\n\n    public void request() {\n        legacy.oldRequest();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Target t = new Adapter(new Legacy());\n        t.request();\n    }\n}"
+  "explanation": "Adapter 는 원하는 인터페이스(Target)를 구현하고, 안에 보관한 기존 객체(Legacy)에 호출을 전달해 두 모양을 이어 줘요.\n\n모범 답안:\ninterface Target {\n    String request();\n}\n\nclass Legacy {\n    String oldRequest() {\n        return \"완료\";\n    }\n}\n\nclass Adapter implements Target {\n    private Legacy legacy;\n\n    Adapter(Legacy legacy) {\n        this.legacy = legacy;\n    }\n\n    public String request() {\n        return legacy.oldRequest();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Target target = new Adapter(new Legacy());\n        System.out.println(target.request());\n    }\n}"
  },
  {
   "id": "java-36-3-mcq-1",
   "type": "mcq",
   "title": "데코레이터 개념",
-  "description": "데코레이터 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "description": "데코레이터 패턴에서 데코레이터와 원본 객체가 공유하는 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4971,20 +4949,20 @@
   "lessonId": "java-36-3",
   "content": {
    "choices": [
-    "같은 인터페이스를 구현한 객체가 다른 객체를 감싸, 원래 기능에 새 기능을 덧붙인다",
-    "부모 클래스를 고쳐서 모든 자식 클래스의 기능을 바꾼다",
-    "객체를 단 하나만 만들도록 제한한다",
-    "문자열에 따라 다른 클래스의 객체를 만든다"
+    "같은 인터페이스(타입)",
+    "같은 필드 값",
+    "같은 생성자",
+    "같은 클래스 이름"
    ],
    "answer": 0
   },
-  "explanation": "정답은 \"같은 인터페이스를 구현한 객체가 다른 객체를 감싸, 원래 기능에 새 기능을 덧붙인다\"예요. 감싸는 객체도 같은 인터페이스라서 여러 겹으로 감쌀 수 있어요."
+  "explanation": "정답은 \"같은 인터페이스(타입)\"예요. 데코레이터도 원본과 같은 Text 를 구현하므로, 원본 대신 끼워 넣어도 똑같이 render() 를 부를 수 있습니다."
  },
  {
   "id": "java-36-3-mcq-2",
   "type": "mcq",
-  "title": "데코레이터 render 올바른 코드",
-  "description": "BoldText 는 Text 를 구현하고 다른 Text 를 필드 inner 로 감싸고 있어요. 감싼 결과를 <b> 태그로 둘러싸는 render() 로 올바른 코드는 무엇일까요?",
+  "title": "데코레이터 올바른 코드",
+  "description": "생성자로 받은 Text 를 저장하고 render() 결과를 괄호로 감싸는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4992,20 +4970,20 @@
   "lessonId": "java-36-3",
   "content": {
    "choices": [
-    "public String render() {\n    return \"<b>\" + render() + \"</b>\";\n}",
-    "public String render() {\n    return \"<b>\" + inner + \"</b>\";\n}",
-    "public String render() {\n    return \"<b>\" + inner.render() + \"</b>\";\n}",
-    "public String render() {\n    return \"<b>\" + inner.render + \"</b>\";\n}"
+    "class Decorator implements Text {\n    private Text inner;\n    Decorator(Text inner) { this.inner = inner; }\n    public String render() { return \"(\" + render() + \")\"; }\n}",
+    "class Decorator {\n    private Text inner;\n    Decorator(Text inner) { this.inner = inner; }\n    public String render() { return \"(\" + inner.render() + \")\"; }\n}",
+    "class Decorator implements Text {\n    private Text inner;\n    Decorator(Text inner) { this.inner = inner; }\n    public String render() { return \"(\" + inner.render() + \")\"; }\n}",
+    "class Decorator implements Text {\n    private Text inner;\n    Decorator(Text inner) { this.inner = inner; }\n    public String render() { return \"(\" + inner + \")\"; }\n}"
    ],
    "answer": 2
   },
-  "explanation": "정답은 세 번째 코드예요. 감싼 객체의 결과는 inner.render() 로 받아 앞뒤에 태그를 붙여요. render() 만 쓰면 자기 자신을 끝없이 다시 부르고, inner 만 쓰면 결과 문자열이 아니라 객체 자체가 이어 붙어요."
+  "explanation": "정답은 세 번째 코드예요. Text 를 구현해야 원본처럼 쓸 수 있고, inner.render() 로 원본 결과를 받아 앞뒤에 괄호를 더합니다. render() 만 부르면 자기 자신을 끝없이 호출해요."
  },
  {
   "id": "java-36-3-mcq-3",
   "type": "mcq",
-  "title": "데코레이터 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Text {\n    String render();\n}\n\nclass PlainText implements Text {\n    private String s;\n    PlainText(String s) { this.s = s; }\n    public String render() { return s; }\n}\n\nclass BoldText implements Text {\n    private Text inner;\n    BoldText(Text inner) { this.inner = inner; }\n    public String render() {\n        return \"<b>\" + inner.render() + \"</b>\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Text t = new BoldText(new BoldText(new PlainText(\"hi\")));\n        System.out.println(t.render());\n    }\n}",
+  "title": "괄호 데코레이터 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ninterface Text { String render(); }\nclass Plain implements Text {\n    public String render() { return \"Java\"; }\n}\nclass Decorator implements Text {\n    private Text inner;\n    Decorator(Text inner) { this.inner = inner; }\n    public String render() { return \"(\" + inner.render() + \")\"; }\n}\n\n// main 안에서\nText t = new Decorator(new Plain());\nSystem.out.println(t.render());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5013,20 +4991,20 @@
   "lessonId": "java-36-3",
   "content": {
    "choices": [
-    "<b>hi</b>",
-    "<b>hi</b><b>hi</b>",
-    "<b><b>hi</b></b>",
-    "hi"
+    "Java",
+    "((Java))",
+    "(Java)",
+    "()"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"<b><b>hi</b></b>\"예요. 안쪽 BoldText 가 \"<b>hi</b>\" 를 만들고, 바깥 BoldText 가 그것을 다시 감싸요. 데코레이터는 여러 겹으로 감쌀 수 있어요."
+  "explanation": "정답은 \"(Java)\"예요. 데코레이터가 원본의 \"Java\" 를 받아 앞뒤에 괄호를 붙입니다."
  },
  {
   "id": "java-36-3-parsons-1",
   "type": "parsons",
-  "title": "데코레이터 순서 맞추기 1",
-  "description": "Text 를 구현하고 다른 Text(inner)를 감싸는 BoldText 에서, render() 가 감싼 결과를 <b> 태그로 둘러싸도록 조각을 놓으세요.",
+  "title": "Text 계약 순서 맞추기 1",
+  "description": "Text 인터페이스를 먼저 정의하고, \"Java\" 를 돌려주는 원본 Plain 을 구현하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5034,27 +5012,25 @@
   "lessonId": "java-36-3",
   "content": {
    "fragments": [
-    "        return \"<b>\" + inner.render() + \"</b>\";",
-    "    private Text inner;",
-    "class BoldText implements Text {",
-    "    }\n}",
-    "    public String render() {"
+    "class Plain implements Text {",
+    "interface Text { String render(); }",
+    "}",
+    "    public String render() { return \"Java\"; }"
    ],
    "answer_order": [
-    2,
     1,
-    4,
     0,
-    3
+    3,
+    2
    ]
   },
-  "explanation": "데코레이터는 감싸는 대상과 같은 인터페이스(Text)를 구현하고, 안쪽 객체의 결과에 기능을 덧붙여요.\n\n올바른 순서:\n1) class BoldText implements Text {\n2)     private Text inner;\n3)     public String render() {\n4)         return \"<b>\" + inner.render() + \"</b>\";\n5)     }\n}"
+  "explanation": "공통 계약(Text)을 먼저 정하고, 원본이 그 계약을 구현합니다.\n\n올바른 순서:\n1) interface Text { String render(); }\n2) class Plain implements Text {\n3)     public String render() { return \"Java\"; }\n4) }"
  },
  {
   "id": "java-36-3-parsons-2",
   "type": "parsons",
-  "title": "데코레이터 순서 맞추기 2",
-  "description": "감싼 Text 의 결과 뒤에 \"!\" 를 붙이는 데코레이터 ExclaimText 를 필드, 생성자, render 순서로 만들도록 조각을 놓으세요.",
+  "title": "Decorator 순서 맞추기 2",
+  "description": "Decorator 에 inner 필드, 생성자, render() 순서로 배치하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -5062,27 +5038,27 @@
   "lessonId": "java-36-3",
   "content": {
    "fragments": [
-    "    public String render() {",
     "    private Text inner;",
-    "class ExclaimText implements Text {",
-    "        return inner.render() + \"!\";\n    }\n}",
-    "    ExclaimText(Text inner) { this.inner = inner; }"
+    "    public String render() { return \"(\" + inner.render() + \")\"; }",
+    "}",
+    "    Decorator(Text inner) { this.inner = inner; }",
+    "class Decorator implements Text {"
    ],
    "answer_order": [
-    2,
-    1,
     4,
     0,
-    3
+    3,
+    1,
+    2
    ]
   },
-  "explanation": "데코레이터는 생성자로 감쌀 객체를 받아 저장하고, render() 에서 그 결과를 바꿔 돌려줘요.\n\n올바른 순서:\n1) class ExclaimText implements Text {\n2)     private Text inner;\n3)     ExclaimText(Text inner) { this.inner = inner; }\n4)     public String render() {\n5)         return inner.render() + \"!\";\n    }\n}"
+  "explanation": "감쌀 원본을 생성자로 받아 저장하고, render() 에서 원본 결과에 기능을 더합니다.\n\n올바른 순서:\n1) class Decorator implements Text {\n2)     private Text inner;\n3)     Decorator(Text inner) { this.inner = inner; }\n4)     public String render() { return \"(\" + inner.render() + \")\"; }\n5) }"
  },
  {
   "id": "java-36-3-parsons-3",
   "type": "parsons",
-  "title": "데코레이터 순서 맞추기 3",
-  "description": "PlainText 로 \"hello\" 를 만들고 BoldText 로 감싼 뒤, 원래 결과와 감싼 결과를 차례로 출력하는 Main 이 되도록 조각을 놓으세요. (Text, PlainText, BoldText 는 이미 있어요)",
+  "title": "감싸기 순서 맞추기 3",
+  "description": "원본을 만들고 한 번, 두 번 감싼 뒤 한 번 감싼 결과, 두 번 감싼 결과 순서로 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -5090,142 +5066,145 @@
   "lessonId": "java-36-3",
   "content": {
    "fragments": [
-    "        System.out.println(plain.render());",
-    "        Text bold = new BoldText(plain);",
-    "        System.out.println(bold.render());\n    }\n}",
-    "public class Main {",
-    "        Text plain = new PlainText(\"hello\");",
-    "    public static void main(String[] args) {"
+    "System.out.println(twice.render());",
+    "Text once = new Decorator(plain);",
+    "Text twice = new Decorator(once);",
+    "System.out.println(once.render());",
+    "Text plain = new Plain();"
    ],
    "answer_order": [
-    3,
-    5,
     4,
     1,
-    0,
-    2
+    2,
+    3,
+    0
    ]
   },
-  "explanation": "감싼다고 원래 객체가 바뀌지는 않아요. plain 은 그대로 \"hello\", bold 는 \"<b>hello</b>\" 를 돌려줘요.\n\n올바른 순서:\n1) public class Main {\n2)     public static void main(String[] args) {\n3)         Text plain = new PlainText(\"hello\");\n4)         Text bold = new BoldText(plain);\n5)         System.out.println(plain.render());\n6)         System.out.println(bold.render());\n    }\n}"
+  "explanation": "데코레이터도 Text 라서 다시 감쌀 수 있어요. 두 번 감싸면 ((Java)) 가 됩니다.\n\n올바른 순서:\n1) Text plain = new Plain();\n2) Text once = new Decorator(plain);\n3) Text twice = new Decorator(once);\n4) System.out.println(once.render());\n5) System.out.println(twice.render());"
  },
  {
   "id": "java-36-3-blank-1",
   "type": "blank",
-  "title": "데코레이터 구현 빈칸",
-  "description": "BoldText 가 감싸는 대상과 같은 Text 인터페이스를 구현하도록 빈칸을 채우세요.",
+  "title": "공통 타입 빈칸",
+  "description": "Decorator 가 원본과 같은 타입을 구현하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-3",
   "content": {
-   "template": "class BoldText {{1}} {\n    private Text inner;\n    public String render() {\n        return \"<b>\" + inner.render() + \"</b>\";\n    }\n}",
+   "template": "class Decorator implements {{1}} {\n    private Text inner;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "implements Text"
+      "Text"
      ],
-     "hint": "구현 키워드와 인터페이스 이름 Text"
+     "hint": "원본과 같은 인터페이스"
     }
    ]
   },
-  "explanation": "정답은 \"implements Text\"예요. 데코레이터도 같은 Text 인터페이스를 구현해야 감싼 객체와 똑같이 쓸 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"Text\"예요. 원본과 같은 Text 를 구현해야 원본 대신 쓸 수 있습니다."
  },
  {
   "id": "java-36-3-blank-2",
   "type": "blank",
-  "title": "감싼 결과 빈칸",
-  "description": "감싼 객체 inner 의 결과를 <b> 태그 사이에 넣도록 빈칸을 채우세요.",
+  "title": "생성자 저장 빈칸",
+  "description": "생성자로 받은 원본을 필드에 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-3",
   "content": {
-   "template": "class BoldText implements Text {\n    private Text inner;\n    public String render() {\n        return \"<b>\" + {{1}} + \"</b>\";\n    }\n}",
+   "template": "Decorator(Text inner) {\n    this.inner = {{1}};\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "inner.render()",
-      "this.inner.render()",
-      "inner.render ()"
+      "inner"
      ],
-     "hint": "감싼 객체의 render 호출"
+     "hint": "매개변수 이름"
     }
    ]
   },
-  "explanation": "정답은 \"inner.render()\"예요. 안쪽 객체가 만든 결과를 받아서 앞뒤에 태그를 덧붙여요."
+  "explanation": "빈칸에 들어갈 답은 \"inner\"예요. 감쌀 원본 객체를 필드에 보관합니다."
  },
  {
-  "id": "java-36-3-short-3",
-  "type": "short",
-  "title": "감쌀 대상 타입 쓰기",
-  "description": "어떤 Text 든 감쌀 수 있도록 필드 inner 의 타입을 빈칸(___)에 쓰세요.",
-  "reward": 30,
+  "id": "java-36-3-blank-3",
+  "type": "blank",
+  "title": "원본 위임 빈칸",
+  "description": "원본의 결과를 받아 괄호로 감싸도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-3",
   "content": {
-   "code": "class BoldText implements Text {\n    private ___ inner;\n    BoldText(___ inner) { this.inner = inner; }\n    public String render() {\n        return \"<b>\" + inner.render() + \"</b>\";\n    }\n}",
-   "answer": [
-    "Text"
+   "template": "public String render() {\n    return \"(\" + inner.{{1}}() + \")\";\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "render"
+     ],
+     "hint": "원본의 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"Text\"예요. 필드 타입을 인터페이스 Text 로 두면 PlainText 도, 다른 BoldText 도 감쌀 수 있어서 여러 겹 장식이 가능해요."
+  "explanation": "빈칸에 들어갈 답은 \"render\"예요. 원본의 render() 결과에 괄호를 더해 돌려줍니다."
  },
  {
   "id": "java-36-3-code-1",
   "type": "code",
-  "title": "객체를 감싸는 BoldText 데코레이터",
-  "description": "Main 위쪽에 String render() 를 가진 Text 인터페이스, 생성자로 받은 문자열을 그대로 돌려주는 PlainText 를 만드세요. 그리고 Text 를 구현하면서 다른 Text 를 생성자로 받아 필드 inner 에 저장하고, render() 에서 \"<b>\" + inner.render() + \"</b>\" 를 돌려주는 BoldText 를 만드세요. main 에서 new BoldText(new PlainText(\"Hi\")) 의 render() 결과를 출력하세요.",
+  "title": "괄호 데코레이터 만들기",
+  "description": "String render() 를 가진 인터페이스 Text 와, \"Java\" 를 반환하는 원본 Plain 을 정의하세요. Decorator 는 Text 를 구현하고 생성자로 Text 를 받아 inner 에 저장한 뒤, render() 에서 inner.render() 결과를 괄호로 감싸 반환해야 해요. new Decorator(new Plain()) 의 render() 로 \"(Java)\" 를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-3",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Text, PlainText, BoldText 를 만들고, 여기서 출력하세요\n    }\n}",
+   "starter_code": "// Text, Plain, Decorator 를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // 원본을 Decorator 로 감싸 render() 결과를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\binterface\\s+Text\\b",
-     "message": "interface Text 를 만들어요"
+     "pattern": "interface\\s+Text\\s*\\{\\s*(public\\s+)?String\\s+render\\s*\\(\\s*\\)\\s*;",
+     "message": "interface Text 에 String render(); 를 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+PlainText\\s+implements\\s+Text\\b",
-     "message": "class PlainText implements Text 로 만들어요"
+     "pattern": "return\\s*\\\"Java\\\"",
+     "message": "원본 render() 는 \"Java\" 를 반환해요",
+     "in": "source"
     },
     {
-     "pattern": "\\bclass\\s+BoldText\\s+implements\\s+Text\\b",
-     "message": "class BoldText implements Text 로 만들어요"
+     "pattern": "class\\s+Decorator\\s+implements\\s+Text\\b",
+     "message": "class Decorator implements Text 로 선언해요"
     },
     {
-     "pattern": "\\bText\\s+\\w+\\s*;",
-     "message": "BoldText 에 Text 타입 필드 inner 를 만들어요"
+     "pattern": "Decorator\\s*\\(\\s*Text\\s+\\w+\\s*\\)",
+     "message": "생성자 Decorator(Text inner) 로 원본을 받아요"
     },
     {
-     "pattern": "\\bBoldText\\s*\\(\\s*Text\\s+\\w+\\s*\\)",
-     "message": "BoldText(Text inner) 생성자로 감쌀 객체를 받아요"
+     "pattern": "this\\s*\\.\\s*inner\\s*=\\s*\\w+\\s*;",
+     "message": "this.inner 에 원본을 저장해요"
     },
     {
-     "pattern": "return\\s+\"<b>\"\\s*\\+\\s*(this\\s*\\.\\s*)?\\w+\\s*\\.\\s*render\\s*\\(\\s*\\)\\s*\\+\\s*\"</b>\"",
-     "in": "source",
-     "message": "render() 에서 \"<b>\" + inner.render() + \"</b>\" 를 돌려줘요"
+     "pattern": "\\\"\\(\\\"\\s*\\+\\s*inner\\s*\\.\\s*render\\s*\\(\\s*\\)\\s*\\+\\s*\\\"\\)\\\"",
+     "message": "\"(\" + inner.render() + \")\" 로 괄호를 더해요",
+     "in": "source"
     },
     {
-     "pattern": "new\\s+BoldText\\s*\\(\\s*new\\s+PlainText\\s*\\(",
-     "message": "new BoldText(new PlainText(\"Hi\")) 로 감싸요"
+     "pattern": "new\\s+Decorator\\s*\\(\\s*new\\s+\\w+\\s*\\(\\s*\\)\\s*\\)|new\\s+Decorator\\s*\\(\\s*\\w+\\s*\\)",
+     "message": "main 에서 원본을 Decorator 로 감싸요"
     },
     {
      "pattern": "println\\s*\\([^;]*\\.\\s*render\\s*\\(\\s*\\)",
      "message": "render() 결과를 출력해요"
     }
    ],
-   "solution": "interface Text {\n    String render();\n}\n\nclass PlainText implements Text {\n    private String s;\n    PlainText(String s) { this.s = s; }\n    public String render() { return s; }\n}\n\nclass BoldText implements Text {\n    private Text inner;\n    BoldText(Text inner) { this.inner = inner; }\n    public String render() {\n        return \"<b>\" + inner.render() + \"</b>\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Text t = new BoldText(new PlainText(\"Hi\"));\n        System.out.println(t.render());\n    }\n}"
+   "solution": "interface Text {\n    String render();\n}\n\nclass Plain implements Text {\n    public String render() {\n        return \"Java\";\n    }\n}\n\nclass Decorator implements Text {\n    private Text inner;\n\n    Decorator(Text inner) {\n        this.inner = inner;\n    }\n\n    public String render() {\n        return \"(\" + inner.render() + \")\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Text text = new Decorator(new Plain());\n        System.out.println(text.render());\n    }\n}"
   },
-  "explanation": "데코레이터는 감싸는 대상과 같은 인터페이스를 구현해요. 그래서 원래 객체 자리에 그대로 쓸 수 있고, 안쪽 결과에 기능(태그)을 덧붙일 수 있어요.\n\n모범 답안:\ninterface Text {\n    String render();\n}\n\nclass PlainText implements Text {\n    private String s;\n    PlainText(String s) { this.s = s; }\n    public String render() { return s; }\n}\n\nclass BoldText implements Text {\n    private Text inner;\n    BoldText(Text inner) { this.inner = inner; }\n    public String render() {\n        return \"<b>\" + inner.render() + \"</b>\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Text t = new BoldText(new PlainText(\"Hi\"));\n        System.out.println(t.render());\n    }\n}"
+  "explanation": "데코레이터는 원본과 같은 인터페이스를 구현하고, 원본 결과에 기능을 덧붙여 돌려줘요.\n\n모범 답안:\ninterface Text {\n    String render();\n}\n\nclass Plain implements Text {\n    public String render() {\n        return \"Java\";\n    }\n}\n\nclass Decorator implements Text {\n    private Text inner;\n\n    Decorator(Text inner) {\n        this.inner = inner;\n    }\n\n    public String render() {\n        return \"(\" + inner.render() + \")\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Text text = new Decorator(new Plain());\n        System.out.println(text.render());\n    }\n}"
  },
  {
   "id": "java-36-4-mcq-1",
@@ -5766,7 +5745,7 @@
   "id": "java-36-6-mcq-1",
   "type": "mcq",
   "title": "컴포지트 개념",
-  "description": "컴포지트 패턴에 대한 설명으로 알맞은 것은 무엇일까요?",
+  "description": "컴포지트 패턴에서 Leaf 와 Group 이 같은 Component 인터페이스를 쓰는 이유는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5774,20 +5753,20 @@
   "lessonId": "java-36-6",
   "content": {
    "choices": [
-    "객체를 만드는 코드를 한곳에 모은다",
-    "부모가 흐름을 정하고 자식이 단계를 구현한다",
-    "요청을 객체로 만들어 나중에 실행한다",
-    "개별 객체와 여러 객체의 묶음을 같은 인터페이스로 똑같이 다룰 수 있게 한다"
+    "Group 이 Leaf 를 상속하기 위해서",
+    "Leaf 를 만들 수 없게 하려고",
+    "하나짜리(Leaf)와 묶음(Group)을 똑같이 size() 로 다루기 위해서",
+    "Group 안에 Group 을 넣지 못하게 하려고"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 \"개별 객체와 여러 객체의 묶음을 같은 인터페이스로 똑같이 다룰 수 있게 한다\"예요. 파일과 폴더처럼, 폴더(묶음) 안에 파일도 폴더도 넣을 수 있고 둘 다 같은 방식으로 다뤄요."
+  "explanation": "정답은 \"하나짜리(Leaf)와 묶음(Group)을 똑같이 size() 로 다루기 위해서\"예요. 같은 인터페이스라서 Group 은 자식이 Leaf 인지 Group 인지 몰라도 size() 만 부르면 됩니다."
  },
  {
   "id": "java-36-6-mcq-2",
   "type": "mcq",
-  "title": "자식 목록 올바른 코드",
-  "description": "Group 이 개별 항목(Item)과 다른 Group 을 모두 자식으로 담을 수 있도록 자식 목록을 올바르게 선언한 코드는 무엇일까요? (Item 과 Group 은 모두 Component 를 구현해요)",
+  "title": "자식 합산 올바른 코드",
+  "description": "Group 의 size() 가 각 자식의 size() 를 호출해 합하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5795,20 +5774,20 @@
   "lessonId": "java-36-6",
   "content": {
    "choices": [
-    "List<Item> children = new ArrayList<>();",
-    "List<Group> children = new ArrayList<>();",
-    "List<Component> children = new ArrayList<>();",
-    "List<Component> children = new List<>();"
+    "public int size() {\n    int total = 0;\n    for (Component child : children) total += child.size();\n    return total;\n}",
+    "public int size() {\n    return children.size();\n}",
+    "public int size() {\n    int total = 0;\n    for (Component child : children) total += 1;\n    return total;\n}",
+    "public int size() {\n    int total = 0;\n    for (Component child : children) total = child.size();\n    return total;\n}"
    ],
-   "answer": 2
+   "answer": 0
   },
-  "explanation": "정답은 세 번째 코드예요. 요소 타입을 공통 인터페이스 Component 로 해야 Item 과 Group 을 모두 담을 수 있어요. List 는 인터페이스라 new List<>() 로는 만들 수 없어요."
+  "explanation": "정답은 첫 번째 코드예요. 자식마다 child.size() 를 불러 더해야 하위 Group 안의 Leaf 까지 모두 셉니다. children.size() 나 += 1 은 바로 아래 자식 수만 세고, = 는 마지막 값만 남겨요."
  },
  {
   "id": "java-36-6-mcq-3",
   "type": "mcq",
-  "title": "컴포지트 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nimport java.util.*;\n\ninterface Component {\n    void show();\n}\n\nclass Item implements Component {\n    private String name;\n    Item(String name) { this.name = name; }\n    public void show() { System.out.println(name); }\n}\n\nclass Group implements Component {\n    List<Component> children = new ArrayList<>();\n    void add(Component c) { children.add(c); }\n    public void show() {\n        for (Component c : children) c.show();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Group root = new Group();\n        root.add(new Item(\"A\"));\n        Group sub = new Group();\n        sub.add(new Item(\"B\"));\n        sub.add(new Item(\"C\"));\n        root.add(sub);\n        root.show();\n    }\n}",
+  "title": "컴포지트 size 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요? (Leaf 의 size() 는 1, Group 의 size() 는 자식 size() 의 합)\nGroup sub = new Group();\nsub.add(new Leaf());\nsub.add(new Leaf());\nGroup root = new Group();\nroot.add(new Leaf());\nroot.add(sub);\nSystem.out.println(root.size());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5816,20 +5795,20 @@
   "lessonId": "java-36-6",
   "content": {
    "choices": [
-    "A\nB\nC",
-    "A",
-    "A\nsub",
-    "B\nC\nA"
+    "2",
+    "4",
+    "5",
+    "3"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 A, B, C 순서예요. root.show() 는 자식을 차례로 show() 하는데, 자식 sub 도 Group 이라 자기 자식 B, C 를 다시 show() 해요. 묶음과 개별 항목을 똑같이 show() 로 다뤄요."
+  "explanation": "정답은 \"3\"이에요. root 는 Leaf 1개(1) 와 Leaf 2개가 든 sub(2) 를 가지므로 1 + 2 = 3 입니다."
  },
  {
   "id": "java-36-6-parsons-1",
   "type": "parsons",
-  "title": "컴포지트 순서 맞추기 1",
-  "description": "Component 를 구현하는 Group 에 자식 목록 children 을 먼저, 자식을 추가하는 add 메서드를 그다음에 넣도록 조각을 놓으세요.",
+  "title": "Component 와 Leaf 순서 맞추기 1",
+  "description": "Component 인터페이스를 먼저 정의하고, size() 가 1 을 반환하는 Leaf 를 구현하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5837,25 +5816,25 @@
   "lessonId": "java-36-6",
   "content": {
    "fragments": [
-    "    List<Component> children = new ArrayList<>();",
-    "    public void show() { for (Component c : children) c.show(); }\n}",
-    "class Group implements Component {",
-    "    void add(Component c) { children.add(c); }"
+    "}",
+    "class Leaf implements Component {",
+    "interface Component { int size(); }",
+    "    public int size() { return 1; }"
    ],
    "answer_order": [
     2,
-    0,
+    1,
     3,
-    1
+    0
    ]
   },
-  "explanation": "Group 의 자식 목록은 Component 타입이라 개별 항목과 다른 그룹을 모두 담을 수 있어요.\n\n올바른 순서:\n1) class Group implements Component {\n2)     List<Component> children = new ArrayList<>();\n3)     void add(Component c) { children.add(c); }\n4)     public void show() { for (Component c : children) c.show(); }\n}"
+  "explanation": "공통 계약을 먼저 정하고, 가장 작은 단위 Leaf 는 자기 하나만 셉니다.\n\n올바른 순서:\n1) interface Component { int size(); }\n2) class Leaf implements Component {\n3)     public int size() { return 1; }\n4) }"
  },
  {
   "id": "java-36-6-parsons-2",
   "type": "parsons",
-  "title": "컴포지트 순서 맞추기 2",
-  "description": "Group 의 show() 가 모든 자식의 show() 를 차례로 부르도록 조각을 놓으세요.",
+  "title": "Group 순서 맞추기 2",
+  "description": "Group 에 자식 목록, add(), size() 순서로 배치하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -5863,25 +5842,27 @@
   "lessonId": "java-36-6",
   "content": {
    "fragments": [
-    "    }\n}",
-    "public void show() {",
-    "    for (Component c : children) {",
-    "        c.show();"
+    "    public int size() { int t = 0; for (Component c : children) t += c.size(); return t; }",
+    "    private List<Component> children = new ArrayList<>();",
+    "class Group implements Component {",
+    "}",
+    "    void add(Component c) { children.add(c); }"
    ],
    "answer_order": [
-    1,
     2,
-    3,
-    0
+    1,
+    4,
+    0,
+    3
    ]
   },
-  "explanation": "자식이 Item 이면 이름을 출력하고, 자식이 Group 이면 다시 자기 자식들을 출력해요. 같은 show() 로 둘 다 처리돼요.\n\n올바른 순서:\n1) public void show() {\n2)     for (Component c : children) {\n3)         c.show();\n4)     }\n}"
+  "explanation": "Group 은 자식들을 Component 목록에 담고, size() 를 자식들에게 맡겨 합산합니다.\n\n올바른 순서:\n1) class Group implements Component {\n2)     private List<Component> children = new ArrayList<>();\n3)     void add(Component c) { children.add(c); }\n4)     public int size() { int t = 0; for (Component c : children) t += c.size(); return t; }\n5) }"
  },
  {
   "id": "java-36-6-parsons-3",
   "type": "parsons",
-  "title": "컴포지트 순서 맞추기 3",
-  "description": "root 그룹을 만들어 \"파일1\" 을 넣고, folder 그룹을 만들어 \"파일2\" 를 넣은 뒤, folder 를 root 에 넣고 전체를 출력하도록 조각을 놓으세요. (Component, Item, Group 은 이미 있어요)",
+  "title": "전체 size 순서 맞추기 3",
+  "description": "root 를 만들고 Leaf 를 추가한 뒤, 하위 Group sub 를 만들어 Leaf 를 넣고 root 에 등록한 다음 전체 size() 를 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -5889,141 +5870,153 @@
   "lessonId": "java-36-6",
   "content": {
    "fragments": [
-    "Group root = new Group();",
-    "root.add(folder);",
-    "Group folder = new Group();",
-    "folder.add(new Item(\"파일2\"));",
-    "root.show();",
-    "root.add(new Item(\"파일1\"));"
+    "root.add(sub);",
+    "sub.add(new Leaf());",
+    "System.out.println(root.size());",
+    "Group sub = new Group();",
+    "root.add(new Leaf());",
+    "Group root = new Group();"
    ],
    "answer_order": [
-    0,
     5,
-    2,
+    4,
     3,
     1,
-    4
+    0,
+    2
    ]
   },
-  "explanation": "그룹 안에 그룹을 넣어 트리 구조를 만들 수 있어요. 맨 위 root.show() 한 번으로 안쪽까지 모두 출력돼요.\n\n올바른 순서:\n1) Group root = new Group();\n2) root.add(new Item(\"파일1\"));\n3) Group folder = new Group();\n4) folder.add(new Item(\"파일2\"));\n5) root.add(folder);\n6) root.show();"
+  "explanation": "Group 안에 Group 을 넣어도 size() 가 재귀적으로 모든 Leaf 를 셉니다. 결과는 2 예요.\n\n올바른 순서:\n1) Group root = new Group();\n2) root.add(new Leaf());\n3) Group sub = new Group();\n4) sub.add(new Leaf());\n5) root.add(sub);\n6) System.out.println(root.size());"
  },
  {
   "id": "java-36-6-blank-1",
   "type": "blank",
-  "title": "Component 구현 빈칸",
-  "description": "Group 도 개별 항목과 같은 Component 로 다룰 수 있도록 빈칸을 채우세요.",
+  "title": "공통 계약 빈칸",
+  "description": "Component 인터페이스의 공통 메서드를 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-6",
   "content": {
-   "template": "interface Component {\n    void show();\n}\nclass Group {{1}} {\n    List<Component> children = new ArrayList<>();\n    public void show() {\n        for (Component c : children) c.show();\n    }\n}",
+   "template": "interface Component {\n    int {{1}}();\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "implements Component"
+      "size"
      ],
-     "hint": "구현 키워드와 공통 인터페이스 이름"
+     "hint": "크기를 세는 메서드"
     }
    ]
   },
-  "explanation": "정답은 \"implements Component\"예요. 묶음(Group)도 개별 항목과 같은 Component 를 구현해야 똑같이 다룰 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"size\"예요. Leaf 와 Group 이 모두 size() 를 구현합니다."
  },
  {
   "id": "java-36-6-blank-2",
   "type": "blank",
-  "title": "자식 목록 타입 빈칸",
-  "description": "Item 과 Group 을 모두 담을 수 있는 자식 목록이 되도록 빈칸을 채우세요.",
+  "title": "목록 타입 빈칸",
+  "description": "Group 이 Leaf 와 Group 을 모두 자식으로 담을 수 있도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-6",
   "content": {
-   "template": "interface Component {\n    void show();\n}\nclass Group implements Component {\n    {{1}} children = new ArrayList<>();\n    public void show() {\n        for (Component c : children) c.show();\n    }\n}",
+   "template": "private List<{{1}}> children = new ArrayList<>();",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "List<Component>",
-      "List <Component>",
-      "List< Component >"
+      "Component"
      ],
-     "hint": "List 와 꺾쇠 안의 공통 타입"
+     "hint": "공통 인터페이스"
     }
    ]
   },
-  "explanation": "정답은 \"List<Component>\"예요. 요소 타입을 공통 인터페이스로 하면 개별 항목과 그룹을 섞어 담을 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"Component\"예요. 공통 타입으로 담아야 Leaf 와 Group 을 섞어 넣을 수 있습니다."
  },
  {
-  "id": "java-36-6-short-3",
-  "type": "short",
-  "title": "자식 출력 메서드 쓰기",
-  "description": "Group 의 show() 가 각 자식을 출력하도록 빈칸(___)에 메서드 이름을 쓰세요.",
-  "reward": 30,
+  "id": "java-36-6-blank-3",
+  "type": "blank",
+  "title": "자식 위임 빈칸",
+  "description": "각 자식의 크기를 더하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-6",
   "content": {
-   "code": "class Group implements Component {\n    List<Component> children = new ArrayList<>();\n    public void show() {\n        for (Component c : children) c.___();\n    }\n}",
-   "answer": [
-    "show"
+   "template": "int total = 0;\nfor (Component child : children) {\n    total += child.{{1}}();\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "size"
+     ],
+     "hint": "자식의 공통 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"show\"예요. 자식이 Item 이든 Group 이든 모두 Component 라서 같은 show() 로 출력할 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"size\"예요. 자식이 Group 이면 그 안에서 다시 size() 가 재귀적으로 호출됩니다."
  },
  {
   "id": "java-36-6-code-1",
   "type": "code",
-  "title": "자식 목록을 가지는 Group",
-  "description": "Main 위쪽에 void show() 를 가진 Component 인터페이스와, 생성자로 받은 이름을 show() 에서 출력하는 Item 을 만드세요. 그리고 Component 를 구현하는 Group 에 List<Component> children = new ArrayList<>(); 목록, 자식을 추가하는 void add(Component c), 모든 자식의 show() 를 부르는 show() 를 넣으세요. main 에서 Group 에 new Item(\"A\"), new Item(\"B\") 를 넣고 Group 의 show() 를 부르세요.",
+  "title": "컴포지트로 크기 합산하기",
+  "description": "int size() 를 가진 인터페이스 Component 를 정의하세요. Leaf 는 1 을 반환하고, Group 은 List<Component> 자식 목록과 add(Component) 를 가지며 size() 에서 자식들의 size() 를 합산하세요. root 에 Leaf 하나와, Leaf 둘을 담은 하위 Group 을 추가한 뒤 root.size() (3) 를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-36-6",
   "content": {
-   "starter_code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Component, Item, Group 을 만들고, 여기서 Group 을 사용하세요\n    }\n}",
+   "starter_code": "import java.util.ArrayList;\nimport java.util.List;\n\n// Component, Leaf, Group 을 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // Leaf 와 하위 Group 을 추가하고 전체 size() 를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\binterface\\s+Component\\b",
-     "message": "interface Component 를 만들어요"
+     "pattern": "interface\\s+Component\\s*\\{\\s*(public\\s+)?int\\s+size\\s*\\(\\s*\\)\\s*;",
+     "message": "interface Component 에 int size(); 를 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+Item\\s+implements\\s+Component\\b",
-     "message": "class Item implements Component 로 만들어요"
+     "pattern": "class\\s+Leaf\\s+implements\\s+Component\\b",
+     "message": "class Leaf implements Component 로 만들어요"
     },
     {
-     "pattern": "\\bclass\\s+Group\\s+implements\\s+Component\\b",
+     "pattern": "size\\s*\\(\\s*\\)\\s*\\{\\s*return\\s+1\\s*;",
+     "message": "Leaf 의 size() 는 1 을 반환해요"
+    },
+    {
+     "pattern": "class\\s+Group\\s+implements\\s+Component\\b",
      "message": "class Group implements Component 로 만들어요"
     },
     {
-     "pattern": "\\bList\\s*<\\s*Component\\s*>\\s+\\w+\\s*=\\s*new\\s+ArrayList\\s*<",
-     "message": "List<Component> children = new ArrayList<>(); 로 자식 목록을 만들어요"
+     "pattern": "List\\s*<\\s*Component\\s*>",
+     "message": "자식 목록을 List<Component> 로 만들어요"
     },
     {
-     "pattern": "\\bvoid\\s+add\\s*\\(\\s*Component\\s+\\w+\\s*\\)",
-     "message": "void add(Component c) 메서드를 만들어요"
+     "pattern": "void\\s+add\\s*\\(\\s*Component\\s+\\w+\\s*\\)",
+     "message": "add(Component c) 메서드를 만들어요"
     },
     {
-     "pattern": "for\\s*\\(\\s*Component\\s+\\w+\\s*:|\\.\\s*forEach\\s*\\(",
-     "message": "Group 의 show() 에서 자식들을 하나씩 돌며 show() 를 불러요"
+     "pattern": "\\+=\\s*\\w+\\s*\\.\\s*size\\s*\\(\\s*\\)",
+     "message": "자식의 size() 를 += 로 합산해요"
     },
     {
-     "pattern": "\\.\\s*add\\s*\\(\\s*new\\s+Item\\s*\\([\\s\\S]*\\.\\s*add\\s*\\(\\s*new\\s+Item\\s*\\(",
-     "message": "Group 에 new Item(\"A\"), new Item(\"B\") 를 넣어요"
+     "pattern": "\\.\\s*add\\s*\\(\\s*new\\s+Leaf\\s*\\(\\s*\\)\\s*\\)",
+     "message": "Leaf 를 add 로 추가해요"
     },
     {
-     "pattern": "new\\s+Group\\s*\\(\\s*\\)[\\s\\S]*\\w+\\s*\\.\\s*show\\s*\\(\\s*\\)\\s*;",
-     "message": "Group 의 show() 를 불러요"
+     "pattern": "\\.\\s*add\\s*\\(\\s*(?!new\\s+Leaf)\\w+\\s*\\)",
+     "message": "하위 Group 을 add 로 추가해요"
+    },
+    {
+     "pattern": "println\\s*\\([^;]*\\.\\s*size\\s*\\(\\s*\\)",
+     "message": "전체 size() 를 출력해요"
     }
    ],
-   "solution": "import java.util.*;\n\ninterface Component {\n    void show();\n}\n\nclass Item implements Component {\n    private String name;\n    Item(String name) { this.name = name; }\n    public void show() { System.out.println(name); }\n}\n\nclass Group implements Component {\n    List<Component> children = new ArrayList<>();\n    void add(Component c) { children.add(c); }\n    public void show() {\n        for (Component c : children) c.show();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Group g = new Group();\n        g.add(new Item(\"A\"));\n        g.add(new Item(\"B\"));\n        g.show();\n    }\n}"
+   "solution": "import java.util.ArrayList;\nimport java.util.List;\n\ninterface Component {\n    int size();\n}\n\nclass Leaf implements Component {\n    public int size() {\n        return 1;\n    }\n}\n\nclass Group implements Component {\n    private List<Component> children = new ArrayList<>();\n\n    void add(Component c) {\n        children.add(c);\n    }\n\n    public int size() {\n        int total = 0;\n        for (Component child : children) {\n            total += child.size();\n        }\n        return total;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Group sub = new Group();\n        sub.add(new Leaf());\n        sub.add(new Leaf());\n        Group root = new Group();\n        root.add(new Leaf());\n        root.add(sub);\n        System.out.println(root.size());\n    }\n}"
   },
-  "explanation": "컴포지트 패턴은 개별 항목과 묶음이 같은 인터페이스를 구현하게 해요. 그래서 묶음 안에 묶음을 넣어도 show() 하나로 전체를 다룰 수 있어요.\n\n모범 답안:\nimport java.util.*;\n\ninterface Component {\n    void show();\n}\n\nclass Item implements Component {\n    private String name;\n    Item(String name) { this.name = name; }\n    public void show() { System.out.println(name); }\n}\n\nclass Group implements Component {\n    List<Component> children = new ArrayList<>();\n    void add(Component c) { children.add(c); }\n    public void show() {\n        for (Component c : children) c.show();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Group g = new Group();\n        g.add(new Item(\"A\"));\n        g.add(new Item(\"B\"));\n        g.show();\n    }\n}"
+  "explanation": "Leaf 와 Group 이 같은 Component 를 구현하면, Group 은 자식이 무엇이든 size() 를 맡겨 재귀적으로 합산할 수 있어요.\n\n모범 답안:\nimport java.util.ArrayList;\nimport java.util.List;\n\ninterface Component {\n    int size();\n}\n\nclass Leaf implements Component {\n    public int size() {\n        return 1;\n    }\n}\n\nclass Group implements Component {\n    private List<Component> children = new ArrayList<>();\n\n    void add(Component c) {\n        children.add(c);\n    }\n\n    public int size() {\n        int total = 0;\n        for (Component child : children) {\n            total += child.size();\n        }\n        return total;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Group sub = new Group();\n        sub.add(new Leaf());\n        sub.add(new Leaf());\n        Group root = new Group();\n        root.add(new Leaf());\n        root.add(sub);\n        System.out.println(root.size());\n    }\n}"
  },
  {
   "id": "java-36-7-mcq-1",

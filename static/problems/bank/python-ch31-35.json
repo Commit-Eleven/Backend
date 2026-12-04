@@ -2,8 +2,8 @@
  {
   "id": "py-31-1-mcq-1",
   "type": "mcq",
-  "title": "클래스와 객체 개념",
-  "description": "클래스와 객체(인스턴스)의 관계를 바르게 설명한 것은 무엇일까요?",
+  "title": "인스턴스 만들기 개념",
+  "description": "class Dog: 를 정의했을 때, Dog 와 Dog() 중 인스턴스(객체)를 만드는 식은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -11,20 +11,20 @@
   "lessonId": "py-31-1",
   "content": {
    "choices": [
-    "클래스는 설계도이고, 객체는 그 설계도로 만든 실체다",
-    "클래스와 객체는 완전히 같은 말이다",
-    "객체는 설계도이고, 클래스는 객체로 만든 실체다",
-    "클래스 하나로는 객체를 딱 하나만 만들 수 있다"
+    "Dog",
+    "Dog()",
+    "둘 다 인스턴스를 만든다",
+    "둘 다 인스턴스를 만들지 않는다"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"클래스는 설계도이고, 객체는 그 설계도로 만든 실체다\"예요. 클래스로 모양을 정해 두고, 클래스이름() 으로 실제 객체를 만듭니다."
+  "explanation": "정답은 \"Dog()\"예요. Dog 는 클래스(설계도) 자체이고, 괄호를 붙여 Dog() 처럼 호출해야 새 인스턴스가 만들어집니다."
  },
  {
   "id": "py-31-1-mcq-2",
   "type": "mcq",
-  "title": "클래스와 객체 올바른 코드",
-  "description": "빈 클래스 Dog 를 만들고 객체 d 를 하나 만드는 올바른 코드는 무엇일까요?",
+  "title": "클래스 속성 올바른 코드",
+  "description": "Dog 클래스에 이름 속성 name = \"보리\" 를 정의하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -32,20 +32,20 @@
   "lessonId": "py-31-1",
   "content": {
    "choices": [
-    "class Dog\n    pass\n\nd = Dog()",
-    "class Dog:\n    pass\n\nd = Dog()",
-    "def Dog:\n    pass\n\nd = Dog()",
-    "class Dog:\n    pass\n\nd = Dog"
+    "class Dog\n    name = \"보리\"",
+    "def Dog:\n    name = \"보리\"",
+    "class Dog:\n    name = \"보리\"",
+    "class Dog:\nname = \"보리\""
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 두 번째 코드예요. 클래스는 class 이름: 으로 만들고, 객체는 Dog() 처럼 괄호를 붙여 만듭니다. 괄호가 없으면 객체가 아니라 클래스 자체를 가리켜요."
+  "explanation": "정답은 세 번째 코드예요. class 이름 뒤에 콜론(:)을 붙이고, 속성은 들여써서 클래스 안에 넣어야 합니다."
  },
  {
   "id": "py-31-1-mcq-3",
   "type": "mcq",
-  "title": "클래스와 객체 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Dog:\n    pass\n\nd = Dog()\nd.name = \"Rex\"\nprint(d.name)",
+  "title": "속성 출력 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Dog:\n    name = \"보리\"\n\ndog = Dog()\nprint(dog.name)",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -53,20 +53,20 @@
   "lessonId": "py-31-1",
   "content": {
    "choices": [
-    "d.name",
-    "name",
-    "오류가 난다",
-    "Rex"
+    "보리",
+    "\"보리\"",
+    "dog.name",
+    "오류가 난다"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 \"Rex\"예요. Dog() 로 만든 객체 d 에 name 값을 넣었기 때문에 d.name 은 \"Rex\" 가 됩니다."
+  "explanation": "정답은 \"보리\"예요. dog.name 은 인스턴스를 통해 클래스에 정의한 name 값을 읽고, print 는 따옴표 없이 출력합니다."
  },
  {
   "id": "py-31-1-parsons-1",
   "type": "parsons",
-  "title": "클래스와 객체 순서 맞추기 1",
-  "description": "빈 클래스 Dog 를 만들고 객체 d 를 만든 뒤 \"객체를 만들었어요\" 를 출력하도록 조각을 놓으세요.",
+  "title": "클래스 선언 순서 맞추기 1",
+  "description": "Dog 클래스를 선언하고 그 안에 name 과 sound 속성을 정의하도록 조각을 놓으세요. (name 먼저)",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -74,25 +74,23 @@
   "lessonId": "py-31-1",
   "content": {
    "fragments": [
-    "    pass",
     "class Dog:",
-    "d = Dog()",
-    "print(\"객체를 만들었어요\")"
+    "    sound = \"멍멍\"",
+    "    name = \"보리\""
    ],
    "answer_order": [
-    1,
     0,
     2,
-    3
+    1
    ]
   },
-  "explanation": "클래스(설계도)를 먼저 만들어야 그 클래스로 객체를 만들 수 있어요.\n\n올바른 순서:\n1) class Dog:\n2)     pass\n3) d = Dog()\n4) print(\"객체를 만들었어요\")"
+  "explanation": "class 선언 줄 아래에 들여쓴 속성들이 클래스에 속합니다.\n\n올바른 순서:\n1) class Dog:\n2)     name = \"보리\"\n3)     sound = \"멍멍\""
  },
  {
   "id": "py-31-1-parsons-2",
   "type": "parsons",
-  "title": "클래스와 객체 순서 맞추기 2",
-  "description": "빈 클래스 Cat 을 만들고 객체 c 를 만든 뒤, c.name 에 \"Nabi\" 를 넣고 출력하도록 조각을 놓으세요.",
+  "title": "객체 생성 순서 맞추기 2",
+  "description": "Dog 클래스를 정의한 뒤 인스턴스 dog 를 만들도록 조각을 놓으세요. (name 먼저)",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -100,27 +98,25 @@
   "lessonId": "py-31-1",
   "content": {
    "fragments": [
-    "class Cat:",
-    "    pass",
-    "print(c.name)",
-    "c = Cat()",
-    "c.name = \"Nabi\""
+    "    age = 3",
+    "    name = \"보리\"",
+    "class Dog:",
+    "dog = Dog()"
    ],
    "answer_order": [
-    0,
+    2,
     1,
-    3,
-    4,
-    2
+    0,
+    3
    ]
   },
-  "explanation": "클래스를 만들고, 객체를 만들고, 그 객체에 값을 넣은 다음 사용합니다.\n\n올바른 순서:\n1) class Cat:\n2)     pass\n3) c = Cat()\n4) c.name = \"Nabi\"\n5) print(c.name)"
+  "explanation": "클래스를 먼저 정의해야 그 클래스로 객체를 만들 수 있어요.\n\n올바른 순서:\n1) class Dog:\n2)     name = \"보리\"\n3)     age = 3\n4) dog = Dog()"
  },
  {
   "id": "py-31-1-parsons-3",
   "type": "parsons",
-  "title": "클래스와 객체 순서 맞추기 3",
-  "description": "빈 클래스 Book 으로 객체 b 를 만들고, title 에 \"파이썬\", page 에 300 을 차례로 넣은 뒤 두 값을 함께 출력하도록 조각을 놓으세요.",
+  "title": "속성 출력 순서 맞추기 3",
+  "description": "Dog 클래스를 정의하고 인스턴스를 만든 뒤 name, age 순서로 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -128,60 +124,60 @@
   "lessonId": "py-31-1",
   "content": {
    "fragments": [
-    "b.title = \"파이썬\"",
-    "class Book:",
-    "b.page = 300",
-    "    pass",
-    "print(b.title, b.page)",
-    "b = Book()"
+    "dog = Dog()",
+    "print(dog.age)",
+    "    age = 3",
+    "class Dog:",
+    "    name = \"보리\"",
+    "print(dog.name)"
    ],
    "answer_order": [
-    1,
     3,
-    5,
-    0,
+    4,
     2,
-    4
+    0,
+    5,
+    1
    ]
   },
-  "explanation": "설계도인 클래스로 실체인 객체를 만들고, 객체마다 필요한 값을 담을 수 있어요.\n\n올바른 순서:\n1) class Book:\n2)     pass\n3) b = Book()\n4) b.title = \"파이썬\"\n5) b.page = 300\n6) print(b.title, b.page)"
+  "explanation": "정의 → 객체 생성 → 점(.)으로 속성 읽기 순서로 진행합니다.\n\n올바른 순서:\n1) class Dog:\n2)     name = \"보리\"\n3)     age = 3\n4) dog = Dog()\n5) print(dog.name)\n6) print(dog.age)"
  },
  {
   "id": "py-31-1-blank-1",
   "type": "blank",
-  "title": "클래스 만들기 빈칸",
-  "description": "빈 클래스 Dog 를 만들도록 빈칸을 채우세요.",
+  "title": "클래스 선언 빈칸",
+  "description": "Dog 클래스를 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-31-1",
   "content": {
-   "template": "{{1}}:\n    pass\n\nd = Dog()",
+   "template": "{{1}} Dog:\n    name = \"보리\"",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "class Dog"
+      "class"
      ],
-     "hint": "클래스를 만드는 키워드와 클래스 이름"
+     "hint": "클래스를 만드는 키워드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"class Dog\"예요. class 키워드 뒤에 클래스 이름을 쓰고 콜론(:)을 붙여 설계도를 만듭니다."
+  "explanation": "빈칸에 들어갈 답은 \"class\"예요. class 키워드로 새 클래스를 선언합니다."
  },
  {
   "id": "py-31-1-blank-2",
   "type": "blank",
-  "title": "객체 만들기 빈칸",
-  "description": "Dog 클래스로 객체 d 를 만들도록 빈칸을 채우세요.",
+  "title": "객체 생성 빈칸",
+  "description": "Dog 클래스의 인스턴스를 만들어 dog 에 저장하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-31-1",
   "content": {
-   "template": "class Dog:\n    pass\n\nd = {{1}}",
+   "template": "class Dog:\n    name = \"보리\"\n\ndog = {{1}}\nprint(dog.name)",
    "blanks": [
     {
      "no": 1,
@@ -193,61 +189,69 @@
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"Dog()\"예요. 클래스 이름 뒤에 괄호를 붙여 호출하면 새 객체가 만들어집니다."
+  "explanation": "빈칸에 들어갈 답은 \"Dog()\"예요. 클래스 이름 뒤에 괄호를 붙여 호출하면 인스턴스가 만들어집니다."
  },
  {
-  "id": "py-31-1-short-3",
-  "type": "short",
-  "title": "클래스 키워드 쓰기",
-  "description": "클래스를 만들 때 쓰는 키워드를 빈칸(___)에 쓰세요.",
-  "reward": 30,
+  "id": "py-31-1-blank-3",
+  "type": "blank",
+  "title": "속성 접근 빈칸",
+  "description": "dog 의 이름 속성을 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-31-1",
   "content": {
-   "code": "___ Dog:\n    pass",
-   "answer": [
-    "class"
+   "template": "class Dog:\n    name = \"보리\"\n\ndog = Dog()\nprint(dog.{{1}})",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "name"
+     ],
+     "hint": "이름 속성"
+    }
    ]
   },
-  "explanation": "정답은 \"class\"예요. class 키워드로 객체의 설계도인 클래스를 만듭니다."
+  "explanation": "빈칸에 들어갈 답은 \"name\"이에요. 객체.속성 형태로 속성 값을 읽습니다."
  },
  {
   "id": "py-31-1-code-1",
   "type": "code",
-  "title": "Dog 클래스로 객체 만들기",
-  "description": "class Dog: 와 pass 로 빈 클래스 Dog 를 만들고, d = Dog() 로 객체를 하나 만드세요. 그다음 d.name = \"초코\" 로 name 속성을 넣고 print(d.name) 으로 출력하세요.",
+  "title": "Dog 클래스와 인스턴스 만들기",
+  "description": "클래스 Dog 에 name = \"보리\" 를 정의하세요. dog = Dog() 로 인스턴스를 하나 만들고 print(dog.name) 으로 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-31-1",
   "content": {
-   "starter_code": "# Dog 클래스를 만들고 객체 d 를 만드세요\n",
+   "starter_code": "# Dog 클래스를 만들고 인스턴스의 name 을 출력하세요\n",
    "checks": [
     {
-     "pattern": "^\\s*class\\s+Dog\\s*(\\(\\s*\\))?\\s*:",
-     "flags": "m",
-     "message": "class Dog: 로 클래스를 만들어요"
+     "pattern": "^class\\s+Dog\\s*(\\(\\s*\\))?\\s*:",
+     "message": "class Dog: 로 클래스를 선언해요",
+     "in": "code",
+     "flags": "m"
     },
     {
-     "pattern": "\\bd\\s*=\\s*Dog\\s*\\(\\s*\\)",
-     "message": "d = Dog() 로 객체를 만들어요"
-    },
-    {
-     "pattern": "\\bd\\.name\\s*=\\s*[\"']초코[\"']",
+     "pattern": "^\\s+name\\s*=\\s*(\\\"보리\\\"|'보리')",
+     "message": "클래스 안에 name = \"보리\" 를 정의해요",
      "in": "source",
-     "message": "d.name = \"초코\" 로 name 속성을 넣어요"
+     "flags": "m"
     },
     {
-     "pattern": "print\\s*\\(\\s*d\\.name\\s*\\)",
-     "message": "print(d.name) 으로 이름을 출력해요"
+     "pattern": "dog\\s*=\\s*Dog\\s*\\(\\s*\\)",
+     "message": "dog = Dog() 로 인스턴스를 만들어요"
+    },
+    {
+     "pattern": "print\\s*\\(\\s*dog\\s*\\.\\s*name\\s*\\)",
+     "message": "print(dog.name) 으로 출력해요"
     }
    ],
-   "solution": "class Dog:\n    pass\n\nd = Dog()\nd.name = \"초코\"\nprint(d.name)"
+   "solution": "class Dog:\n    name = \"보리\"\n\ndog = Dog()\nprint(dog.name)"
   },
-  "explanation": "클래스는 객체의 설계도이고, 클래스이름() 으로 만든 객체는 그 설계도로 만든 실체예요.\n\n모범 답안:\nclass Dog:\n    pass\n\nd = Dog()\nd.name = \"초코\"\nprint(d.name)"
+  "explanation": "클래스는 설계도이고, Dog() 로 만든 인스턴스는 클래스에 정의한 속성을 점(.)으로 읽을 수 있어요.\n\n모범 답안:\nclass Dog:\n    name = \"보리\"\n\ndog = Dog()\nprint(dog.name)"
  },
  {
   "id": "py-31-2-mcq-1",
@@ -5842,8 +5846,8 @@
  {
   "id": "py-35-1-mcq-1",
   "type": "mcq",
-  "title": "같은 이름 메서드 개념",
-  "description": "Circle 과 Square 가 같은 이름의 area 메서드를 각자 다르게 만들어 두면 어떤 점이 좋을까요?",
+  "title": "상속 관계 개념",
+  "description": "오버라이딩을 하려면 부모·자식 관계가 있어야 해요. Square 가 Shape 를 상속하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5851,20 +5855,20 @@
   "lessonId": "py-35-1",
   "content": {
    "choices": [
-    "두 클래스의 area 가 항상 같은 값을 돌려준다",
-    "area 를 한 번만 호출해도 모든 도형이 한꺼번에 계산된다",
-    "메서드 이름이 같아서 오류가 나므로 좋은 점이 없다",
-    "객체 종류를 몰라도 s.area() 로 똑같이 호출해 각자의 넓이를 얻을 수 있다"
+    "class Square: Shape",
+    "class Square(Shape):",
+    "class Shape(Square):",
+    "class Square extends Shape:"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 \"객체 종류를 몰라도 s.area() 로 똑같이 호출해 각자의 넓이를 얻을 수 있다\"예요. 같은 이름의 메서드를 클래스마다 다르게 구현하는 것이 다형성의 바탕입니다."
+  "explanation": "정답은 \"class Square(Shape):\"예요. 파이썬은 클래스 이름 뒤 괄호 안에 부모 클래스를 적어 상속합니다. 이렇게 상속해야 부모의 메서드를 재정의할 수 있어요."
  },
  {
   "id": "py-35-1-mcq-2",
   "type": "mcq",
-  "title": "같은 이름 메서드 올바른 코드",
-  "description": "다음 두 클래스로 만든 도형들의 넓이를 차례로 출력하는 올바른 코드는 무엇일까요?\nclass Circle:\n    def area(self):\n        return 3.14\n\nclass Square:\n    def area(self):\n        return 4",
+  "title": "area 재정의 올바른 코드",
+  "description": "Shape 의 area() 를 Square 에서 재정의하는 올바른 선언은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5872,20 +5876,20 @@
   "lessonId": "py-35-1",
   "content": {
    "choices": [
-    "for s in [Circle(), Square()]:\n    print(s.area)",
-    "for s in [Circle(), Square()]:\n    print(s.area())",
-    "for s in [Circle, Square]:\n    print(s.area())",
-    "for s in [Circle(), Square()]:\n    print(area(s))"
+    "class Square(Shape):\n    def area():\n        return self.side * self.side",
+    "class Square(Shape):\n    def Area(self):\n        return self.side * self.side",
+    "class Square(Shape):\n    def area(self, Shape):\n        return self.side * self.side",
+    "class Square(Shape):\n    def area(self):\n        return self.side * self.side"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 두 번째 코드예요. 객체를 만들어(Circle()) 리스트에 넣고, 각 객체의 area() 를 괄호까지 붙여 호출해야 해요. 객체마다 자기 클래스의 area 가 실행됩니다."
+  "explanation": "정답은 네 번째 코드예요. 부모와 같은 이름(area), 같은 매개변수(self)로 다시 정의해야 오버라이딩이 됩니다. Area 는 다른 이름이고, self 가 없으면 호출할 때 오류가 나요."
  },
  {
   "id": "py-35-1-mcq-3",
   "type": "mcq",
-  "title": "같은 이름 메서드 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Circle:\n    def area(self):\n        return 3.14\n\nclass Square:\n    def area(self):\n        return 4\n\nshapes = [Square(), Circle()]\nfor s in shapes:\n    print(s.area())",
+  "title": "Triangle area 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Shape:\n    def area(self):\n        return 0\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n    def area(self):\n        return self.base * self.height / 2\n\nprint(Triangle(4, 3).area())",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5893,20 +5897,20 @@
   "lessonId": "py-35-1",
   "content": {
    "choices": [
-    "3.14\n4",
-    "4\n4",
-    "4\n3.14",
-    "오류가 난다"
+    "0",
+    "12",
+    "6.0",
+    "7.0"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"4\" 다음 줄에 \"3.14\" 가 출력되는 것이에요. 리스트 순서대로 Square 의 area, Circle 의 area 가 각각 실행됩니다."
+  "explanation": "정답은 \"6.0\"이에요. Triangle 이 재정의한 area() 가 불려 4 × 3 / 2 를 계산하고, / 나눗셈은 실수 6.0 을 돌려줍니다."
  },
  {
   "id": "py-35-1-parsons-1",
   "type": "parsons",
-  "title": "같은 이름 메서드 순서 맞추기 1",
-  "description": "3.14 를 돌려주는 area 메서드가 있는 Circle 클래스를 만들고, Circle 객체의 area() 결과를 출력하도록 조각을 놓으세요.",
+  "title": "상속 선언 순서 맞추기 1",
+  "description": "Shape 클래스와 area() 를 먼저 정의하고, Shape 를 상속하는 Square 를 선언하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5914,25 +5918,25 @@
   "lessonId": "py-35-1",
   "content": {
    "fragments": [
+    "class Shape:",
+    "class Square(Shape):",
     "    def area(self):",
-    "class Circle:",
-    "        return 3.14",
-    "print(Circle().area())"
+    "        return 0"
    ],
    "answer_order": [
-    1,
     0,
     2,
-    3
+    3,
+    1
    ]
   },
-  "explanation": "클래스 안에 area 메서드를 만들고, 객체를 만들어 area() 로 호출해요.\n\n올바른 순서:\n1) class Circle:\n2)     def area(self):\n3)         return 3.14\n4) print(Circle().area())"
+  "explanation": "부모 클래스가 먼저 정의되어 있어야 자식이 상속할 수 있어요.\n\n올바른 순서:\n1) class Shape:\n2)     def area(self):\n3)         return 0\n4) class Square(Shape):"
  },
  {
   "id": "py-35-1-parsons-2",
   "type": "parsons",
-  "title": "같은 이름 메서드 순서 맞추기 2",
-  "description": "Circle 클래스는 이미 있어요. 4 를 돌려주는 같은 이름의 area 메서드를 가진 Square 클래스를 만들고, [Circle(), Square()] 를 반복하며 각 넓이를 출력하도록 조각을 놓으세요.",
+  "title": "Square 순서 맞추기 2",
+  "description": "Square 에 생성자(__init__)를 먼저, area() 를 나중에 배치하도록 조각을 놓으세요. (Shape 는 이미 있어요)",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -5940,27 +5944,27 @@
   "lessonId": "py-35-1",
   "content": {
    "fragments": [
-    "        return 4",
-    "class Square:",
     "    def area(self):",
-    "for s in [Circle(), Square()]:",
-    "    print(s.area())"
+    "class Square(Shape):",
+    "        self.side = side",
+    "    def __init__(self, side):",
+    "        return self.side * self.side"
    ],
    "answer_order": [
     1,
+    3,
     2,
     0,
-    3,
     4
    ]
   },
-  "explanation": "반복문 안에서는 s 가 어떤 도형인지 몰라도 s.area() 하나로 각자의 넓이를 얻을 수 있어요.\n\n올바른 순서:\n1) class Square:\n2)     def area(self):\n3)         return 4\n4) for s in [Circle(), Square()]:\n5)     print(s.area())"
+  "explanation": "생성자에서 self.side 를 저장해 두면, 재정의한 area() 에서 그 값을 씁니다.\n\n올바른 순서:\n1) class Square(Shape):\n2)     def __init__(self, side):\n3)         self.side = side\n4)     def area(self):\n5)         return self.side * self.side"
  },
  {
   "id": "py-35-1-parsons-3",
   "type": "parsons",
-  "title": "같은 이름 메서드 순서 맞추기 3",
-  "description": "반지름 r 을 받는 Circle 클래스는 이미 있어요. __init__ 에서 w, h 를 차례로 저장하고 w * h 를 돌려주는 area 메서드를 가진 Rect 클래스를 만드세요. 그리고 [Circle(1), Rect(2, 3)] 을 반복하며 각 넓이를 출력하도록 조각을 놓으세요.",
+  "title": "두 자식 순서 맞추기 3",
+  "description": "Shape 는 이미 있어요. Square, Triangle 순서로 정의한 뒤 두 객체의 area() 를 차례로 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -5968,149 +5972,151 @@
   "lessonId": "py-35-1",
   "content": {
    "fragments": [
-    "        self.h = h",
-    "    def area(self):",
-    "        self.w = w",
-    "    print(s.area())",
-    "for s in [Circle(1), Rect(2, 3)]:",
-    "        return self.w * self.h",
-    "    def __init__(self, w, h):",
-    "class Rect:"
+    "class Triangle(Shape):",
+    "    def __init__(self, side): self.side = side",
+    "    def __init__(self, b, h): self.b, self.h = b, h",
+    "    print(shape.area())",
+    "    def area(self): return self.side * self.side",
+    "for shape in [Square(4), Triangle(4, 3)]:",
+    "    def area(self): return self.b * self.h / 2",
+    "class Square(Shape):"
    ],
    "answer_order": [
     7,
-    6,
-    2,
-    0,
     1,
-    5,
     4,
+    0,
+    2,
+    6,
+    5,
     3
    ]
   },
-  "explanation": "필요한 값은 클래스마다 달라도, 같은 이름의 area 를 갖추면 똑같은 방법으로 호출할 수 있어요.\n\n올바른 순서:\n1) class Rect:\n2)     def __init__(self, w, h):\n3)         self.w = w\n4)         self.h = h\n5)     def area(self):\n6)         return self.w * self.h\n7) for s in [Circle(1), Rect(2, 3)]:\n8)     print(s.area())"
+  "explanation": "같은 area() 호출이라도 객체의 클래스에 따라 재정의된 메서드가 실행됩니다.\n\n올바른 순서:\n1) class Square(Shape):\n2)     def __init__(self, side): self.side = side\n3)     def area(self): return self.side * self.side\n4) class Triangle(Shape):\n5)     def __init__(self, b, h): self.b, self.h = b, h\n6)     def area(self): return self.b * self.h / 2\n7) for shape in [Square(4), Triangle(4, 3)]:\n8)     print(shape.area())"
  },
  {
   "id": "py-35-1-blank-1",
   "type": "blank",
-  "title": "area 메서드 빈칸",
-  "description": "Circle 에도 Square 와 같은 이름의 area 메서드를 만들도록 빈칸을 채우세요.",
+  "title": "부모 클래스 빈칸",
+  "description": "Square 가 Shape 를 상속하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-35-1",
   "content": {
-   "template": "class Circle:\n    {{1}}):\n        return 3.14\n\nclass Square:\n    def area(self):\n        return 4",
+   "template": "class Shape:\n    def area(self):\n        return 0\n\nclass Square({{1}}):\n    def area(self):\n        return self.side * self.side",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "def area(self",
-      "def area( self",
-      "def area (self"
+      "Shape"
      ],
-     "hint": "메서드 정의와 첫 매개변수"
+     "hint": "부모 클래스 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"def area(self\"예요. 두 클래스가 같은 이름의 메서드를 가져야 똑같은 방법으로 호출할 수 있어요."
+  "explanation": "빈칸에 들어갈 답은 \"Shape\"예요. 괄호 안에 부모 클래스를 적어야 상속이 됩니다."
  },
  {
   "id": "py-35-1-blank-2",
   "type": "blank",
-  "title": "Circle 클래스 빈칸",
-  "description": "3.14 를 돌려주는 area 를 가진 Circle 클래스를 만들도록 빈칸을 채우세요.",
+  "title": "메서드 매개변수 빈칸",
+  "description": "area() 를 재정의하도록 빈칸에 매개변수를 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-35-1",
   "content": {
-   "template": "{{1}}:\n    def area(self):\n        return 3.14\n\nclass Square:\n    def area(self):\n        return 4\n\nprint(Circle().area())",
+   "template": "class Square(Shape):\n    def area({{1}}):\n        return self.side * self.side",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "class Circle"
+      "self"
      ],
-     "hint": "클래스 키워드와 이름"
+     "hint": "객체 자신"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"class Circle\"이에요. Circle 클래스가 자기 방식으로 area 를 구현합니다."
+  "explanation": "빈칸에 들어갈 답은 \"self\"예요. 메서드의 첫 매개변수는 객체 자신을 가리키는 self 입니다."
  },
  {
   "id": "py-35-1-blank-3",
   "type": "blank",
-  "title": "Square 클래스 빈칸",
-  "description": "4 를 돌려주는 area 를 가진 Square 클래스를 만들도록 빈칸을 채우세요.",
+  "title": "정사각형 넓이 빈칸",
+  "description": "정사각형 넓이(변 × 변)를 반환하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-35-1",
   "content": {
-   "template": "class Circle:\n    def area(self):\n        return 3.14\n\n{{1}}:\n    def area(self):\n        return 4\n\nprint(Square().area())",
+   "template": "class Square(Shape):\n    def area(self):\n        return self.side {{1}} self.side",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "class Square"
+      "*"
      ],
-     "hint": "클래스 키워드와 이름"
+     "hint": "곱하기 기호"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"class Square\"예요. Square 도 같은 이름의 area 를 자기 방식으로 구현합니다."
+  "explanation": "빈칸에 들어갈 답은 \"*\"예요. 정사각형 넓이는 한 변의 길이를 두 번 곱한 값입니다."
  },
  {
   "id": "py-35-1-code-1",
   "type": "code",
-  "title": "같은 이름의 area 구현하기",
-  "description": "Circle 클래스와 Square 클래스에 각각 area(self) 메서드를 만드세요. Circle 의 area 는 3.14, Square 의 area 는 4 를 return 해요. 그다음 for 문으로 [Circle(), Square()] 를 돌며 print(s.area()) 로 넓이를 출력하세요.",
+  "title": "도형 넓이 오버라이딩",
+  "description": "area() 가 0 을 반환하는 Shape 를 정의하세요. Square(side) 와 Triangle(base, height) 가 Shape 를 상속해 area() 를 각각 변² 과 밑변×높이÷2 로 재정의하게 하세요. Square(4) 와 Triangle(4, 3) 의 area() 를 print() 로 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "python",
   "lessonId": "py-35-1",
   "content": {
-   "starter_code": "# Circle 과 Square 에 같은 이름의 area 메서드를 만드세요\n",
+   "starter_code": "# Shape, Square, Triangle 을 만들고 넓이를 출력하세요\n",
    "checks": [
     {
-     "pattern": "^\\s*class\\s+Circle\\b",
-     "flags": "m",
-     "message": "class Circle: 로 클래스를 만들어요"
+     "pattern": "^class\\s+Shape\\s*(\\(\\s*\\))?\\s*:",
+     "message": "class Shape: 를 정의해요",
+     "in": "code",
+     "flags": "m"
     },
     {
-     "pattern": "^\\s*class\\s+Square\\b",
-     "flags": "m",
-     "message": "class Square: 로 클래스를 만들어요"
+     "pattern": "class\\s+Square\\s*\\(\\s*Shape\\s*\\)\\s*:",
+     "message": "class Square(Shape): 로 상속해요"
     },
     {
-     "pattern": "def\\s+area\\s*\\(\\s*self\\s*\\)[\\s\\S]*def\\s+area\\s*\\(\\s*self\\s*\\)",
-     "message": "두 클래스에 모두 def area(self): 를 만들어요"
+     "pattern": "class\\s+Triangle\\s*\\(\\s*Shape\\s*\\)\\s*:",
+     "message": "class Triangle(Shape): 로 상속해요"
     },
     {
-     "pattern": "return\\s+3\\.14\\b",
-     "message": "Circle 의 area 는 return 3.14 를 해요"
+     "pattern": "(def\\s+area\\s*\\(\\s*self\\s*\\)[\\s\\S]*){3}",
+     "message": "Shape, Square, Triangle 에 각각 def area(self): 를 정의해요"
     },
     {
-     "pattern": "return\\s+4\\b",
-     "message": "Square 의 area 는 return 4 를 해요"
+     "pattern": "/\\s*2",
+     "message": "Triangle 넓이는 밑변 × 높이 / 2 로 계산해요"
     },
     {
-     "pattern": "for\\s+\\w+\\s+in\\b",
-     "message": "for 문으로 도형들을 반복해요"
+     "pattern": "Square\\s*\\(\\s*4\\s*\\)",
+     "message": "Square(4) 객체를 만들어요"
     },
     {
-     "pattern": "\\.area\\s*\\(\\s*\\)",
-     "message": "s.area() 로 넓이를 구해 출력해요"
+     "pattern": "Triangle\\s*\\(\\s*4\\s*,\\s*3\\s*\\)",
+     "message": "Triangle(4, 3) 객체를 만들어요"
+    },
+    {
+     "pattern": "print\\s*\\([^\\n]*area\\s*\\(\\s*\\)",
+     "message": "print() 로 area() 결과를 출력해요"
     }
    ],
-   "solution": "class Circle:\n    def area(self):\n        return 3.14\n\nclass Square:\n    def area(self):\n        return 4\n\nfor s in [Circle(), Square()]:\n    print(s.area())"
+   "solution": "class Shape:\n    def area(self):\n        return 0\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * self.side\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n    def area(self):\n        return self.base * self.height / 2\n\nprint(Square(4).area())\nprint(Triangle(4, 3).area())"
   },
-  "explanation": "같은 이름의 메서드를 클래스마다 다르게 구현하면, 객체 종류와 상관없이 같은 방법으로 호출할 수 있어요.\n\n모범 답안:\nclass Circle:\n    def area(self):\n        return 3.14\n\nclass Square:\n    def area(self):\n        return 4\n\nfor s in [Circle(), Square()]:\n    print(s.area())"
+  "explanation": "자식 클래스가 부모와 같은 이름의 메서드를 다시 정의하면, 그 객체에서는 자식의 메서드가 실행돼요.\n\n모범 답안:\nclass Shape:\n    def area(self):\n        return 0\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * self.side\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n    def area(self):\n        return self.base * self.height / 2\n\nprint(Square(4).area())\nprint(Triangle(4, 3).area())"
  },
  {
   "id": "py-35-2-mcq-1",

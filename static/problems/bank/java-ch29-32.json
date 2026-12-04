@@ -2565,8 +2565,8 @@
  {
   "id": "java-30-5-mcq-1",
   "type": "mcq",
-  "title": "추상 클래스와 인터페이스 차이 개념",
-  "description": "추상 클래스와 인터페이스의 차이로 옳은 것은 무엇일까요?",
+  "title": "추상 클래스 역할 개념",
+  "description": "인터페이스와 비교할 때, 추상 클래스만의 역할로 알맞은 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2574,20 +2574,20 @@
   "lessonId": "java-30-5",
   "content": {
    "choices": [
-    "인터페이스는 한 클래스가 하나만 구현할 수 있고, 추상 클래스는 여러 개 상속할 수 있다",
-    "추상 클래스는 new 로 바로 객체를 만들 수 있다",
-    "추상 클래스는 필드(상태)와 공통 구현을 공유하고, 인터페이스는 한 클래스가 여러 개 구현할 수 있다",
-    "둘은 완전히 같아서 아무거나 써도 된다"
+    "객체를 직접 new 로 만들기 위한 것",
+    "여러 개를 동시에 상속하기 위한 것",
+    "자식들이 공통 필드(상태)와 코드를 물려받게 하는 것",
+    "메서드 이름만 약속하고 필드는 가질 수 없는 것"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"추상 클래스는 필드(상태)와 공통 구현을 공유하고, 인터페이스는 한 클래스가 여러 개 구현할 수 있다\"예요. 부모 클래스는 하나만 상속할 수 있지만 인터페이스는 여러 개를 구현할 수 있어요."
+  "explanation": "정답은 \"자식들이 공통 필드(상태)와 코드를 물려받게 하는 것\"이에요. 추상 클래스는 name 같은 필드를 가질 수 있고, 인터페이스는 주로 메서드 약속(계약)을 정합니다."
  },
  {
   "id": "java-30-5-mcq-2",
   "type": "mcq",
-  "title": "상속과 구현 함께 쓰기 올바른 코드",
-  "description": "추상 클래스 Animal 과 인터페이스 Pet, Guard 가 있을 때, Dog 를 올바르게 만든 코드는 무엇일까요?",
+  "title": "상속과 구현 올바른 코드",
+  "description": "Dog 가 추상 클래스 Animal 을 상속하고 Speakable 인터페이스를 구현하는 올바른 선언은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2595,20 +2595,20 @@
   "lessonId": "java-30-5",
   "content": {
    "choices": [
-    "class Dog extends Animal implements Pet, Guard {}",
-    "class Dog implements Animal, Pet, Guard {}",
-    "class Dog extends Animal, Pet, Guard {}",
-    "class Dog implements Pet, Guard extends Animal {}"
+    "class Dog extends Animal implements Speakable",
+    "class Dog implements Animal extends Speakable",
+    "class Dog extends Animal, Speakable",
+    "class Dog extends Animal, implements Speakable"
    ],
    "answer": 0
   },
-  "explanation": "정답은 첫 번째 코드예요. 클래스는 extends 로 하나만 상속하고, 인터페이스는 implements 뒤에 쉼표로 여러 개 구현해요. 순서는 extends 가 먼저예요."
+  "explanation": "정답은 \"class Dog extends Animal implements Speakable\"이에요. 클래스는 extends 로, 인터페이스는 implements 로 받고, extends 를 먼저 씁니다."
  },
  {
   "id": "java-30-5-mcq-3",
   "type": "mcq",
-  "title": "추상 클래스와 인터페이스 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nabstract class Animal {\n    String name;\n\n    Animal(String name) {\n        this.name = name;\n    }\n\n    void sleep() {\n        System.out.println(name + \" sleeps\");\n    }\n}\n\ninterface Pet {\n    void play();\n}\n\nclass Dog extends Animal implements Pet {\n    Dog(String name) {\n        super(name);\n    }\n\n    public void play() {\n        System.out.println(name + \" plays\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d = new Dog(\"Bori\");\n        d.sleep();\n        d.play();\n    }\n}",
+  "title": "speak 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nabstract class Animal { String name; }\ninterface Speakable { String speak(); }\nclass Dog extends Animal implements Speakable {\n    public String speak() { return \"멍멍\"; }\n}\n\n// main 안에서\nSpeakable s = new Dog();\nSystem.out.println(s.speak());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2616,20 +2616,20 @@
   "lessonId": "java-30-5",
   "content": {
    "choices": [
-    "Bori plays",
-    "Bori sleeps\nBori plays",
-    "null sleeps\nnull plays",
-    "컴파일 오류"
+    "Dog",
+    "멍멍",
+    "null",
+    "오류가 난다"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"Bori sleeps\nBori plays\"예요. Dog 는 추상 클래스 Animal 에서 name 필드와 sleep() 구현을 물려받고, 인터페이스 Pet 의 play() 는 직접 구현했어요."
+  "explanation": "정답은 \"멍멍\"이에요. Dog 가 구현한 speak() 가 호출되어 \"멍멍\" 을 돌려줍니다."
  },
  {
   "id": "java-30-5-parsons-1",
   "type": "parsons",
-  "title": "차이 정리 순서 맞추기 1",
-  "description": "추상 클래스 설명 주석을 먼저 쓰고, 그 아래에 추상 클래스 Animal 을 만들도록 조각을 놓으세요.",
+  "title": "타입 선언 순서 맞추기 1",
+  "description": "추상 클래스 Animal 을 먼저, Speakable 인터페이스를 나중에 선언하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2638,24 +2638,24 @@
   "content": {
    "fragments": [
     "}",
-    "// 추상 클래스: 공통 상태/구현 공유",
+    "interface Speakable { String speak(); }",
     "abstract class Animal {",
     "    String name;"
    ],
    "answer_order": [
-    1,
     2,
     3,
-    0
+    0,
+    1
    ]
   },
-  "explanation": "추상 클래스는 name 같은 필드(상태)를 가질 수 있어서, 자식들이 공통 데이터를 함께 물려받아요.\n\n올바른 순서:\n1) // 추상 클래스: 공통 상태/구현 공유\n2) abstract class Animal {\n3)     String name;\n4) }"
+  "explanation": "추상 클래스는 공통 필드를, 인터페이스는 메서드 약속을 담습니다.\n\n올바른 순서:\n1) abstract class Animal {\n2)     String name;\n3) }\n4) interface Speakable { String speak(); }"
  },
  {
   "id": "java-30-5-parsons-2",
   "type": "parsons",
-  "title": "차이 정리 순서 맞추기 2",
-  "description": "추상 클래스 설명 주석과 Animal, 인터페이스 설명 주석과 Pet 을 차례로 만들도록 조각을 놓으세요.",
+  "title": "Dog 구현 순서 맞추기 2",
+  "description": "Dog 를 선언하고 생성자, speak() 순서로 넣도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -2663,25 +2663,25 @@
   "lessonId": "java-30-5",
   "content": {
    "fragments": [
-    "interface Pet {\n    void play();\n}",
-    "// 인터페이스: 여러 개 구현 가능한 약속",
-    "abstract class Animal {\n    String name;\n}",
-    "// 추상 클래스: 공통 상태/구현 공유"
+    "}",
+    "    Dog(String name) { this.name = name; }",
+    "class Dog extends Animal implements Speakable {",
+    "    public String speak() { return \"멍멍\"; }"
    ],
    "answer_order": [
-    3,
     2,
     1,
+    3,
     0
    ]
   },
-  "explanation": "공통 필드와 구현은 추상 클래스에, 여러 클래스가 지켜야 할 약속은 인터페이스에 두어요.\n\n올바른 순서:\n1) // 추상 클래스: 공통 상태/구현 공유\n2) abstract class Animal {\n    String name;\n}\n3) // 인터페이스: 여러 개 구현 가능한 약속\n4) interface Pet {\n    void play();\n}"
+  "explanation": "Dog 는 Animal 의 name 을 물려받고, Speakable 의 speak() 를 구현합니다.\n\n올바른 순서:\n1) class Dog extends Animal implements Speakable {\n2)     Dog(String name) { this.name = name; }\n3)     public String speak() { return \"멍멍\"; }\n4) }"
  },
  {
   "id": "java-30-5-parsons-3",
   "type": "parsons",
-  "title": "차이 정리 순서 맞추기 3",
-  "description": "Animal(추상 클래스), Pet, Guard(인터페이스)가 있어요. Animal 을 상속하고 Pet, Guard 를 구현하는 Dog 를 만들고, main 에서 play() 다음 guard() 를 부르도록 조각을 놓으세요. (Dog 안에서는 play 를 먼저 구현해요)",
+  "title": "선언과 호출 순서 맞추기 3",
+  "description": "Animal, Speakable, Dog 순서로 타입을 선언한 뒤, main 에서 Dog 를 만들어 speak() 결과를 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -2689,127 +2689,144 @@
   "lessonId": "java-30-5",
   "content": {
    "fragments": [
-    "class Dog extends Animal implements Pet, Guard {",
-    "        d.play();",
-    "public class Main {\n    public static void main(String[] args) {",
-    "    public void play() { System.out.println(\"놀기\"); }",
-    "        Dog d = new Dog();",
-    "    public void guard() { System.out.println(\"지키기\"); }\n}",
-    "        d.guard();\n    }\n}"
+    "abstract class Animal { String name; }",
+    "System.out.println(s.speak());",
+    "class Dog extends Animal implements Speakable {",
+    "interface Speakable { String speak(); }",
+    "    public String speak() { return \"멍멍\"; }",
+    "Speakable s = new Dog();",
+    "}"
    ],
    "answer_order": [
     0,
     3,
-    5,
     2,
     4,
-    1,
-    6
+    6,
+    5,
+    1
    ]
   },
-  "explanation": "클래스는 부모 하나를 extends 로 상속하면서, 인터페이스 여러 개를 implements 로 함께 구현할 수 있어요.\n\n올바른 순서:\n1) class Dog extends Animal implements Pet, Guard {\n2)     public void play() { System.out.println(\"놀기\"); }\n3)     public void guard() { System.out.println(\"지키기\"); }\n}\n4) public class Main {\n    public static void main(String[] args) {\n5)         Dog d = new Dog();\n6)         d.play();\n7)         d.guard();\n    }\n}"
+  "explanation": "타입을 모두 선언한 뒤 객체를 만들고, 인터페이스 타입으로 메서드를 호출할 수 있어요.\n\n올바른 순서:\n1) abstract class Animal { String name; }\n2) interface Speakable { String speak(); }\n3) class Dog extends Animal implements Speakable {\n4)     public String speak() { return \"멍멍\"; }\n5) }\n6) Speakable s = new Dog();\n7) System.out.println(s.speak());"
  },
  {
   "id": "java-30-5-blank-1",
   "type": "blank",
-  "title": "주석 기호 빈칸",
-  "description": "첫 줄도 설명 주석이 되도록 빈칸을 채우세요.",
+  "title": "추상 클래스 빈칸",
+  "description": "Animal 을 추상 클래스로 선언하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-30-5",
   "content": {
-   "template": "{{1}} 추상 클래스: 공통 상태/구현 공유\n// 인터페이스: 여러 개 구현 가능한 약속",
+   "template": "{{1}} class Animal {\n    String name;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "//"
+      "abstract"
      ],
-     "hint": "한 줄 주석 기호"
+     "hint": "추상을 뜻하는 키워드"
     }
    ]
   },
-  "explanation": "정답은 \"//\"예요. // 뒤의 글은 실행되지 않는 주석이라, 개념 차이를 코드 안에 정리해 둘 때 써요."
+  "explanation": "빈칸에 들어갈 답은 \"abstract\"예요. abstract 를 붙이면 직접 객체를 만들 수 없는 추상 클래스가 됩니다."
  },
  {
-  "id": "java-30-5-short-2",
-  "type": "short",
-  "title": "상속과 구현 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
-  "reward": 30,
+  "id": "java-30-5-blank-2",
+  "type": "blank",
+  "title": "상속 빈칸",
+  "description": "Dog 가 Animal 을 상속하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-30-5",
   "content": {
-   "code": "interface Flyable {\n    void fly();\n}\n\ninterface Swimmable {\n    void swim();\n}\n\nabstract class Bird {\n    int legs = 2;\n}\n\nclass Duck extends Bird implements Flyable, Swimmable {\n    public void fly() {}\n    public void swim() {}\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Duck d = new Duck();\n        System.out.println(d.legs + \" \" + (d instanceof Swimmable));\n    }\n}",
-   "answer": [
-    "2 true"
+   "template": "class Dog {{1}} Animal implements Speakable {\n    public String speak() { return \"멍멍\"; }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "extends"
+     ],
+     "hint": "클래스 상속 키워드"
+    }
    ]
   },
-  "explanation": "정답은 \"2 true\"예요. Duck 은 추상 클래스 Bird 에서 legs 필드(상태)를 물려받았고, Swimmable 도 구현했으니 instanceof 검사가 true 예요."
+  "explanation": "빈칸에 들어갈 답은 \"extends\"예요. 클래스(추상 클래스 포함)를 상속할 때는 extends 를 씁니다."
  },
  {
-  "id": "java-30-5-short-3",
-  "type": "short",
-  "title": "extends 키워드 쓰기",
-  "description": "Dog 가 추상 클래스 Animal 을 상속하면서 인터페이스 Pet, Guard 를 구현하도록 빈칸(___)에 키워드를 쓰세요.",
-  "reward": 30,
+  "id": "java-30-5-blank-3",
+  "type": "blank",
+  "title": "인터페이스 구현 빈칸",
+  "description": "Dog 가 Speakable 을 구현하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-30-5",
   "content": {
-   "code": "class Dog ___ Animal implements Pet, Guard {}",
-   "answer": [
-    "extends"
+   "template": "class Dog extends Animal {{1}} Speakable {\n    public String speak() { return \"멍멍\"; }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "implements"
+     ],
+     "hint": "인터페이스 구현 키워드"
+    }
    ]
   },
-  "explanation": "정답은 \"extends\"예요. 클래스(추상 클래스 포함)는 extends 로 하나만 상속하고, 인터페이스는 implements 로 여러 개 구현해요."
+  "explanation": "빈칸에 들어갈 답은 \"implements\"예요. 인터페이스를 구현할 때는 implements 를 씁니다."
  },
  {
   "id": "java-30-5-code-1",
   "type": "code",
-  "title": "추상 클래스와 인터페이스 정리하기",
-  "description": "추상 클래스와 인터페이스의 차이를 // 주석으로 정리하세요. (한 줄은 \"추상 클래스\", 한 줄은 \"인터페이스\" 의 특징) 그리고 필드 name 을 가진 추상 클래스 Animal 과 메서드 void play(); 를 가진 인터페이스 Pet 을 만들고, Animal 을 상속하면서 Pet 을 구현하는 Dog 클래스를 만드세요.",
+  "title": "추상 클래스와 인터페이스 함께 쓰기",
+  "description": "String name 필드를 가진 추상 클래스 Animal 과 String speak() 를 선언하는 인터페이스 Speakable 을 작성하세요. Dog 가 Animal 을 상속(extends)하고 Speakable 을 구현(implements)해 speak() 에서 \"멍멍\" 을 반환하게 하세요. main 에서 Dog 를 만들어 speak() 결과를 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-30-5",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 정리 주석과 Animal, Pet, Dog 를 만드세요\n    }\n}",
+   "starter_code": "// Animal, Speakable, Dog 를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // Dog 를 만들고 speak() 결과를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "추상\\s*클래스|abstract",
-     "flags": "i",
-     "in": "comment",
-     "message": "// 주석으로 추상 클래스의 특징을 적어요"
-    },
-    {
-     "pattern": "인터페이스|interface",
-     "flags": "i",
-     "in": "comment",
-     "message": "// 주석으로 인터페이스의 특징을 적어요"
-    },
-    {
-     "pattern": "\\babstract\\s+class\\s+Animal\\b",
+     "pattern": "abstract\\s+class\\s+Animal\\b",
      "message": "abstract class Animal 을 만들어요"
     },
     {
-     "pattern": "\\binterface\\s+Pet\\b",
-     "message": "interface Pet 을 만들어요"
+     "pattern": "abstract\\s+class\\s+Animal\\s*\\{[^}]*String\\s+name\\s*;",
+     "message": "Animal 에 String name 필드를 선언해요"
     },
     {
-     "pattern": "\\bclass\\s+Dog\\s+extends\\s+Animal\\s+implements\\s+Pet\\b",
-     "message": "class Dog extends Animal implements Pet 으로 상속과 구현을 함께 해요"
+     "pattern": "interface\\s+Speakable\\s*\\{\\s*(public\\s+)?(abstract\\s+)?String\\s+speak\\s*\\(\\s*\\)\\s*;",
+     "message": "interface Speakable 에 String speak(); 를 선언해요"
+    },
+    {
+     "pattern": "class\\s+Dog\\s+extends\\s+Animal\\s+implements\\s+Speakable\\b",
+     "message": "class Dog extends Animal implements Speakable 로 선언해요"
+    },
+    {
+     "pattern": "public\\s+String\\s+speak\\s*\\(\\s*\\)\\s*\\{\\s*return\\s*\\\"멍멍\\\"",
+     "message": "speak() 에서 \"멍멍\" 을 반환해요",
+     "in": "source"
+    },
+    {
+     "pattern": "new\\s+Dog\\s*\\(",
+     "message": "main 에서 new Dog(...) 로 객체를 만들어요"
+    },
+    {
+     "pattern": "println\\s*\\([^;]*\\.\\s*speak\\s*\\(\\s*\\)",
+     "message": "speak() 결과를 출력해요"
     }
    ],
-   "solution": "// 추상 클래스: 공통 상태/구현을 공유하고, 하나만 상속할 수 있다\n// 인터페이스: 여러 개를 구현할 수 있는 약속이다\nabstract class Animal {\n    String name = \"Bori\";\n}\n\ninterface Pet {\n    void play();\n}\n\nclass Dog extends Animal implements Pet {\n    public void play() {\n        System.out.println(name + \" plays\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d = new Dog();\n        d.play();\n    }\n}"
+   "solution": "abstract class Animal {\n    String name;\n}\n\ninterface Speakable {\n    String speak();\n}\n\nclass Dog extends Animal implements Speakable {\n    Dog(String name) {\n        this.name = name;\n    }\n\n    public String speak() {\n        return \"멍멍\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog dog = new Dog(\"바둑\");\n        System.out.println(dog.name + \": \" + dog.speak());\n    }\n}"
   },
-  "explanation": "추상 클래스는 공통 상태와 구현을 물려주는 부모(하나만 상속)이고, 인터페이스는 여러 개를 함께 구현할 수 있는 약속이에요.\n\n모범 답안:\n// 추상 클래스: 공통 상태/구현을 공유하고, 하나만 상속할 수 있다\n// 인터페이스: 여러 개를 구현할 수 있는 약속이다\nabstract class Animal {\n    String name = \"Bori\";\n}\n\ninterface Pet {\n    void play();\n}\n\nclass Dog extends Animal implements Pet {\n    public void play() {\n        System.out.println(name + \" plays\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d = new Dog();\n        d.play();\n    }\n}"
+  "explanation": "추상 클래스로 공통 상태(name)를 물려주고, 인터페이스로 행동 약속(speak)을 정해 함께 쓸 수 있어요.\n\n모범 답안:\nabstract class Animal {\n    String name;\n}\n\ninterface Speakable {\n    String speak();\n}\n\nclass Dog extends Animal implements Speakable {\n    Dog(String name) {\n        this.name = name;\n    }\n\n    public String speak() {\n        return \"멍멍\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog dog = new Dog(\"바둑\");\n        System.out.println(dog.name + \": \" + dog.speak());\n    }\n}"
  },
  {
   "id": "java-30-6-mcq-1",

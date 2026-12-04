@@ -3874,8 +3874,8 @@
  {
   "id": "html-20-2-mcq-1",
   "type": "mcq",
-  "title": "테두리 반경 개념",
-  "description": "border-radius 속성은 무엇을 정할까요?",
+  "title": "border-radius 개념",
+  "description": "border-radius 속성으로 조정하는 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -3884,19 +3884,19 @@
   "content": {
    "choices": [
     "테두리 선의 두께",
-    "모서리의 둥근 정도",
-    "상자의 바깥 여백",
-    "테두리 선의 색"
+    "상자 모서리의 둥근 정도",
+    "상자 안쪽 여백",
+    "글자의 크기"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"모서리의 둥근 정도\"예요. border-radius 값이 클수록 모서리가 더 둥글게 깎입니다."
+  "explanation": "정답은 \"상자 모서리의 둥근 정도\"예요. border-radius 값이 클수록 모서리가 더 둥글어집니다."
  },
  {
   "id": "html-20-2-mcq-2",
   "type": "mcq",
-  "title": "테두리 반경 올바른 코드",
-  "description": ".card 의 모서리를 12px 만큼 둥글게 만드는 올바른 코드는 무엇일까요?",
+  "title": "둥근 상자 올바른 코드",
+  "description": "배경색이 있고 모서리가 16px 만큼 둥근 상자를 만드는 올바른 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -3904,20 +3904,20 @@
   "lessonId": "html-20-2",
   "content": {
    "choices": [
-    "<style>\n.card { border-round: 12px; }\n</style>",
-    "<style>\n.card { radius: 12px; }\n</style>",
-    "<style>\n.card { border-radius: 12; }\n</style>",
-    "<style>\n.card { border-radius: 12px; }\n</style>"
+    ".box { background: tomato; radius: 16px; }",
+    ".box { background-color: tomato; border-radius: 16px; }",
+    ".box { background-color: tomato; border-radius: 16; }",
+    ".box { color: tomato; corner: 16px; }"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 네 번째 코드예요. 속성 이름은 border-radius 이고, 값에는 px 단위를 붙여야 합니다. 단위가 없으면 무시됩니다."
+  "explanation": "정답은 두 번째 코드예요. 배경색은 background-color, 둥근 모서리는 border-radius 로 쓰고 길이에는 px 단위를 붙입니다."
  },
  {
   "id": "html-20-2-mcq-3",
   "type": "mcq",
-  "title": "테두리 반경 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 어떤 모양이 보일까요?\n<style>\n.circle {\n  width: 100px;\n  height: 100px;\n  background-color: orange;\n  border-radius: 50px;\n}\n</style>\n<div class=\"circle\"></div>",
+  "title": "반경 비교 실행 결과",
+  "description": "다음 두 상자를 브라우저로 열면 무엇이 다르게 보일까요?\n<style>\n.box { width: 120px; height: 80px; background-color: tomato; }\n.a { border-radius: 0; }\n.b { border-radius: 16px; }\n</style>\n<div class=\"box a\"></div>\n<div class=\"box b\"></div>",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -3925,20 +3925,20 @@
   "lessonId": "html-20-2",
   "content": {
    "choices": [
-    "주황색 원",
-    "주황색 정사각형",
-    "모서리만 살짝 둥근 주황색 사각형",
-    "아무것도 보이지 않는다"
+    "상자의 크기",
+    "상자의 배경색",
+    "상자의 모서리 모양",
+    "상자의 글자색"
    ],
-   "answer": 0
+   "answer": 2
   },
-  "explanation": "정답은 \"주황색 원\"이에요. 가로·세로 100px 인 정사각형에 그 절반인 50px 만큼 모서리를 둥글게 하면 네 모서리가 이어져 원이 됩니다."
+  "explanation": "정답은 \"상자의 모서리 모양\"이에요. 크기와 색은 같고, 반경 0 인 상자는 각진 모서리, 16px 인 상자는 둥근 모서리로 보입니다."
  },
  {
   "id": "html-20-2-parsons-1",
   "type": "parsons",
-  "title": "테두리 반경 순서 맞추기 1",
-  "description": "style 요소 안에서 .card 의 모서리를 12px 둥글게 하는 규칙을 쓰도록 조각을 놓으세요.",
+  "title": "둥근 상자 순서 맞추기 1",
+  "description": "상자 HTML 과 크기 지정이 완성되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -3946,23 +3946,25 @@
   "lessonId": "html-20-2",
   "content": {
    "fragments": [
-    "</style>",
-    ".card { border-radius: 12px; }",
-    "<style>"
+    ".box { width: 120px; height: 80px; }",
+    "<style>",
+    "<div class=\"box\"></div>",
+    "</style>"
    ],
    "answer_order": [
-    2,
     1,
-    0
+    0,
+    3,
+    2
    ]
   },
-  "explanation": "border-radius 에 길이를 주면 그만큼 모서리가 둥글어집니다.\n\n올바른 순서:\n1) <style>\n2) .card { border-radius: 12px; }\n3) </style>"
+  "explanation": "style 에 크기 규칙을 쓰고, 그 아래에 box 클래스를 가진 div 를 둡니다.\n\n올바른 순서:\n1) <style>\n2) .box { width: 120px; height: 80px; }\n3) </style>\n4) <div class=\"box\"></div>"
  },
  {
   "id": "html-20-2-parsons-2",
   "type": "parsons",
-  "title": "테두리 반경 순서 맞추기 2",
-  "description": ".card 규칙에 테두리 1px solid gray 를 먼저, 모서리 둥글기 12px 를 다음에 여러 줄로 쓰도록 조각을 놓으세요.",
+  "title": "둥근 상자 순서 맞추기 2",
+  "description": "상자에 배경색과 둥근 모서리를 주는 규칙이 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -3970,29 +3972,29 @@
   "lessonId": "html-20-2",
   "content": {
    "fragments": [
-    "  border-radius: 12px;",
-    "<style>",
-    ".card {",
-    "</style>",
-    "  border: 1px solid gray;",
-    "}"
+    "  width: 120px;",
+    ".box {",
+    "  background-color: tomato;",
+    "  height: 80px;",
+    "}",
+    "  border-radius: 16px;"
    ],
    "answer_order": [
     1,
-    2,
-    4,
     0,
+    3,
+    2,
     5,
-    3
+    4
    ]
   },
-  "explanation": "테두리나 배경색이 있어야 둥글게 깎인 모서리가 눈에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   border: 1px solid gray;\n4)   border-radius: 12px;\n5) }\n6) </style>"
+  "explanation": "선택자 블록 안에 크기, 배경색, border-radius 선언을 차례로 씁니다.\n\n올바른 순서:\n1) .box {\n2)   width: 120px;\n3)   height: 80px;\n4)   background-color: tomato;\n5)   border-radius: 16px;\n6) }"
  },
  {
   "id": "html-20-2-parsons-3",
   "type": "parsons",
-  "title": "테두리 반경 순서 맞추기 3",
-  "description": ".card 규칙에 배경색 lightyellow, 안쪽 여백 16px, 모서리 둥글기 12px 를 이 순서로 쓰고, 그 아래 class=\"card\" 인 div \"쿠폰\" 을 두도록 조각을 놓으세요.",
+  "title": "둥근 상자 순서 맞추기 3",
+  "description": "색이 있는 두 상자의 모서리를 비교할 수 있도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -4000,33 +4002,50 @@
   "lessonId": "html-20-2",
   "content": {
    "fragments": [
-    "  padding: 16px;",
-    "<div class=\"card\">쿠폰</div>",
-    "}",
-    "<style>",
-    "  border-radius: 12px;",
-    ".card {",
+    ".box { width: 120px; height: 80px; background-color: tomato; }",
     "</style>",
-    "  background-color: lightyellow;"
+    ".round { border-radius: 16px; }",
+    "<div class=\"box round\"></div>",
+    "<div class=\"box flat\"></div>",
+    ".flat { border-radius: 0; }",
+    "<style>"
    ],
    "answer_order": [
-    3,
-    5,
-    7,
-    0,
-    4,
-    2,
     6,
-    1
+    0,
+    5,
+    2,
+    1,
+    4,
+    3
    ]
   },
-  "explanation": "배경색이 있는 상자에 border-radius 를 주면 배경도 둥근 모서리 모양으로 칠해집니다.\n\n올바른 순서:\n1) <style>\n2) .card {\n3)   background-color: lightyellow;\n4)   padding: 16px;\n5)   border-radius: 12px;\n6) }\n7) </style>\n8) <div class=\"card\">쿠폰</div>"
+  "explanation": "공통 크기와 색은 .box 에, 반경만 다른 클래스에 지정하면 모서리 차이만 비교할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .box { width: 120px; height: 80px; background-color: tomato; }\n3) .flat { border-radius: 0; }\n4) .round { border-radius: 16px; }\n5) </style>\n6) <div class=\"box flat\"></div>\n7) <div class=\"box round\"></div>"
  },
  {
-  "id": "html-20-2-blank-1",
+  "id": "html-20-2-short-1",
+  "type": "short",
+  "title": "둥근 모서리 속성 이름 쓰기",
+  "description": "모서리를 둥글게 만드는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-20-2",
+  "caseSensitive": false,
+  "content": {
+   "code": ".box {\n  ___: 16px;\n}",
+   "answer": [
+    "border-radius"
+   ]
+  },
+  "explanation": "정답은 \"border-radius\"예요. border-radius 는 상자 모서리의 둥근 정도를 정합니다."
+ },
+ {
+  "id": "html-20-2-blank-2",
   "type": "blank",
-  "title": "테두리 반경 빈칸",
-  "description": ".card 의 모서리가 12px 만큼 둥글어지도록 빈칸에 속성 이름을 채우세요.",
+  "title": "반경 빈칸",
+  "description": "모서리 반경이 16px 가 되도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
@@ -4034,96 +4053,96 @@
   "lessonId": "html-20-2",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n.card {\n  border: 1px solid gray;\n  {{1}}: 12px;\n}\n</style>",
+   "template": ".box {\n  border-radius: {{1}}px;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "border-radius"
+      "16"
      ],
-     "hint": "모서리 둥글기를 정하는 속성"
+     "hint": "반경 숫자"
     }
    ]
   },
-  "explanation": "정답은 \"border-radius\"예요. border-radius 는 모서리의 둥근 정도를 정합니다."
+  "explanation": "빈칸에 들어갈 답은 \"16\"이에요. border-radius: 16px 는 모서리를 반지름 16px 만큼 둥글게 만듭니다."
  },
  {
-  "id": "html-20-2-short-2",
-  "type": "short",
-  "title": "둥근 상자 찾기",
-  "description": "다음 코드를 브라우저로 열면 모서리가 둥글게 보이는 상자의 글자는 무엇일까요? 글자 그대로 쓰세요.",
-  "reward": 30,
+  "id": "html-20-2-blank-3",
+  "type": "blank",
+  "title": "배경색 속성 빈칸",
+  "description": "상자 배경색을 지정하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "html",
   "lessonId": "html-20-2",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\n.a { background-color: lightblue; border-radius: 10; }\n.b { background-color: lightblue; border-radius: 10px; }\n</style>\n<div class=\"a\">하나</div>\n<div class=\"b\">둘</div>",
-   "answer": [
-    "둘"
+   "template": ".box {\n  background-{{1}}: tomato;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color"
+     ],
+     "hint": "색을 뜻하는 영어 단어"
+    }
    ]
   },
-  "explanation": "정답은 \"둘\"이에요. .a 의 border-radius: 10 은 단위가 없어 무시되고, 단위를 붙인 .b 만 모서리가 둥글어집니다."
- },
- {
-  "id": "html-20-2-short-3",
-  "type": "short",
-  "title": "테두리 반경 속성 이름 쓰기",
-  "description": "카드의 모서리를 8px 만큼 둥글게 하려고 해요. 모서리 둥글기를 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "intermediate",
-  "language": "html",
-  "lessonId": "html-20-2",
-  "caseSensitive": false,
-  "content": {
-   "code": ".card {\n  background-color: white;\n  ___: 8px;\n}",
-   "answer": [
-    "border-radius"
-   ]
-  },
-  "explanation": "정답은 \"border-radius\"예요. border-radius 는 모서리를 둥글게 깎는 속성입니다."
+  "explanation": "빈칸에 들어갈 답은 \"color\"예요. background-color 는 상자의 배경색을 정합니다."
  },
  {
   "id": "html-20-2-code-1",
   "type": "code",
-  "title": "카드 모서리 둥글게",
-  "description": "style 요소 안에서 .card 에 border: 1px solid gray 와 border-radius: 12px 를 지정하고, 그 아래 class=\"card\" 인 div 를 만드세요.",
+  "title": "모서리 반경 비교하기",
+  "description": "width: 120px, height: 80px 인 상자 두 개에 같은 배경색을 적용하세요. 첫 번째 상자는 border-radius: 0, 두 번째 상자는 border-radius: 16px 로 지정하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "html",
   "lessonId": "html-20-2",
   "content": {
-   "starter_code": "<!-- .card 에 테두리와 border-radius 를 주고 div 에 class 를 붙이세요 -->\n",
+   "starter_code": "<!-- 크기와 배경색이 같은 상자 두 개를 만들고 반경을 다르게 지정하세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "pattern": "width\\s*:\\s*120px",
+     "message": "상자 너비를 120px 로 지정해요",
      "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
-    },
-    {
-     "pattern": "\\.card\\s*\\{[^}]*\\bborder-radius\\s*:\\s*12px\\b",
-     "flags": "i",
-     "message": ".card { border-radius: 12px; } 처럼 모서리를 둥글게 해요",
      "in": "style"
     },
     {
-     "pattern": "\\.card\\s*\\{[^}]*\\b(border|background(-color)?)\\s*:",
+     "pattern": "height\\s*:\\s*80px",
+     "message": "상자 높이를 80px 로 지정해요",
      "flags": "i",
-     "message": "둥근 모서리가 보이도록 .card 에 border 나 배경색을 줘요",
      "in": "style"
     },
     {
-     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?card[\"'\\s>]",
+     "pattern": "background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "상자에 배경색을 지정해요",
      "flags": "i",
-     "message": "div 에 class=\"card\" 를 붙여요"
+     "in": "style"
+    },
+    {
+     "pattern": "border-radius\\s*:\\s*0(px)?\\s*(;|})",
+     "message": "첫 번째 상자에 border-radius: 0 을 지정해요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "border-radius\\s*:\\s*16px",
+     "message": "두 번째 상자에 border-radius: 16px 를 지정해요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>[\\s\\S]*</div>[\\s\\S]*<div\\b[^>]*>[\\s\\S]*</div>",
+     "message": "상자 div 를 두 개 만들어요",
+     "flags": "i"
     }
    ],
-   "solution": "<style>\n.card {\n  border: 1px solid gray;\n  border-radius: 12px;\n}\n</style>\n<div class=\"card\">둥근 카드</div>"
+   "solution": "<style>\n.box { width: 120px; height: 80px; background-color: tomato; }\n.flat { border-radius: 0; }\n.round { border-radius: 16px; }\n</style>\n<div class=\"box flat\"></div>\n<div class=\"box round\"></div>"
   },
-  "explanation": "border-radius 는 모서리의 둥근 정도를 정해요. 테두리나 배경이 있어야 둥근 모서리가 눈에 보입니다.\n\n모범 답안:\n<style>\n.card {\n  border: 1px solid gray;\n  border-radius: 12px;\n}\n</style>\n<div class=\"card\">둥근 카드</div>"
+  "explanation": "배경색이 있어야 모서리 모양이 눈에 보입니다. 다른 조건을 같게 두고 반경만 바꾸면 차이를 쉽게 비교할 수 있어요.\n\n모범 답안:\n<style>\n.box { width: 120px; height: 80px; background-color: tomato; }\n.flat { border-radius: 0; }\n.round { border-radius: 16px; }\n</style>\n<div class=\"box flat\"></div>\n<div class=\"box round\"></div>"
  },
  {
   "id": "html-20-3-mcq-1",
@@ -5691,8 +5710,8 @@
  {
   "id": "html-21-4-mcq-1",
   "type": "mcq",
-  "title": "항목 정렬 개념",
-  "description": "가로 방향(row) flex 컨테이너에서 align-items 는 자식들을 어느 방향으로 정렬할까요?",
+  "title": "align-items 개념",
+  "description": "flex-direction: row 일 때 align-items 는 항목을 어느 방향으로 정렬할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -5700,20 +5719,20 @@
   "lessonId": "html-21-4",
   "content": {
    "choices": [
-    "가로 방향(주축)",
-    "세로 방향(교차축)",
-    "자식들의 순서를 거꾸로 바꾸는 방향",
-    "글자가 쓰이는 방향"
+    "가로(왼쪽-오른쪽) 방향",
+    "세로(위-아래) 방향",
+    "대각선 방향",
+    "항목의 순서를 뒤집는다"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"세로 방향(교차축)\"이에요. align-items 는 주축과 수직인 교차축 방향 정렬이라, 가로 배치에서는 세로 위치를 정합니다. 가로 정렬은 justify-content 가 맡습니다."
+  "explanation": "정답은 \"세로(위-아래) 방향\"이에요. row 에서 주축은 가로이고, align-items 는 교차축인 세로 방향으로 정렬합니다."
  },
  {
   "id": "html-21-4-mcq-2",
   "type": "mcq",
-  "title": "항목 정렬 올바른 코드",
-  "description": "높이가 200px 인 flex 컨테이너 .row 에서 자식들을 세로 방향 가운데에 놓는 올바른 코드는 무엇일까요?",
+  "title": "수직 가운데 올바른 코드",
+  "description": "높이가 있는 Flexbox 에서 항목을 세로 가운데로 정렬하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -5721,20 +5740,20 @@
   "lessonId": "html-21-4",
   "content": {
    "choices": [
-    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  justify-content: center;\n}\n</style>",
-    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  align-items: middle;\n}\n</style>",
-    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  vertical-align: middle;\n}\n</style>",
-    "<style>\n.row {\n  display: flex;\n  height: 200px;\n  align-items: center;\n}\n</style>"
+    ".row { display: flex; height: 120px; justify-content: center; }",
+    ".row { display: block; height: 120px; align-items: center; }",
+    ".row { display: flex; height: 120px; align-items: center; }",
+    ".row { display: flex; height: 120px; align-items: middle; }"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 네 번째 코드예요. 가로 배치에서 세로 가운데 정렬은 align-items: center 입니다. justify-content 는 가로 방향을 정렬하고, middle 은 align-items 의 값이 아닙니다."
+  "explanation": "정답은 세 번째 코드예요. display: flex 가 있어야 align-items 가 동작하고, 세로 가운데 값은 center 입니다. justify-content 는 가로 방향을 정렬해요."
  },
  {
   "id": "html-21-4-mcq-3",
   "type": "mcq",
-  "title": "항목 정렬 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 \"가\" 와 \"나\" 는 상자 안 어디에 보일까요?\n<style>\n.row {\n  display: flex;\n  height: 100px;\n  border: 1px solid black;\n  align-items: center;\n}\n</style>\n<div class=\"row\">\n  <span>가</span>\n  <span>나</span>\n</div>",
+  "title": "위쪽 여백 계산",
+  "description": "다음 코드를 브라우저로 열면 항목 위쪽에 남는 빈 공간은 몇 px 일까요?\n<style>\n.row { display: flex; height: 120px; align-items: center; }\n.item { height: 40px; }\n</style>\n<div class=\"row\"><div class=\"item\">A</div></div>",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -5742,20 +5761,20 @@
   "lessonId": "html-21-4",
   "content": {
    "choices": [
-    "상자 왼쪽에 가로로 나란히, 세로로는 상자 가운데 높이에",
-    "상자 왼쪽 위에 가로로 나란히",
-    "상자의 정가운데(가로·세로 모두 가운데)에",
-    "상자 오른쪽 아래에 세로로 쌓여서"
+    "0px",
+    "40px",
+    "80px",
+    "20px"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"상자 왼쪽에 가로로 나란히, 세로로는 상자 가운데 높이에\"예요. align-items: center 는 세로(교차축)만 가운데로 맞추고, 가로 정렬은 그대로 왼쪽부터입니다."
+  "explanation": "정답은 \"40px\"예요. 남는 공간 120 - 40 = 80px 를 위아래로 반씩 나누므로 위쪽은 40px 입니다."
  },
  {
   "id": "html-21-4-parsons-1",
   "type": "parsons",
   "title": "항목 정렬 순서 맞추기 1",
-  "description": ".row 규칙에 display: flex 를 먼저, align-items: center 를 다음에 쓰도록 조각을 놓으세요.",
+  "description": "컨테이너 안에 자식 항목 두 개가 들어가도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -5763,25 +5782,25 @@
   "lessonId": "html-21-4",
   "content": {
    "fragments": [
-    "}",
-    "  align-items: center;",
-    ".row {",
-    "  display: flex;"
+    "</div>",
+    "<div class=\"row\">",
+    "  <div class=\"item\">B</div>",
+    "  <div class=\"item\">A</div>"
    ],
    "answer_order": [
-    2,
-    3,
     1,
+    3,
+    2,
     0
    ]
   },
-  "explanation": "align-items 는 flex 컨테이너에 주는 정렬 속성입니다.\n\n올바른 순서:\n1) .row {\n2)   display: flex;\n3)   align-items: center;\n4) }"
+  "explanation": "자식 항목은 컨테이너의 여는 태그와 닫는 태그 사이에 둡니다.\n\n올바른 순서:\n1) <div class=\"row\">\n2)   <div class=\"item\">A</div>\n3)   <div class=\"item\">B</div>\n4) </div>"
  },
  {
   "id": "html-21-4-parsons-2",
   "type": "parsons",
   "title": "항목 정렬 순서 맞추기 2",
-  "description": ".row 에 display: flex, height: 100px, align-items: center 를 주는 한 줄 규칙을 쓰고, class=\"row\" 인 div 안에 span \"로고\" 와 \"메뉴\" 를 차례로 넣도록 조각을 놓으세요.",
+  "description": "높이가 있는 Flexbox 에서 세로 가운데 정렬하는 규칙이 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -5789,31 +5808,27 @@
   "lessonId": "html-21-4",
   "content": {
    "fragments": [
-    "  <span>메뉴</span>",
-    "<style>",
-    ".row { display: flex; height: 100px; align-items: center; }",
-    "</div>",
-    "<div class=\"row\">",
-    "  <span>로고</span>",
-    "</style>"
+    "}",
+    ".row {",
+    "  display: flex;",
+    "  align-items: center;",
+    "  height: 120px;"
    ],
    "answer_order": [
     1,
     2,
-    6,
     4,
-    5,
-    0,
-    3
+    3,
+    0
    ]
   },
-  "explanation": "컨테이너에 높이가 있어야 세로 가운데 정렬이 눈에 보입니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; height: 100px; align-items: center; }\n3) </style>\n4) <div class=\"row\">\n5)   <span>로고</span>\n6)   <span>메뉴</span>\n7) </div>"
+  "explanation": "display: flex 로 Flexbox 를 만들고, 높이를 준 뒤 align-items: center 로 세로 가운데에 둡니다.\n\n올바른 순서:\n1) .row {\n2)   display: flex;\n3)   height: 120px;\n4)   align-items: center;\n5) }"
  },
  {
   "id": "html-21-4-parsons-3",
   "type": "parsons",
   "title": "항목 정렬 순서 맞추기 3",
-  "description": ".row 규칙에 display: flex, height: 100px, border: 1px solid gray, align-items: center 를 이 순서로 쓰고, 그 아래 class=\"row\" 인 div 를 두도록 조각을 놓으세요.",
+  "description": "높이가 다른 두 항목이 세로 가운데에 보이도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -5821,35 +5836,52 @@
   "lessonId": "html-21-4",
   "content": {
    "fragments": [
-    "  align-items: center;",
-    "<div class=\"row\"><span>세로 가운데</span></div>",
-    "  height: 100px;",
-    "<style>",
-    "}",
-    "  display: flex;",
-    ".row {",
+    "<div class=\"a\">A</div><div class=\"b\">B</div>",
+    "</div>",
     "</style>",
-    "  border: 1px solid gray;"
+    ".row { display: flex; height: 120px; align-items: center; }",
+    ".b { height: 60px; }",
+    "<style>",
+    "<div class=\"row\">",
+    ".a { height: 40px; }"
    ],
    "answer_order": [
-    3,
-    6,
     5,
-    2,
-    8,
-    0,
-    4,
+    3,
     7,
+    4,
+    2,
+    6,
+    0,
     1
    ]
   },
-  "explanation": "테두리와 높이가 있는 상자에 align-items: center 를 주면 자식이 상자의 세로 가운데에 놓이는 것을 확인할 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) .row {\n3)   display: flex;\n4)   height: 100px;\n5)   border: 1px solid gray;\n6)   align-items: center;\n7) }\n8) </style>\n9) <div class=\"row\"><span>세로 가운데</span></div>"
+  "explanation": "높이가 달라도 align-items: center 를 주면 두 항목의 세로 중심이 같은 선에 맞춰집니다.\n\n올바른 순서:\n1) <style>\n2) .row { display: flex; height: 120px; align-items: center; }\n3) .a { height: 40px; }\n4) .b { height: 60px; }\n5) </style>\n6) <div class=\"row\">\n7) <div class=\"a\">A</div><div class=\"b\">B</div>\n8) </div>"
  },
  {
-  "id": "html-21-4-blank-1",
+  "id": "html-21-4-short-1",
+  "type": "short",
+  "title": "교차축 정렬 속성 쓰기",
+  "description": "Flexbox 에서 교차축 방향으로 항목을 정렬하는 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "intermediate",
+  "language": "html",
+  "lessonId": "html-21-4",
+  "caseSensitive": false,
+  "content": {
+   "code": ".row {\n  display: flex;\n  ___: center;\n}",
+   "answer": [
+    "align-items"
+   ]
+  },
+  "explanation": "정답은 \"align-items\"예요. align-items 는 교차축(row 에서는 세로) 방향 정렬을 정합니다."
+ },
+ {
+  "id": "html-21-4-blank-2",
   "type": "blank",
-  "title": "align-items 빈칸",
-  "description": "높이가 있는 .row 의 자식들이 세로 가운데에 놓이도록 빈칸에 속성 이름을 채우세요.",
+  "title": "가운데 정렬 빈칸",
+  "description": "항목을 교차축 가운데에 정렬하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
@@ -5857,103 +5889,96 @@
   "lessonId": "html-21-4",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n.row {\n  display: flex;\n  height: 100px;\n  {{1}}: center;\n}\n</style>",
+   "template": ".row {\n  display: flex;\n  align-items: {{1}};\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "align-items"
+      "center"
      ],
-     "hint": "교차축 방향 정렬 속성"
+     "hint": "가운데를 뜻하는 값"
     }
    ]
   },
-  "explanation": "정답은 \"align-items\"예요. align-items 는 flex 자식들을 교차축(가로 배치에서는 세로) 방향으로 정렬합니다."
+  "explanation": "빈칸에 들어갈 답은 \"center\"예요. align-items: center 는 항목을 교차축 가운데로 모읍니다."
  },
  {
-  "id": "html-21-4-short-2",
-  "type": "short",
-  "title": "세로 가운데 위치",
-  "description": "다음 코드를 브라우저로 열면 .item 의 위쪽 끝은 .row 의 위쪽 끝에서 몇 px 아래에 있을까요? 숫자만 쓰세요.",
-  "reward": 30,
+  "id": "html-21-4-blank-3",
+  "type": "blank",
+  "title": "Flexbox 선언 빈칸",
+  "description": "요소를 Flexbox 컨테이너로 만들도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "html",
   "lessonId": "html-21-4",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\n.row {\n  display: flex;\n  height: 100px;\n  align-items: center;\n}\n.item {\n  height: 20px;\n}\n</style>\n<div class=\"row\">\n  <div class=\"item\">A</div>\n</div>",
-   "answer": [
-    "40",
-    "40px"
+   "template": ".row {\n  display: {{1}};\n  align-items: center;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "flex"
+     ],
+     "hint": "Flexbox 를 켜는 값"
+    }
    ]
   },
-  "explanation": "정답은 \"40\"이에요. 높이 100px 상자에 20px 짜리 자식을 세로 가운데에 놓으면 위아래에 (100 - 20) ÷ 2 = 40px 씩 남습니다."
- },
- {
-  "id": "html-21-4-short-3",
-  "type": "short",
-  "title": "세로 가운데 값 쓰기",
-  "description": "높이 100px 인 flex 컨테이너에서 자식들을 세로 가운데에 놓으려고 해요. align-items 에 들어갈 값을 빈칸(___)에 쓰세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "intermediate",
-  "language": "html",
-  "lessonId": "html-21-4",
-  "caseSensitive": false,
-  "content": {
-   "code": ".row {\n  display: flex;\n  height: 100px;\n  align-items: ___;\n}",
-   "answer": [
-    "center"
-   ]
-  },
-  "explanation": "정답은 \"center\"예요. align-items: center 는 자식들을 교차축 방향 가운데에 놓습니다."
+  "explanation": "빈칸에 들어갈 답은 \"flex\"예요. display: flex 를 줘야 자식들이 flex 항목이 되고 정렬 속성이 동작합니다."
  },
  {
   "id": "html-21-4-code-1",
   "type": "code",
-  "title": "자식들을 세로 가운데 정렬",
-  "description": "style 요소 안에서 .row 에 display: flex, height: 100px, align-items: center 를 지정하고, class=\"row\" 인 div 안에 자식 요소를 하나 이상 넣으세요.",
+  "title": "높이 다른 항목 세로 가운데",
+  "description": "height: 120px 인 가로 Flexbox 컨테이너에 높이 40px 과 60px 인 항목 두 개를 넣으세요. 컨테이너에 align-items: center 를 적용하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "html",
   "lessonId": "html-21-4",
   "content": {
-   "starter_code": "<!-- .row 에 display, height, align-items 를 지정하고, row 안에 자식 요소를 넣으세요 -->\n",
+   "starter_code": "<!-- 높이 120px Flexbox 에 높이 40px·60px 항목을 넣고 세로 가운데 정렬하세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "pattern": "display\\s*:\\s*flex",
+     "message": "컨테이너에 display: flex 를 지정해요",
      "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
-    },
-    {
-     "pattern": "\\.row\\s*\\{[^}]*\\bdisplay\\s*:\\s*flex\\b",
-     "flags": "i",
-     "message": ".row 에 display: flex; 를 써요",
      "in": "style"
     },
     {
-     "pattern": "\\.row\\s*\\{([^}]*[\\s;])?height\\s*:\\s*\\d",
+     "pattern": "height\\s*:\\s*120px",
+     "message": "컨테이너 높이를 120px 로 지정해요",
      "flags": "i",
-     "message": "세로 정렬이 보이도록 .row 에 height: 100px; 처럼 높이를 줘요",
      "in": "style"
     },
     {
-     "pattern": "\\.row\\s*\\{[^}]*\\balign-items\\s*:\\s*center\\b",
+     "pattern": "align-items\\s*:\\s*center",
+     "message": "컨테이너에 align-items: center 를 지정해요",
      "flags": "i",
-     "message": ".row 에 align-items: center; 를 써요",
      "in": "style"
     },
     {
-     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?row[\"'\\s>][\\s\\S]*<(div|p|span|a|button)\\b",
+     "pattern": "height\\s*:\\s*40px",
+     "message": "한 항목의 높이를 40px 로 지정해요",
      "flags": "i",
-     "message": "class=\"row\" 인 div 안에 자식 요소를 넣어요"
+     "in": "style"
+    },
+    {
+     "pattern": "height\\s*:\\s*60px",
+     "message": "다른 항목의 높이를 60px 로 지정해요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "<div\\b[^>]*>\\s*<div\\b[^>]*>[\\s\\S]*</div>\\s*<div\\b[^>]*>[\\s\\S]*</div>\\s*</div>",
+     "message": "컨테이너 div 안에 항목 div 두 개를 넣어요",
+     "flags": "i"
     }
    ],
-   "solution": "<style>\n.row {\n  display: flex;\n  height: 100px;\n  align-items: center;\n}\n</style>\n<div class=\"row\">\n  <span>로고</span>\n  <span>메뉴</span>\n</div>"
+   "solution": "<style>\n.row { display: flex; height: 120px; align-items: center; }\n.a { height: 40px; }\n.b { height: 60px; }\n</style>\n<div class=\"row\">\n  <div class=\"a\">A</div>\n  <div class=\"b\">B</div>\n</div>"
   },
-  "explanation": "align-items 는 교차축 방향 정렬이에요. 가로 배치에서는 세로 위치를 정하므로, 컨테이너에 높이가 있어야 가운데 정렬이 보입니다.\n\n모범 답안:\n<style>\n.row {\n  display: flex;\n  height: 100px;\n  align-items: center;\n}\n</style>\n<div class=\"row\">\n  <span>로고</span>\n  <span>메뉴</span>\n</div>"
+  "explanation": "align-items: center 는 교차축 가운데에 항목을 놓으므로 높이가 달라도 세로 중심이 일치합니다.\n\n모범 답안:\n<style>\n.row { display: flex; height: 120px; align-items: center; }\n.a { height: 40px; }\n.b { height: 60px; }\n</style>\n<div class=\"row\">\n  <div class=\"a\">A</div>\n  <div class=\"b\">B</div>\n</div>"
  },
  {
   "id": "html-21-5-mcq-1",

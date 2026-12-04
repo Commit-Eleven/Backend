@@ -7054,8 +7054,8 @@
  {
   "id": "java-24-4-mcq-1",
   "type": "mcq",
-  "title": "Period 와 Duration 개념",
-  "description": "Period 와 Duration 의 차이로 옳은 것은 무엇일까요?",
+  "title": "getDays 개념",
+  "description": "Period.between(start, end).getDays() 가 돌려주는 값은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -7063,20 +7063,20 @@
   "lessonId": "java-24-4",
   "content": {
    "choices": [
-    "Period 는 연·월·일 같은 날짜 간격, Duration 은 시·분·초 같은 시간 간격",
-    "Period 는 시·분·초 간격, Duration 은 연·월·일 간격",
-    "둘 다 특정한 날짜 하나를 나타낸다",
-    "Period 는 시간대, Duration 은 날짜 서식을 나타낸다"
+    "두 날짜 사이의 전체 일수",
+    "년·월을 빼고 남은 '일' 부분",
+    "두 날짜 사이의 전체 개월 수",
+    "end 날짜의 일(day)"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"Period 는 연·월·일 같은 날짜 간격, Duration 은 시·분·초 같은 시간 간격\"이에요. 날짜 차이는 Period.between, 시간 차이는 Duration.between 으로 구해요."
+  "explanation": "정답은 \"년·월을 빼고 남은 '일' 부분\"이에요. Period 는 간격을 년·월·일로 나눠 담기 때문에 getDays() 는 전체 일수가 아니라 일 부분만 돌려줍니다."
  },
  {
   "id": "java-24-4-mcq-2",
   "type": "mcq",
-  "title": "Period 올바른 코드",
-  "description": "LocalDate a 와 b 사이의 날짜 간격 p 를 구하는 올바른 코드는 무엇일까요?",
+  "title": "전체 일수 올바른 코드",
+  "description": "두 LocalDate start, end 사이의 전체 일수를 구하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -7084,20 +7084,20 @@
   "lessonId": "java-24-4",
   "content": {
    "choices": [
-    "Period p = new Period(a, b);",
-    "Period p = a - b;",
-    "Period p = Period.between(a, b);",
-    "Period p = a.between(b);"
+    "long days = Period.between(start, end).getDays();",
+    "long days = start.getDays(end);",
+    "long days = ChronoUnit.DAYS.between(start, end);",
+    "long days = ChronoUnit.DAYS(start, end);"
    ],
    "answer": 2
   },
-  "explanation": "정답은 세 번째 코드예요. 날짜끼리는 - 로 뺄 수 없고, Period.between(시작, 끝) 으로 간격을 구해요."
+  "explanation": "정답은 세 번째 코드예요. 전체 일수는 ChronoUnit.DAYS.between(start, end) 로 구합니다. Period 의 getDays() 는 월을 뺀 나머지 일만 돌려줘요."
  },
  {
   "id": "java-24-4-mcq-3",
   "type": "mcq",
-  "title": "Period 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nLocalDate a = LocalDate.of(2026, 1, 10);\nLocalDate b = LocalDate.of(2026, 3, 15);\nPeriod p = Period.between(a, b);\nSystem.out.println(p.getMonths() + \"개월 \" + p.getDays() + \"일\");",
+  "title": "Period getDays 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nLocalDate start = LocalDate.of(2025, 1, 10);\nLocalDate end = LocalDate.of(2025, 3, 15);\nPeriod p = Period.between(start, end);\nSystem.out.println(p.getDays());",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -7105,20 +7105,20 @@
   "lessonId": "java-24-4",
   "content": {
    "choices": [
-    "0개월 64일",
-    "2개월 5일",
-    "2개월 64일",
-    "3개월 5일"
+    "64",
+    "2",
+    "65",
+    "5"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 \"2개월 5일\"이에요. Period 는 간격을 개월과 일로 나눠 담아요. getDays() 는 전체 일수가 아니라 개월을 뺀 '일' 부분만 돌려줘요."
+  "explanation": "정답은 \"5\"예요. 1월 10일부터 3월 15일까지는 2개월 5일이라 getDays() 는 일 부분인 5 를 돌려줍니다. 전체 일수 64 와는 달라요."
  },
  {
   "id": "java-24-4-parsons-1",
   "type": "parsons",
-  "title": "Period 순서 맞추기 1",
-  "description": "a(11월 1일)를 먼저, b(11월 17일)를 그다음 만들고, 두 날짜의 간격 p 를 구해 일 수를 출력하도록 조각을 놓으세요.",
+  "title": "Period 계산 순서 맞추기 1",
+  "description": "start, end 순서로 날짜를 만들고 두 날짜 사이의 Period 를 계산하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -7126,25 +7126,23 @@
   "lessonId": "java-24-4",
   "content": {
    "fragments": [
-    "LocalDate b = LocalDate.of(2026, 11, 17);",
-    "LocalDate a = LocalDate.of(2026, 11, 1);",
-    "System.out.println(p.getDays());",
-    "Period p = Period.between(a, b);"
+    "Period p = Period.between(start, end);",
+    "LocalDate start = LocalDate.of(2025, 1, 10);",
+    "LocalDate end = LocalDate.of(2025, 3, 15);"
    ],
    "answer_order": [
     1,
-    0,
-    3,
-    2
+    2,
+    0
    ]
   },
-  "explanation": "Period.between(시작 날짜, 끝 날짜) 로 간격을 구하고 getDays() 로 일 부분을 꺼내요.\n\n올바른 순서:\n1) LocalDate a = LocalDate.of(2026, 11, 1);\n2) LocalDate b = LocalDate.of(2026, 11, 17);\n3) Period p = Period.between(a, b);\n4) System.out.println(p.getDays());"
+  "explanation": "두 날짜가 먼저 있어야 Period.between 으로 간격을 계산할 수 있어요.\n\n올바른 순서:\n1) LocalDate start = LocalDate.of(2025, 1, 10);\n2) LocalDate end = LocalDate.of(2025, 3, 15);\n3) Period p = Period.between(start, end);"
  },
  {
   "id": "java-24-4-parsons-2",
   "type": "parsons",
-  "title": "Duration 순서 맞추기 2",
-  "description": "start(9:00)를 먼저, end(11:30)를 그다음 만들고, 두 시간의 간격 d 를 Duration 으로 구해 분 → 시간 순서로 출력하도록 조각을 놓으세요.",
+  "title": "월·일 출력 순서 맞추기 2",
+  "description": "start, end, Period 를 만든 뒤 월 부분, 일 부분 순서로 출력하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -7152,11 +7150,11 @@
   "lessonId": "java-24-4",
   "content": {
    "fragments": [
-    "System.out.println(d.toHours() + \"시간\");",
-    "Duration d = Duration.between(start, end);",
-    "LocalTime end = LocalTime.of(11, 30);",
-    "LocalTime start = LocalTime.of(9, 0);",
-    "System.out.println(d.toMinutes() + \"분\");"
+    "System.out.println(p.getDays());",
+    "Period p = Period.between(start, end);",
+    "LocalDate end = LocalDate.of(2025, 3, 15);",
+    "LocalDate start = LocalDate.of(2025, 1, 10);",
+    "System.out.println(p.getMonths());"
    ],
    "answer_order": [
     3,
@@ -7166,13 +7164,13 @@
     0
    ]
   },
-  "explanation": "시간 간격은 Duration.between 으로 구하고, toMinutes(), toHours() 로 분이나 시간 단위로 바꿔 볼 수 있어요.\n\n올바른 순서:\n1) LocalTime start = LocalTime.of(9, 0);\n2) LocalTime end = LocalTime.of(11, 30);\n3) Duration d = Duration.between(start, end);\n4) System.out.println(d.toMinutes() + \"분\");\n5) System.out.println(d.toHours() + \"시간\");"
+  "explanation": "Period 는 getMonths(), getDays() 로 각 부분을 꺼냅니다.\n\n올바른 순서:\n1) LocalDate start = LocalDate.of(2025, 1, 10);\n2) LocalDate end = LocalDate.of(2025, 3, 15);\n3) Period p = Period.between(start, end);\n4) System.out.println(p.getMonths());\n5) System.out.println(p.getDays());"
  },
  {
   "id": "java-24-4-parsons-3",
   "type": "parsons",
-  "title": "Period 순서 맞추기 3",
-  "description": "java.time 을 import 하고, main 안에서 a 를 먼저, b 를 그다음 만든 뒤 Period 로 간격을 구해 \"16일 차이\" 처럼 출력하는 프로그램이 되도록 조각을 놓으세요.",
+  "title": "전체 일수 순서 맞추기 3",
+  "description": "LocalDate, ChronoUnit 순서로 가져오고, start, end 를 만든 뒤 전체 일수를 구해 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -7180,130 +7178,145 @@
   "lessonId": "java-24-4",
   "content": {
    "fragments": [
-    "        LocalDate a = LocalDate.of(2026, 11, 1);",
-    "        System.out.println(p.getDays() + \"일 차이\");",
-    "import java.time.*;",
-    "    public static void main(String[] args) {",
-    "        Period p = Period.between(a, b);",
-    "    } // main 끝",
-    "} // Main 끝",
-    "        LocalDate b = LocalDate.of(2026, 11, 17);",
-    "public class Main {"
+    "System.out.println(days);",
+    "LocalDate end = LocalDate.of(2025, 3, 15);",
+    "long days = ChronoUnit.DAYS.between(start, end);",
+    "import java.time.temporal.ChronoUnit;",
+    "LocalDate start = LocalDate.of(2025, 1, 10);",
+    "import java.time.LocalDate;"
    ],
    "answer_order": [
-    2,
-    8,
+    5,
     3,
-    0,
-    7,
     4,
     1,
-    5,
-    6
+    2,
+    0
    ]
   },
-  "explanation": "LocalDate 와 Period 는 모두 java.time 패키지에 있어서 import java.time.*; 한 줄로 가져올 수 있어요.\n\n올바른 순서:\n1) import java.time.*;\n2) public class Main {\n3)     public static void main(String[] args) {\n4)         LocalDate a = LocalDate.of(2026, 11, 1);\n5)         LocalDate b = LocalDate.of(2026, 11, 17);\n6)         Period p = Period.between(a, b);\n7)         System.out.println(p.getDays() + \"일 차이\");\n8)     } // main 끝\n9) } // Main 끝"
+  "explanation": "전체 일수는 Period 와 따로 ChronoUnit.DAYS.between 으로 계산합니다.\n\n올바른 순서:\n1) import java.time.LocalDate;\n2) import java.time.temporal.ChronoUnit;\n3) LocalDate start = LocalDate.of(2025, 1, 10);\n4) LocalDate end = LocalDate.of(2025, 3, 15);\n5) long days = ChronoUnit.DAYS.between(start, end);\n6) System.out.println(days);"
  },
  {
   "id": "java-24-4-blank-1",
   "type": "blank",
-  "title": "Period.between 빈칸",
-  "description": "a 와 b 사이의 날짜 간격을 구하도록 빈칸을 채우세요.",
+  "title": "간격 계산 빈칸",
+  "description": "두 날짜 사이의 Period 를 구하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-24-4",
   "content": {
-   "template": "Period p = {{1}}a, b);",
+   "template": "Period p = Period.{{1}}(start, end);",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "Period.between(",
-      "Period.between ("
+      "between"
      ],
-     "hint": "클래스 이름.간격을 구하는 메서드와 여는 괄호"
+     "hint": "'사이' 를 뜻하는 메서드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"Period.between(\"이에요. Period.between(시작, 끝) 은 두 날짜 사이의 간격을 돌려줘요."
+  "explanation": "빈칸에 들어갈 답은 \"between\"이에요. Period.between(start, end) 로 두 날짜 사이의 간격을 구합니다."
  },
  {
   "id": "java-24-4-blank-2",
   "type": "blank",
-  "title": "getDays 빈칸",
-  "description": "간격 p 에서 일(day) 부분을 꺼내 출력하도록 빈칸을 채우세요.",
+  "title": "일 부분 조회 빈칸",
+  "description": "Period 의 일 부분을 출력하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-24-4",
   "content": {
-   "template": "Period p = Period.between(a, b);\nSystem.out.println(p.{{1}});",
+   "template": "Period p = Period.between(start, end);\nSystem.out.println(p.{{1}}());",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "getDays()"
+      "getDays"
      ],
-     "hint": "일 부분을 꺼내는 메서드 호출"
+     "hint": "일 부분을 꺼내는 메서드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"getDays()\"예요. getDays() 는 간격 중 '일' 부분을 돌려줘요."
+  "explanation": "빈칸에 들어갈 답은 \"getDays\"예요. getDays() 는 년·월을 뺀 나머지 일 부분을 돌려줍니다."
  },
  {
-  "id": "java-24-4-short-3",
-  "type": "short",
-  "title": "개월 꺼내기 메서드 쓰기",
-  "description": "간격 p 에서 개월 부분을 꺼내 출력하도록 빈칸(___)에 메서드 이름을 쓰세요.",
-  "reward": 30,
+  "id": "java-24-4-blank-3",
+  "type": "blank",
+  "title": "전체 일수 빈칸",
+  "description": "두 날짜 사이의 전체 일수를 구하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-24-4",
   "content": {
-   "code": "Period p = Period.between(a, b);\nSystem.out.println(p.___());",
-   "answer": [
-    "getMonths"
+   "template": "long days = ChronoUnit.DAYS.{{1}}(start, end);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "between"
+     ],
+     "hint": "'사이' 를 뜻하는 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"getMonths\"예요. Period 는 연·월·일로 나눠 담겨 있어서 getYears(), getMonths(), getDays() 로 각각 꺼내요."
+  "explanation": "빈칸에 들어갈 답은 \"between\"이에요. ChronoUnit.DAYS.between 은 두 날짜 사이의 전체 일수를 돌려줍니다."
  },
  {
   "id": "java-24-4-code-1",
   "type": "code",
-  "title": "Period 로 날짜 차이 구하기",
-  "description": "맨 위에 import java.time.*; 를 쓰고, LocalDate a = LocalDate.of(2026, 11, 1); 과 LocalDate b = LocalDate.of(2026, 11, 17); 을 만드세요. Period p = Period.between(a, b); 로 날짜 차이를 구한 뒤 System.out.println(p.getDays()); 로 출력하세요.",
+  "title": "Period 와 전체 일수 구하기",
+  "description": "LocalDate start = 2025-01-10, end = 2025-03-15 를 LocalDate.of 로 만드세요. Period.between(start, end) 의 getMonths() 와 getDays() 를 출력하고, 전체 일수는 ChronoUnit.DAYS.between(start, end) 로 구해 따로 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-24-4",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Period 로 a 와 b 의 날짜 차이를 구해 출력하세요 (맨 위 import 도 잊지 마세요)\n    }\n}",
+   "starter_code": "import java.time.LocalDate;\nimport java.time.Period;\nimport java.time.temporal.ChronoUnit;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Period 의 월·일 부분과 전체 일수를 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "import\\s+java\\s*\\.\\s*time\\s*\\.\\s*(Period|\\*)\\s*;|java\\s*\\.\\s*time\\s*\\.\\s*Period\\b",
-     "message": "import java.time.Period; (또는 import java.time.*;) 로 Period 를 가져와요"
+     "pattern": "import\\s+java\\s*\\.\\s*time\\s*\\.\\s*(Period|\\*)\\s*;",
+     "message": "import java.time.Period; 를 가져와요"
     },
     {
-     "pattern": "LocalDate\\s+a\\s*=",
-     "message": "LocalDate a 를 만들어요"
+     "pattern": "import\\s+java\\s*\\.\\s*time\\s*\\.\\s*temporal\\s*\\.\\s*(ChronoUnit|\\*)\\s*;",
+     "message": "import java.time.temporal.ChronoUnit; 을 가져와요"
     },
     {
-     "pattern": "Period\\s+p\\s*=\\s*(java\\s*\\.\\s*time\\s*\\.\\s*)?Period\\s*\\.\\s*between\\s*\\(\\s*a\\s*,\\s*b\\s*\\)",
-     "message": "Period p = Period.between(a, b); 로 간격을 구해요"
+     "pattern": "LocalDate\\s*\\.\\s*of\\s*\\(\\s*2025\\s*,\\s*0?1\\s*,\\s*10\\s*\\)",
+     "message": "LocalDate.of(2025, 1, 10) 으로 start 를 만들어요"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(\\s*p\\s*\\.\\s*getDays\\s*\\(\\s*\\)\\s*\\)",
-     "message": "System.out.println(p.getDays()) 로 출력해요"
+     "pattern": "LocalDate\\s*\\.\\s*of\\s*\\(\\s*2025\\s*,\\s*0?3\\s*,\\s*15\\s*\\)",
+     "message": "LocalDate.of(2025, 3, 15) 로 end 를 만들어요"
+    },
+    {
+     "pattern": "Period\\s*\\.\\s*between\\s*\\(\\s*start\\s*,\\s*end\\s*\\)",
+     "message": "Period.between(start, end) 로 간격을 구해요"
+    },
+    {
+     "pattern": "\\.\\s*getMonths\\s*\\(\\s*\\)",
+     "message": "getMonths() 로 월 부분을 출력해요"
+    },
+    {
+     "pattern": "\\.\\s*getDays\\s*\\(\\s*\\)",
+     "message": "getDays() 로 일 부분을 출력해요"
+    },
+    {
+     "pattern": "ChronoUnit\\s*\\.\\s*DAYS\\s*\\.\\s*between\\s*\\(\\s*start\\s*,\\s*end\\s*\\)",
+     "message": "ChronoUnit.DAYS.between(start, end) 로 전체 일수를 구해요"
     }
    ],
-   "solution": "import java.time.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate a = LocalDate.of(2026, 11, 1);\n        LocalDate b = LocalDate.of(2026, 11, 17);\n        Period p = Period.between(a, b);\n        System.out.println(p.getDays());\n    }\n}"
+   "solution": "import java.time.LocalDate;\nimport java.time.Period;\nimport java.time.temporal.ChronoUnit;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate start = LocalDate.of(2025, 1, 10);\n        LocalDate end = LocalDate.of(2025, 3, 15);\n        Period p = Period.between(start, end);\n        System.out.println(p.getMonths());\n        System.out.println(p.getDays());\n        long days = ChronoUnit.DAYS.between(start, end);\n        System.out.println(days);\n    }\n}"
   },
-  "explanation": "Period.between(a, b) 는 두 날짜 사이의 간격을 연·월·일로 돌려주고, getDays() 로 일 부분을 꺼낼 수 있어요.\n\n모범 답안:\nimport java.time.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate a = LocalDate.of(2026, 11, 1);\n        LocalDate b = LocalDate.of(2026, 11, 17);\n        Period p = Period.between(a, b);\n        System.out.println(p.getDays());\n    }\n}"
+  "explanation": "Period 는 간격을 년·월·일 부분으로 나눠 담고, 전체 일수는 ChronoUnit.DAYS.between 으로 따로 구해요.\n\n모범 답안:\nimport java.time.LocalDate;\nimport java.time.Period;\nimport java.time.temporal.ChronoUnit;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate start = LocalDate.of(2025, 1, 10);\n        LocalDate end = LocalDate.of(2025, 3, 15);\n        Period p = Period.between(start, end);\n        System.out.println(p.getMonths());\n        System.out.println(p.getDays());\n        long days = ChronoUnit.DAYS.between(start, end);\n        System.out.println(days);\n    }\n}"
  },
  {
   "id": "java-24-5-mcq-1",

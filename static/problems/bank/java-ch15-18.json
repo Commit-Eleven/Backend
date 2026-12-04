@@ -2522,8 +2522,8 @@
  {
   "id": "java-16-2-mcq-1",
   "type": "mcq",
-  "title": "put 개념",
-  "description": "HashMap m 에 항목을 추가하는 방법으로 옳은 것은 무엇일까요?",
+  "title": "HashMap 추가 개념",
+  "description": "HashMap 에 키와 값 항목을 추가하는 메서드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -2531,20 +2531,20 @@
   "lessonId": "java-16-2",
   "content": {
    "choices": [
-    "m.add(키, 값)",
-    "m[키] = 값",
-    "m.put(값, 키)",
-    "m.put(키, 값)"
+    "add",
+    "put",
+    "insert",
+    "push"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 \"m.put(키, 값)\"이에요. put 에는 키를 먼저, 값을 나중에 넣어요. 배열처럼 [ ] 로 넣거나 add 를 쓰지 않아요."
+  "explanation": "정답은 \"put\"이에요. HashMap 은 put(키, 값) 으로 항목을 넣습니다. add 는 List 나 Set 에서 쓰는 메서드예요."
  },
  {
   "id": "java-16-2-mcq-2",
   "type": "mcq",
   "title": "put 올바른 코드",
-  "description": "HashMap<String, Integer> m 에 \"kim\" → 90 을 추가하는 올바른 코드는 무엇일까요?",
+  "description": "HashMap<String, Integer> map 에 키 \"사과\", 값 2 를 넣는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -2552,20 +2552,20 @@
   "lessonId": "java-16-2",
   "content": {
    "choices": [
-    "m.put(\"kim\": 90);",
-    "m.put(\"kim\", 90);",
-    "m.put(90, \"kim\");",
-    "m[\"kim\"] = 90;"
+    "map.put(사과, 2);",
+    "map.add(\"사과\", 2);",
+    "map.put(\"사과\": 2);",
+    "map.put(\"사과\", 2);"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 두 번째 코드예요. put(키, 값) 처럼 쉼표로 구분하고 키가 먼저 와요. m 의 키는 String 이라 90 을 키로 넣을 수 없어요."
+  "explanation": "정답은 네 번째 코드예요. String 키는 큰따옴표로 감싸고, 키와 값은 쉼표로 구분해 put 에 넘깁니다."
  },
  {
   "id": "java-16-2-mcq-3",
   "type": "mcq",
-  "title": "put 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashMap<String, Integer> m = new HashMap<>();\nm.put(\"kim\", 90);\nSystem.out.println(m);",
+  "title": "get 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"사과\", 2);\nSystem.out.println(map.get(\"사과\"));",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -2573,20 +2573,20 @@
   "lessonId": "java-16-2",
   "content": {
    "choices": [
-    "{kim=90}",
-    "{90=kim}",
-    "[kim, 90]",
-    "{}"
+    "사과",
+    "2",
+    "null",
+    "{사과=2}"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"{kim=90}\"이에요. HashMap 을 출력하면 { } 안에 키=값 형태로 항목이 보여요."
+  "explanation": "정답은 \"2\"예요. get(키) 는 그 키에 저장된 값을 돌려줍니다."
  },
  {
   "id": "java-16-2-parsons-1",
   "type": "parsons",
-  "title": "put 순서 맞추기 1",
-  "description": "HashMap m 을 만들고 \"kim\" → 90, \"lee\" → 80 순서로 항목을 넣도록 조각을 놓으세요.",
+  "title": "HashMap 생성 순서 맞추기 1",
+  "description": "HashMap 을 가져오고, 객체를 만든 뒤 항목 하나를 넣도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -2594,23 +2594,23 @@
   "lessonId": "java-16-2",
   "content": {
    "fragments": [
-    "m.put(\"lee\", 80);",
-    "HashMap<String, Integer> m = new HashMap<>();",
-    "m.put(\"kim\", 90);"
+    "map.put(\"사과\", 2);",
+    "HashMap<String, Integer> map = new HashMap<>();",
+    "import java.util.HashMap;"
    ],
    "answer_order": [
-    1,
     2,
+    1,
     0
    ]
   },
-  "explanation": "HashMap 을 먼저 만들어야 put 으로 항목을 넣을 수 있어요.\n\n올바른 순서:\n1) HashMap<String, Integer> m = new HashMap<>();\n2) m.put(\"kim\", 90);\n3) m.put(\"lee\", 80);"
+  "explanation": "import 로 가져온 뒤에 객체를 만들고, 만든 객체에 put 합니다.\n\n올바른 순서:\n1) import java.util.HashMap;\n2) HashMap<String, Integer> map = new HashMap<>();\n3) map.put(\"사과\", 2);"
  },
  {
   "id": "java-16-2-parsons-2",
   "type": "parsons",
-  "title": "put 순서 맞추기 2",
-  "description": "변수 fruit, price 를 차례로 먼저 만들고, 가격표 prices 를 만든 뒤 두 변수를 키와 값으로 넣고 prices 를 출력하도록 조각을 놓으세요.",
+  "title": "추가와 조회 순서 맞추기 2",
+  "description": "map 을 만들고 \"사과\", \"배\" 순서로 넣은 뒤 \"사과\" 값을 출력하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -2618,27 +2618,25 @@
   "lessonId": "java-16-2",
   "content": {
    "fragments": [
-    "prices.put(fruit, price);",
-    "String fruit = \"apple\";",
-    "System.out.println(prices);",
-    "HashMap<String, Integer> prices = new HashMap<>();",
-    "int price = 1000;"
+    "map.put(\"사과\", 2);",
+    "System.out.println(map.get(\"사과\"));",
+    "HashMap<String, Integer> map = new HashMap<>();",
+    "map.put(\"배\", 3);"
    ],
    "answer_order": [
-    1,
-    4,
-    3,
+    2,
     0,
-    2
+    3,
+    1
    ]
   },
-  "explanation": "put 에는 값 그대로뿐 아니라 변수도 넣을 수 있어요. 키 자리에는 String, 값 자리에는 int 값이 들어가요.\n\n올바른 순서:\n1) String fruit = \"apple\";\n2) int price = 1000;\n3) HashMap<String, Integer> prices = new HashMap<>();\n4) prices.put(fruit, price);\n5) System.out.println(prices);"
+  "explanation": "값을 조회하려면 먼저 put 으로 넣어 두어야 해요.\n\n올바른 순서:\n1) HashMap<String, Integer> map = new HashMap<>();\n2) map.put(\"사과\", 2);\n3) map.put(\"배\", 3);\n4) System.out.println(map.get(\"사과\"));"
  },
  {
   "id": "java-16-2-parsons-3",
   "type": "parsons",
-  "title": "put 순서 맞추기 3",
-  "description": "HashMap 을 import 하고, main 안에서 m 을 만들어 \"kim\" → 90 을 넣은 뒤 m 을 출력하는 프로그램이 되도록 조각을 놓으세요.",
+  "title": "HashMap 전체 순서 맞추기 3",
+  "description": "가져오기 → 선언 → \"사과\", \"배\" 순서로 추가 → \"사과\", \"배\" 순서로 조회 출력이 되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -2646,135 +2644,141 @@
   "lessonId": "java-16-2",
   "content": {
    "fragments": [
-    "        m.put(\"kim\", 90);",
-    "} // Main 끝",
-    "public class Main {",
-    "        System.out.println(m);",
+    "map.put(\"사과\", 2);",
+    "HashMap<String, Integer> map = new HashMap<>();",
+    "map.put(\"배\", 3);",
+    "System.out.println(map.get(\"사과\"));",
     "import java.util.HashMap;",
-    "        HashMap<String, Integer> m = new HashMap<>();",
-    "    } // main 끝",
-    "    public static void main(String[] args) {"
+    "System.out.println(map.get(\"배\"));"
    ],
    "answer_order": [
     4,
-    2,
-    7,
-    5,
+    1,
     0,
+    2,
     3,
-    6,
-    1
+    5
    ]
   },
-  "explanation": "import → 클래스 → main → HashMap 만들기 → put → 출력 순서로 이어져요.\n\n올바른 순서:\n1) import java.util.HashMap;\n2) public class Main {\n3)     public static void main(String[] args) {\n4)         HashMap<String, Integer> m = new HashMap<>();\n5)         m.put(\"kim\", 90);\n6)         System.out.println(m);\n7)     } // main 끝\n8) } // Main 끝"
+  "explanation": "import, 선언, put, get 순서로 HashMap 을 사용합니다.\n\n올바른 순서:\n1) import java.util.HashMap;\n2) HashMap<String, Integer> map = new HashMap<>();\n3) map.put(\"사과\", 2);\n4) map.put(\"배\", 3);\n5) System.out.println(map.get(\"사과\"));\n6) System.out.println(map.get(\"배\"));"
  },
  {
   "id": "java-16-2-blank-1",
   "type": "blank",
-  "title": "put 빈칸",
-  "description": "m 에 \"kim\" → 90 을 넣도록 빈칸을 채우세요.",
+  "title": "추가 메서드 빈칸",
+  "description": "map 에 \"사과\" → 2 항목을 넣도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-2",
   "content": {
-   "template": "HashMap<String, Integer> m = new HashMap<>();\nm{{1}}\"kim\", 90);",
+   "template": "HashMap<String, Integer> map = new HashMap<>();\nmap.{{1}}(\"사과\", 2);",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ".put(",
-      ".put ("
+      "put"
      ],
-     "hint": "항목을 넣는 메서드와 여는 괄호"
+     "hint": "항목을 넣는 메서드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \".put(\"이에요. put(키, 값) 으로 키와 값을 짝지어 넣어요."
+  "explanation": "빈칸에 들어갈 답은 \"put\"이에요. put(키, 값) 으로 항목을 추가합니다."
  },
  {
   "id": "java-16-2-blank-2",
   "type": "blank",
-  "title": "HashMap 타입 빈칸",
-  "description": "키는 String, 값은 Integer 인 HashMap m 을 선언하도록 빈칸을 채우세요.",
+  "title": "값 타입 빈칸",
+  "description": "정수 값을 담는 HashMap 이 되도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-2",
   "content": {
-   "template": "{{1}} m = new HashMap<>();\nm.put(\"kim\", 90);",
+   "template": "HashMap<String, {{1}}> map = new HashMap<>();\nmap.put(\"사과\", 2);",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "HashMap<String, Integer>",
-      "HashMap<String,Integer>"
+      "Integer"
      ],
-     "hint": "키 String, 값 Integer 인 HashMap 타입"
+     "hint": "int 의 래퍼 클래스"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"HashMap<String, Integer>\"예요. < > 안에 키 타입, 값 타입 순서로 적어요."
+  "explanation": "빈칸에 들어갈 답은 \"Integer\"예요. 제네릭에는 int 대신 래퍼 클래스 Integer 를 씁니다."
  },
  {
-  "id": "java-16-2-short-3",
-  "type": "short",
-  "title": "값 타입 이름 쓰기",
-  "description": "HashMap 의 값으로 정수를 저장하려고 해요. int 대신 써야 하는 타입 이름을 빈칸(___)에 쓰세요.",
-  "reward": 30,
+  "id": "java-16-2-blank-3",
+  "type": "blank",
+  "title": "조회 메서드 빈칸",
+  "description": "\"사과\" 키의 값을 꺼내 출력하도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-2",
   "content": {
-   "code": "HashMap<String, ___> m = new HashMap<>();",
-   "answer": [
-    "Integer"
+   "template": "map.put(\"사과\", 2);\nSystem.out.println(map.{{1}}(\"사과\"));",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "get"
+     ],
+     "hint": "값을 꺼내는 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"Integer\"예요. < > 안에는 int 같은 기본형을 쓸 수 없어서, 정수는 Integer 로 적어요."
+  "explanation": "빈칸에 들어갈 답은 \"get\"이에요. get(키) 는 그 키의 값을 돌려줍니다."
  },
  {
   "id": "java-16-2-code-1",
   "type": "code",
-  "title": "put 으로 항목 두 개 넣기",
-  "description": "HashMap<String, Integer> m 을 만들고, put 으로 \"kim\" → 90, \"lee\" → 80 두 항목을 넣은 뒤 System.out.println(m); 으로 출력하세요.",
+  "title": "HashMap 에 넣고 꺼내기",
+  "description": "HashMap<String, Integer> map 을 만들고 put 으로 \"사과\" → 2, \"배\" → 3 을 넣으세요. map.get(\"사과\") 와 map.get(\"배\") 를 각각 System.out.println 으로 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-2",
   "content": {
-   "starter_code": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // m 을 만들고 put 으로 항목 두 개를 넣으세요\n    }\n}",
+   "starter_code": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // map 에 두 항목을 넣고 각각 조회해 출력하세요\n    }\n}",
    "checks": [
     {
      "pattern": "import\\s+java\\s*\\.\\s*util\\s*\\.\\s*(HashMap|\\*)\\s*;",
      "message": "import java.util.HashMap; 으로 HashMap 을 가져와요"
     },
     {
-     "pattern": "HashMap\\s*<\\s*String\\s*,\\s*Integer\\s*>\\s*m\\s*=\\s*new\\s+HashMap\\s*<",
-     "message": "HashMap<String, Integer> m = new HashMap<>(); 로 만들어요"
+     "pattern": "HashMap\\s*<\\s*String\\s*,\\s*Integer\\s*>\\s*map\\s*=\\s*new\\s+HashMap\\s*<",
+     "message": "HashMap<String, Integer> map = new HashMap<>(); 로 만들어요"
     },
     {
-     "pattern": "m\\s*\\.\\s*put\\s*\\(\\s*\"kim\"\\s*,\\s*90\\s*\\)",
-     "message": "m.put(\"kim\", 90); 으로 kim 을 넣어요",
+     "pattern": "map\\s*\\.\\s*put\\s*\\(\\s*\\\"사과\\\"\\s*,\\s*2\\s*\\)",
+     "message": "map.put(\"사과\", 2); 로 넣어요",
      "in": "source"
     },
     {
-     "pattern": "m\\s*\\.\\s*put\\s*\\(\\s*\"lee\"\\s*,\\s*80\\s*\\)",
-     "message": "m.put(\"lee\", 80); 으로 lee 를 넣어요",
+     "pattern": "map\\s*\\.\\s*put\\s*\\(\\s*\\\"배\\\"\\s*,\\s*3\\s*\\)",
+     "message": "map.put(\"배\", 3); 으로 넣어요",
      "in": "source"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(\\s*m\\s*\\)",
-     "message": "System.out.println(m) 으로 출력해요"
+     "pattern": "println\\s*\\(\\s*map\\s*\\.\\s*get\\s*\\(\\s*\\\"사과\\\"\\s*\\)\\s*\\)",
+     "message": "map.get(\"사과\") 를 출력해요",
+     "in": "source"
+    },
+    {
+     "pattern": "println\\s*\\(\\s*map\\s*\\.\\s*get\\s*\\(\\s*\\\"배\\\"\\s*\\)\\s*\\)",
+     "message": "map.get(\"배\") 를 출력해요",
+     "in": "source"
     }
    ],
-   "solution": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> m = new HashMap<>();\n        m.put(\"kim\", 90);\n        m.put(\"lee\", 80);\n        System.out.println(m);\n    }\n}"
+   "solution": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> map = new HashMap<>();\n        map.put(\"사과\", 2);\n        map.put(\"배\", 3);\n        System.out.println(map.get(\"사과\"));\n        System.out.println(map.get(\"배\"));\n    }\n}"
   },
-  "explanation": "put(키, 값) 으로 항목을 하나씩 넣어요. HashMap 을 출력하면 {키=값, ...} 형태로 보여요.\n\n모범 답안:\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> m = new HashMap<>();\n        m.put(\"kim\", 90);\n        m.put(\"lee\", 80);\n        System.out.println(m);\n    }\n}"
+  "explanation": "put(키, 값) 으로 항목을 넣고, get(키) 로 그 키의 값을 꺼내요.\n\n모범 답안:\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> map = new HashMap<>();\n        map.put(\"사과\", 2);\n        map.put(\"배\", 3);\n        System.out.println(map.get(\"사과\"));\n        System.out.println(map.get(\"배\"));\n    }\n}"
  },
  {
   "id": "java-16-3-mcq-1",
@@ -3278,7 +3282,7 @@
  {
   "id": "java-16-5-mcq-1",
   "type": "mcq",
-  "title": "값 수정 개념",
+  "title": "같은 키 put 개념",
   "description": "HashMap 에 이미 있는 키로 다시 put 하면 어떻게 될까요?",
   "reward": 10,
   "difficulty": 1,
@@ -3287,20 +3291,20 @@
   "lessonId": "java-16-5",
   "content": {
    "choices": [
-    "같은 키가 하나 더 추가된다",
+    "처음 값이 그대로 남는다",
     "오류가 난다",
-    "기존 값이 새 값으로 바뀐다",
-    "아무 일도 일어나지 않는다"
+    "새 값으로 덮어써진다",
+    "같은 키가 두 개 생긴다"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"기존 값이 새 값으로 바뀐다\"예요. HashMap 의 키는 하나뿐이라 같은 키로 put 하면 값만 바뀌어요."
+  "explanation": "정답은 \"새 값으로 덮어써진다\"예요. HashMap 의 키는 하나뿐이라, 같은 키로 put 하면 값이 새 값으로 바뀝니다."
  },
  {
   "id": "java-16-5-mcq-2",
   "type": "mcq",
-  "title": "remove 올바른 코드",
-  "description": "HashMap<String, Integer> m 에서 \"lee\" 항목을 지우는 올바른 코드는 무엇일까요?",
+  "title": "삭제 올바른 코드",
+  "description": "HashMap<String, Integer> map 에서 \"배\" 항목을 삭제하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -3308,20 +3312,20 @@
   "lessonId": "java-16-5",
   "content": {
    "choices": [
-    "m.remove(\"lee\");",
-    "m.delete(\"lee\");",
-    "m.put(\"lee\", null);",
-    "m.remove(80);"
+    "map.remove(\"배\");",
+    "map.delete(\"배\");",
+    "map.remove(3);",
+    "map.put(\"배\");"
    ],
    "answer": 0
   },
-  "explanation": "정답은 첫 번째 코드예요. 항목은 remove(키) 로 지워요. delete 라는 메서드는 없고, put(\"lee\", null) 은 키를 남긴 채 값만 null 로 바꿔요. remove 에는 값이 아니라 키를 넣어요."
+  "explanation": "정답은 첫 번째 코드예요. remove(키) 로 그 키의 항목을 지웁니다. 값(3)이 아니라 키를 넘겨야 해요."
  },
  {
   "id": "java-16-5-mcq-3",
   "type": "mcq",
-  "title": "수정과 삭제 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashMap<String, Integer> m = new HashMap<>();\nm.put(\"kim\", 90);\nm.put(\"lee\", 80);\nm.put(\"kim\", 95);\nm.remove(\"lee\");\nSystem.out.println(m.get(\"kim\") + \" \" + m.get(\"lee\"));",
+  "title": "수정·삭제 후 크기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"사과\", 2);\nmap.put(\"배\", 3);\nmap.put(\"사과\", 5);\nmap.remove(\"배\");\nSystem.out.println(map.size());",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -3329,20 +3333,20 @@
   "lessonId": "java-16-5",
   "content": {
    "choices": [
-    "90 null",
-    "95 null",
-    "95 80",
-    "90 80"
+    "3",
+    "2",
+    "0",
+    "1"
    ],
-   "answer": 1
+   "answer": 3
   },
-  "explanation": "정답은 \"95 null\"이에요. 같은 키로 다시 put 해서 kim 은 95 로 바뀌었고, lee 는 remove 로 지워져 get 이 null 을 돌려줘요."
+  "explanation": "정답은 \"1\"이에요. \"사과\" 는 값만 5 로 바뀌어 항목 수가 그대로이고, \"배\" 를 지우면 \"사과\" 하나만 남습니다."
  },
  {
   "id": "java-16-5-parsons-1",
   "type": "parsons",
-  "title": "값 수정 순서 맞추기 1",
-  "description": "kim 을 90 으로 넣었다가 95 로 바꾼 뒤 kim 의 값을 출력하도록 조각을 놓으세요.",
+  "title": "두 키 추가 순서 맞추기 1",
+  "description": "HashMap 을 만들고 \"사과\", \"배\" 순서로 항목을 넣도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -3350,25 +3354,23 @@
   "lessonId": "java-16-5",
   "content": {
    "fragments": [
-    "System.out.println(m.get(\"kim\"));",
-    "m.put(\"kim\", 90);",
-    "HashMap<String, Integer> m = new HashMap<>();",
-    "m.put(\"kim\", 95);"
+    "map.put(\"사과\", 2);",
+    "HashMap<String, Integer> map = new HashMap<>();",
+    "map.put(\"배\", 3);"
    ],
    "answer_order": [
-    2,
     1,
-    3,
-    0
+    0,
+    2
    ]
   },
-  "explanation": "같은 키로 나중에 put 한 값이 남아요.\n\n올바른 순서:\n1) HashMap<String, Integer> m = new HashMap<>();\n2) m.put(\"kim\", 90);\n3) m.put(\"kim\", 95);\n4) System.out.println(m.get(\"kim\"));"
+  "explanation": "객체를 만든 뒤에 put 으로 항목을 넣습니다.\n\n올바른 순서:\n1) HashMap<String, Integer> map = new HashMap<>();\n2) map.put(\"사과\", 2);\n3) map.put(\"배\", 3);"
  },
  {
   "id": "java-16-5-parsons-2",
   "type": "parsons",
-  "title": "항목 삭제 순서 맞추기 2",
-  "description": "kim → 90, lee → 80 순서로 넣은 뒤 lee 를 지우고, lee 키가 남아 있는지 출력하도록 조각을 놓으세요.",
+  "title": "수정 후 삭제 순서 맞추기 2",
+  "description": "\"사과\", \"배\" 를 넣은 뒤, \"사과\" 값을 5 로 수정하고 \"배\" 를 삭제하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -3376,27 +3378,25 @@
   "lessonId": "java-16-5",
   "content": {
    "fragments": [
-    "System.out.println(m.containsKey(\"lee\"));",
-    "m.put(\"kim\", 90);",
-    "m.remove(\"lee\");",
-    "HashMap<String, Integer> m = new HashMap<>();",
-    "m.put(\"lee\", 80);"
+    "map.put(\"사과\", 5);",
+    "map.put(\"배\", 3);",
+    "map.remove(\"배\");",
+    "map.put(\"사과\", 2);"
    ],
    "answer_order": [
     3,
     1,
-    4,
-    2,
-    0
+    0,
+    2
    ]
   },
-  "explanation": "remove(키) 로 지운 키는 containsKey 로 확인하면 false 가 나와요.\n\n올바른 순서:\n1) HashMap<String, Integer> m = new HashMap<>();\n2) m.put(\"kim\", 90);\n3) m.put(\"lee\", 80);\n4) m.remove(\"lee\");\n5) System.out.println(m.containsKey(\"lee\"));"
+  "explanation": "같은 키로 다시 put 하면 값이 바뀌고, remove 로 항목을 지웁니다.\n\n올바른 순서:\n1) map.put(\"사과\", 2);\n2) map.put(\"배\", 3);\n3) map.put(\"사과\", 5);\n4) map.remove(\"배\");"
  },
  {
   "id": "java-16-5-parsons-3",
   "type": "parsons",
-  "title": "수정과 삭제 순서 맞추기 3",
-  "description": "kim → 90, lee → 80 순서로 넣어요. 그다음 kim 의 값을 지금 값보다 5 크게 바꾸고, lee 를 지운 뒤, kim 과 lee 의 값을 차례로 출력하도록 조각을 놓으세요.",
+  "title": "수정·삭제 확인 순서 맞추기 3",
+  "description": "선언 → \"사과\", \"배\" 추가 → \"사과\" 수정 → \"배\" 삭제 → get(\"사과\"), size() 순서로 출력되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -3404,13 +3404,13 @@
   "lessonId": "java-16-5",
   "content": {
    "fragments": [
-    "System.out.println(m.get(\"lee\"));",
-    "m.put(\"kim\", m.get(\"kim\") + 5);",
-    "HashMap<String, Integer> m = new HashMap<>();",
-    "System.out.println(m.get(\"kim\"));",
-    "m.put(\"lee\", 80);",
-    "m.remove(\"lee\");",
-    "m.put(\"kim\", 90);"
+    "System.out.println(map.get(\"사과\"));",
+    "map.put(\"사과\", 5);",
+    "HashMap<String, Integer> map = new HashMap<>();",
+    "System.out.println(map.size());",
+    "map.put(\"배\", 3);",
+    "map.remove(\"배\");",
+    "map.put(\"사과\", 2);"
    ],
    "answer_order": [
     2,
@@ -3418,129 +3418,133 @@
     4,
     1,
     5,
-    3,
-    0
+    0,
+    3
    ]
   },
-  "explanation": "get 으로 지금 값을 읽어 계산한 뒤 같은 키로 put 하면 값을 고칠 수 있어요.\n\n올바른 순서:\n1) HashMap<String, Integer> m = new HashMap<>();\n2) m.put(\"kim\", 90);\n3) m.put(\"lee\", 80);\n4) m.put(\"kim\", m.get(\"kim\") + 5);\n5) m.remove(\"lee\");\n6) System.out.println(m.get(\"kim\"));\n7) System.out.println(m.get(\"lee\"));"
+  "explanation": "수정과 삭제를 마친 뒤에 값과 크기를 확인합니다.\n\n올바른 순서:\n1) HashMap<String, Integer> map = new HashMap<>();\n2) map.put(\"사과\", 2);\n3) map.put(\"배\", 3);\n4) map.put(\"사과\", 5);\n5) map.remove(\"배\");\n6) System.out.println(map.get(\"사과\"));\n7) System.out.println(map.size());"
  },
  {
   "id": "java-16-5-blank-1",
   "type": "blank",
-  "title": "값 바꾸기 빈칸",
-  "description": "kim 의 값을 95 로 바꾸도록 빈칸을 채우세요.",
+  "title": "값 수정 빈칸",
+  "description": "\"사과\" 의 값을 5 로 바꾸도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-5",
   "content": {
-   "template": "HashMap<String, Integer> m = new HashMap<>();\nm.put(\"kim\", 90);\nm{{1}}\"kim\", 95);",
+   "template": "map.put(\"사과\", 2);\nmap.{{1}}(\"사과\", 5);",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ".put(",
-      ".put ("
+      "put"
      ],
-     "hint": "같은 키로 다시 넣는 메서드"
+     "hint": "같은 키로 다시 넣기"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \".put(\"이에요. 이미 있는 키로 put 하면 새 항목이 생기지 않고 값이 바뀌어요."
+  "explanation": "빈칸에 들어갈 답은 \"put\"이에요. 같은 키로 put 하면 기존 값이 새 값으로 덮어써집니다."
  },
  {
   "id": "java-16-5-blank-2",
   "type": "blank",
-  "title": "항목 지우기 빈칸",
-  "description": "lee 항목을 지우도록 빈칸을 채우세요.",
+  "title": "삭제 빈칸",
+  "description": "\"배\" 항목을 지우도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-5",
   "content": {
-   "template": "HashMap<String, Integer> m = new HashMap<>();\nm.put(\"lee\", 80);\nm{{1}}\"lee\");\nSystem.out.println(m.containsKey(\"lee\"));",
+   "template": "map.put(\"배\", 3);\nmap.{{1}}(\"배\");",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ".remove(",
-      ".remove ("
+      "remove"
      ],
-     "hint": "항목을 지우는 메서드와 여는 괄호"
+     "hint": "지우는 메서드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \".remove(\"예요. remove(키) 는 그 키와 값을 함께 지워요."
+  "explanation": "빈칸에 들어갈 답은 \"remove\"예요. remove(키) 로 그 키의 항목을 삭제합니다."
  },
  {
   "id": "java-16-5-short-3",
   "type": "short",
-  "title": "키 확인 메서드 이름 쓰기",
-  "description": "lee 키가 있을 때만 지우려고 해요. 빈칸(___)에 키가 있는지 확인하는 메서드 이름을 쓰세요.",
+  "title": "크기 메서드 이름 쓰기",
+  "description": "HashMap 에 들어 있는 항목 수를 확인하는 메서드 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-5",
   "content": {
-   "code": "if (m.___(\"lee\")) {\n    m.remove(\"lee\");\n}",
+   "code": "System.out.println(map.___());",
    "answer": [
-    "containsKey"
+    "size"
    ]
   },
-  "explanation": "정답은 \"containsKey\"예요. containsKey 로 키가 있는지 먼저 확인한 뒤 remove 할 수 있어요."
+  "explanation": "정답은 \"size\"예요. size() 는 항목(키-값 쌍)의 개수를 돌려줍니다."
  },
  {
   "id": "java-16-5-code-1",
   "type": "code",
-  "title": "값 바꾸고 항목 지우기",
-  "description": "HashMap<String, Integer> m 에 \"kim\" → 90, \"lee\" → 80 을 넣으세요. 그다음 m.put(\"kim\", 95); 로 kim 의 값을 바꾸고, m.remove(\"lee\"); 로 lee 를 지운 뒤 System.out.println(m); 으로 출력하세요.",
+  "title": "HashMap 값 수정하고 삭제하기",
+  "description": "HashMap<String, Integer> map 에 \"사과\" → 2, \"배\" → 3 을 넣으세요. put 으로 \"사과\" 값을 5 로 바꾸고 remove 로 \"배\" 를 삭제하세요. map.get(\"사과\") 와 map.containsKey(\"배\") 를 출력해 5 와 false 인지 확인하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-16-5",
   "content": {
-   "starter_code": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 값을 넣고, kim 을 수정하고, lee 를 지우세요\n    }\n}",
+   "starter_code": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 값을 수정하고 삭제한 뒤 결과를 출력하세요\n    }\n}",
    "checks": [
     {
      "pattern": "import\\s+java\\s*\\.\\s*util\\s*\\.\\s*(HashMap|\\*)\\s*;",
      "message": "import java.util.HashMap; 으로 HashMap 을 가져와요"
     },
     {
-     "pattern": "HashMap\\s*<\\s*String\\s*,\\s*Integer\\s*>\\s*m\\s*=\\s*new\\s+HashMap\\s*<",
-     "message": "HashMap<String, Integer> m = new HashMap<>(); 로 만들어요"
+     "pattern": "HashMap\\s*<\\s*String\\s*,\\s*Integer\\s*>\\s*map\\s*=\\s*new\\s+HashMap\\s*<",
+     "message": "HashMap<String, Integer> map = new HashMap<>(); 로 만들어요"
     },
     {
-     "pattern": "m\\s*\\.\\s*put\\s*\\(\\s*\"kim\"\\s*,\\s*90\\s*\\)",
-     "message": "m.put(\"kim\", 90); 으로 kim 을 넣어요",
+     "pattern": "map\\s*\\.\\s*put\\s*\\(\\s*\\\"사과\\\"\\s*,\\s*2\\s*\\)",
+     "message": "map.put(\"사과\", 2); 로 넣어요",
      "in": "source"
     },
     {
-     "pattern": "m\\s*\\.\\s*put\\s*\\(\\s*\"lee\"\\s*,\\s*80\\s*\\)",
-     "message": "m.put(\"lee\", 80); 으로 lee 를 넣어요",
+     "pattern": "map\\s*\\.\\s*put\\s*\\(\\s*\\\"배\\\"\\s*,\\s*3\\s*\\)",
+     "message": "map.put(\"배\", 3); 으로 넣어요",
      "in": "source"
     },
     {
-     "pattern": "m\\s*\\.\\s*put\\s*\\(\\s*\"kim\"\\s*,\\s*95\\s*\\)",
-     "message": "m.put(\"kim\", 95); 로 kim 의 값을 바꿔요",
+     "pattern": "map\\s*\\.\\s*put\\s*\\(\\s*\\\"사과\\\"\\s*,\\s*5\\s*\\)",
+     "message": "map.put(\"사과\", 5); 로 값을 바꿔요",
      "in": "source"
     },
     {
-     "pattern": "m\\s*\\.\\s*remove\\s*\\(\\s*\"lee\"\\s*\\)",
-     "message": "m.remove(\"lee\"); 로 lee 를 지워요",
+     "pattern": "map\\s*\\.\\s*remove\\s*\\(\\s*\\\"배\\\"\\s*\\)",
+     "message": "map.remove(\"배\"); 로 삭제해요",
      "in": "source"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(\\s*m\\s*\\)",
-     "message": "System.out.println(m) 으로 출력해요"
+     "pattern": "map\\s*\\.\\s*get\\s*\\(\\s*\\\"사과\\\"\\s*\\)",
+     "message": "map.get(\"사과\") 를 출력해요",
+     "in": "source"
+    },
+    {
+     "pattern": "map\\s*\\.\\s*containsKey\\s*\\(\\s*\\\"배\\\"\\s*\\)",
+     "message": "map.containsKey(\"배\") 를 출력해요",
+     "in": "source"
     }
    ],
-   "solution": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> m = new HashMap<>();\n        m.put(\"kim\", 90);\n        m.put(\"lee\", 80);\n        m.put(\"kim\", 95);\n        m.remove(\"lee\");\n        System.out.println(m);\n    }\n}"
+   "solution": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> map = new HashMap<>();\n        map.put(\"사과\", 2);\n        map.put(\"배\", 3);\n        map.put(\"사과\", 5);\n        map.remove(\"배\");\n        System.out.println(map.get(\"사과\"));\n        System.out.println(map.containsKey(\"배\"));\n    }\n}"
   },
-  "explanation": "같은 키로 put 하면 값이 바뀌고, remove(키) 는 항목을 지워요.\n\n모범 답안:\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> m = new HashMap<>();\n        m.put(\"kim\", 90);\n        m.put(\"lee\", 80);\n        m.put(\"kim\", 95);\n        m.remove(\"lee\");\n        System.out.println(m);\n    }\n}"
+  "explanation": "같은 키로 put 하면 값이 바뀌고, remove(키) 는 항목을 지워요. containsKey 로 키가 남아 있는지 확인할 수 있어요.\n\n모범 답안:\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> map = new HashMap<>();\n        map.put(\"사과\", 2);\n        map.put(\"배\", 3);\n        map.put(\"사과\", 5);\n        map.remove(\"배\");\n        System.out.println(map.get(\"사과\"));\n        System.out.println(map.containsKey(\"배\"));\n    }\n}"
  },
  {
   "id": "java-16-6-mcq-1",
@@ -4627,8 +4631,8 @@
  {
   "id": "java-17-4-mcq-1",
   "type": "mcq",
-  "title": "중첩 HashMap 개념",
-  "description": "값이 HashMap 인 HashMap(중첩 HashMap)은 언제 쓰면 좋을까요?",
+  "title": "중첩 HashMap 선언 개념",
+  "description": "반 이름 → (학생 이름 → 점수) 를 저장하려고 해요. 바깥 HashMap 의 값 타입이 안쪽 HashMap 인 올바른 선언은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -4636,20 +4640,20 @@
   "lessonId": "java-17-4",
   "content": {
    "choices": [
-    "학생별로 과목 → 점수처럼 계층 구조로 저장할 때",
-    "숫자를 크기 순서로 정렬할 때",
-    "중복 없는 값만 저장할 때",
-    "키 없이 값만 차례로 저장할 때"
+    "HashMap<String, Integer, String> scores = new HashMap<>();",
+    "HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();",
+    "HashMap<HashMap<String, Integer>> scores = new HashMap<>();",
+    "HashMap<String, HashMap> <String, Integer> scores = new HashMap<>();"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"학생별로 과목 → 점수처럼 계층 구조로 저장할 때\"예요. 바깥 키로 학생을 찾고, 안쪽 HashMap 에서 과목으로 점수를 찾아요."
+  "explanation": "정답은 \"HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\"이에요. 바깥 키는 반 이름(String), 값은 학생 점수를 담은 안쪽 HashMap 입니다."
  },
  {
   "id": "java-17-4-mcq-2",
   "type": "mcq",
-  "title": "중첩 HashMap 올바른 코드",
-  "description": "학생 이름 → (과목 → 점수) 를 저장할 nested 를 만드는 올바른 코드는 무엇일까요?",
+  "title": "중첩 조회 올바른 코드",
+  "description": "scores 에서 \"1반\" 의 \"민지\" 점수를 꺼내는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -4657,20 +4661,20 @@
   "lessonId": "java-17-4",
   "content": {
    "choices": [
-    "HashMap<String, HashMap<String, int>> nested = new HashMap<>();",
-    "HashMap<String, Integer, Integer> nested = new HashMap<>();",
-    "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();",
-    "HashMap<String, HashMap<String, Integer> nested = new HashMap<>();"
+    "scores.get(\"민지\").get(\"1반\")",
+    "scores.get(\"1반\", \"민지\")",
+    "scores.get(\"1반\").(\"민지\")",
+    "scores.get(\"1반\").get(\"민지\")"
    ],
-   "answer": 2
+   "answer": 3
   },
-  "explanation": "정답은 세 번째 코드예요. 값 타입 자리에 HashMap<String, Integer> 를 통째로 넣고, 꺾쇠 > 를 두 번 닫아야 해요. < > 안에 int 는 쓸 수 없어요."
+  "explanation": "정답은 네 번째 코드예요. 먼저 바깥 Map 에서 반을 get 하면 안쪽 Map 이 나오고, 거기서 다시 학생 이름으로 get 합니다."
  },
  {
   "id": "java-17-4-mcq-3",
   "type": "mcq",
-  "title": "중첩 HashMap 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\nnested.put(\"kim\", new HashMap<>());\nnested.get(\"kim\").put(\"math\", 90);\nnested.get(\"kim\").put(\"eng\", 85);\nSystem.out.println(nested.get(\"kim\").get(\"eng\"));",
+  "title": "중첩 조회 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\nHashMap<String, Integer> class1 = new HashMap<>();\nclass1.put(\"민지\", 95);\nscores.put(\"1반\", class1);\nSystem.out.println(scores.get(\"1반\").get(\"민지\"));",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -4678,20 +4682,20 @@
   "lessonId": "java-17-4",
   "content": {
    "choices": [
-    "90",
-    "85",
-    "null",
-    "{math=90, eng=85}"
+    "{민지=95}",
+    "민지",
+    "95",
+    "null"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"85\"예요. nested.get(\"kim\") 으로 kim 의 안쪽 HashMap 을 꺼내고, 다시 get(\"eng\") 으로 영어 점수를 읽어요."
+  "explanation": "정답은 \"95\"예요. scores.get(\"1반\") 이 안쪽 Map 을 돌려주고, 거기서 get(\"민지\") 로 95 를 꺼냅니다."
  },
  {
   "id": "java-17-4-parsons-1",
   "type": "parsons",
-  "title": "중첩 HashMap 순서 맞추기 1",
-  "description": "nested 를 만들고 kim 의 안쪽 HashMap 을 넣은 뒤, kim 의 math 점수 90 을 넣고 nested 를 출력하도록 조각을 놓으세요.",
+  "title": "Map 선언 순서 맞추기 1",
+  "description": "바깥 Map 을 먼저, 안쪽 Map 을 나중에 선언한 뒤 안쪽 Map 에 민지 점수를 넣도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -4699,25 +4703,23 @@
   "lessonId": "java-17-4",
   "content": {
    "fragments": [
-    "System.out.println(nested);",
-    "nested.put(\"kim\", new HashMap<>());",
-    "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();",
-    "nested.get(\"kim\").put(\"math\", 90);"
+    "HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();",
+    "class1.put(\"민지\", 95);",
+    "HashMap<String, Integer> class1 = new HashMap<>();"
    ],
    "answer_order": [
+    0,
     2,
-    1,
-    3,
-    0
+    1
    ]
   },
-  "explanation": "안쪽 HashMap 을 먼저 넣어 둬야 nested.get(\"kim\") 으로 꺼내 점수를 넣을 수 있어요.\n\n올바른 순서:\n1) HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\n2) nested.put(\"kim\", new HashMap<>());\n3) nested.get(\"kim\").put(\"math\", 90);\n4) System.out.println(nested);"
+  "explanation": "바깥 Map 의 값 자리에 들어갈 안쪽 Map 을 따로 만들어 둡니다.\n\n올바른 순서:\n1) HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\n2) HashMap<String, Integer> class1 = new HashMap<>();\n3) class1.put(\"민지\", 95);"
  },
  {
   "id": "java-17-4-parsons-2",
   "type": "parsons",
-  "title": "중첩 HashMap 순서 맞추기 2",
-  "description": "kim 의 과목 점수표 kim 을 먼저 만들어 math → 90, eng → 85 순서로 넣어요. 그다음 nested 를 만들어 kim 을 넣고, kim 의 math 점수를 출력하도록 조각을 놓으세요.",
+  "title": "반 등록 순서 맞추기 2",
+  "description": "바깥 Map, 안쪽 Map 순서로 선언하고, 민지 점수를 넣은 뒤 안쪽 Map 을 \"1반\" 으로 등록하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -4725,29 +4727,25 @@
   "lessonId": "java-17-4",
   "content": {
    "fragments": [
-    "nested.put(\"kim\", kim);",
-    "kim.put(\"eng\", 85);",
-    "HashMap<String, Integer> kim = new HashMap<>();",
-    "System.out.println(nested.get(\"kim\").get(\"math\"));",
-    "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();",
-    "kim.put(\"math\", 90);"
+    "class1.put(\"민지\", 95);",
+    "HashMap<String, Integer> class1 = new HashMap<>();",
+    "scores.put(\"1반\", class1);",
+    "HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();"
    ],
    "answer_order": [
-    2,
-    5,
+    3,
     1,
-    4,
     0,
-    3
+    2
    ]
   },
-  "explanation": "안쪽 HashMap 을 변수로 따로 만들어 두고, 바깥 HashMap 에 값으로 넣을 수도 있어요.\n\n올바른 순서:\n1) HashMap<String, Integer> kim = new HashMap<>();\n2) kim.put(\"math\", 90);\n3) kim.put(\"eng\", 85);\n4) HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\n5) nested.put(\"kim\", kim);\n6) System.out.println(nested.get(\"kim\").get(\"math\"));"
+  "explanation": "안쪽 Map 에 학생 점수를 넣고, 그 Map 을 바깥 Map 에 반 이름으로 넣습니다.\n\n올바른 순서:\n1) HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\n2) HashMap<String, Integer> class1 = new HashMap<>();\n3) class1.put(\"민지\", 95);\n4) scores.put(\"1반\", class1);"
  },
  {
   "id": "java-17-4-parsons-3",
   "type": "parsons",
-  "title": "중첩 HashMap 순서 맞추기 3",
-  "description": "nested 에 kim 의 안쪽 HashMap 을 넣고 math → 90, eng → 80 순서로 점수를 넣어요. 그 뒤 sum 을 0 으로 준비하고, kim 의 과목을 돌며 점수를 더해 \"kim 총점: 170\" 처럼 출력하도록 조각을 놓으세요.",
+  "title": "두 번 get 순서 맞추기 3",
+  "description": "바깥 Map, 안쪽 Map 순서로 선언 → 점수 입력 → 반 등록 → 반 조회 → 학생 조회 출력 순서가 되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -4755,135 +4753,141 @@
   "lessonId": "java-17-4",
   "content": {
    "fragments": [
-    "    sum += nested.get(\"kim\").get(subject);",
-    "nested.get(\"kim\").put(\"math\", 90);",
-    "System.out.println(\"kim 총점: \" + sum);",
-    "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();",
-    "int sum = 0;",
-    "nested.put(\"kim\", new HashMap<>());",
-    "for (String subject : nested.get(\"kim\").keySet())",
-    "nested.get(\"kim\").put(\"eng\", 80);"
+    "class1.put(\"민지\", 95);",
+    "HashMap<String, Integer> class1 = new HashMap<>();",
+    "System.out.println(found.get(\"민지\"));",
+    "HashMap<String, Integer> found = scores.get(\"1반\");",
+    "scores.put(\"1반\", class1);",
+    "HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();"
    ],
    "answer_order": [
-    3,
     5,
     1,
-    7,
-    4,
-    6,
     0,
+    4,
+    3,
     2
    ]
   },
-  "explanation": "안쪽 HashMap 도 보통 HashMap 이라 keySet() 으로 돌며 get 으로 값을 읽을 수 있어요.\n\n올바른 순서:\n1) HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\n2) nested.put(\"kim\", new HashMap<>());\n3) nested.get(\"kim\").put(\"math\", 90);\n4) nested.get(\"kim\").put(\"eng\", 80);\n5) int sum = 0;\n6) for (String subject : nested.get(\"kim\").keySet())\n7)     sum += nested.get(\"kim\").get(subject);\n8) System.out.println(\"kim 총점: \" + sum);"
+  "explanation": "바깥 Map 에서 반을 꺼낸 뒤, 꺼낸 안쪽 Map 에서 학생을 조회합니다.\n\n올바른 순서:\n1) HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\n2) HashMap<String, Integer> class1 = new HashMap<>();\n3) class1.put(\"민지\", 95);\n4) scores.put(\"1반\", class1);\n5) HashMap<String, Integer> found = scores.get(\"1반\");\n6) System.out.println(found.get(\"민지\"));"
  },
  {
   "id": "java-17-4-blank-1",
   "type": "blank",
-  "title": "중첩 HashMap 타입 빈칸",
-  "description": "이름 → (과목 → 점수) 를 저장할 중첩 HashMap nested 를 선언하도록 빈칸을 채우세요. (마지막 > 는 이미 적혀 있어요)",
+  "title": "중첩 타입 빈칸",
+  "description": "중첩 HashMap 타입 선언을 완성하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-17-4",
   "content": {
-   "template": "{{1}}> nested = new HashMap<>();",
+   "template": "HashMap<String, HashMap<String, Integer{{1}} scores = new HashMap<>();",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "HashMap<String, HashMap<String, Integer>",
-      "HashMap<String,HashMap<String,Integer>",
-      "HashMap<String, HashMap<String,Integer>",
-      "HashMap<String,HashMap<String, Integer>"
+      ">>",
+      "> >"
      ],
-     "hint": "값 자리에 HashMap<String, Integer> 가 들어간 HashMap 타입"
+     "hint": "꺾쇠 두 개를 닫기"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"HashMap<String, HashMap<String, Integer>\"예요. 값 타입 자리에 HashMap<String, Integer> 를 넣으면 중첩 HashMap 이 돼요."
+  "explanation": "빈칸에 들어갈 답은 \">>\"예요. 안쪽 HashMap<...> 과 바깥 HashMap<...> 을 차례로 닫아야 합니다."
  },
  {
-  "id": "java-17-4-short-2",
-  "type": "short",
-  "title": "중첩 HashMap 출력 결과 쓰기",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
-  "reward": 30,
+  "id": "java-17-4-blank-2",
+  "type": "blank",
+  "title": "반 조회 빈칸",
+  "description": "바깥 Map 에서 \"1반\" 의 안쪽 Map 을 꺼내도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-17-4",
   "content": {
-   "code": "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\nHashMap<String, Integer> lee = new HashMap<>();\nlee.put(\"math\", 70);\nnested.put(\"lee\", lee);\nSystem.out.println(nested.get(\"lee\").get(\"math\") + 5);",
-   "answer": [
-    "75"
+   "template": "HashMap<String, Integer> class1 = scores.{{1}}(\"1반\");",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "get"
+     ],
+     "hint": "값을 꺼내는 메서드"
+    }
    ]
   },
-  "explanation": "정답은 \"75\"예요. nested.get(\"lee\") 는 lee 의 안쪽 HashMap 이고, 거기서 get(\"math\") 로 70 을 읽어 5 를 더해요."
+  "explanation": "빈칸에 들어갈 답은 \"get\"이에요. 바깥 Map 의 get 은 안쪽 HashMap 을 돌려줍니다."
  },
  {
-  "id": "java-17-4-short-3",
-  "type": "short",
-  "title": "안쪽에 넣는 메서드 이름 쓰기",
-  "description": "kim 의 안쪽 HashMap 에 math → 90 을 넣으려고 해요. 빈칸(___)에 알맞은 메서드 이름을 쓰세요.",
-  "reward": 30,
+  "id": "java-17-4-blank-3",
+  "type": "blank",
+  "title": "학생 조회 빈칸",
+  "description": "\"1반\" 안쪽 Map 에서 \"민지\" 점수를 꺼내도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-17-4",
   "content": {
-   "code": "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\nnested.put(\"kim\", new HashMap<>());\nnested.get(\"kim\").___(\"math\", 90);",
-   "answer": [
-    "put"
+   "template": "int score = scores.get(\"1반\").{{1}}(\"민지\");",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "get"
+     ],
+     "hint": "안쪽 Map 에서 값 꺼내기"
+    }
    ]
   },
-  "explanation": "정답은 \"put\"이에요. nested.get(\"kim\") 으로 꺼낸 안쪽 HashMap 에 put 으로 과목과 점수를 넣어요."
+  "explanation": "빈칸에 들어갈 답은 \"get\"이에요. 안쪽 Map 에서 다시 get 으로 학생 점수를 꺼냅니다."
  },
  {
   "id": "java-17-4-code-1",
   "type": "code",
-  "title": "중첩 HashMap 만들기",
-  "description": "HashMap<String, HashMap<String, Integer>> nested 를 만들고, nested.put(\"kim\", new HashMap<>()); 로 kim 의 안쪽 HashMap 을 넣으세요. 그다음 nested.get(\"kim\").put(\"math\", 90); 으로 점수를 넣고 System.out.println(nested.get(\"kim\").get(\"math\")); 로 출력하세요.",
+  "title": "반별 점수 중첩 HashMap",
+  "description": "HashMap<String, HashMap<String, Integer>> scores 를 만드세요. 안쪽 Map 에 \"민지\" → 95 를 넣고 scores 에 \"1반\" 으로 등록한 뒤, scores.get(\"1반\").get(\"민지\") 로 조회해 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-17-4",
   "content": {
-   "starter_code": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 값이 HashMap 인 HashMap nested 를 만드세요\n    }\n}",
+   "starter_code": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 반별 점수를 중첩 HashMap 에 저장하고 조회해 출력하세요\n    }\n}",
    "checks": [
     {
      "pattern": "import\\s+java\\s*\\.\\s*util\\s*\\.\\s*(HashMap|\\*)\\s*;",
      "message": "import java.util.HashMap; 으로 HashMap 을 가져와요"
     },
     {
-     "pattern": "HashMap\\s*<\\s*String\\s*,\\s*HashMap\\s*<\\s*String\\s*,\\s*Integer\\s*>\\s*>\\s*nested\\s*=\\s*new\\s+HashMap\\s*<",
-     "message": "HashMap<String, HashMap<String, Integer>> nested = new HashMap<>(); 로 만들어요"
+     "pattern": "HashMap\\s*<\\s*String\\s*,\\s*HashMap\\s*<\\s*String\\s*,\\s*Integer\\s*>\\s*>\\s*scores\\s*=\\s*new\\s+HashMap\\s*<",
+     "message": "HashMap<String, HashMap<String, Integer>> scores 를 만들어요"
     },
     {
-     "pattern": "nested\\s*\\.\\s*put\\s*\\(\\s*\"kim\"\\s*,\\s*[^;]+\\s*\\)",
-     "message": "nested.put(\"kim\", ...) 으로 kim 의 안쪽 HashMap 을 넣어요",
+     "pattern": "\\.\\s*put\\s*\\(\\s*\\\"민지\\\"\\s*,\\s*95\\s*\\)",
+     "message": "안쪽 Map 에 put(\"민지\", 95) 를 해요",
      "in": "source"
     },
     {
-     "pattern": "put\\s*\\(\\s*\"math\"\\s*,\\s*90\\s*\\)",
-     "message": "put(\"math\", 90) 으로 kim 의 math 점수를 넣어요",
+     "pattern": "scores\\s*\\.\\s*put\\s*\\(\\s*\\\"1반\\\"\\s*,\\s*\\w+\\s*\\)",
+     "message": "scores.put(\"1반\", 안쪽Map) 으로 등록해요",
      "in": "source"
     },
     {
-     "pattern": "nested\\s*\\.\\s*get\\s*\\(\\s*\"kim\"\\s*\\)\\s*\\.\\s*get\\s*\\(\\s*\"math\"\\s*\\)",
-     "message": "nested.get(\"kim\").get(\"math\") 로 점수를 읽어요",
+     "pattern": "scores\\s*\\.\\s*get\\s*\\(\\s*\\\"1반\\\"\\s*\\)\\s*\\.\\s*get\\s*\\(\\s*\\\"민지\\\"\\s*\\)",
+     "message": "scores.get(\"1반\").get(\"민지\") 로 조회해요",
      "in": "source"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(\\s*",
-     "message": "System.out.println() 으로 출력해요"
+     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(",
+     "message": "System.out.println 으로 출력해요"
     }
    ],
-   "solution": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\n        nested.put(\"kim\", new HashMap<>());\n        nested.get(\"kim\").put(\"math\", 90);\n        System.out.println(nested.get(\"kim\").get(\"math\"));\n    }\n}"
+   "solution": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\n        HashMap<String, Integer> class1 = new HashMap<>();\n        class1.put(\"민지\", 95);\n        scores.put(\"1반\", class1);\n        System.out.println(scores.get(\"1반\").get(\"민지\"));\n    }\n}"
   },
-  "explanation": "바깥 HashMap 의 값으로 HashMap 을 넣으면 이름 → 과목 → 점수 같은 계층 구조를 만들 수 있어요. get 을 두 번 이어 써서 안쪽 값을 읽어요.\n\n모범 답안:\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, HashMap<String, Integer>> nested = new HashMap<>();\n        nested.put(\"kim\", new HashMap<>());\n        nested.get(\"kim\").put(\"math\", 90);\n        System.out.println(nested.get(\"kim\").get(\"math\"));\n    }\n}"
+  "explanation": "바깥 Map 의 값으로 안쪽 Map 을 넣으면 get 을 두 번 이어서 반 → 학생 순서로 조회할 수 있어요.\n\n모범 답안:\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, HashMap<String, Integer>> scores = new HashMap<>();\n        HashMap<String, Integer> class1 = new HashMap<>();\n        class1.put(\"민지\", 95);\n        scores.put(\"1반\", class1);\n        System.out.println(scores.get(\"1반\").get(\"민지\"));\n    }\n}"
  },
  {
   "id": "java-17-5-mcq-1",
@@ -6654,8 +6658,8 @@
  {
   "id": "java-18-6-mcq-1",
   "type": "mcq",
-  "title": "복사와 clear 개념",
-  "description": "HashSet 의 복사와 clear() 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "title": "복사 생성자 개념",
+  "description": "HashSet<String> s 가 있을 때 new HashSet<>(s) 는 무엇을 만들까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -6663,20 +6667,20 @@
   "lessonId": "java-18-6",
   "content": {
    "choices": [
-    "copy = s; 로 대입하면 새 복사본이 만들어진다",
-    "new HashSet<>(s) 나 clone() 으로 만든 복사본은 원본을 clear() 해도 그대로다",
-    "clear() 는 값 하나만 지운다",
-    "복사본을 만들면 원본이 비워진다"
+    "s 와 같은 객체를 가리키는 이름",
+    "s 와 같은 원소를 가진 새로운 별개의 집합",
+    "비어 있는 새 집합",
+    "s 의 원소 개수"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"new HashSet<>(s) 나 clone() 으로 만든 복사본은 원본을 clear() 해도 그대로다\"예요. copy = s; 는 같은 집합을 가리킬 뿐이라 원본을 비우면 copy 도 비어요."
+  "explanation": "정답은 \"s 와 같은 원소를 가진 새로운 별개의 집합\"이에요. 복사 생성자는 원소를 옮겨 담은 새 객체를 만들어서, 한쪽을 바꿔도 다른 쪽은 그대로예요."
  },
  {
   "id": "java-18-6-mcq-2",
   "type": "mcq",
-  "title": "복사와 clear 올바른 코드",
-  "description": "s 의 복사본 copy 를 만든 뒤 s 를 비우는 올바른 코드는 무엇일까요?",
+  "title": "복사본만 비우는 올바른 코드",
+  "description": "원본 s 는 그대로 두고 복사본만 비우는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -6684,20 +6688,20 @@
   "lessonId": "java-18-6",
   "content": {
    "choices": [
-    "HashSet<Integer> copy = s;\ns.clear();",
-    "HashSet<Integer> copy = new HashSet<>(s);\ns.clear;",
-    "HashSet<Integer> copy = new HashSet<>[s];\ns.clear();",
-    "HashSet<Integer> copy = new HashSet<>(s);\ns.clear();"
+    "HashSet<String> copy = s;\ncopy.clear();",
+    "HashSet<String> copy = new HashSet<>(s);\ns.clear();",
+    "HashSet<String> copy = new HashSet<>(s);\ncopy.clear();",
+    "HashSet<String> copy = new HashSet<>(s);\ncopy.remove();"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 네 번째 코드예요. new HashSet<>(s) 처럼 괄호 안에 원본을 넣어야 새 복사본이 생기고, clear() 는 괄호를 붙여 불러요."
+  "explanation": "정답은 세 번째 코드예요. copy = s 는 같은 집합을 가리켜서 둘 다 비워지고, s.clear() 는 원본을 비웁니다. 전체 삭제는 clear() 예요."
  },
  {
   "id": "java-18-6-mcq-3",
   "type": "mcq",
-  "title": "복사와 clear 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashSet<Integer> s = new HashSet<>();\ns.add(1);\ns.add(2);\nHashSet<Integer> copy = new HashSet<>(s);\ns.clear();\nSystem.out.println(s.size() + \" \" + copy.size());",
+  "title": "복사 후 비우기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nHashSet<String> s = new HashSet<>();\ns.add(\"A\");\ns.add(\"B\");\nHashSet<String> copy = new HashSet<>(s);\ncopy.clear();\nSystem.out.println(s.size() + \" \" + copy.size());",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -6705,20 +6709,20 @@
   "lessonId": "java-18-6",
   "content": {
    "choices": [
-    "0 2",
     "0 0",
     "2 2",
+    "0 2",
     "2 0"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 \"0 2\"예요. clear() 로 원본 s 는 비었지만, 미리 만든 복사본 copy 에는 1, 2 가 그대로 있어요."
+  "explanation": "정답은 \"2 0\"이에요. copy 는 별개의 집합이라 비워도 원본 s 의 원소 2개는 그대로 남습니다."
  },
  {
   "id": "java-18-6-parsons-1",
   "type": "parsons",
-  "title": "복사와 clear 순서 맞추기 1",
-  "description": "s 에 9 를 넣고 복사본 copy 를 만든 뒤, s 를 비우고 copy 의 크기를 출력하도록 조각을 놓으세요.",
+  "title": "원본 생성 순서 맞추기 1",
+  "description": "원본 집합 s 를 만들고 \"A\", \"B\" 순서로 넣도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -6726,27 +6730,23 @@
   "lessonId": "java-18-6",
   "content": {
    "fragments": [
-    "s.clear();",
-    "HashSet<Integer> s = new HashSet<>();",
-    "System.out.println(copy.size());",
-    "HashSet<Integer> copy = new HashSet<>(s);",
-    "s.add(9);"
+    "s.add(\"A\");",
+    "HashSet<String> s = new HashSet<>();",
+    "s.add(\"B\");"
    ],
    "answer_order": [
     1,
-    4,
-    3,
     0,
     2
    ]
   },
-  "explanation": "복사본은 원본을 비우기 전에 만들어야 값이 남아 있어요.\n\n올바른 순서:\n1) HashSet<Integer> s = new HashSet<>();\n2) s.add(9);\n3) HashSet<Integer> copy = new HashSet<>(s);\n4) s.clear();\n5) System.out.println(copy.size());"
+  "explanation": "집합을 먼저 만든 뒤 add 로 원소를 넣습니다.\n\n올바른 순서:\n1) HashSet<String> s = new HashSet<>();\n2) s.add(\"A\");\n3) s.add(\"B\");"
  },
  {
   "id": "java-18-6-parsons-2",
   "type": "parsons",
-  "title": "복사와 clear 순서 맞추기 2",
-  "description": "s 에 \"kim\" 을 넣고 복사본 copy 를 만든 뒤 s 를 비워요. 그다음 s 가 비었는지 → copy 에 \"kim\" 이 있는지 순서로 출력하도록 조각을 놓으세요.",
+  "title": "복사 후 비우기 순서 맞추기 2",
+  "description": "원본 s 를 만들고 \"A\" 를 넣은 뒤, 복사본을 만들고 복사본을 비우도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -6754,29 +6754,25 @@
   "lessonId": "java-18-6",
   "content": {
    "fragments": [
-    "System.out.println(s.isEmpty());",
+    "s.add(\"A\");",
     "HashSet<String> copy = new HashSet<>(s);",
-    "System.out.println(copy.contains(\"kim\"));",
     "HashSet<String> s = new HashSet<>();",
-    "s.clear();",
-    "s.add(\"kim\");"
+    "copy.clear();"
    ],
    "answer_order": [
-    3,
-    5,
-    1,
-    4,
+    2,
     0,
-    2
+    1,
+    3
    ]
   },
-  "explanation": "원본과 복사본은 서로 다른 집합이라, 한쪽을 비워도 다른 쪽에는 영향이 없어요.\n\n올바른 순서:\n1) HashSet<String> s = new HashSet<>();\n2) s.add(\"kim\");\n3) HashSet<String> copy = new HashSet<>(s);\n4) s.clear();\n5) System.out.println(s.isEmpty());\n6) System.out.println(copy.contains(\"kim\"));"
+  "explanation": "복사본은 만들 때의 원본 원소를 담고, 그 뒤로는 원본과 따로 움직여요.\n\n올바른 순서:\n1) HashSet<String> s = new HashSet<>();\n2) s.add(\"A\");\n3) HashSet<String> copy = new HashSet<>(s);\n4) copy.clear();"
  },
  {
   "id": "java-18-6-parsons-3",
   "type": "parsons",
-  "title": "복사와 clear 순서 맞추기 3",
-  "description": "s 에 1, 2 순서로 넣고 백업 backup 을 만들어요. backup 에 3 을 더 넣은 뒤 s 를 비우고, \"원본: 0\", \"백업: 3\" 순서로 출력하도록 조각을 놓으세요.",
+  "title": "크기 확인 순서 맞추기 3",
+  "description": "s 생성 → \"A\", \"B\" 추가 → 복사 → 복사본 비우기 → 원본, 복사본 순서로 크기 출력이 되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -6784,136 +6780,143 @@
   "lessonId": "java-18-6",
   "content": {
    "fragments": [
-    "System.out.println(\"원본: \" + s.size());",
-    "HashSet<Integer> backup = new HashSet<>(s);",
-    "HashSet<Integer> s = new HashSet<>();",
-    "System.out.println(\"백업: \" + backup.size());",
-    "backup.add(3);",
-    "s.add(1);",
-    "s.clear();",
-    "s.add(2);"
+    "s.add(\"B\");",
+    "copy.clear();",
+    "HashSet<String> copy = new HashSet<>(s);",
+    "System.out.println(copy.size());",
+    "System.out.println(s.size());",
+    "s.add(\"A\");",
+    "HashSet<String> s = new HashSet<>();"
    ],
    "answer_order": [
-    2,
+    6,
     5,
-    7,
+    0,
+    2,
     1,
     4,
-    6,
-    0,
     3
    ]
   },
-  "explanation": "복사본에 값을 더하거나 원본을 비워도, 두 집합은 서로 따로 움직여요.\n\n올바른 순서:\n1) HashSet<Integer> s = new HashSet<>();\n2) s.add(1);\n3) s.add(2);\n4) HashSet<Integer> backup = new HashSet<>(s);\n5) backup.add(3);\n6) s.clear();\n7) System.out.println(\"원본: \" + s.size());\n8) System.out.println(\"백업: \" + backup.size());"
+  "explanation": "복사본만 비웠으므로 원본 크기는 그대로예요.\n\n올바른 순서:\n1) HashSet<String> s = new HashSet<>();\n2) s.add(\"A\");\n3) s.add(\"B\");\n4) HashSet<String> copy = new HashSet<>(s);\n5) copy.clear();\n6) System.out.println(s.size());\n7) System.out.println(copy.size());"
  },
  {
   "id": "java-18-6-blank-1",
   "type": "blank",
-  "title": "복사본 만들기 빈칸",
-  "description": "s 의 값을 그대로 가진 새 HashSet copy 를 만들도록 빈칸을 채우세요.",
+  "title": "복사 빈칸",
+  "description": "원본 s 를 복사한 새 집합을 만들도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-18-6",
   "content": {
-   "template": "HashSet<Integer> s = new HashSet<>();\ns.add(1);\nHashSet<Integer> copy = {{1}};",
+   "template": "HashSet<String> copy = new HashSet<>({{1}});",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "new HashSet<>(s)",
-      "new HashSet<Integer>(s)"
+      "s"
      ],
-     "hint": "원본 s 를 넣어 새 HashSet 만들기"
+     "hint": "복사할 원본"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"new HashSet<>(s)\"예요. 괄호 안에 원본을 넣으면 같은 값을 가진 새 집합이 만들어져요."
+  "explanation": "빈칸에 들어갈 답은 \"s\"예요. 복사 생성자에 원본을 넘기면 같은 원소를 가진 새 집합이 만들어집니다."
  },
  {
   "id": "java-18-6-blank-2",
   "type": "blank",
-  "title": "clear 빈칸",
-  "description": "원본 s 를 모두 비우도록 빈칸을 채우세요.",
+  "title": "전체 삭제 빈칸",
+  "description": "복사본의 원소를 모두 지우도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-18-6",
   "content": {
-   "template": "HashSet<Integer> s = new HashSet<>();\ns.add(1);\nHashSet<Integer> copy = new HashSet<>(s);\ns{{1}};\nSystem.out.println(s.size());",
+   "template": "HashSet<String> copy = new HashSet<>(s);\ncopy.{{1}}();",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ".clear()"
+      "clear"
      ],
-     "hint": "모든 값을 지우는 메서드"
+     "hint": "모두 비우는 메서드"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \".clear()\"예요. clear() 는 집합의 모든 값을 한 번에 지워요."
+  "explanation": "빈칸에 들어갈 답은 \"clear\"예요. clear() 는 집합의 모든 원소를 지웁니다."
  },
  {
   "id": "java-18-6-short-3",
   "type": "short",
-  "title": "복사 메서드 이름 쓰기",
-  "description": "HashSet 의 복사본을 돌려주는 메서드로도 복사할 수 있어요. 빈칸(___)에 알맞은 메서드 이름을 쓰세요.",
+  "title": "원소 수 메서드 이름 쓰기",
+  "description": "집합의 원소 수를 확인하는 메서드 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-18-6",
   "content": {
-   "code": "HashSet<Integer> copy = (HashSet<Integer>) s.___();",
+   "code": "System.out.println(s.___());",
    "answer": [
-    "clone"
+    "size"
    ]
   },
-  "explanation": "정답은 \"clone\"이에요. clone() 은 복사본을 돌려주는데 타입이 Object 라서 (HashSet<Integer>) 로 바꿔 받아요. 보통은 new HashSet<>(s) 가 더 간단해요."
+  "explanation": "정답은 \"size\"예요. size() 는 집합에 들어 있는 원소 개수를 돌려줍니다."
  },
  {
   "id": "java-18-6-code-1",
   "type": "code",
-  "title": "복사하고 원본 비우기",
-  "description": "HashSet<Integer> s 에 1, 2 를 넣고, HashSet<Integer> copy = new HashSet<>(s); 로 복사본을 만드세요. (clone() 으로 복사해도 돼요) 그다음 s.clear(); 로 원본을 비우고 System.out.println(copy.size()); 로 복사본의 크기를 출력하세요. (결과 2)",
+  "title": "HashSet 복사하고 비우기",
+  "description": "HashSet<String> s 에 \"A\", \"B\" 를 넣고 new HashSet<>(s) 로 copy 를 만드세요. copy.clear() 로 복사본을 비운 뒤 s.size() 와 copy.size() 를 각각 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "java",
   "lessonId": "java-18-6",
   "content": {
-   "starter_code": "import java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        // s 를 복사한 뒤 s 를 clear 로 비우세요\n    }\n}",
+   "starter_code": "import java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        // s 를 복사하고 복사본만 비운 뒤 두 크기를 출력하세요\n    }\n}",
    "checks": [
     {
      "pattern": "import\\s+java\\s*\\.\\s*util\\s*\\.\\s*(HashSet|\\*)\\s*;",
-     "message": "import java.util.HashSet; 으로 HashSet 을 가져와요"
+     "message": "import java.util.HashSet; 으로 가져와요"
     },
     {
-     "pattern": "HashSet\\s*<\\s*Integer\\s*>\\s*s\\s*=\\s*new\\s+HashSet\\s*<",
-     "message": "HashSet<Integer> s = new HashSet<>(); 로 만들어요"
+     "pattern": "HashSet\\s*<\\s*String\\s*>\\s*s\\s*=\\s*new\\s+HashSet\\s*<",
+     "message": "HashSet<String> s = new HashSet<>(); 로 만들어요"
     },
     {
-     "pattern": "s\\s*\\.\\s*add\\s*\\(",
-     "message": "s.add(값) 으로 값을 넣어요"
+     "pattern": "s\\s*\\.\\s*add\\s*\\(\\s*\\\"A\\\"\\s*\\)",
+     "message": "s.add(\"A\"); 를 해요",
+     "in": "source"
     },
     {
-     "pattern": "HashSet\\s*<\\s*Integer\\s*>\\s*copy\\s*=\\s*(new\\s+HashSet\\s*<[^>]*>\\s*\\(\\s*s\\s*\\)|\\(\\s*HashSet\\s*<\\s*Integer\\s*>\\s*\\)\\s*s\\s*\\.\\s*clone\\s*\\(\\s*\\))",
-     "message": "HashSet<Integer> copy = new HashSet<>(s); 로 복사본을 만들어요"
+     "pattern": "s\\s*\\.\\s*add\\s*\\(\\s*\\\"B\\\"\\s*\\)",
+     "message": "s.add(\"B\"); 를 해요",
+     "in": "source"
     },
     {
-     "pattern": "s\\s*\\.\\s*clear\\s*\\(\\s*\\)",
-     "message": "s.clear(); 로 원본을 비워요"
+     "pattern": "copy\\s*=\\s*new\\s+HashSet\\s*<\\s*(String\\s*)?>\\s*\\(\\s*s\\s*\\)",
+     "message": "copy = new HashSet<>(s); 로 복사해요"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\(\\s*copy\\s*\\.\\s*size\\s*\\(\\s*\\)\\s*\\)",
-     "message": "System.out.println(copy.size()) 로 복사본의 크기를 출력해요"
+     "pattern": "copy\\s*\\.\\s*clear\\s*\\(\\s*\\)",
+     "message": "copy.clear(); 로 복사본을 비워요"
+    },
+    {
+     "pattern": "println\\s*\\([^;]*s\\s*\\.\\s*size\\s*\\(\\s*\\)",
+     "message": "s.size() 를 출력해요"
+    },
+    {
+     "pattern": "println\\s*\\([^;]*copy\\s*\\.\\s*size\\s*\\(\\s*\\)",
+     "message": "copy.size() 를 출력해요"
     }
    ],
-   "solution": "import java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashSet<Integer> s = new HashSet<>();\n        s.add(1);\n        s.add(2);\n        HashSet<Integer> copy = new HashSet<>(s);\n        s.clear();\n        System.out.println(copy.size());\n    }\n}"
+   "solution": "import java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashSet<String> s = new HashSet<>();\n        s.add(\"A\");\n        s.add(\"B\");\n        HashSet<String> copy = new HashSet<>(s);\n        copy.clear();\n        System.out.println(s.size());\n        System.out.println(copy.size());\n    }\n}"
   },
-  "explanation": "new HashSet<>(s) 나 clone() 으로 만든 복사본은 원본과 따로 움직여서, 원본을 clear() 해도 값이 남아요.\n\n모범 답안:\nimport java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashSet<Integer> s = new HashSet<>();\n        s.add(1);\n        s.add(2);\n        HashSet<Integer> copy = new HashSet<>(s);\n        s.clear();\n        System.out.println(copy.size());\n    }\n}"
+  "explanation": "new HashSet<>(s) 는 별개의 새 집합을 만들어서, 복사본을 clear() 해도 원본은 그대로예요.\n\n모범 답안:\nimport java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashSet<String> s = new HashSet<>();\n        s.add(\"A\");\n        s.add(\"B\");\n        HashSet<String> copy = new HashSet<>(s);\n        copy.clear();\n        System.out.println(s.size());\n        System.out.println(copy.size());\n    }\n}"
  },
  {
   "id": "java-18-7-mcq-1",

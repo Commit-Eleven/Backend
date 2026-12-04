@@ -1978,7 +1978,7 @@
   "id": "js-26-4-mcq-1",
   "type": "mcq",
   "title": "null 검사 개념",
-  "description": "string | null 타입 변수를 사용할 때 알맞은 방법은 무엇일까요?",
+  "description": "value: string | null 매개변수에서 value.length 에 접근하기 전에 필요한 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1986,20 +1986,20 @@
   "lessonId": "js-26-4",
   "content": {
    "choices": [
-    "null 은 무시하고 바로 .length 를 쓴다",
-    "null 이 올 수 있으면 타입을 any 로만 써야 한다",
-    "null 도 문자열이므로 따로 검사할 필요가 없다",
-    "null 인지 먼저 검사한 뒤 사용한다"
+    "value 가 null 인지 먼저 검사한다",
+    "value 를 숫자로 바꾼다",
+    "아무 검사 없이 바로 접근해도 된다",
+    "value 를 undefined 로 바꾼다"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 \"null 인지 먼저 검사한 뒤 사용한다\"예요. null 에는 length 같은 속성이 없어서, null 이 아닐 때만 쓰도록 먼저 검사합니다."
+  "explanation": "정답은 \"value 가 null 인지 먼저 검사한다\"예요. strict 모드에서는 null 일 수 있는 값에 바로 .length 를 쓰면 타입 오류가 나요. null 을 걸러 내면 그 뒤에서는 string 으로 좁혀져요."
  },
  {
   "id": "js-26-4-mcq-2",
   "type": "mcq",
-  "title": "null 검사 올바른 코드",
-  "description": "null 이 올 수 있는 name 의 길이를 타입 오류 없이 출력하는 올바른 코드는 무엇일까요?",
+  "title": "null 분기 올바른 코드",
+  "description": "null 분기 뒤에 value.length 에 안전하게 접근하는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2007,20 +2007,20 @@
   "lessonId": "js-26-4",
   "content": {
    "choices": [
-    "function printLength(name: string | null) {\n  if (name !== null) {\n    console.log(name.length);\n  }\n}",
-    "function printLength(name: string | null) {\n  console.log(name.length);\n}",
-    "function printLength(name: string || null) {\n  console.log(name.length);\n}",
-    "function printLength(name: string | null) {\n  if (name !== \"null\") {\n    console.log(name.length);\n  }\n}"
+    "function getLength(value: string | null): number {\n  return value.length;\n}",
+    "function getLength(value: string | null): number {\n  if (value === null) {\n    return value.length;\n  }\n  return 0;\n}",
+    "function getLength(value: string | null): number {\n  if (value === \"null\") {\n    return 0;\n  }\n  return value.length;\n}",
+    "function getLength(value: string | null): number {\n  if (value === null) {\n    return 0;\n  }\n  return value.length;\n}"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 첫 번째 코드예요. 유니온 타입은 | 하나로 적고, null 은 따옴표 없이 비교해야 해요. 검사 없이 name.length 를 쓰면 \"null 일 수 있다\" 는 오류가 납니다."
+  "explanation": "정답은 네 번째 코드예요. null 이면 먼저 0 을 반환하고, 그 뒤에는 value 가 string 이라 .length 를 쓸 수 있어요. \"null\" 문자열과 비교하면 진짜 null 을 걸러 내지 못해요."
  },
  {
   "id": "js-26-4-mcq-3",
   "type": "mcq",
-  "title": "null 검사 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction greet(name: string | null) {\n  if (name !== null) {\n    console.log(\"안녕, \" + name);\n  } else {\n    console.log(\"이름 없음\");\n  }\n}\ngreet(null);",
+  "title": "null 다루기 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nfunction getLength(value: string | null): number {\n  if (value === null) {\n    return 0;\n  }\n  return value.length;\n}\nconsole.log(getLength(null), getLength(\"별빛\"));",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2028,20 +2028,20 @@
   "lessonId": "js-26-4",
   "content": {
    "choices": [
-    "안녕, null",
-    "null",
-    "이름 없음",
+    "null 2",
+    "0 0",
+    "0 2",
     "오류가 난다"
    ],
    "answer": 2
   },
-  "explanation": "정답은 \"이름 없음\"이에요. greet(null) 로 부르면 name 이 null 이라 name !== null 이 거짓이 되고, else 쪽이 실행됩니다."
+  "explanation": "정답은 \"0 2\"예요. null 이면 0 을 반환하고, \"별빛\" 은 글자가 2개라서 길이 2 를 반환해요."
  },
  {
   "id": "js-26-4-parsons-1",
   "type": "parsons",
-  "title": "null 검사 순서 맞추기 1",
-  "description": "string | null 변수 name 을 만들고, null 이 아닐 때만 길이를 출력하도록 조각을 놓으세요.",
+  "title": "null 다루기 순서 맞추기 1",
+  "description": "string | null 매개변수를 받고 null 인지 검사하는 함수가 되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2049,25 +2049,23 @@
   "lessonId": "js-26-4",
   "content": {
    "fragments": [
-    "if (name !== null) {",
-    "}",
-    "let name: string | null = \"Kim\";",
-    "  console.log(name.length);"
+    "function getLength(value: string | null): number {",
+    "    return 0;\n  }",
+    "  if (value === null) {"
    ],
    "answer_order": [
-    2,
     0,
-    3,
+    2,
     1
    ]
   },
-  "explanation": "null 이 올 수 있는 값은 !== null 로 먼저 검사한 블록 안에서 사용해요.\n\n올바른 순서:\n1) let name: string | null = \"Kim\";\n2) if (name !== null) {\n3)   console.log(name.length);\n4) }"
+  "explanation": "매개변수 타입에 | null 을 적고, 함수 안에서 === null 로 먼저 검사해요.\n\n올바른 순서:\n1) function getLength(value: string | null): number {\n2)   if (value === null) {\n3)     return 0;\n  }"
  },
  {
   "id": "js-26-4-parsons-2",
   "type": "parsons",
-  "title": "null 검사 순서 맞추기 2",
-  "description": "nickname 이 null 이 아니면 인사말을, null 이면 \"닉네임이 없어요\" 를 출력하도록 조각을 놓으세요.",
+  "title": "null 다루기 순서 맞추기 2",
+  "description": "null 이면 0 을, 아니면 문자열 길이를 반환하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -2075,29 +2073,25 @@
   "lessonId": "js-26-4",
   "content": {
    "fragments": [
-    "}",
-    "let nickname: string | null = \"코드왕\";",
-    "} else {",
-    "  console.log(nickname + \"님 안녕하세요\");",
-    "  console.log(\"닉네임이 없어요\");",
-    "if (nickname !== null) {"
+    "  if (value === null) {",
+    "    return 0;\n  }",
+    "  return value.length;\n}",
+    "function getLength(value: string | null): number {"
    ],
    "answer_order": [
-    1,
-    5,
     3,
-    2,
-    4,
-    0
+    0,
+    1,
+    2
    ]
   },
-  "explanation": "null 검사를 통과한 블록 안에서는 nickname 을 string 처럼 쓸 수 있어요.\n\n올바른 순서:\n1) let nickname: string | null = \"코드왕\";\n2) if (nickname !== null) {\n3)   console.log(nickname + \"님 안녕하세요\");\n4) } else {\n5)   console.log(\"닉네임이 없어요\");\n6) }"
+  "explanation": "null 분기에서 먼저 반환하면 그 아래에서는 value 가 string 으로 좁혀져요.\n\n올바른 순서:\n1) function getLength(value: string | null): number {\n2)   if (value === null) {\n3)     return 0;\n  }\n4)   return value.length;\n}"
  },
  {
   "id": "js-26-4-parsons-3",
   "type": "parsons",
-  "title": "null 검사 순서 맞추기 3",
-  "description": "null 이나 undefined 면 0 을, 아니면 글자 수를 돌려주는 함수 getLength 를 만들고, null 을 넘긴 결과 → \"hello\" 를 넘긴 결과 순서로 출력하도록 조각을 놓으세요.",
+  "title": "null 다루기 순서 맞추기 3",
+  "description": "함수를 정의한 뒤 null 과 문자열로 차례로 호출해 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -2105,121 +2099,128 @@
   "lessonId": "js-26-4",
   "content": {
    "fragments": [
-    "console.log(getLength(null));",
-    "  return text.length;",
-    "console.log(getLength(\"hello\"));",
-    "  if (text === null || text === undefined) return 0;",
-    "}",
-    "function getLength(text: string | null | undefined): number {"
+    "  if (value === null) {",
+    "console.log(getLength(\"별빛\"));",
+    "    return 0;\n  }",
+    "function getLength(value: string | null): number {",
+    "  return value.length;\n}",
+    "console.log(getLength(null));"
    ],
    "answer_order": [
-    5,
     3,
-    1,
-    4,
     0,
-    2
+    2,
+    4,
+    5,
+    1
    ]
   },
-  "explanation": "null 과 undefined 를 먼저 걸러 내면, 그 아래에서는 text 를 string 으로 안전하게 쓸 수 있어요.\n\n올바른 순서:\n1) function getLength(text: string | null | undefined): number {\n2)   if (text === null || text === undefined) return 0;\n3)   return text.length;\n4) }\n5) console.log(getLength(null));\n6) console.log(getLength(\"hello\"));"
+  "explanation": "함수를 먼저 정의하고 null 과 \"별빛\" 으로 호출하면 0 과 2 가 출력돼요.\n\n올바른 순서:\n1) function getLength(value: string | null): number {\n2)   if (value === null) {\n3)     return 0;\n  }\n4)   return value.length;\n}\n5) console.log(getLength(null));\n6) console.log(getLength(\"별빛\"));"
  },
  {
   "id": "js-26-4-blank-1",
   "type": "blank",
-  "title": "null 유니온 빈칸",
-  "description": "nickname 에 문자열 또는 null 이 올 수 있도록 빈칸을 채우세요.",
+  "title": "null 타입 빈칸",
+  "description": "value 에 문자열 또는 null 이 올 수 있도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-26-4",
   "content": {
-   "template": "let nickname: string {{1}} = null;\nnickname = \"코드왕\";\nconsole.log(nickname);",
+   "template": "function getLength(value: string | {{1}}): number {\n  return value === null ? 0 : value.length;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "| null",
-      "|null"
+      "null"
      ],
-     "hint": "\"또는\" 기호와 값이 없음을 뜻하는 값"
+     "hint": "값이 없음을 뜻하는 타입"
     }
    ]
   },
-  "explanation": "정답은 \"| null\"이에요. string | null 은 문자열이거나 null 일 수 있다는 뜻이에요."
+  "explanation": "정답은 \"null\"이에요. string | null 은 문자열이나 null 중 하나가 올 수 있다는 유니온 타입이에요."
  },
  {
   "id": "js-26-4-blank-2",
   "type": "blank",
-  "title": "null 검사 빈칸",
-  "description": "name 이 null 이 아닐 때만 길이를 출력하도록 빈칸을 채우세요.",
+  "title": "null 비교 빈칸",
+  "description": "value 가 null 인지 검사하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-26-4",
   "content": {
-   "template": "function printLength(name: string | null) {\n  if (name {{1}}) {\n    console.log(name.length);\n  }\n}",
+   "template": "if (value === {{1}}) {\n  return 0;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "!== null",
-      "!==null"
+      "null"
      ],
-     "hint": "\"같지 않다\" 비교 연산자와 null"
+     "hint": "비교할 값"
     }
    ]
   },
-  "explanation": "정답은 \"!== null\"이에요. name !== null 로 검사하면 그 블록 안에서는 name 을 string 으로 쓸 수 있어요."
+  "explanation": "정답은 \"null\"이에요. === null 로 검사하면 그 분기 밖에서는 value 가 string 이 돼요."
  },
  {
   "id": "js-26-4-short-3",
   "type": "short",
-  "title": "undefined 쓰기",
-  "description": "null 말고, 값이 아직 정해지지 않았음을 뜻하는 또 다른 값이 있어요. 빈칸(___)에 알맞은 이름을 쓰세요.",
+  "title": "길이 속성 이름 쓰기",
+  "description": "문자열의 글자 수를 알려 주는 속성 이름을 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-26-4",
   "content": {
-   "code": "let nickname: string | ___ = undefined;",
+   "code": "return value.___;",
    "answer": [
-    "undefined"
+    "length"
    ]
   },
-  "explanation": "정답은 \"undefined\"예요. 값이 아직 없을 수 있으면 string | undefined 처럼 적고, 쓰기 전에 검사합니다."
+  "explanation": "정답은 \"length\"예요. 문자열.length 는 글자 수를 돌려줘요."
  },
  {
   "id": "js-26-4-code-1",
   "type": "code",
-  "title": "null 검사 후 사용하기",
-  "description": "string | null 타입 변수 name 을 만들어 \"Kim\" 을 넣고, if (name !== null) 로 검사한 다음 그 안에서 console.log(name.length) 로 길이를 출력하세요.",
+  "title": "null 이면 0 반환하기",
+  "description": "getLength(value: string | null): number 함수를 작성하세요. value 가 null 이면 0 을, 문자열이면 그 길이를 반환하세요. console.log 로 getLength(null) 과 getLength(\"별빛\") 의 결과를 각각 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-26-4",
   "content": {
-   "starter_code": "// string | null 타입 변수를 null 검사 후 사용하세요\n",
+   "starter_code": "// getLength(value: string | null) 를 작성하세요\n",
    "checks": [
     {
-     "pattern": "\\b(let|const)\\s+name\\s*:\\s*(string\\s*\\|\\s*null|null\\s*\\|\\s*string)\\s*=",
-     "message": "let name: string | null = \"Kim\"; 처럼 null 이 올 수 있는 타입을 적어요"
+     "pattern": "function\\s+getLength\\s*\\(\\s*value\\s*:\\s*(string\\s*\\|\\s*null|null\\s*\\|\\s*string)\\s*\\)",
+     "message": "getLength(value: string | null) 처럼 매개변수 타입을 적어요"
     },
     {
-     "pattern": "\\bif\\s*\\(\\s*name\\s*!==?\\s*null\\s*\\)",
-     "message": "if (name !== null) 로 null 인지 먼저 검사해요"
+     "pattern": "value\\s*[!=]==?\\s*null|null\\s*[!=]==?\\s*value",
+     "message": "value === null 로 null 인지 검사해요"
     },
     {
-     "pattern": "!==?\\s*null[\\s\\S]*console\\.log\\s*\\(\\s*name\\.length\\s*\\)",
-     "message": "검사한 다음에 console.log(name.length) 로 길이를 출력해요"
+     "pattern": "\\bvalue\\.length\\b",
+     "message": "문자열이면 value.length 를 반환해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*getLength\\s*\\(\\s*null\\s*\\)",
+     "message": "console.log(getLength(null)) 로 확인해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*getLength\\s*\\(\\s*[\"'`]별빛[\"'`]\\s*\\)",
+     "message": "console.log(getLength(\"별빛\")) 로 확인해요",
+     "in": "source"
     }
    ],
-   "solution": "let name: string | null = \"Kim\";\nif (name !== null) {\n  console.log(name.length);\n}"
+   "solution": "function getLength(value: string | null): number {\n  if (value === null) {\n    return 0;\n  }\n  return value.length;\n}\nconsole.log(getLength(null));\nconsole.log(getLength(\"별빛\"));"
   },
-  "explanation": "null 이 올 수 있는 값에 바로 .length 를 쓰면 오류가 날 수 있어요. !== null 로 먼저 검사하면 안전하게 쓸 수 있습니다.\n\n모범 답안:\nlet name: string | null = \"Kim\";\nif (name !== null) {\n  console.log(name.length);\n}"
+  "explanation": "null 일 수 있는 값은 먼저 null 을 걸러 낸 뒤에 문자열 기능을 써야 strict 모드에서도 안전해요.\n\n모범 답안:\nfunction getLength(value: string | null): number {\n  if (value === null) {\n    return 0;\n  }\n  return value.length;\n}\nconsole.log(getLength(null));\nconsole.log(getLength(\"별빛\"));"
  },
  {
   "id": "js-26-5-mcq-1",
@@ -3654,8 +3655,8 @@
  {
   "id": "js-27-4-mcq-1",
   "type": "mcq",
-  "title": "튜플 접근 개념",
-  "description": "user 가 [string, number] 튜플일 때, user[1] 의 타입은 무엇일까요?",
+  "title": "튜플 개념",
+  "description": "[string, number] 튜플에서 인덱스 1 의 타입은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3665,18 +3666,18 @@
    "choices": [
     "string",
     "number",
-    "[string, number]",
+    "string | number",
     "boolean"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"number\"예요. 튜플은 위치마다 타입이 달라요. user[0] 은 string, user[1] 은 number 입니다."
+  "explanation": "정답은 \"number\"예요. 튜플은 자리마다 타입이 정해져 있어서 0 번은 string, 1 번은 number 예요."
  },
  {
   "id": "js-27-4-mcq-2",
   "type": "mcq",
-  "title": "튜플 접근 올바른 코드",
-  "description": "const user: [string, number] = [\"Kim\", 20]; 에서 이름 \"Kim\" 을 출력하는 올바른 코드는 무엇일까요?",
+  "title": "튜플 선언 올바른 코드",
+  "description": "\"민지\" 와 17 을 올바른 자리에 넣은 튜플 선언은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3684,20 +3685,20 @@
   "lessonId": "js-27-4",
   "content": {
    "choices": [
-    "console.log(user[1]);",
-    "console.log(user(0));",
-    "console.log(user[2]);",
-    "console.log(user[0]);"
+    "const user: [string, number] = [17, \"민지\"];",
+    "const user: [string, number] = [\"민지\", 17];",
+    "const user: [string, number] = [\"민지\", \"17\"];",
+    "const user: [string, number] = \"민지\", 17;"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 네 번째 코드예요. 인덱스는 0 부터 시작하므로 첫 번째 값은 user[0] 이에요. 튜플 길이가 2 라서 user[2] 는 오류가 나고, 접근할 때는 대괄호를 씁니다."
+  "explanation": "정답은 두 번째 코드예요. 첫 자리는 string, 둘째 자리는 number 이므로 [\"민지\", 17] 순서로 넣어요. \"17\" 은 문자열이라 맞지 않아요."
  },
  {
   "id": "js-27-4-mcq-3",
   "type": "mcq",
   "title": "튜플 접근 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nconst user: [string, number] = [\"Kim\", 20];\nconsole.log(user[1] + 1);",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nconst user: [string, number] = [\"민지\", 17];\nconsole.log(user[0]);",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3705,20 +3706,20 @@
   "lessonId": "js-27-4",
   "content": {
    "choices": [
-    "21",
-    "201",
-    "Kim1",
-    "오류가 난다"
+    "17",
+    "undefined",
+    "민지",
+    "[\"민지\", 17]"
    ],
-   "answer": 0
+   "answer": 2
   },
-  "explanation": "정답은 \"21\"이에요. user[1] 은 number 위치라 숫자 20 이고, 20 + 1 은 21 입니다."
+  "explanation": "정답은 \"민지\"예요. 인덱스는 0 부터 시작하므로 user[0] 은 첫 번째 값이에요."
  },
  {
   "id": "js-27-4-parsons-1",
   "type": "parsons",
-  "title": "튜플 접근 순서 맞추기 1",
-  "description": "튜플 user 를 만들고, 이름 → 나이 순서로 각 위치의 값을 출력하도록 조각을 놓으세요.",
+  "title": "튜플 순서 맞추기 1",
+  "description": "user 의 타입과 두 값을 선언하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -3726,248 +3727,9 @@
   "lessonId": "js-27-4",
   "content": {
    "fragments": [
-    "console.log(user[1]);",
-    "console.log(user[0]);",
-    "const user: [string, number] = [\"Kim\", 20];"
-   ],
-   "answer_order": [
-    2,
-    1,
-    0
-   ]
-  },
-  "explanation": "튜플의 값은 인덱스로 꺼내요. 0 번은 이름(string), 1 번은 나이(number) 입니다.\n\n올바른 순서:\n1) const user: [string, number] = [\"Kim\", 20];\n2) console.log(user[0]);\n3) console.log(user[1]);"
- },
- {
-  "id": "js-27-4-parsons-2",
-  "type": "parsons",
-  "title": "튜플 접근 순서 맞추기 2",
-  "description": "튜플 user 에서 이름과 나이를 각각 꺼내 name, age 순서로 변수에 담고, 이어서 출력하도록 조각을 놓으세요.",
-  "reward": 35,
-  "difficulty": 2,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-4",
-  "content": {
-   "fragments": [
-    "const user: [string, number] = [\"Kim\", 20];",
-    "const age: number = user[1];",
-    "const name: string = user[0];",
-    "console.log(name + \" \" + age);"
-   ],
-   "answer_order": [
-    0,
-    2,
-    1,
-    3
-   ]
-  },
-  "explanation": "튜플의 각 위치는 타입이 정해져 있어서, user[0] 은 string 변수에, user[1] 은 number 변수에 담을 수 있어요.\n\n올바른 순서:\n1) const user: [string, number] = [\"Kim\", 20];\n2) const name: string = user[0];\n3) const age: number = user[1];\n4) console.log(name + \" \" + age);"
- },
- {
-  "id": "js-27-4-parsons-3",
-  "type": "parsons",
-  "title": "튜플 접근 순서 맞추기 3",
-  "description": "튜플 user 의 나이가 20 이상이면 \"성인\", 아니면 \"미성년자\" 를 이름 뒤에 붙여 출력하도록 조각을 놓으세요.",
-  "reward": 40,
-  "difficulty": 3,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-4",
-  "content": {
-   "fragments": [
-    "const user: [string, number] = [\"Kim\", 20];",
-    "  console.log(user[0] + \"님은 미성년자\");",
-    "}",
-    "} else {",
-    "if (user[1] >= 20) {",
-    "  console.log(user[0] + \"님은 성인\");"
-   ],
-   "answer_order": [
-    0,
-    4,
-    5,
-    3,
-    1,
-    2
-   ]
-  },
-  "explanation": "user[1] 은 number 라서 크기를 비교할 수 있고, user[0] 은 string 이라 글자와 이어 붙일 수 있어요.\n\n올바른 순서:\n1) const user: [string, number] = [\"Kim\", 20];\n2) if (user[1] >= 20) {\n3)   console.log(user[0] + \"님은 성인\");\n4) } else {\n5)   console.log(user[0] + \"님은 미성년자\");\n6) }"
- },
- {
-  "id": "js-27-4-blank-1",
-  "type": "blank",
-  "title": "튜플 첫 값 빈칸",
-  "description": "튜플 user 의 첫 번째 값(이름)을 출력하도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-4",
-  "content": {
-   "template": "const user: [string, number] = [\"Kim\", 20];\nconsole.log({{1}}); // Kim",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "user[0]"
-     ],
-     "hint": "튜플 이름과 첫 번째 인덱스"
-    }
-   ]
-  },
-  "explanation": "정답은 \"user[0]\"이에요. 인덱스는 0 부터 시작해서 첫 번째 값은 user[0] 입니다."
- },
- {
-  "id": "js-27-4-blank-2",
-  "type": "blank",
-  "title": "튜플 두 번째 값 빈칸",
-  "description": "튜플 user 의 두 번째 값(나이)을 출력하도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-4",
-  "content": {
-   "template": "const user: [string, number] = [\"Kim\", 20];\nconsole.log({{1}}); // 20",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "user[1]"
-     ],
-     "hint": "튜플 이름과 두 번째 인덱스"
-    }
-   ]
-  },
-  "explanation": "정답은 \"user[1]\"이에요. 두 번째 위치의 인덱스는 1 이고, 이 위치의 타입은 number 입니다."
- },
- {
-  "id": "js-27-4-short-3",
-  "type": "short",
-  "title": "위치별 타입 쓰기",
-  "description": "user[1] 을 담을 변수 age 의 타입을 빈칸(___)에 쓰세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-4",
-  "content": {
-   "code": "const user: [string, number] = [\"Kim\", 20];\nconst age: ___ = user[1];",
-   "answer": [
-    "number"
-   ]
-  },
-  "explanation": "정답은 \"number\"예요. [string, number] 튜플의 두 번째 위치(user[1])는 number 타입입니다."
- },
- {
-  "id": "js-27-4-code-1",
-  "type": "code",
-  "title": "튜플 값 읽기",
-  "description": "[string, number] 튜플 user 를 [\"Kim\", 20] 으로 만들고, console.log(user[0]) 과 console.log(user[1]) 로 각 위치의 값을 출력하세요.",
-  "reward": 40,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-4",
-  "content": {
-   "starter_code": "// 튜플 user 를 만들고 각 위치의 값을 읽으세요\n",
-   "checks": [
-    {
-     "pattern": "\\b(const|let)\\s+user\\s*:\\s*\\[\\s*string\\s*,\\s*number\\s*\\]\\s*=",
-     "message": "const user: [string, number] = [\"Kim\", 20]; 으로 튜플을 만들어요"
-    },
-    {
-     "pattern": "console\\.log\\s*\\(\\s*user\\s*\\[\\s*0\\s*\\]\\s*\\)",
-     "message": "console.log(user[0]) 으로 첫 번째 값을 출력해요"
-    },
-    {
-     "pattern": "console\\.log\\s*\\(\\s*user\\s*\\[\\s*1\\s*\\]\\s*\\)",
-     "message": "console.log(user[1]) 으로 두 번째 값을 출력해요"
-    }
-   ],
-   "solution": "const user: [string, number] = [\"Kim\", 20];\nconsole.log(user[0]);\nconsole.log(user[1]);"
-  },
-  "explanation": "튜플의 값은 인덱스로 읽어요. 위치마다 타입이 정해져 있어서 user[0] 은 string, user[1] 은 number 로 다룰 수 있습니다.\n\n모범 답안:\nconst user: [string, number] = [\"Kim\", 20];\nconsole.log(user[0]);\nconsole.log(user[1]);"
- },
- {
-  "id": "js-27-5-mcq-1",
-  "type": "mcq",
-  "title": "구조 분해 개념",
-  "description": "const [name, age] = user; 가 하는 일로 옳은 것은 무엇일까요? (user 는 [\"Kim\", 20])",
-  "reward": 10,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-5",
-  "content": {
-   "choices": [
-    "name 과 age 를 합쳐 새 배열 user 를 만든다",
-    "user 의 길이를 name 과 age 에 담는다",
-    "user 의 첫 번째 값을 name, 두 번째 값을 age 에 꺼내 담는다",
-    "name 과 age 를 user 에 추가한다"
-   ],
-   "answer": 2
-  },
-  "explanation": "정답은 \"user 의 첫 번째 값을 name, 두 번째 값을 age 에 꺼내 담는다\"예요. 구조 분해는 위치별 값에 이름을 붙여 한 번에 꺼냅니다."
- },
- {
-  "id": "js-27-5-mcq-2",
-  "type": "mcq",
-  "title": "구조 분해 올바른 코드",
-  "description": "const user: [string, number] = [\"Kim\", 20]; 에서 이름과 나이를 구조 분해로 꺼내는 올바른 코드는 무엇일까요?",
-  "reward": 10,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-5",
-  "content": {
-   "choices": [
-    "const {name, age} = user;",
-    "const [name, age] = user;",
-    "const [name, age] = [user];",
-    "const name, age = user;"
-   ],
-   "answer": 1
-  },
-  "explanation": "정답은 두 번째 코드예요. 튜플(배열)은 대괄호 [ ] 로 구조 분해해요. 중괄호 { } 는 객체용이고, [user] 처럼 감싸면 튜플 전체가 첫 번째 값이 됩니다."
- },
- {
-  "id": "js-27-5-mcq-3",
-  "type": "mcq",
-  "title": "구조 분해 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nconst user: [string, number] = [\"Kim\", 20];\nconst [name, age] = user;\nconsole.log(age + \"살 \" + name);",
-  "reward": 10,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-5",
-  "content": {
-   "choices": [
-    "Kim살 20",
-    "undefined살 Kim",
-    "name살 age",
-    "20살 Kim"
-   ],
-   "answer": 3
-  },
-  "explanation": "정답은 \"20살 Kim\"이에요. 구조 분해로 name 에는 \"Kim\", age 에는 20 이 들어가요. 출력은 age 를 먼저 이어 붙였습니다."
- },
- {
-  "id": "js-27-5-parsons-1",
-  "type": "parsons",
-  "title": "구조 분해 순서 맞추기 1",
-  "description": "튜플 user 를 만들고, 구조 분해로 name 과 age 를 꺼내 출력하도록 조각을 놓으세요.",
-  "reward": 30,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "javascript",
-  "lessonId": "js-27-5",
-  "content": {
-   "fragments": [
-    "const [name, age] = user;",
-    "console.log(name, age);",
-    "const user: [string, number] = [\"Kim\", 20];"
+    "  : [string, number]",
+    "  = [\"민지\", 17];",
+    "const user"
    ],
    "answer_order": [
     2,
@@ -3975,13 +3737,261 @@
     1
    ]
   },
-  "explanation": "구조 분해는 [ ] 안에 이름을 차례로 적어, 튜플의 위치별 값을 한 번에 꺼내요.\n\n올바른 순서:\n1) const user: [string, number] = [\"Kim\", 20];\n2) const [name, age] = user;\n3) console.log(name, age);"
+  "explanation": "변수 이름 뒤에 튜플 타입을 적고, 그 순서대로 값을 넣어요.\n\n올바른 순서:\n1) const user\n2)   : [string, number]\n3)   = [\"민지\", 17];"
+ },
+ {
+  "id": "js-27-4-parsons-2",
+  "type": "parsons",
+  "title": "튜플 순서 맞추기 2",
+  "description": "튜플을 선언하고 이름을 읽어 출력하도록 조각을 놓으세요.",
+  "reward": 35,
+  "difficulty": 2,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-4",
+  "content": {
+   "fragments": [
+    "const name: string",
+    "  = user[0];",
+    "const user: [string, number] = [\"민지\", 17];",
+    "console.log(name);"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1,
+    3
+   ]
+  },
+  "explanation": "이름은 0 번 자리에 있으므로 user[0] 으로 읽어요.\n\n올바른 순서:\n1) const user: [string, number] = [\"민지\", 17];\n2) const name: string\n3)   = user[0];\n4) console.log(name);"
+ },
+ {
+  "id": "js-27-4-parsons-3",
+  "type": "parsons",
+  "title": "튜플 순서 맞추기 3",
+  "description": "이름과 나이를 순서대로 출력하도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-4",
+  "content": {
+   "fragments": [
+    "console.log(age);",
+    "const age = user[1];",
+    "console.log(name);",
+    "const name = user[0];",
+    "const user: [string, number] = [\"민지\", 17];"
+   ],
+   "answer_order": [
+    4,
+    3,
+    1,
+    2,
+    0
+   ]
+  },
+  "explanation": "0 번은 이름(string), 1 번은 나이(number) 예요.\n\n올바른 순서:\n1) const user: [string, number] = [\"민지\", 17];\n2) const name = user[0];\n3) const age = user[1];\n4) console.log(name);\n5) console.log(age);"
+ },
+ {
+  "id": "js-27-4-blank-1",
+  "type": "blank",
+  "title": "이름 인덱스 빈칸",
+  "description": "튜플에서 이름을 읽도록 빈칸에 알맞은 인덱스를 쓰세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-4",
+  "content": {
+   "template": "const user: [string, number] = [\"민지\", 17];\nconsole.log(user[{{1}}]);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "0"
+     ],
+     "hint": "첫 번째 자리"
+    }
+   ]
+  },
+  "explanation": "정답은 \"0\"이에요. 이름은 첫 번째 자리이고 인덱스는 0 부터 시작해요."
+ },
+ {
+  "id": "js-27-4-blank-2",
+  "type": "blank",
+  "title": "나이 인덱스 빈칸",
+  "description": "튜플에서 나이를 읽도록 빈칸에 알맞은 인덱스를 쓰세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-4",
+  "content": {
+   "template": "const user: [string, number] = [\"민지\", 17];\nconsole.log(user[{{1}}]);",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "1"
+     ],
+     "hint": "두 번째 자리"
+    }
+   ]
+  },
+  "explanation": "정답은 \"1\"이에요. 나이는 두 번째 자리라서 인덱스 1 이에요."
+ },
+ {
+  "id": "js-27-4-blank-3",
+  "type": "blank",
+  "title": "튜플 타입 빈칸",
+  "description": "두 번째 자리에 나이 17 이 들어가도록 빈칸에 알맞은 타입을 쓰세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-4",
+  "content": {
+   "template": "const user: [string, {{1}}] = [\"민지\", 17];",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "number"
+     ],
+     "hint": "숫자 타입"
+    }
+   ]
+  },
+  "explanation": "정답은 \"number\"예요. 17 은 숫자이므로 둘째 자리 타입은 number 예요."
+ },
+ {
+  "id": "js-27-4-code-1",
+  "type": "code",
+  "title": "튜플로 이름과 나이 출력하기",
+  "description": "user: [string, number] 를 [\"민지\", 17] 로 선언하세요. 인덱스로 이름(user[0])과 나이(user[1])를 순서대로 console.log 로 출력하세요.",
+  "reward": 40,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-4",
+  "content": {
+   "starter_code": "// user 튜플을 선언하고 이름과 나이를 출력하세요\n",
+   "checks": [
+    {
+     "pattern": "\\b(const|let)\\s+user\\s*:\\s*\\[\\s*string\\s*,\\s*number\\s*\\]\\s*=",
+     "message": "user: [string, number] 로 튜플 타입을 적어요"
+    },
+    {
+     "pattern": "=\\s*\\[\\s*[\"'`]민지[\"'`]\\s*,\\s*17\\s*\\]",
+     "message": "[\"민지\", 17] 순서로 값을 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "user\\s*\\[\\s*0\\s*\\][\\s\\S]*user\\s*\\[\\s*1\\s*\\]",
+     "message": "user[0] 다음에 user[1] 을 출력해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(",
+     "message": "console.log 로 출력해요"
+    }
+   ],
+   "solution": "const user: [string, number] = [\"민지\", 17];\nconsole.log(user[0]);\nconsole.log(user[1]);"
+  },
+  "explanation": "튜플은 자리마다 타입이 정해진 배열이라 인덱스로 각 값을 꺼낼 수 있어요.\n\n모범 답안:\nconst user: [string, number] = [\"민지\", 17];\nconsole.log(user[0]);\nconsole.log(user[1]);"
+ },
+ {
+  "id": "js-27-5-mcq-1",
+  "type": "mcq",
+  "title": "튜플 구조 분해 개념",
+  "description": "튜플 구조 분해는 무엇을 기준으로 변수에 값을 배정할까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-5",
+  "content": {
+   "choices": [
+    "변수 이름과 같은 이름의 속성",
+    "값의 위치(순서)",
+    "값의 크기",
+    "값의 타입 이름의 알파벳 순서"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 \"값의 위치(순서)\"예요. [a, b] 처럼 쓰면 첫 번째 값이 a, 두 번째 값이 b 에 들어가요."
+ },
+ {
+  "id": "js-27-5-mcq-2",
+  "type": "mcq",
+  "title": "구조 분해 올바른 코드",
+  "description": "튜플 user 를 이름과 나이로 꺼내는 올바른 선언은 무엇일까요?",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-5",
+  "content": {
+   "choices": [
+    "const { personName, age } = user;",
+    "const [personName, age] = user;",
+    "const [personName, age] == user;",
+    "const personName, age = user;"
+   ],
+   "answer": 1
+  },
+  "explanation": "정답은 두 번째 코드예요. 튜플(배열)은 대괄호 [ ] 로 구조 분해해요. 중괄호는 객체용이에요."
+ },
+ {
+  "id": "js-27-5-mcq-3",
+  "type": "mcq",
+  "title": "구조 분해 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nconst user: [string, number] = [\"민지\", 17];\nconst [personName, age] = user;\nconsole.log(age);",
+  "reward": 10,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-5",
+  "content": {
+   "choices": [
+    "민지",
+    "undefined",
+    "1",
+    "17"
+   ],
+   "answer": 3
+  },
+  "explanation": "정답은 \"17\"이에요. 두 번째 자리 값 17 이 두 번째 변수 age 에 들어가요."
+ },
+ {
+  "id": "js-27-5-parsons-1",
+  "type": "parsons",
+  "title": "구조 분해 순서 맞추기 1",
+  "description": "튜플을 선언한 뒤 구조 분해하도록 조각을 놓으세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "javascript",
+  "lessonId": "js-27-5",
+  "content": {
+   "fragments": [
+    "const [personName, age]",
+    "  = user;",
+    "const user: [string, number] = [\"민지\", 17];"
+   ],
+   "answer_order": [
+    2,
+    0,
+    1
+   ]
+  },
+  "explanation": "먼저 튜플을 만들고, 대괄호로 순서대로 꺼내요.\n\n올바른 순서:\n1) const user: [string, number] = [\"민지\", 17];\n2) const [personName, age]\n3)   = user;"
  },
  {
   "id": "js-27-5-parsons-2",
   "type": "parsons",
   "title": "구조 분해 순서 맞추기 2",
-  "description": "좌표 튜플 point 를 만들고, x 와 y 로 구조 분해한 뒤 합을 계산해 출력하도록 조각을 놓으세요.",
+  "description": "구조 분해한 뒤 이름을 출력하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -3989,25 +3999,25 @@
   "lessonId": "js-27-5",
   "content": {
    "fragments": [
-    "const point: [number, number] = [3, 4];",
-    "const sum: number = x + y;",
-    "console.log(\"합: \" + sum);",
-    "const [x, y] = point;"
+    "  = [\"민지\", 17];",
+    "const user: [string, number]",
+    "console.log(personName);",
+    "const [personName, age] = user;"
    ],
    "answer_order": [
+    1,
     0,
     3,
-    1,
     2
    ]
   },
-  "explanation": "구조 분해로 꺼낸 x, y 는 튜플의 위치별 타입을 그대로 받아서 number 로 계산할 수 있어요.\n\n올바른 순서:\n1) const point: [number, number] = [3, 4];\n2) const [x, y] = point;\n3) const sum: number = x + y;\n4) console.log(\"합: \" + sum);"
+  "explanation": "구조 분해로 만든 personName 은 첫 번째 값 \"민지\" 예요.\n\n올바른 순서:\n1) const user: [string, number]\n2)   = [\"민지\", 17];\n3) const [personName, age] = user;\n4) console.log(personName);"
  },
  {
   "id": "js-27-5-parsons-3",
   "type": "parsons",
   "title": "구조 분해 순서 맞추기 3",
-  "description": "\"이름 성\" 문자열을 나누어 [이름, 성] 튜플로 돌려주는 함수 splitName 을 만들고, 결과를 first, last 로 구조 분해해 \"성 이름\" 순서로 출력하도록 조각을 놓으세요.",
+  "description": "이름과 나이를 두 줄에 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4015,114 +4025,117 @@
   "lessonId": "js-27-5",
   "content": {
    "fragments": [
-    "  const parts: string[] = full.split(\" \");",
-    "  return [parts[0], parts[1]];",
-    "const [first, last] = splitName(\"Gildong Hong\");",
-    "}",
-    "function splitName(full: string): [string, string] {",
-    "console.log(last + \" \" + first);"
+    "console.log(personName);",
+    "// 민지, 17 순서로 출력",
+    "console.log(age);",
+    "const [personName, age] = user;",
+    "const user: [string, number] = [\"민지\", 17];"
    ],
    "answer_order": [
     4,
-    0,
-    1,
     3,
+    0,
     2,
-    5
+    1
    ]
   },
-  "explanation": "함수가 튜플을 돌려주면, 받는 쪽에서 구조 분해로 각 값에 바로 이름을 붙일 수 있어요.\n\n올바른 순서:\n1) function splitName(full: string): [string, string] {\n2)   const parts: string[] = full.split(\" \");\n3)   return [parts[0], parts[1]];\n4) }\n5) const [first, last] = splitName(\"Gildong Hong\");\n6) console.log(last + \" \" + first);"
+  "explanation": "구조 분해한 변수 두 개를 순서대로 출력하면 이름, 나이 순으로 나와요.\n\n올바른 순서:\n1) const user: [string, number] = [\"민지\", 17];\n2) const [personName, age] = user;\n3) console.log(personName);\n4) console.log(age);\n5) // 민지, 17 순서로 출력"
  },
  {
   "id": "js-27-5-blank-1",
   "type": "blank",
   "title": "구조 분해 빈칸",
-  "description": "튜플 user 의 값을 name, age 로 꺼내도록 빈칸을 채우세요.",
+  "description": "튜플 user 를 구조 분해하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-27-5",
   "content": {
-   "template": "const user: [string, number] = [\"Kim\", 20];\n{{1}} = user;\nconsole.log(name, age);",
+   "template": "const user: [string, number] = [\"민지\", 17];\nconst [personName, age] = {{1}};",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "const [name, age]",
-      "const [name,age]"
+      "user",
+      "user;"
      ],
-     "hint": "const 와 대괄호 안의 두 이름"
+     "hint": "꺼낼 튜플 변수"
     }
    ]
   },
-  "explanation": "정답은 \"const [name, age]\"예요. 대괄호 안에 이름을 차례로 적으면 튜플의 위치별 값이 그 이름에 담깁니다."
+  "explanation": "정답은 \"user\"예요. = 오른쪽에 구조 분해할 튜플을 둬요."
  },
  {
   "id": "js-27-5-short-2",
   "type": "short",
-  "title": "구조 분해 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요? 출력 그대로 쓰세요.",
+  "title": "첫 번째 변수 타입 쓰기",
+  "description": "다음 코드에서 personName 의 타입을 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-27-5",
   "content": {
-   "code": "const point: [number, number] = [3, 4];\nconst [x, y] = point;\nconsole.log(x * y);",
+   "code": "const user: [string, number] = [\"민지\", 17];\nconst [personName, age] = user;",
    "answer": [
-    "12"
+    "string"
    ]
   },
-  "explanation": "정답은 \"12\"예요. 구조 분해로 x 는 3, y 는 4 가 되고, 3 * 4 는 12 입니다."
+  "explanation": "정답은 \"string\"이에요. 첫 번째 자리 타입이 string 이라 personName 도 string 이 돼요."
  },
  {
   "id": "js-27-5-short-3",
   "type": "short",
-  "title": "구조 분해 키워드 쓰기",
-  "description": "구조 분해로 새 변수 name, age 를 만들 때 맨 앞에 쓰는 변수 선언 키워드를 빈칸(___)에 쓰세요. (바꾸지 않을 변수)",
+  "title": "두 번째 변수 타입 쓰기",
+  "description": "다음 코드에서 age 의 타입을 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-27-5",
   "content": {
-   "code": "const user: [string, number] = [\"Kim\", 20];\n___ [name, age] = user;",
+   "code": "const user: [string, number] = [\"민지\", 17];\nconst [personName, age] = user;",
    "answer": [
-    "const"
+    "number"
    ]
   },
-  "explanation": "정답은 \"const\"예요. 구조 분해도 변수를 만드는 것이라 const 나 let 으로 시작해요. 바꾸지 않을 값은 const 를 씁니다."
+  "explanation": "정답은 \"number\"예요. 두 번째 자리 타입이 number 라 age 도 number 가 돼요."
  },
  {
   "id": "js-27-5-code-1",
   "type": "code",
   "title": "튜플 구조 분해하기",
-  "description": "[string, number] 튜플 user 를 [\"Kim\", 20] 으로 만들고, const [name, age] = user; 로 구조 분해한 뒤 console.log(name, age) 로 출력하세요.",
+  "description": "user: [string, number] 를 [\"민지\", 17] 로 선언하세요. const [personName, age] = user 로 구조 분해한 뒤 personName 과 age 를 순서대로 console.log 로 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "javascript",
   "lessonId": "js-27-5",
   "content": {
-   "starter_code": "// 튜플 user 를 구조 분해로 꺼내세요\n",
+   "starter_code": "// user 튜플을 구조 분해해 보세요\n",
    "checks": [
     {
      "pattern": "\\b(const|let)\\s+user\\s*:\\s*\\[\\s*string\\s*,\\s*number\\s*\\]\\s*=",
-     "message": "const user: [string, number] = [\"Kim\", 20]; 으로 튜플을 만들어요"
+     "message": "user: [string, number] 로 튜플 타입을 적어요"
     },
     {
-     "pattern": "\\b(const|let)\\s*\\[\\s*name\\s*,\\s*age\\s*\\]\\s*=\\s*user\\b",
-     "message": "const [name, age] = user; 로 구조 분해해요"
+     "pattern": "=\\s*\\[\\s*[\"'`]민지[\"'`]\\s*,\\s*17\\s*\\]",
+     "message": "[\"민지\", 17] 을 넣어요",
+     "in": "source"
     },
     {
-     "pattern": "console\\.log\\s*\\(\\s*name\\s*,\\s*age\\s*\\)",
-     "message": "console.log(name, age) 로 출력해요"
+     "pattern": "\\bconst\\s*\\[\\s*personName\\s*,\\s*age\\s*\\]\\s*=\\s*user\\b",
+     "message": "const [personName, age] = user 로 구조 분해해요"
+    },
+    {
+     "pattern": "console\\.log\\s*\\(\\s*personName\\b[\\s\\S]*console\\.log\\s*\\([^)]*\\bage\\b|console\\.log\\s*\\(\\s*personName\\s*,\\s*age\\s*\\)",
+     "message": "personName 다음에 age 를 출력해요"
     }
    ],
-   "solution": "const user: [string, number] = [\"Kim\", 20];\nconst [name, age] = user;\nconsole.log(name, age);"
+   "solution": "const user: [string, number] = [\"민지\", 17];\nconst [personName, age] = user;\nconsole.log(personName);\nconsole.log(age);"
   },
-  "explanation": "구조 분해는 튜플의 위치별 값을 이름 붙여 한 번에 꺼내요. 꺼낸 변수는 각 위치의 타입을 그대로 가집니다.\n\n모범 답안:\nconst user: [string, number] = [\"Kim\", 20];\nconst [name, age] = user;\nconsole.log(name, age);"
+  "explanation": "튜플 구조 분해는 위치 순서대로 값을 변수에 담아 주고, 각 변수의 타입도 자리 타입을 따라가요.\n\n모범 답안:\nconst user: [string, number] = [\"민지\", 17];\nconst [personName, age] = user;\nconsole.log(personName);\nconsole.log(age);"
  },
  {
   "id": "js-27-6-mcq-1",

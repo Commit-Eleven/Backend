@@ -2327,8 +2327,8 @@
  {
   "id": "java-26-1-mcq-1",
   "type": "mcq",
-  "title": "접근 제어자 개념",
-  "description": "public 과 private 에 대한 설명으로 옳은 것은 무엇일까요?",
+  "title": "private 개념",
+  "description": "같은 클래스 내부에서만 접근할 수 있게 하는 접근 제어자는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2336,20 +2336,20 @@
   "lessonId": "java-26-1",
   "content": {
    "choices": [
-    "public 은 어디서나, private 은 같은 클래스 안에서만 접근할 수 있다",
-    "public 은 같은 클래스 안에서만, private 은 어디서나 접근할 수 있다",
-    "private 필드는 같은 클래스 안에서도 쓸 수 없다",
-    "public 과 private 은 출력 형식을 정한다"
+    "public",
+    "private",
+    "static",
+    "default"
    ],
-   "answer": 0
+   "answer": 1
   },
-  "explanation": "정답은 \"public 은 어디서나, private 은 같은 클래스 안에서만 접근할 수 있다\"예요. 숨기고 싶은 데이터는 private 으로 막아 둡니다."
+  "explanation": "정답은 \"private\"이에요. private 멤버는 선언한 클래스 안에서만 쓸 수 있고, 밖에서는 public 메서드를 통해 다룹니다."
  },
  {
   "id": "java-26-1-mcq-2",
   "type": "mcq",
-  "title": "private 올바른 코드",
-  "description": "잔액 balance 를 클래스 밖에서 직접 쓸 수 없게 숨기는 올바른 코드는 무엇일까요?",
+  "title": "public 필드 올바른 코드",
+  "description": "이름을 담는 public 필드의 올바른 선언은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2357,20 +2357,20 @@
   "lessonId": "java-26-1",
   "content": {
    "choices": [
-    "public int balance;",
-    "int private balance;",
-    "private int balance;",
-    "Private int balance;"
+    "public string name;",
+    "String public name;",
+    "public String name;",
+    "public name String;"
    ],
    "answer": 2
   },
-  "explanation": "정답은 세 번째 코드예요. 접근 제어자 private 은 자료형 앞에 소문자로 씁니다. public 은 오히려 어디서나 접근하게 열어 둬요."
+  "explanation": "정답은 \"public String name;\"이에요. 접근 제어자 → 타입 → 이름 순서로 쓰고, String 은 대문자 S 로 시작합니다."
  },
  {
   "id": "java-26-1-mcq-3",
   "type": "mcq",
-  "title": "private 접근 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Account {\n    private int balance = 100;\n    public String owner = \"Kim\";\n}\n\nAccount a = new Account();\nSystem.out.println(a.owner);\nSystem.out.println(a.balance);",
+  "title": "getBalance 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nclass Account {\n    private int balance;\n    Account(int balance) { this.balance = balance; }\n    public int getBalance() { return balance; }\n}\n\n// main 안에서\nAccount a = new Account(100);\nSystem.out.println(a.getBalance());",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2378,20 +2378,20 @@
   "lessonId": "java-26-1",
   "content": {
    "choices": [
-    "Kim\n100",
-    "Kim",
-    "100",
-    "컴파일 오류가 난다"
+    "0",
+    "오류가 난다",
+    "balance",
+    "100"
    ],
    "answer": 3
   },
-  "explanation": "정답은 \"컴파일 오류가 난다\"예요. balance 는 private 이라 Account 클래스 밖(Main)에서 a.balance 로 쓸 수 없어요. 컴파일 단계에서 막히므로 아무것도 출력되지 않습니다."
+  "explanation": "정답은 \"100\"이에요. balance 는 private 이지만 같은 클래스 안의 public 메서드 getBalance() 가 값을 읽어 돌려줍니다."
  },
  {
   "id": "java-26-1-parsons-1",
   "type": "parsons",
-  "title": "접근 제어자 순서 맞추기 1",
-  "description": "private 잔액 balance 를 먼저, public 주인 이름 owner 를 그다음에 둔 Account 클래스를 만드세요.",
+  "title": "필드 선언 순서 맞추기 1",
+  "description": "Account 클래스에 이름 필드, 잔액 필드 순서로 선언하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2401,8 +2401,8 @@
    "fragments": [
     "class Account {",
     "}",
-    "    private int balance;",
-    "    public String owner;"
+    "    public String name;",
+    "    private int balance;"
    ],
    "answer_order": [
     0,
@@ -2411,13 +2411,13 @@
     1
    ]
   },
-  "explanation": "필드마다 앞에 접근 제어자를 붙여 공개(public)할지 숨길지(private) 정합니다.\n\n올바른 순서:\n1) class Account {\n2)     private int balance;\n3)     public String owner;\n4) }"
+  "explanation": "클래스 중괄호 안에 접근 제어자와 함께 필드를 선언합니다.\n\n올바른 순서:\n1) class Account {\n2)     public String name;\n3)     private int balance;\n4) }"
  },
  {
   "id": "java-26-1-parsons-2",
   "type": "parsons",
-  "title": "접근 제어자 순서 맞추기 2",
-  "description": "private 필드 balance(100)와, 그 값을 출력하는 public 메서드 show() 를 가진 Account 클래스를 만드세요.",
+  "title": "조회 메서드 순서 맞추기 2",
+  "description": "private 잔액 필드를 먼저, public 조회 메서드를 나중에 두도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -2425,27 +2425,25 @@
   "lessonId": "java-26-1",
   "content": {
    "fragments": [
-    "    private int balance = 100;",
-    "        System.out.println(balance);",
+    "    public int getBalance() { return balance; }",
     "class Account {",
-    "    public void show() {",
-    "    }\n}"
+    "    private int balance = 100;",
+    "}"
    ],
    "answer_order": [
+    1,
     2,
     0,
-    3,
-    1,
-    4
+    3
    ]
   },
-  "explanation": "private 필드도 같은 클래스 안의 메서드에서는 쓸 수 있어요. 밖에서는 public 메서드를 통해 값을 봅니다.\n\n올바른 순서:\n1) class Account {\n2)     private int balance = 100;\n3)     public void show() {\n4)         System.out.println(balance);\n5)     }\n}"
+  "explanation": "private 필드는 같은 클래스의 public 메서드를 통해서만 밖으로 보여 줍니다.\n\n올바른 순서:\n1) class Account {\n2)     private int balance = 100;\n3)     public int getBalance() { return balance; }\n4) }"
  },
  {
   "id": "java-26-1-parsons-3",
   "type": "parsons",
-  "title": "접근 제어자 순서 맞추기 3",
-  "description": "balance(500, private), owner(\"Kim\", public) 순서로 필드를 두고 둘을 출력하는 public 메서드 show() 를 가진 Account 를 만든 뒤, Main 에서 show() 를 부르세요.",
+  "title": "접근 순서 맞추기 3",
+  "description": "객체를 만들고 이름을 정한 뒤, name, balance 순서로 값을 꺼내 함께 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -2453,133 +2451,145 @@
   "lessonId": "java-26-1",
   "content": {
    "fragments": [
-    "    public String owner = \"Kim\";",
-    "    }\n}",
-    "        a.show();\n    }\n}",
-    "class Account {",
-    "public class Main {\n    public static void main(String[] args) {",
-    "    private int balance = 500;",
-    "    public void show() {",
-    "        Account a = new Account();",
-    "        System.out.println(owner + \": \" + balance);"
+    "System.out.println(n + \" \" + b);",
+    "Account a = new Account(100);",
+    "a.name = \"민지\";",
+    "int b = a.getBalance();",
+    "String n = a.name;"
    ],
    "answer_order": [
-    3,
-    5,
-    0,
-    6,
-    8,
     1,
+    2,
     4,
-    7,
-    2
+    3,
+    0
    ]
   },
-  "explanation": "밖에서는 public 멤버(owner, show)만 쓸 수 있고, private 인 balance 는 클래스 안의 메서드가 대신 다룹니다.\n\n올바른 순서:\n1) class Account {\n2)     private int balance = 500;\n3)     public String owner = \"Kim\";\n4)     public void show() {\n5)         System.out.println(owner + \": \" + balance);\n6)     }\n}\n7) public class Main {\n    public static void main(String[] args) {\n8)         Account a = new Account();\n9)         a.show();\n    }\n}"
+  "explanation": "public 필드는 직접, private 필드는 public 메서드로 접근합니다.\n\n올바른 순서:\n1) Account a = new Account(100);\n2) a.name = \"민지\";\n3) String n = a.name;\n4) int b = a.getBalance();\n5) System.out.println(n + \" \" + b);"
  },
  {
   "id": "java-26-1-blank-1",
   "type": "blank",
-  "title": "private 필드 빈칸",
-  "description": "같은 클래스 안에서만 쓸 수 있는 정수 필드 balance 를 만들도록 빈칸을 채우세요.",
+  "title": "이름 타입 빈칸",
+  "description": "이름을 담는 public 필드가 되도록 빈칸에 타입을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-26-1",
   "content": {
-   "template": "class Account {\n    {{1}};\n    public String owner;\n}",
+   "template": "class Account {\n    public {{1}} name;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "private int balance"
+      "String"
      ],
-     "hint": "숨김 접근 제어자, 정수 자료형, 이름 balance"
+     "hint": "문자열 타입"
     }
    ]
   },
-  "explanation": "정답은 \"private int balance\"예요. private 을 붙인 필드는 Account 클래스 안에서만 쓸 수 있습니다."
+  "explanation": "빈칸에 들어갈 답은 \"String\"이에요. 이름 같은 글자는 String 타입에 담습니다."
  },
  {
   "id": "java-26-1-blank-2",
   "type": "blank",
-  "title": "public 빈칸",
-  "description": "owner 필드를 어디서나 쓸 수 있게 빈칸을 채우세요.",
+  "title": "접근 제어 빈칸",
+  "description": "잔액을 클래스 밖에서 직접 바꾸지 못하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-26-1",
   "content": {
-   "template": "class Account {\n    private int balance;\n    {{1}} String owner;\n}",
+   "template": "class Account {\n    {{1}} int balance;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "public"
+      "private"
      ],
-     "hint": "어디서나 접근할 수 있게 하는 접근 제어자"
+     "hint": "클래스 안에서만"
     }
    ]
   },
-  "explanation": "정답은 \"public\"이에요. public 멤버는 다른 클래스에서도 객체.owner 처럼 바로 쓸 수 있습니다."
+  "explanation": "빈칸에 들어갈 답은 \"private\"이에요. private 필드는 같은 클래스 안에서만 접근할 수 있습니다."
  },
  {
-  "id": "java-26-1-short-3",
-  "type": "short",
-  "title": "접근 제어자 쓰기",
-  "description": "비밀번호 필드 password 를 같은 클래스 안에서만 쓸 수 있게 빈칸(___)에 접근 제어자를 쓰세요.",
-  "reward": 30,
+  "id": "java-26-1-blank-3",
+  "type": "blank",
+  "title": "조회 반환 빈칸",
+  "description": "getBalance() 가 잔액을 돌려주도록 빈칸을 채우세요.",
+  "reward": 20,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-26-1",
   "content": {
-   "code": "class User {\n    ___ String password;\n    public String id;\n}",
-   "answer": [
-    "private"
+   "template": "class Account {\n    private int balance;\n    public int getBalance() {\n        return {{1}};\n    }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "balance",
+      "this.balance"
+     ],
+     "hint": "잔액 필드"
+    }
    ]
   },
-  "explanation": "정답은 \"private\"이에요. 비밀번호처럼 밖에서 함부로 보거나 바꾸면 안 되는 데이터는 private 으로 숨깁니다."
+  "explanation": "빈칸에 들어갈 답은 \"balance\"예요. 같은 클래스 안이라 private 필드 balance 를 읽어 돌려줄 수 있습니다."
  },
  {
   "id": "java-26-1-code-1",
   "type": "code",
-  "title": "public 과 private 함께 쓰기",
-  "description": "Account 클래스에 private int balance = 100; 필드와 public String owner = \"Kim\"; 필드를 만들고, balance 를 출력하는 public void showBalance() 메서드를 만드세요. main 에서 객체를 만들어 owner 를 출력하고 showBalance() 를 호출하세요.",
+  "title": "public 과 private 필드 쓰기",
+  "description": "Account 에 public String name 과 private int balance 를 선언하세요. 생성자 Account(String name, int balance) 로 \"민지\" 와 100 을 저장하고, public int getBalance() 로 잔액을 읽어 a.name 과 함께 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "java",
   "lessonId": "java-26-1",
   "content": {
-   "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // Main 위쪽에 Account 클래스를 만들고, 여기서 owner 출력과 showBalance() 호출을 하세요\n    }\n}",
+   "starter_code": "// Account 클래스를 만드세요\n\npublic class Main {\n    public static void main(String[] args) {\n        // Account 를 만들고 이름과 잔액을 출력하세요\n    }\n}",
    "checks": [
     {
-     "pattern": "\\bprivate\\s+int\\s+balance\\s*=\\s*100\\s*;",
-     "message": "private int balance = 100; 필드를 만들어요"
+     "pattern": "class\\s+Account\\b",
+     "message": "class Account 를 만들어요"
     },
     {
-     "pattern": "\\bpublic\\s+String\\s+owner\\b",
-     "message": "public String owner 필드를 만들어요"
+     "pattern": "public\\s+String\\s+name\\s*;",
+     "message": "public String name; 을 선언해요"
     },
     {
-     "pattern": "\\bpublic\\s+void\\s+showBalance\\s*\\(\\s*\\)\\s*\\{[^}]*\\bbalance\\b",
-     "message": "balance 를 출력하는 public void showBalance() 메서드를 만들어요"
+     "pattern": "private\\s+int\\s+balance\\s*;",
+     "message": "private int balance; 를 선언해요"
     },
     {
-     "pattern": "System\\s*\\.\\s*out\\s*\\.\\s*println\\s*\\([^;]*\\.\\s*owner\\b",
-     "message": "main 에서 System.out.println(객체.owner) 로 owner 를 출력해요"
+     "pattern": "Account\\s*\\(\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+     "message": "생성자 Account(String name, int balance) 를 만들어요"
     },
     {
-     "pattern": "[\\w)]\\s*\\.\\s*showBalance\\s*\\(\\s*\\)\\s*;",
-     "message": "객체.showBalance(); 로 메서드를 호출해요"
+     "pattern": "public\\s+int\\s+getBalance\\s*\\(\\s*\\)\\s*\\{\\s*return\\s+(this\\s*\\.\\s*)?balance\\s*;",
+     "message": "public int getBalance() 에서 balance 를 반환해요"
+    },
+    {
+     "pattern": "new\\s+Account\\s*\\(\\s*\\\"민지\\\"\\s*,\\s*100\\s*\\)",
+     "message": "new Account(\"민지\", 100) 으로 만들어요",
+     "in": "source"
+    },
+    {
+     "pattern": "\\.\\s*getBalance\\s*\\(\\s*\\)",
+     "message": "getBalance() 로 잔액을 읽어 출력해요"
+    },
+    {
+     "pattern": "println\\s*\\([^;]*\\.\\s*name\\b",
+     "message": "name 을 함께 출력해요"
     }
    ],
-   "solution": "class Account {\n    private int balance = 100;\n    public String owner = \"Kim\";\n\n    public void showBalance() {\n        System.out.println(balance);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Account a = new Account();\n        System.out.println(a.owner);\n        a.showBalance();\n    }\n}"
+   "solution": "class Account {\n    public String name;\n    private int balance;\n\n    Account(String name, int balance) {\n        this.name = name;\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Account a = new Account(\"민지\", 100);\n        System.out.println(a.name + \" \" + a.getBalance());\n    }\n}"
   },
-  "explanation": "public 멤버는 어디서나 쓸 수 있고, private 멤버는 같은 클래스 안에서만 쓸 수 있어요. 숨긴 balance 는 public 메서드를 통해 보여 줍니다.\n\n모범 답안:\nclass Account {\n    private int balance = 100;\n    public String owner = \"Kim\";\n\n    public void showBalance() {\n        System.out.println(balance);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Account a = new Account();\n        System.out.println(a.owner);\n        a.showBalance();\n    }\n}"
+  "explanation": "private 필드는 클래스 밖에서 직접 쓸 수 없고, public 메서드(getBalance)를 통해 읽어요.\n\n모범 답안:\nclass Account {\n    public String name;\n    private int balance;\n\n    Account(String name, int balance) {\n        this.name = name;\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Account a = new Account(\"민지\", 100);\n        System.out.println(a.name + \" \" + a.getBalance());\n    }\n}"
  },
  {
   "id": "java-26-2-mcq-1",

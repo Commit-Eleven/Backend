@@ -1625,8 +1625,8 @@
  {
   "id": "html-33-2-mcq-1",
   "type": "mcq",
-  "title": "항목 배치 개념",
-  "description": "그리드 항목에 grid-column: 1 / 3; 을 주면 어떤 뜻일까요?",
+  "title": "그리드 배치 개념",
+  "description": "자식에 grid-row 와 grid-column 을 써서 위치를 정하려면 부모에 무엇을 선언해야 할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1634,20 +1634,20 @@
   "lessonId": "html-33-2",
   "content": {
    "choices": [
-    "1열과 3열, 두 칸만 띄엄띄엄 차지한다",
-    "1번 세로 선부터 3번 세로 선까지, 즉 1열과 2열 두 칸을 차지한다",
-    "열 3칸을 모두 차지한다",
-    "1행부터 3행까지 세로로 차지한다"
+    "display: flex",
+    "position: absolute",
+    "display: grid",
+    "float: left"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"1번 세로 선부터 3번 세로 선까지, 즉 1열과 2열 두 칸을 차지한다\"예요. 숫자는 칸이 아니라 칸을 나누는 선의 번호이고, / 앞은 시작 선, 뒤는 끝 선입니다."
+  "explanation": "정답은 \"display: grid\"예요. 부모가 그리드 컨테이너여야 자식의 grid-row, grid-column 이 동작합니다."
  },
  {
   "id": "html-33-2-mcq-2",
   "type": "mcq",
-  "title": "항목 배치 올바른 코드",
-  "description": "항목이 첫 번째 행에서 1열과 2열, 두 칸을 차지하게 하는 올바른 코드는 무엇일까요?",
+  "title": "둘째 칸 배치 올바른 코드",
+  "description": "2열 2행 그리드에서 자식을 둘째 행·둘째 열에 놓는 올바른 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1655,20 +1655,20 @@
   "lessonId": "html-33-2",
   "content": {
    "choices": [
-    "<style>\n.item {\n  grid-column: 1 / 2;\n  grid-row: 1;\n}\n</style>",
-    "<style>\n.item {\n  grid-row: 1 / 3;\n  grid-column: 1;\n}\n</style>",
-    "<style>\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>",
-    "<style>\n.item {\n  grid-column: 1 - 3;\n  grid-row: 1;\n}\n</style>"
+    ".item { grid-row: 2; grid-column: 2; }",
+    ".item { row: 2; column: 2; }",
+    ".item { grid-row: 2px; grid-column: 2px; }",
+    ".item { grid: 2 2; }"
    ],
-   "answer": 2
+   "answer": 0
   },
-  "explanation": "정답은 세 번째 코드예요. 두 칸을 차지하려면 1번 선부터 3번 선까지(1 / 3) 써야 합니다. 1 / 2 는 한 칸이고, 선 번호 사이에는 - 가 아니라 / 를 씁니다."
+  "explanation": "정답은 첫 번째 코드예요. grid-row 와 grid-column 에 줄 번호를 숫자로 쓰며 px 같은 단위는 붙이지 않습니다."
  },
  {
   "id": "html-33-2-mcq-3",
   "type": "mcq",
-  "title": "항목 배치 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 A, B, C 는 어떻게 배치될까요?\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div>B</div>\n  <div>C</div>\n</div>",
+  "title": "1 / 3 이 차지하는 열",
+  "description": "다음 코드를 브라우저로 열면 .wide 는 몇 개의 열을 차지할까요?\n<style>\n.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }\n.wide { grid-column: 1 / 3; }\n</style>\n<div class=\"grid\"><div class=\"wide\">A</div></div>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1676,20 +1676,20 @@
   "lessonId": "html-33-2",
   "content": {
    "choices": [
-    "첫 줄에 A, B, C 가 한 칸씩 놓인다",
-    "첫 줄 세 칸을 A 가 모두 차지하고, 둘째 줄에 B, C 가 놓인다",
-    "첫 줄에 A 가 두 칸, 둘째 줄에 B, C 가 놓인다",
-    "첫 줄에 A 가 두 칸, 그 옆 셋째 칸에 B, 둘째 줄 첫 칸에 C 가 놓인다"
+    "1개",
+    "3개",
+    "2개",
+    "4개"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 \"첫 줄에 A 가 두 칸, 그 옆 셋째 칸에 B, 둘째 줄 첫 칸에 C 가 놓인다\"예요. A 가 1행의 1~2열을 차지하고, 위치를 정하지 않은 B, C 는 남은 빈칸을 앞에서부터 채웁니다."
+  "explanation": "정답은 \"2개\"예요. 1 / 3 은 1번 선부터 3번 선까지라서 1열과 2열, 두 칸을 차지합니다."
  },
  {
   "id": "html-33-2-parsons-1",
   "type": "parsons",
-  "title": "항목 배치 순서 맞추기 1",
-  "description": ".item 규칙에서 grid-column: 1 / 3 을 먼저, grid-row: 1 을 다음에 쓰도록 조각을 놓으세요.",
+  "title": "그리드 배치 순서 맞추기 1",
+  "description": "부모 안에 자식 상자가 들어가도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -1697,25 +1697,23 @@
   "lessonId": "html-33-2",
   "content": {
    "fragments": [
-    "  grid-column: 1 / 3;",
-    "}",
-    "  grid-row: 1;",
-    ".item {"
+    "  <div class=\"item\">A</div>",
+    "</div>",
+    "<div class=\"grid\">"
    ],
    "answer_order": [
-    3,
-    0,
     2,
+    0,
     1
    ]
   },
-  "explanation": "grid-column 은 차지할 열을, grid-row 는 차지할 행을 정합니다.\n\n올바른 순서:\n1) .item {\n2)   grid-column: 1 / 3;\n3)   grid-row: 1;\n4) }"
+  "explanation": "자식 상자는 부모 div 안에 둡니다.\n\n올바른 순서:\n1) <div class=\"grid\">\n2)   <div class=\"item\">A</div>\n3) </div>"
  },
  {
   "id": "html-33-2-parsons-2",
   "type": "parsons",
-  "title": "항목 배치 순서 맞추기 2",
-  "description": "style 안에 3열 그리드인 .grid 규칙을 먼저 쓰고, .item 이 2번 선부터 4번 선까지(2열과 3열) 차지하도록 .item 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "title": "그리드 배치 순서 맞추기 2",
+  "description": "부모에 2열·2행 그리드를 선언하는 규칙이 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -1723,29 +1721,27 @@
   "lessonId": "html-33-2",
   "content": {
    "fragments": [
-    "  grid-column: 2 / 4;",
-    "</style>",
-    ".item {",
+    "  grid-template-columns: 1fr 1fr;",
+    ".grid {",
     "}",
-    ".grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }",
-    "<style>"
+    "  grid-template-rows: 100px 100px;",
+    "  display: grid;"
    ],
    "answer_order": [
-    5,
+    1,
     4,
-    2,
     0,
     3,
-    1
+    2
    ]
   },
-  "explanation": "열이 3개면 세로 선은 1~4번까지 4개입니다. 2 / 4 는 2열과 3열을 차지해요.\n\n올바른 순서:\n1) <style>\n2) .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }\n3) .item {\n4)   grid-column: 2 / 4;\n5) }\n6) </style>"
+  "explanation": "display: grid 를 선언한 뒤 열과 행 템플릿을 정합니다.\n\n올바른 순서:\n1) .grid {\n2)   display: grid;\n3)   grid-template-columns: 1fr 1fr;\n4)   grid-template-rows: 100px 100px;\n5) }"
  },
  {
   "id": "html-33-2-parsons-3",
   "type": "parsons",
-  "title": "항목 배치 순서 맞추기 3",
-  "description": "2열 그리드 .grid 규칙, 제목이 첫 행 두 칸을 모두 차지하는 .title 규칙 순서로 style 을 쓰고, 그리드 div 안에 \"제목\", \"왼쪽\", \"오른쪽\" 을 차례로 넣도록 조각을 놓으세요.",
+  "title": "그리드 배치 순서 맞추기 3",
+  "description": "부모 그리드와 자식 위치 지정까지 완성되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -1753,35 +1749,33 @@
   "lessonId": "html-33-2",
   "content": {
    "fragments": [
-    ".title { grid-column: 1 / 3; grid-row: 1; }",
-    "</div>",
-    ".grid { display: grid; grid-template-columns: 1fr 1fr; }",
-    "</style>",
-    "<div class=\"grid\">",
+    ".item {",
+    "  grid-column: 2;",
     "<style>",
-    "  <div class=\"title\">제목</div>",
-    "  <div>오른쪽</div>",
-    "  <div>왼쪽</div>"
+    "  grid-row: 2;",
+    "<div class=\"grid\"><div class=\"item\">A</div></div>",
+    "}",
+    "</style>",
+    ".grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100px 100px; }"
    ],
    "answer_order": [
-    5,
     2,
+    7,
     0,
     3,
-    4,
+    1,
+    5,
     6,
-    8,
-    7,
-    1
+    4
    ]
   },
-  "explanation": "열이 2개일 때 1 / 3 은 처음 선부터 끝 선까지, 즉 한 행을 가로로 꽉 채웁니다.\n\n올바른 순서:\n1) <style>\n2) .grid { display: grid; grid-template-columns: 1fr 1fr; }\n3) .title { grid-column: 1 / 3; grid-row: 1; }\n4) </style>\n5) <div class=\"grid\">\n6)   <div class=\"title\">제목</div>\n7)   <div>왼쪽</div>\n8)   <div>오른쪽</div>\n9) </div>"
+  "explanation": "부모에 칸을 만들고, 자식의 grid-row 와 grid-column 으로 들어갈 칸을 지정합니다.\n\n올바른 순서:\n1) <style>\n2) .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100px 100px; }\n3) .item {\n4)   grid-row: 2;\n5)   grid-column: 2;\n6) }\n7) </style>\n8) <div class=\"grid\"><div class=\"item\">A</div></div>"
  },
  {
   "id": "html-33-2-blank-1",
   "type": "blank",
-  "title": "grid-column 빈칸",
-  "description": "항목이 1번 세로 선부터 3번 세로 선까지(열 두 칸) 차지하도록 빈칸에 속성 이름을 채우세요.",
+  "title": "부모 레이아웃 빈칸",
+  "description": "부모를 그리드 컨테이너로 만들도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -1789,49 +1783,24 @@
   "lessonId": "html-33-2",
   "caseSensitive": false,
   "content": {
-   "template": ".item {\n  {{1}}: 1 / 3;\n  grid-row: 1;\n}",
+   "template": ".grid {\n  display: {{1}};\n  grid-template-columns: 1fr 1fr;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "grid-column"
+      "grid"
      ],
-     "hint": "항목이 차지할 열을 정하는 속성"
+     "hint": "격자를 뜻하는 값"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"grid-column\"이에요. grid-column: 시작 선 / 끝 선 으로 항목이 차지할 열을 정합니다."
+  "explanation": "빈칸에 들어갈 답은 \"grid\"예요. display: grid 를 줘야 자식에게 그리드 배치 속성을 쓸 수 있습니다."
  },
  {
-  "id": "html-33-2-blank-2",
-  "type": "blank",
-  "title": "grid-row 빈칸",
-  "description": "항목이 첫 번째 행에 놓이도록 빈칸에 속성 이름을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-33-2",
-  "caseSensitive": false,
-  "content": {
-   "template": ".item {\n  grid-column: 1 / 3;\n  {{1}}: 1;\n}",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "grid-row"
-     ],
-     "hint": "항목이 차지할 행을 정하는 속성"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \"grid-row\"예요. grid-row 는 항목이 놓일 행(가로 줄)을 정합니다."
- },
- {
-  "id": "html-33-2-short-3",
+  "id": "html-33-2-short-2",
   "type": "short",
-  "title": "선 번호 구분 기호 쓰기",
-  "description": "grid-column 에서 시작 선 번호와 끝 선 번호를 구분하는 기호를 빈칸(___)에 쓰세요.",
+  "title": "행 위치 속성 쓰기",
+  "description": "자식이 놓일 행을 정하는 속성 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -1839,69 +1808,84 @@
   "lessonId": "html-33-2",
   "caseSensitive": false,
   "content": {
-   "code": ".item {\n  grid-column: 1 ___ 3;\n}",
+   "code": ".item {\n  ___: 2;\n  grid-column: 2;\n}",
    "answer": [
-    "/"
+    "grid-row"
    ]
   },
-  "explanation": "정답은 \"/\"예요. grid-column: 1 / 3 처럼 / 앞에는 시작 선, 뒤에는 끝 선 번호를 씁니다."
+  "explanation": "정답은 \"grid-row\"예요. grid-row 는 그리드에서 자식이 놓일 행 위치를 정합니다."
+ },
+ {
+  "id": "html-33-2-short-3",
+  "type": "short",
+  "title": "열 위치 속성 쓰기",
+  "description": "자식이 놓일 열을 정하는 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-33-2",
+  "caseSensitive": false,
+  "content": {
+   "code": ".item {\n  grid-row: 2;\n  ___: 2;\n}",
+   "answer": [
+    "grid-column"
+   ]
+  },
+  "explanation": "정답은 \"grid-column\"이에요. grid-column 은 그리드에서 자식이 놓일 열 위치를 정합니다."
  },
  {
   "id": "html-33-2-code-1",
   "type": "code",
-  "title": "grid-row 와 grid-column 으로 위치 지정하기",
-  "description": "style 요소에서 .grid 에 display: grid 와 grid-template-columns: 1fr 1fr 1fr 을 지정하고, .item 에 grid-column: 1 / 3 과 grid-row: 1 을 지정하세요. class=\"grid\" 인 div 안에 class=\"item\" 인 항목을 넣으세요.",
+  "title": "둘째 행 둘째 열에 놓기",
+  "description": "부모에 display: grid 를 주고 grid-template-columns 와 grid-template-rows 로 2열 2행을 정의하세요. 자식 상자에 grid-row: 2 와 grid-column: 2 를 지정하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-33-2",
   "content": {
-   "starter_code": "<!-- 3열 .grid 를 만들고 .item 에 grid-column 과 grid-row 를 지정하세요 -->\n",
+   "starter_code": "<!-- 2열 2행 그리드를 만들고 자식을 둘째 행·둘째 열에 놓으세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
-     "message": "<style> ... </style> 요소를 만들어요",
-     "flags": "i"
+     "pattern": "display\\s*:\\s*grid",
+     "message": "부모에 display: grid 를 지정해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "\\.grid\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
-     "message": ".grid 에 display: grid 를 지정해요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "grid-template-columns\\s*:\\s*(\\S+\\s+\\S+\\s*(;|})|repeat\\(\\s*2\\s*,)",
+     "message": "grid-template-columns 로 2열을 정의해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "\\.grid\\s*\\{[^}]*\\bgrid-template-columns\\s*:",
-     "message": ".grid 에 grid-template-columns 로 열을 정해요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "grid-template-rows\\s*:\\s*(\\S+\\s+\\S+\\s*(;|})|repeat\\(\\s*2\\s*,)",
+     "message": "grid-template-rows 로 2행을 정의해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "\\.item\\s*\\{[^}]*\\bgrid-column\\s*:\\s*1\\s*/\\s*3\\b",
-     "message": ".item 에 grid-column: 1 / 3 을 지정해요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "grid-row\\s*:\\s*2\\s*(;|})",
+     "message": "자식에 grid-row: 2 를 지정해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "\\.item\\s*\\{[^}]*\\bgrid-row\\s*:\\s*1\\b",
-     "message": ".item 에 grid-row: 1 을 지정해요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "grid-column\\s*:\\s*2\\s*(;|})",
+     "message": "자식에 grid-column: 2 를 지정해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?grid[\\\"'\\s>]",
-     "message": "class=\"grid\" 인 div 를 만들어요",
-     "flags": "i"
-    },
-    {
-     "pattern": "class\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?item[\\\"'\\s>]",
-     "message": "class=\"item\" 인 항목을 넣어요",
+     "pattern": "<div\\b[^>]*>\\s*<div\\b[^>]*>[\\s\\S]*</div>\\s*</div>",
+     "message": "부모 div 안에 자식 div 를 넣어요",
      "flags": "i"
     }
    ],
-   "solution": "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div>B</div>\n  <div>C</div>\n</div>"
+   "solution": "<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  grid-template-rows: 100px 100px;\n}\n.item {\n  grid-row: 2;\n  grid-column: 2;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n</div>"
   },
-  "explanation": "grid-column 과 grid-row 는 그리드 안 항목에 줍니다. 숫자는 칸을 나누는 선 번호이고, 부모가 display: grid 여야 동작해요.\n\n모범 답안:\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n.item {\n  grid-column: 1 / 3;\n  grid-row: 1;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div>B</div>\n  <div>C</div>\n</div>"
+  "explanation": "부모가 칸을 만들고, 자식은 grid-row 와 grid-column 의 번호로 원하는 칸에 들어갑니다.\n\n모범 답안:\n<style>\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  grid-template-rows: 100px 100px;\n}\n.item {\n  grid-row: 2;\n  grid-column: 2;\n}\n</style>\n<div class=\"grid\">\n  <div class=\"item\">A</div>\n</div>"
  },
  {
   "id": "html-33-3-mcq-1",
@@ -2742,8 +2726,8 @@
  {
   "id": "html-34-2-mcq-1",
   "type": "mcq",
-  "title": "헤더 배경과 정렬 개념",
-  "description": "헤더의 배경색을 정하는 속성과, 글자를 가운데로 정렬하는 속성이 바르게 짝지어진 것은 무엇일까요?",
+  "title": "헤더 가운데 정렬 개념",
+  "description": "헤더 안의 제목 글자를 가로 가운데에 놓는 속성은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2751,20 +2735,20 @@
   "lessonId": "html-34-2",
   "content": {
    "choices": [
-    "color / align",
-    "background / text-align",
-    "background / center",
-    "border / text-align"
+    "vertical-align",
+    "align-items",
+    "text-align",
+    "justify-self"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"background / text-align\"이에요. background 는 배경을, text-align 은 글자의 가로 정렬을 정합니다. color 는 글자색이에요."
+  "explanation": "정답은 \"text-align\"이에요. 블록 요소에 text-align: center 를 주면 안의 글자가 가로 가운데로 정렬됩니다."
  },
  {
   "id": "html-34-2-mcq-2",
   "type": "mcq",
-  "title": "헤더 배경 올바른 코드",
-  "description": "<header> 요소의 배경을 주황색 #ff6b35 로 만드는 올바른 코드는 무엇일까요?",
+  "title": "배경과 정렬 올바른 코드",
+  "description": "헤더에 배경색과 가운데 정렬을 함께 지정하는 올바른 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2772,20 +2756,20 @@
   "lessonId": "html-34-2",
   "content": {
    "choices": [
-    "<style>\nheader {\n  background: ff6b35;\n}\n</style>",
-    "<style>\nheader {\n  color: #ff6b35;\n}\n</style>",
-    "<style>\nheader {\n  background: #ff6b35;\n}\n</style>",
-    "<style>\n#header {\n  background: #ff6b35;\n}\n</style>"
+    "header { background-color: navy; text-align: middle; }",
+    "header { background-color: navy; text-align: center; }",
+    "header { background: navy, text-align: center; }",
+    "header { bg-color: navy; align: center; }"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 세 번째 코드예요. 색 코드는 # 를 꼭 붙이고, 배경은 background 로 정합니다. #header 는 id=\"header\" 인 요소를 고르므로 <header> 태그에는 적용되지 않아요."
+  "explanation": "정답은 두 번째 코드예요. 배경은 background-color, 정렬은 text-align: center 로 쓰고 선언 사이는 세미콜론으로 구분합니다."
  },
  {
   "id": "html-34-2-mcq-3",
   "type": "mcq",
-  "title": "헤더 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 헤더는 어떻게 보일까요?\n<style>\nheader {\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n}\n</style>\n<header>\n  <h1>Flavor Fiesta</h1>\n</header>",
+  "title": "제목 위치 결과",
+  "description": "다음 코드를 브라우저로 열면 제목은 어디에 보일까요?\n<style>\nheader { background-color: navy; color: white; text-align: center; }\n</style>\n<header><h1>내 블로그</h1></header>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2793,20 +2777,20 @@
   "lessonId": "html-34-2",
   "content": {
    "choices": [
-    "흰 배경 위에 주황색 글자로 보인다",
-    "주황색 테두리만 생기고 배경은 흰색이다",
-    "주황 배경 위에 흰 글자로 보이지만, 배경이 글자에 딱 붙어 여백이 없다",
-    "주황 배경 위에 흰 글자로 보이고, 둘레에 20px 여백이 있다"
+    "헤더 왼쪽",
+    "헤더 오른쪽",
+    "헤더 아래 바깥",
+    "헤더 가로 가운데"
    ],
    "answer": 3
   },
-  "explanation": "정답은 \"주황 배경 위에 흰 글자로 보이고, 둘레에 20px 여백이 있다\"예요. background 는 배경, color 는 글자색(안쪽 h1 에도 물려짐), padding 은 안쪽 여백을 만듭니다."
+  "explanation": "정답은 \"헤더 가로 가운데\"예요. header 의 text-align: center 가 안에 있는 h1 글자에 상속되어 가운데로 정렬됩니다."
  },
  {
   "id": "html-34-2-parsons-1",
   "type": "parsons",
   "title": "헤더 순서 맞추기 1",
-  "description": "header 규칙에서 배경 #ff6b35 를 먼저, 글자색 white 를 다음에 쓰도록 조각을 놓으세요.",
+  "description": "header 안에 h1 제목이 들어가도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2814,25 +2798,23 @@
   "lessonId": "html-34-2",
   "content": {
    "fragments": [
-    "  color: white;",
-    "header {",
-    "}",
-    "  background: #ff6b35;"
+    "</header>",
+    "  <h1>내 블로그</h1>",
+    "<header>"
    ],
    "answer_order": [
+    2,
     1,
-    3,
-    0,
-    2
+    0
    ]
   },
-  "explanation": "header 선택자로 <header> 요소를 고르고 { } 안에 배경과 글자색을 씁니다.\n\n올바른 순서:\n1) header {\n2)   background: #ff6b35;\n3)   color: white;\n4) }"
+  "explanation": "제목 h1 은 header 의 여는 태그와 닫는 태그 사이에 둡니다.\n\n올바른 순서:\n1) <header>\n2)   <h1>내 블로그</h1>\n3) </header>"
  },
  {
   "id": "html-34-2-parsons-2",
   "type": "parsons",
   "title": "헤더 순서 맞추기 2",
-  "description": "style 안에 header 규칙을 쓰고 배경 #ff6b35, 글자색 white, 안쪽 여백 20px 순서로 선언하도록 조각을 놓으세요.",
+  "description": "헤더에 배경색과 정렬을 지정하는 규칙이 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -2840,31 +2822,25 @@
   "lessonId": "html-34-2",
   "content": {
    "fragments": [
-    "<style>",
+    "  text-align: center;",
     "}",
-    "header {",
-    "  padding: 20px;",
-    "  color: white;",
-    "  background: #ff6b35;",
-    "</style>"
+    "  background-color: navy;",
+    "header {"
    ],
    "answer_order": [
-    0,
-    2,
-    5,
-    4,
     3,
-    1,
-    6
+    2,
+    0,
+    1
    ]
   },
-  "explanation": "padding 을 주면 배경이 글자에 딱 붙지 않고 넉넉해 보입니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background: #ff6b35;\n4)   color: white;\n5)   padding: 20px;\n6) }\n7) </style>"
+  "explanation": "선택자 블록 안에 배경색과 정렬을 선언합니다.\n\n올바른 순서:\n1) header {\n2)   background-color: navy;\n3)   text-align: center;\n4) }"
  },
  {
   "id": "html-34-2-parsons-3",
   "type": "parsons",
   "title": "헤더 순서 맞추기 3",
-  "description": "배경 #ff6b35, 안쪽 여백 20px, 가운데 정렬 순서로 header 규칙을 쓰고, 그 아래 \"Flavor Fiesta\" 제목이 든 header 를 두도록 조각을 놓으세요.",
+  "description": "대비되는 배경색과 글자색, 가운데 정렬을 갖춘 헤더가 되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -2872,85 +2848,33 @@
   "lessonId": "html-34-2",
   "content": {
    "fragments": [
-    "  padding: 20px;",
-    "}",
-    "<style>",
-    "<header><h1>Flavor Fiesta</h1></header>",
-    "  background: #ff6b35;",
+    "  background-color: navy;",
     "header {",
+    "<header><h1>내 블로그</h1></header>",
+    "  text-align: center;",
     "</style>",
-    "  text-align: center;"
+    "}",
+    "  color: white;",
+    "<style>"
    ],
    "answer_order": [
-    2,
-    5,
-    4,
-    0,
     7,
     1,
+    0,
     6,
-    3
+    3,
+    5,
+    4,
+    2
    ]
   },
-  "explanation": "text-align: center 는 header 안쪽 글자에도 물려져 제목이 가운데에 놓입니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background: #ff6b35;\n4)   padding: 20px;\n5)   text-align: center;\n6) }\n7) </style>\n8) <header><h1>Flavor Fiesta</h1></header>"
+  "explanation": "어두운 배경에는 밝은 글자색을 줘서 대비를 확보하고, 정렬은 header 에 지정합니다.\n\n올바른 순서:\n1) <style>\n2) header {\n3)   background-color: navy;\n4)   color: white;\n5)   text-align: center;\n6) }\n7) </style>\n8) <header><h1>내 블로그</h1></header>"
  },
  {
-  "id": "html-34-2-blank-1",
-  "type": "blank",
-  "title": "header 선택자 빈칸",
-  "description": "<header> 요소를 꾸미도록 빈칸에 선택자와 여는 중괄호를 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-34-2",
-  "caseSensitive": false,
-  "content": {
-   "template": "<style>\n{{1}}\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n}\n</style>",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "header {",
-      "header{"
-     ],
-     "hint": "header 요소 선택자와 여는 중괄호"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \"header {\"예요. 태그 이름으로 요소를 고르고 { 로 선언을 시작합니다."
- },
- {
-  "id": "html-34-2-blank-2",
-  "type": "blank",
-  "title": "배경 속성 빈칸",
-  "description": "헤더의 배경을 주황색 #ff6b35 로 지정하도록 빈칸에 속성 이름을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-34-2",
-  "caseSensitive": false,
-  "content": {
-   "template": "header {\n  {{1}}: #ff6b35;\n  color: white;\n  padding: 20px;\n}",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "background",
-      "background-color"
-     ],
-     "hint": "배경을 정하는 속성"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \"background\"예요. background(또는 background-color)로 요소의 배경색을 정합니다."
- },
- {
-  "id": "html-34-2-short-3",
+  "id": "html-34-2-short-1",
   "type": "short",
-  "title": "정렬 속성 이름 쓰기",
-  "description": "헤더 안 글자를 가운데로 정렬하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "title": "헤더 선택자 쓰기",
+  "description": "header 요소 전체를 고르는 선택자를 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2958,58 +2882,103 @@
   "lessonId": "html-34-2",
   "caseSensitive": false,
   "content": {
-   "code": "header {\n  background: #ff6b35;\n  color: white;\n  ___: center;\n}",
+   "code": "___ {\n  text-align: center;\n}",
    "answer": [
-    "text-align"
+    "header"
    ]
   },
-  "explanation": "정답은 \"text-align\"이에요. text-align: center 는 요소 안 글자를 가로 가운데로 정렬합니다."
+  "explanation": "정답은 \"header\"예요. 태그 이름을 그대로 쓰면 그 요소를 모두 선택합니다."
+ },
+ {
+  "id": "html-34-2-blank-2",
+  "type": "blank",
+  "title": "문자 정렬 빈칸",
+  "description": "헤더 글자를 가운데 정렬하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "header {\n  text-align: {{1}};\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "center"
+     ],
+     "hint": "가운데를 뜻하는 값"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"center\"예요. text-align: center 는 글자를 가로 가운데로 정렬합니다."
+ },
+ {
+  "id": "html-34-2-blank-3",
+  "type": "blank",
+  "title": "배경색 속성 빈칸",
+  "description": "헤더 배경색을 지정하도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-34-2",
+  "caseSensitive": false,
+  "content": {
+   "template": "header {\n  background-{{1}}: navy;\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "color"
+     ],
+     "hint": "색을 뜻하는 영어 단어"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"color\"예요. background-color 는 배경색을 정합니다."
  },
  {
   "id": "html-34-2-code-1",
   "type": "code",
-  "title": "헤더 영역 꾸미기",
-  "description": "style 요소에서 header 에 배경(background)을 #ff6b35, 글자색(color)을 white, 안쪽 여백(padding)을 20px 로 지정하고, 사이트 이름이 든 <header> 요소를 만드세요.",
+  "title": "가운데 정렬 헤더",
+  "description": "header 안에 h1 제목을 넣으세요. header 에 background-color 와 글자색(color)을 서로 대비되게 지정하고 text-align: center 를 적용하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-34-2",
   "content": {
-   "starter_code": "<!-- header 에 배경, 글자색, 안쪽 여백을 주고 header 요소를 만드세요 -->\n",
+   "starter_code": "<!-- header 에 h1 을 넣고 배경색·글자색·가운데 정렬을 지정하세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
-     "message": "<style> ... </style> 요소를 만들어요",
+     "pattern": "<header\\b[^>]*>[\\s\\S]*<h1\\b[^>]*>[\\s\\S]*</h1>[\\s\\S]*</header>",
+     "message": "header 안에 h1 제목을 넣어요",
      "flags": "i"
     },
     {
-     "pattern": "(^|[\\s,}])header\\s*\\{[^}]*\\bbackground(-color)?\\s*:\\s*#ff6b35\\b",
-     "message": "header 의 배경을 #ff6b35 로 지정해요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "header\\s*\\{[^}]*background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "header 에 배경색을 지정해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])header\\s*\\{([^}]*[\\s;])?color\\s*:\\s*(white|#fff|#ffffff)\\b",
-     "message": "header 의 글자색을 color: white 로 지정해요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "(^|[\\s;{])color\\s*:\\s*[^;}\\s]",
+     "message": "제목 글자색(color)을 지정해요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])header\\s*\\{[^}]*\\bpadding\\s*:\\s*20px\\b",
-     "message": "header 에 padding: 20px 을 지정해요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "<header\\b[^>]*>[\\s\\S]*</header>",
-     "message": "<header> ... </header> 요소를 만들어요",
-     "flags": "i"
+     "pattern": "header\\s*\\{[^}]*text-align\\s*:\\s*center",
+     "message": "header 에 text-align: center 를 지정해요",
+     "flags": "i",
+     "in": "style"
     }
    ],
-   "solution": "<style>\nheader {\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n  text-align: center;\n}\n</style>\n<header>\n  <h1>Flavor Fiesta</h1>\n</header>"
+   "solution": "<style>\nheader {\n  background-color: navy;\n  color: white;\n  text-align: center;\n}\n</style>\n<header>\n  <h1>내 블로그</h1>\n</header>"
   },
-  "explanation": "background 로 배경, color 로 글자색, padding 으로 안쪽 여백을 정하면 눈에 띄는 헤더가 됩니다.\n\n모범 답안:\n<style>\nheader {\n  background: #ff6b35;\n  color: white;\n  padding: 20px;\n  text-align: center;\n}\n</style>\n<header>\n  <h1>Flavor Fiesta</h1>\n</header>"
+  "explanation": "text-align 은 header 에 주면 안의 h1 에 상속됩니다. 배경과 글자색을 대비되게 해야 제목이 잘 읽혀요.\n\n모범 답안:\n<style>\nheader {\n  background-color: navy;\n  color: white;\n  text-align: center;\n}\n</style>\n<header>\n  <h1>내 블로그</h1>\n</header>"
  },
  {
   "id": "html-34-3-mcq-1",
@@ -4636,8 +4605,8 @@
  {
   "id": "html-35-5-mcq-1",
   "type": "mcq",
-  "title": "이미지 흐림 개념",
-  "description": "Hero 영역의 배경 이미지에 filter: blur(6px) 를 주는 까닭으로 알맞은 것은 무엇일까요?",
+  "title": "오버레이 위치 개념",
+  "description": "Hero 에서 반투명 오버레이는 배경 이미지와 제목 사이 어디에 놓일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4645,20 +4614,20 @@
   "lessonId": "html-35-5",
   "content": {
    "choices": [
-    "이미지 파일 크기를 줄이려고",
-    "이미지를 흐리게 해서 그 위에 올린 글자가 더 잘 보이게 하려고",
-    "이미지를 6px 만큼 옮기려고",
-    "이미지를 흑백으로 바꾸려고"
+    "배경 이미지 아래",
+    "제목 위",
+    "배경 이미지 위, 제목 아래",
+    "화면 밖"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"이미지를 흐리게 해서 그 위에 올린 글자가 더 잘 보이게 하려고\"예요. 배경이 복잡하면 글자가 묻히므로, 배경 이미지를 흐리게 하면 글자가 또렷하게 드러납니다."
+  "explanation": "정답은 \"배경 이미지 위, 제목 아래\"예요. 오버레이가 이미지를 덮어 어둡게 하고, 제목은 그 위에 올라와야 또렷하게 보입니다."
  },
  {
   "id": "html-35-5-mcq-2",
   "type": "mcq",
-  "title": "이미지 흐림 올바른 코드",
-  "description": "class=\"hero\" 안의 img 를 6px 만큼 흐리게 하는 올바른 코드는 무엇일까요?",
+  "title": "이미지에만 blur 올바른 코드",
+  "description": "제목은 선명하게 두고 배경 이미지 레이어만 흐리게 하는 올바른 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4666,20 +4635,20 @@
   "lessonId": "html-35-5",
   "content": {
    "choices": [
-    "<style>\n.hero img { blur: 6px; }\n</style>",
-    "<style>\n.hero img { filter: blur 6px; }\n</style>",
-    "<style>\n.hero img { filter: blur(6); }\n</style>",
-    "<style>\n.hero img { filter: blur(6px); }\n</style>"
+    ".hero { filter: blur(4px); }",
+    ".hero .bg { filter: blur(4px); }",
+    ".hero h1 { filter: blur(4px); }",
+    ".hero .bg { blur: 4px; }"
    ],
-   "answer": 3
+   "answer": 1
   },
-  "explanation": "정답은 네 번째 코드예요. 흐림은 filter 속성에 blur() 함수를 쓰고, 괄호 안에 px 같은 단위를 붙인 길이를 넣습니다."
+  "explanation": "정답은 두 번째 코드예요. .hero 전체에 filter 를 주면 제목까지 흐려지므로, 이미지 레이어(.bg)에만 filter: blur(4px) 를 줍니다."
  },
  {
   "id": "html-35-5-mcq-3",
   "type": "mcq",
-  "title": "이미지 흐림 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 무엇이 흐리게 보일까요?\n<style>\n.hero img { filter: blur(6px); }\n</style>\n<div class=\"hero\">\n  <img src=\"tacos.jpg\" alt=\"타코\">\n  <h1>Flavor Fiesta</h1>\n</div>",
+  "title": "오버레이 밝기 결과",
+  "description": "다음처럼 검은 반투명 오버레이를 켜면 배경 이미지의 밝기는 어떻게 보일까요?\n<style>\n.overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }\n</style>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4687,20 +4656,20 @@
   "lessonId": "html-35-5",
   "content": {
    "choices": [
-    "이미지만 흐리고 제목은 또렷하다",
-    "이미지와 제목이 모두 흐리다",
-    "제목만 흐리고 이미지는 또렷하다",
-    "아무것도 흐려지지 않는다"
+    "더 밝아진다",
+    "변화가 없다",
+    "완전히 검게 가려진다",
+    "더 어두워진다"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 \"이미지만 흐리고 제목은 또렷하다\"예요. .hero img 는 .hero 안의 img 만 고르므로 h1 에는 filter 가 적용되지 않습니다."
+  "explanation": "정답은 \"더 어두워진다\"예요. 알파 0.5 인 검정이 이미지를 반쯤 덮어 어둡게 하지만 완전히 가리지는 않습니다."
  },
  {
   "id": "html-35-5-parsons-1",
   "type": "parsons",
-  "title": "이미지 흐림 순서 맞추기 1",
-  "description": ".hero 안의 img 를 6px 흐리게 만드는 규칙이 되도록 조각을 놓으세요.",
+  "title": "블러 Hero 순서 맞추기 1",
+  "description": "Hero 안에 이미지 레이어, 오버레이, 제목이 차례로 들어가도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4708,23 +4677,27 @@
   "lessonId": "html-35-5",
   "content": {
    "fragments": [
-    "  filter: blur(6px);",
-    "}",
-    ".hero img {"
+    "  <div class=\"overlay\"></div>",
+    "  <h1>환영합니다</h1>",
+    "<section class=\"hero\">",
+    "  <div class=\"bg\"></div>",
+    "</section>"
    ],
    "answer_order": [
     2,
+    3,
     0,
-    1
+    1,
+    4
    ]
   },
-  "explanation": ".hero img 는 .hero 안에 있는 img 를 고르는 선택자입니다.\n\n올바른 순서:\n1) .hero img {\n2)   filter: blur(6px);\n3) }"
+  "explanation": "뒤에 깔릴 이미지 레이어를 먼저, 그 위에 오버레이, 마지막에 제목을 둡니다.\n\n올바른 순서:\n1) <section class=\"hero\">\n2)   <div class=\"bg\"></div>\n3)   <div class=\"overlay\"></div>\n4)   <h1>환영합니다</h1>\n5) </section>"
  },
  {
   "id": "html-35-5-parsons-2",
   "type": "parsons",
-  "title": "이미지 흐림 순서 맞추기 2",
-  "description": "흐림 규칙을 style 에 쓰고, 그 아래 class=\"hero\" 인 div 안에 타코 이미지를 넣도록 조각을 놓으세요.",
+  "title": "블러 Hero 순서 맞추기 2",
+  "description": "이미지 레이어가 Hero 를 가득 채우고 흐려지도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4732,29 +4705,31 @@
   "lessonId": "html-35-5",
   "content": {
    "fragments": [
-    "<style>",
-    "<div class=\"hero\">",
-    ".hero img { filter: blur(6px); }",
-    "</div>",
-    "</style>",
-    "  <img src=\"tacos.jpg\" alt=\"타코\">"
+    "  background-image: url(\"bg.jpg\");",
+    "  position: absolute;",
+    "  inset: 0;",
+    "  background-size: cover;",
+    "  filter: blur(4px);",
+    ".hero .bg {",
+    "}"
    ],
    "answer_order": [
-    0,
-    2,
-    4,
-    1,
     5,
-    3
+    1,
+    2,
+    0,
+    3,
+    4,
+    6
    ]
   },
-  "explanation": "이미지가 .hero 안에 있어야 .hero img 규칙이 적용됩니다.\n\n올바른 순서:\n1) <style>\n2) .hero img { filter: blur(6px); }\n3) </style>\n4) <div class=\"hero\">\n5)   <img src=\"tacos.jpg\" alt=\"타코\">\n6) </div>"
+  "explanation": "position: absolute 와 inset: 0 으로 영역을 채우고, 이 레이어에만 filter: blur 를 줍니다.\n\n올바른 순서:\n1) .hero .bg {\n2)   position: absolute;\n3)   inset: 0;\n4)   background-image: url(\"bg.jpg\");\n5)   background-size: cover;\n6)   filter: blur(4px);\n7) }"
  },
  {
   "id": "html-35-5-parsons-3",
   "type": "parsons",
-  "title": "이미지 흐림 순서 맞추기 3",
-  "description": ".hero img 를 6px 흐리게 하는 규칙을 여러 줄로 쓰고, hero div 안에 이미지를 먼저, 제목 \"Flavor Fiesta\" 를 다음에 넣도록 조각을 놓으세요.",
+  "title": "블러 Hero 순서 맞추기 3",
+  "description": "배경, 어두운 오버레이, 제목이 아래에서 위로 겹치도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -4762,35 +4737,29 @@
   "lessonId": "html-35-5",
   "content": {
    "fragments": [
-    "  filter: blur(6px);",
-    "</div>",
     "</style>",
-    "  <img src=\"tacos.jpg\" alt=\"타코\">",
-    "  <h1>Flavor Fiesta</h1>",
+    ".hero { position: relative; }",
+    ".overlay { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.5); }",
     "<style>",
-    "<div class=\"hero\">",
-    ".hero img {",
-    "}"
+    ".bg { position: absolute; inset: 0; z-index: 0; filter: blur(4px); }",
+    "h1 { position: relative; z-index: 2; color: white; }"
    ],
    "answer_order": [
-    5,
-    7,
-    0,
-    8,
-    2,
-    6,
     3,
+    1,
     4,
-    1
+    2,
+    5,
+    0
    ]
   },
-  "explanation": "흐림은 img 에만 주고 제목에는 주지 않아야 글자가 또렷하게 보입니다.\n\n올바른 순서:\n1) <style>\n2) .hero img {\n3)   filter: blur(6px);\n4) }\n5) </style>\n6) <div class=\"hero\">\n7)   <img src=\"tacos.jpg\" alt=\"타코\">\n8)   <h1>Flavor Fiesta</h1>\n9) </div>"
+  "explanation": "z-index 가 클수록 위에 놓입니다. 배경 0, 오버레이 1, 제목 2 순서로 겹쳐요.\n\n올바른 순서:\n1) <style>\n2) .hero { position: relative; }\n3) .bg { position: absolute; inset: 0; z-index: 0; filter: blur(4px); }\n4) .overlay { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.5); }\n5) h1 { position: relative; z-index: 2; color: white; }\n6) </style>"
  },
  {
   "id": "html-35-5-blank-1",
   "type": "blank",
-  "title": "filter: blur 빈칸",
-  "description": ".hero 안의 이미지를 6px 흐리게 만들도록 빈칸을 채우세요.",
+  "title": "흐림 빈칸",
+  "description": "이미지 레이어를 4px 만큼 흐리게 하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -4798,25 +4767,24 @@
   "lessonId": "html-35-5",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n.hero img {\n  {{1}}(6px);\n}\n</style>",
+   "template": ".bg {\n  filter: {{1}}(4px);\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "filter: blur",
-      "filter:blur"
+      "blur"
      ],
-     "hint": "filter 속성과 흐림 함수 이름"
+     "hint": "흐리게 하는 필터 함수"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"filter: blur\"예요. filter: blur(6px) 는 요소를 6px 만큼 흐리게 합니다."
+  "explanation": "빈칸에 들어갈 답은 \"blur\"예요. filter: blur(4px) 는 요소를 4px 만큼 흐리게 만듭니다."
  },
  {
   "id": "html-35-5-short-2",
   "type": "short",
-  "title": "흐림 적용 개수 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 흐림(blur) 효과가 적용되는 요소는 몇 개일까요? 숫자로 쓰세요.",
+  "title": "반투명 알파 값 범위",
+  "description": "반투명 검정 오버레이를 만들 때 rgba 의 마지막 값(알파)은 어떤 범위일까요? 완전 투명과 완전 불투명은 빼고 \"최소~최대\" 형태로 쓰세요. (예: 1~2)",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4824,19 +4792,23 @@
   "lessonId": "html-35-5",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\n.hero img { filter: blur(6px); }\n</style>\n<div class=\"hero\">\n  <img src=\"taco.jpg\" alt=\"타코\">\n  <img src=\"nacho.jpg\" alt=\"나초\">\n  <h1>오늘의 메뉴</h1>\n</div>\n<img src=\"logo.png\" alt=\"로고\">",
+   "code": ".overlay {\n  background: rgba(0, 0, 0, ___);\n}",
    "answer": [
-    "2",
-    "2개"
+    "0~1",
+    "0 ~ 1",
+    "0-1",
+    "0 - 1",
+    "0과 1 사이",
+    "0 초과 1 미만"
    ]
   },
-  "explanation": "정답은 \"2\"예요. .hero 안에 있는 img 두 개만 해당하고, h1 과 .hero 밖의 로고 이미지는 흐려지지 않습니다."
+  "explanation": "정답은 \"0~1\"이에요. 알파는 0(완전 투명)부터 1(완전 불투명)까지이므로, 반투명은 0 과 1 사이 값(예: 0.5)을 씁니다."
  },
  {
   "id": "html-35-5-short-3",
   "type": "short",
-  "title": "filter 속성 이름 쓰기",
-  "description": "이미지에 흐림 같은 시각 효과를 주는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
+  "title": "겹침 순서 속성 쓰기",
+  "description": "겹친 요소의 위아래 순서를 정하는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4844,55 +4816,58 @@
   "lessonId": "html-35-5",
   "caseSensitive": false,
   "content": {
-   "code": ".hero img {\n  ___: blur(6px);\n}",
+   "code": "h1 {\n  position: relative;\n  ___: 2;\n}",
    "answer": [
-    "filter"
+    "z-index"
    ]
   },
-  "explanation": "정답은 \"filter\"예요. filter 속성에 blur() 같은 함수를 넣어 요소에 시각 효과를 줍니다."
+  "explanation": "정답은 \"z-index\"예요. z-index 값이 클수록 다른 요소보다 위에 보입니다."
  },
  {
   "id": "html-35-5-code-1",
   "type": "code",
-  "title": "Hero 이미지 흐리게 하기",
-  "description": "style 요소에서 .hero img 선택자로 filter: blur(6px) 를 지정하세요. 그리고 class=\"hero\" 인 div 안에 <img> 와 제목 <h1> 을 넣으세요.",
+  "title": "흐린 배경 Hero 만들기",
+  "description": "Hero(section) 안에 배경 이미지 레이어, 반투명 검은 오버레이(rgba), 흰 제목(h1)을 겹쳐 배치하세요. 이미지 레이어에만 filter: blur(4px) 를 지정하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-35-5",
   "content": {
-   "starter_code": "<!-- .hero img 에 filter: blur(6px) 를 주고 hero 영역을 만드세요 -->\n",
+   "starter_code": "<!-- Hero 에 이미지 레이어, 오버레이, 흰 제목을 겹치고 이미지에만 blur 를 주세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
-     "message": "<style> ... </style> 요소를 만들어요",
-     "flags": "i"
-    },
-    {
-     "pattern": "\\.hero\\s+img\\s*\\{[^}]*\\bfilter\\s*:\\s*blur\\(\\s*6px\\s*\\)",
-     "message": ".hero img 에 filter: blur(6px) 를 지정해요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\\\"']?([^\\\"'>]*\\s)?hero[\\\"'\\s>]",
-     "message": "class=\"hero\" 인 div 를 만들어요",
-     "flags": "i"
-    },
-    {
-     "pattern": "<img\\b[^>]*>",
-     "message": "<img> 요소를 넣어요",
-     "flags": "i"
-    },
-    {
      "pattern": "<h1\\b[^>]*>[\\s\\S]*</h1>",
-     "message": "<h1> 제목을 넣어요",
+     "message": "제목 h1 을 넣어요",
      "flags": "i"
+    },
+    {
+     "pattern": "filter\\s*:\\s*blur\\(\\s*4px\\s*\\)",
+     "message": "이미지 레이어에 filter: blur(4px) 를 지정해요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "background-image\\s*:\\s*url\\(|background\\s*:[^;}]*url\\(",
+     "message": "이미지 레이어에 배경 이미지를 지정해요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "rgba\\(\\s*0\\s*,\\s*0\\s*,\\s*0\\s*,\\s*0?\\.\\d+\\s*\\)",
+     "message": "오버레이에 rgba(0, 0, 0, 0.5) 같은 반투명 검정을 지정해요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "h1\\s*\\{[^}]*color\\s*:\\s*(white|#fff\\b|#ffffff)",
+     "message": "제목을 흰색으로 지정해요",
+     "flags": "i",
+     "in": "style"
     }
    ],
-   "solution": "<style>\n.hero img {\n  width: 100%;\n  filter: blur(6px);\n}\n</style>\n<div class=\"hero\">\n  <img src=\"tacos.jpg\" alt=\"타코\">\n  <h1>Flavor Fiesta</h1>\n</div>"
+   "solution": "<style>\n.hero { position: relative; height: 300px; overflow: hidden; }\n.bg {\n  position: absolute;\n  inset: 0;\n  background-image: url(\"bg.jpg\");\n  background-size: cover;\n  filter: blur(4px);\n}\n.overlay {\n  position: absolute;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.5);\n}\nh1 {\n  position: relative;\n  color: white;\n}\n</style>\n<section class=\"hero\">\n  <div class=\"bg\"></div>\n  <div class=\"overlay\"></div>\n  <h1>환영합니다</h1>\n</section>"
   },
-  "explanation": "filter: blur() 는 요소를 흐리게 만듭니다. 배경 이미지만 흐리게 하면 그 위의 글자가 또렷하게 드러납니다.\n\n모범 답안:\n<style>\n.hero img {\n  width: 100%;\n  filter: blur(6px);\n}\n</style>\n<div class=\"hero\">\n  <img src=\"tacos.jpg\" alt=\"타코\">\n  <h1>Flavor Fiesta</h1>\n</div>"
+  "explanation": "filter 는 그 요소와 자식 전체에 적용되므로, 이미지를 별도 레이어로 분리해 그 레이어에만 blur 를 줘야 제목이 선명하게 남습니다.\n\n모범 답안:\n<style>\n.hero { position: relative; height: 300px; overflow: hidden; }\n.bg {\n  position: absolute;\n  inset: 0;\n  background-image: url(\"bg.jpg\");\n  background-size: cover;\n  filter: blur(4px);\n}\n.overlay {\n  position: absolute;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.5);\n}\nh1 {\n  position: relative;\n  color: white;\n}\n</style>\n<section class=\"hero\">\n  <div class=\"bg\"></div>\n  <div class=\"overlay\"></div>\n  <h1>환영합니다</h1>\n</section>"
  }
 ]
