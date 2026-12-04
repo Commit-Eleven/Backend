@@ -2,8 +2,8 @@
  {
   "id": "html-41-1-mcq-1",
   "type": "mcq",
-  "title": "홀리 그레일 레이아웃 개념",
-  "description": "홀리 그레일 레이아웃에서 헤더와 푸터 사이의 본문 부분은 어떤 모양일까요?",
+  "title": "헤더·푸터 열 수 개념",
+  "description": "3단 홀리 그레일 그리드에서 헤더와 푸터는 각각 몇 열을 차지할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -11,20 +11,20 @@
   "lessonId": "html-41-1",
   "content": {
    "choices": [
-    "콘텐츠가 위에서 아래로 한 줄씩 쌓인 1단",
-    "좌측 사이드, 중앙 콘텐츠, 우측 사이드가 나란히 놓인 3단",
-    "화면을 정확히 반으로 나눈 2단",
-    "같은 크기의 카드가 여러 줄로 반복되는 격자"
+    "둘 다 1열",
+    "헤더 3열, 푸터 1열",
+    "둘 다 3열 전체",
+    "둘 다 2열"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"좌측 사이드, 중앙 콘텐츠, 우측 사이드가 나란히 놓인 3단\"이에요. 홀리 그레일은 위에 헤더, 아래에 푸터, 가운데에 사이드-본문-사이드 3단이 있는 대표적인 레이아웃입니다."
+  "explanation": "정답은 \"둘 다 3열 전체\"예요. 헤더와 푸터는 가운데 3단 위아래에서 전체 너비를 가로지릅니다."
  },
  {
   "id": "html-41-1-mcq-2",
   "type": "mcq",
-  "title": "홀리 그레일 레이아웃 올바른 코드",
-  "description": "양쪽 사이드는 200px, 가운데 열은 남은 폭을 모두 차지하는 3단 grid 를 만드는 올바른 코드는 무엇일까요?",
+  "title": "전체 열 가로지르기 올바른 코드",
+  "description": "헤더와 푸터가 모든 열을 가로지르게 하는 올바른 배치 규칙은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -32,20 +32,20 @@
   "lessonId": "html-41-1",
   "content": {
    "choices": [
-    "<style>\n.page {\n  display: grid;\n  grid-template-columns: 200px, 1fr, 200px;\n}\n</style>",
-    "<style>\n.page {\n  display: flex;\n  grid-template-columns: 200px 1fr 200px;\n}\n</style>",
-    "<style>\n.page {\n  display: grid;\n  grid-template-rows: 200px 1fr 200px;\n}\n</style>",
-    "<style>\n.page {\n  display: grid;\n  grid-template-columns: 200px 1fr 200px;\n}\n</style>"
+    "header, footer { grid-column: 1; }",
+    "header, footer { grid-row: 1 / -1; }",
+    "header, footer { grid-column: 1 - 3; }",
+    "header, footer { grid-column: 1 / -1; }"
    ],
    "answer": 3
   },
-  "explanation": "정답은 마지막 코드예요. display: grid 로 격자를 만들고 grid-template-columns 에 열 너비를 쉼표 없이 띄어 씁니다. 1fr 은 남은 공간을 차지해요. display: flex 에서는 grid-template-columns 가 적용되지 않고, grid-template-rows 는 열이 아니라 행을 만듭니다."
+  "explanation": "정답은 마지막 코드예요. 1 / -1 은 첫 번째 선부터 마지막 선까지라서 열 개수와 상관없이 모든 열을 차지합니다."
  },
  {
   "id": "html-41-1-mcq-3",
   "type": "mcq",
-  "title": "홀리 그레일 레이아웃 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 다섯 요소는 어떻게 배치될까요?\n<style>\n.page {\n  display: grid;\n  grid-template-columns: 200px 1fr 200px;\n}\nheader, footer {\n  grid-column: 1 / 4;\n}\n</style>\n<div class=\"page\">\n  <header>헤더</header>\n  <nav>왼쪽</nav>\n  <main>본문</main>\n  <aside>오른쪽</aside>\n  <footer>푸터</footer>\n</div>",
+  "title": "가운데 행 결과",
+  "description": "다음 홀리 그레일 레이아웃을 브라우저로 열면 가운데 행에 나란히 놓이는 요소는 무엇일까요?\n<style>\nbody { display: grid; grid-template-columns: 150px 1fr 150px; }\nheader, footer { grid-column: 1 / -1; }\n</style>\n<header>헤더</header>\n<nav>왼쪽</nav>\n<main>본문</main>\n<aside>오른쪽</aside>\n<footer>푸터</footer>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -53,20 +53,20 @@
   "lessonId": "html-41-1",
   "content": {
    "choices": [
-    "맨 위에 헤더 한 줄, 그 아래 왼쪽·본문·오른쪽 3칸, 맨 아래에 푸터 한 줄",
-    "다섯 요소가 모두 한 줄에 나란히 놓인다",
-    "다섯 요소가 위에서 아래로 한 줄에 하나씩 쌓인다",
-    "헤더·왼쪽·본문이 첫 줄, 오른쪽·푸터가 둘째 줄에 놓인다"
+    "nav, main, aside",
+    "header, main, footer",
+    "nav, main",
+    "main 만"
    ],
    "answer": 0
   },
-  "explanation": "정답은 \"맨 위에 헤더 한 줄, 그 아래 왼쪽·본문·오른쪽 3칸, 맨 아래에 푸터 한 줄\"이에요. grid-column: 1 / 4 는 1번 선부터 4번 선까지, 즉 세 칸을 모두 차지하게 해요. 그래서 헤더와 푸터는 한 줄 전체를 쓰고, 나머지 세 요소가 3단으로 놓입니다."
+  "explanation": "정답은 \"nav, main, aside\"예요. 헤더가 첫 행 전체를 차지하고, 다음 세 요소가 각 열에 하나씩 들어가 가운데 행을 이룹니다."
  },
  {
   "id": "html-41-1-parsons-1",
   "type": "parsons",
-  "title": "홀리 그레일 레이아웃 순서 맞추기 1",
-  "description": ".page 를 grid 로 만들고(display: grid 를 먼저), 열을 200px 1fr 200px 로 나누는 규칙이 되도록 조각을 놓으세요.",
+  "title": "홀리 그레일 순서 맞추기 1",
+  "description": "헤더, 왼쪽 영역, 본문, 오른쪽 영역, 푸터 순서로 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -74,25 +74,27 @@
   "lessonId": "html-41-1",
   "content": {
    "fragments": [
-    "  grid-template-columns: 200px 1fr 200px;",
-    "}",
-    ".page {",
-    "  display: grid;"
+    "<main>본문</main>",
+    "<footer>푸터</footer>",
+    "<header>헤더</header>",
+    "<aside>오른쪽</aside>",
+    "<nav>왼쪽</nav>"
    ],
    "answer_order": [
     2,
-    3,
+    4,
     0,
+    3,
     1
    ]
   },
-  "explanation": "display: grid 로 격자를 만들고, grid-template-columns 로 왼쪽 200px, 가운데 1fr, 오른쪽 200px 열을 정합니다.\n\n올바른 순서:\n1) .page {\n2)   display: grid;\n3)   grid-template-columns: 200px 1fr 200px;\n4) }"
+  "explanation": "그리드는 HTML 순서대로 칸을 채우므로 헤더-왼쪽-본문-오른쪽-푸터 순으로 씁니다.\n\n올바른 순서:\n1) <header>헤더</header>\n2) <nav>왼쪽</nav>\n3) <main>본문</main>\n4) <aside>오른쪽</aside>\n5) <footer>푸터</footer>"
  },
  {
   "id": "html-41-1-parsons-2",
   "type": "parsons",
-  "title": "홀리 그레일 레이아웃 순서 맞추기 2",
-  "description": "style 로 3단 grid 를 정한 뒤, 왼쪽에 \"왼쪽 메뉴\", 가운데에 \"본문\", 오른쪽에 \"오른쪽 광고\" 가 놓이는 .page 를 만들도록 조각을 놓으세요.",
+  "title": "홀리 그레일 순서 맞추기 2",
+  "description": "그리드 부모에 3열 템플릿을 선언하는 규칙이 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -100,12 +102,38 @@
   "lessonId": "html-41-1",
   "content": {
    "fragments": [
-    "  <main>본문</main>",
-    "</div>",
-    "<div class=\"page\">",
-    "  <aside>오른쪽 광고</aside>",
-    "<style>.page { display: grid; grid-template-columns: 200px 1fr 200px; }</style>",
-    "  <nav>왼쪽 메뉴</nav>"
+    "  display: grid;",
+    "}",
+    "  grid-template-columns: 150px 1fr 150px;",
+    ".page {"
+   ],
+   "answer_order": [
+    3,
+    0,
+    2,
+    1
+   ]
+  },
+  "explanation": "display: grid 를 선언하고 양옆 고정, 가운데 1fr 인 3열을 만듭니다.\n\n올바른 순서:\n1) .page {\n2)   display: grid;\n3)   grid-template-columns: 150px 1fr 150px;\n4) }"
+ },
+ {
+  "id": "html-41-1-parsons-3",
+  "type": "parsons",
+  "title": "홀리 그레일 순서 맞추기 3",
+  "description": "헤더와 푸터를 전체 열로 확장하는 규칙까지 들어가도록 조각을 놓으세요.",
+  "reward": 40,
+  "difficulty": 3,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-41-1",
+  "content": {
+   "fragments": [
+    "  grid-column: 1 / -1;",
+    "</style>",
+    ".page { display: grid; grid-template-columns: 150px 1fr 150px; }",
+    "}",
+    "<style>",
+    "header, footer {"
    ],
    "answer_order": [
     4,
@@ -116,49 +144,13 @@
     1
    ]
   },
-  "explanation": "grid 안의 자식은 쓴 순서대로 왼쪽 칸부터 채워집니다. 그래서 nav, main, aside 순서로 쓰면 왼쪽-가운데-오른쪽 3단이 됩니다.\n\n올바른 순서:\n1) <style>.page { display: grid; grid-template-columns: 200px 1fr 200px; }</style>\n2) <div class=\"page\">\n3)   <nav>왼쪽 메뉴</nav>\n4)   <main>본문</main>\n5)   <aside>오른쪽 광고</aside>\n6) </div>"
- },
- {
-  "id": "html-41-1-parsons-3",
-  "type": "parsons",
-  "title": "홀리 그레일 레이아웃 순서 맞추기 3",
-  "description": "style 에 3단 grid 규칙을 먼저, header 와 footer 가 세 칸을 모두 차지하는 규칙을 다음에 쓰고, 헤더-3단 본문-푸터 순서의 .page 를 만들도록 조각을 놓으세요.",
-  "reward": 40,
-  "difficulty": 3,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-41-1",
-  "content": {
-   "fragments": [
-    "  <nav>왼쪽</nav><main>본문</main><aside>오른쪽</aside>",
-    "</style>",
-    "  <header>헤더</header>",
-    ".page { display: grid; grid-template-columns: 200px 1fr 200px; }",
-    "</div>",
-    "<style>",
-    "  <footer>푸터</footer>",
-    "<div class=\"page\">",
-    "header, footer { grid-column: 1 / 4; }"
-   ],
-   "answer_order": [
-    5,
-    3,
-    8,
-    1,
-    7,
-    2,
-    0,
-    6,
-    4
-   ]
-  },
-  "explanation": "grid-column: 1 / 4 로 헤더와 푸터가 한 줄 전체를 쓰게 하면, 그 사이의 nav, main, aside 가 3단 본문이 됩니다.\n\n올바른 순서:\n1) <style>\n2) .page { display: grid; grid-template-columns: 200px 1fr 200px; }\n3) header, footer { grid-column: 1 / 4; }\n4) </style>\n5) <div class=\"page\">\n6)   <header>헤더</header>\n7)   <nav>왼쪽</nav><main>본문</main><aside>오른쪽</aside>\n8)   <footer>푸터</footer>\n9) </div>"
+  "explanation": "3열 템플릿 뒤에 header, footer 가 1 / -1 로 모든 열을 차지하도록 지정합니다.\n\n올바른 순서:\n1) <style>\n2) .page { display: grid; grid-template-columns: 150px 1fr 150px; }\n3) header, footer {\n4)   grid-column: 1 / -1;\n5) }\n6) </style>"
  },
  {
   "id": "html-41-1-blank-1",
   "type": "blank",
-  "title": "열 나누기 속성 빈칸",
-  "description": ".page 의 열을 200px, 1fr, 200px 로 나누도록 빈칸을 채우세요.",
+  "title": "전체 열 빈칸",
+  "description": "마지막 선까지 이어져 모든 열을 차지하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -166,50 +158,25 @@
   "lessonId": "html-41-1",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n.page {\n  display: grid;\n  {{1}}: 200px 1fr 200px;\n}\n</style>",
+   "template": "header {\n  grid-column: 1 / {{1}};\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "grid-template-columns"
+      "-1",
+      "4"
      ],
-     "hint": "grid 의 열 너비를 정하는 속성"
+     "hint": "끝에서 첫 번째 선"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"grid-template-columns\"예요. 이 속성에 열 너비를 차례로 적으면 그 수만큼 열이 생깁니다."
+  "explanation": "빈칸에 들어갈 답은 \"-1\"이에요. -1 은 마지막 그리드 선을 뜻해 1 / -1 이면 모든 열을 가로지릅니다."
  },
  {
-  "id": "html-41-1-blank-2",
-  "type": "blank",
-  "title": "grid 컨테이너 빈칸",
-  "description": ".page 가 grid 레이아웃이 되도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-41-1",
-  "caseSensitive": false,
-  "content": {
-   "template": "<style>\n.page {\n  {{1}};\n  grid-template-columns: 200px 1fr 200px;\n}\n</style>",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "display: grid",
-      "display:grid"
-     ],
-     "hint": "요소를 grid 컨테이너로 만드는 선언"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \"display: grid\"예요. display: grid 를 줘야 grid-template-columns 같은 grid 속성이 적용됩니다."
- },
- {
-  "id": "html-41-1-short-3",
+  "id": "html-41-1-short-2",
   "type": "short",
-  "title": "남은 공간 단위 쓰기",
-  "description": "가운데 열이 양쪽 200px 를 빼고 남은 공간을 모두 차지하도록, 빈칸(___)에 들어갈 grid 단위를 쓰세요.",
+  "title": "열 정의 속성 쓰기",
+  "description": "그리드의 열 개수와 너비를 정의하는 속성 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -217,69 +184,78 @@
   "lessonId": "html-41-1",
   "caseSensitive": false,
   "content": {
-   "code": ".page {\n  display: grid;\n  grid-template-columns: 200px 1___ 200px;\n}",
+   "code": ".page {\n  display: grid;\n  ___: 150px 1fr 150px;\n}",
    "answer": [
-    "fr"
+    "grid-template-columns"
    ]
   },
-  "explanation": "정답은 \"fr\"이에요. fr 은 grid 에서 남은 공간을 나눠 갖는 단위라서 1fr 인 가운데 열이 남은 폭을 모두 차지합니다."
+  "explanation": "정답은 \"grid-template-columns\"예요. 값을 공백으로 나열한 개수만큼 열이 생깁니다."
+ },
+ {
+  "id": "html-41-1-short-3",
+  "type": "short",
+  "title": "본문 시맨틱 요소 쓰기",
+  "description": "페이지의 가운데 핵심 본문을 담는 시맨틱 요소 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-41-1",
+  "caseSensitive": false,
+  "content": {
+   "code": "<nav>왼쪽</nav>\n<___>본문</___>\n<aside>오른쪽</aside>",
+   "answer": [
+    "main"
+   ]
+  },
+  "explanation": "정답은 \"main\"이에요. main 은 페이지의 핵심 본문 내용을 나타내는 시맨틱 요소입니다."
  },
  {
   "id": "html-41-1-code-1",
   "type": "code",
-  "title": "grid 로 홀리 그레일 만들기",
-  "description": "style 요소에서 .page 를 display: grid 로 만들고 grid-template-columns 를 200px 1fr 200px 로 지정하세요. header 와 footer 에는 grid-column: 1 / 4 (또는 1 / -1)를 주어 세 칸을 모두 차지하게 하세요. HTML 에는 class=\"page\" 인 div 안에 header, nav, main, aside, footer 를 차례로 넣으세요.",
+  "title": "홀리 그레일 레이아웃",
+  "description": "부모에 display: grid 와 grid-template-columns 로 3열을 만드세요. header, nav(또는 aside), main, aside, footer 를 넣고 header 와 footer 에 grid-column: 1 / -1 을 지정하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-41-1",
   "content": {
-   "starter_code": "<!-- .page 를 grid 로 만들고 헤더, 3단 본문, 푸터를 배치하세요 -->\n",
+   "starter_code": "<!-- Grid 로 헤더·푸터와 가운데 3단 레이아웃을 만드세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "pattern": "display\\s*:\\s*grid",
+     "message": "부모에 display: grid 를 지정해요",
      "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
+     "in": "style"
     },
     {
-     "pattern": "\\.page\\s*\\{[^}]*\\bdisplay\\s*:\\s*grid\\b",
+     "pattern": "grid-template-columns\\s*:\\s*(\\S+\\s+\\S+\\s+\\S+\\s*(;|})|repeat\\(\\s*3\\s*,)",
+     "message": "grid-template-columns 로 3열을 정의해요",
      "flags": "i",
-     "in": "style",
-     "message": ".page 에 display: grid 를 지정해요"
+     "in": "style"
     },
     {
-     "pattern": "\\.page\\s*\\{[^}]*\\bgrid-template-columns\\s*:\\s*200px\\s+1fr\\s+200px\\b",
-     "flags": "i",
-     "in": "style",
-     "message": ".page 의 grid-template-columns 를 200px 1fr 200px 로 지정해요"
+     "pattern": "<header\\b[^>]*>[\\s\\S]*</header>[\\s\\S]*<(nav|aside)\\b[^>]*>[\\s\\S]*<main\\b[^>]*>[\\s\\S]*</main>[\\s\\S]*<aside\\b[^>]*>[\\s\\S]*</aside>[\\s\\S]*<footer\\b[^>]*>[\\s\\S]*</footer>",
+     "message": "header, 왼쪽 영역, main, aside, footer 를 차례로 넣어요",
+     "flags": "i"
     },
     {
-     "pattern": "(^|[\\s,}])header\\b[^{}]*\\{[^}]*\\bgrid-column\\s*:\\s*(1\\s*/\\s*(4|-1)|span\\s+3)\\b",
+     "pattern": "header[^{]*\\{[^}]*grid-column\\s*:\\s*1\\s*/\\s*-1",
+     "message": "header 에 grid-column: 1 / -1 을 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": "header 에 grid-column: 1 / 4 를 지정해 세 칸을 모두 차지하게 해요"
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])footer\\b[^{}]*\\{[^}]*\\bgrid-column\\s*:\\s*(1\\s*/\\s*(4|-1)|span\\s+3)\\b",
+     "pattern": "footer[^{]*\\{[^}]*grid-column\\s*:\\s*1\\s*/\\s*-1|footer\\s*,[^{]*\\{[^}]*grid-column\\s*:\\s*1\\s*/\\s*-1",
+     "message": "footer 에 grid-column: 1 / -1 을 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": "footer 에 grid-column: 1 / 4 를 지정해 세 칸을 모두 차지하게 해요"
-    },
-    {
-     "pattern": "\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?page[\"'\\s>]",
-     "flags": "i",
-     "message": "요소들을 감싸는 class=\"page\" 요소를 만들어요"
-    },
-    {
-     "pattern": "<header\\b[\\s\\S]*<nav\\b[\\s\\S]*<main\\b[\\s\\S]*<aside\\b[\\s\\S]*<footer\\b",
-     "flags": "i",
-     "message": "header, nav, main, aside, footer 를 차례로 넣어요"
+     "in": "style"
     }
    ],
-   "solution": "<style>\n.page {\n  display: grid;\n  grid-template-columns: 200px 1fr 200px;\n}\nheader, footer {\n  grid-column: 1 / 4;\n}\n</style>\n<div class=\"page\">\n  <header>헤더</header>\n  <nav>왼쪽 메뉴</nav>\n  <main>본문</main>\n  <aside>오른쪽 광고</aside>\n  <footer>푸터</footer>\n</div>"
+   "solution": "<style>\n.page {\n  display: grid;\n  grid-template-columns: 150px 1fr 150px;\n}\nheader, footer {\n  grid-column: 1 / -1;\n}\n</style>\n<div class=\"page\">\n  <header>헤더</header>\n  <nav>왼쪽</nav>\n  <main>본문</main>\n  <aside>오른쪽</aside>\n  <footer>푸터</footer>\n</div>"
   },
-  "explanation": "display: grid 와 grid-template-columns: 200px 1fr 200px 로 좌측-중앙-우측 3단을 만들고, grid-column: 1 / 4 로 헤더와 푸터가 한 줄 전체를 차지하게 합니다.\n\n모범 답안:\n<style>\n.page {\n  display: grid;\n  grid-template-columns: 200px 1fr 200px;\n}\nheader, footer {\n  grid-column: 1 / 4;\n}\n</style>\n<div class=\"page\">\n  <header>헤더</header>\n  <nav>왼쪽 메뉴</nav>\n  <main>본문</main>\n  <aside>오른쪽 광고</aside>\n  <footer>푸터</footer>\n</div>"
+  "explanation": "헤더와 푸터는 1 / -1 로 전체 폭을 차지하고, 가운데 세 요소는 3열에 하나씩 들어가 같은 행에 놓입니다.\n\n모범 답안:\n<style>\n.page {\n  display: grid;\n  grid-template-columns: 150px 1fr 150px;\n}\nheader, footer {\n  grid-column: 1 / -1;\n}\n</style>\n<div class=\"page\">\n  <header>헤더</header>\n  <nav>왼쪽</nav>\n  <main>본문</main>\n  <aside>오른쪽</aside>\n  <footer>푸터</footer>\n</div>"
  },
  {
   "id": "html-41-2-mcq-1",
@@ -1625,8 +1601,8 @@
  {
   "id": "html-42-1-mcq-1",
   "type": "mcq",
-  "title": "프로필 카드 개념",
-  "description": ":root { --radius: 12px; } 로 변수를 만들고 .card { padding: 16px; border-radius: var(--radius); } 로 카드를 꾸몄어요. 바르게 설명한 것은 무엇일까요?",
+  "title": "카드 경계 개념",
+  "description": "흰색 카드의 경계가 잘 보이게 하려면 페이지 배경을 어떻게 하는 것이 좋을까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1634,20 +1610,20 @@
   "lessonId": "html-42-1",
   "content": {
    "choices": [
-    "padding 은 카드 바깥쪽에 생기는 여백이다",
-    "padding 은 테두리 안쪽 여백이고, var(--radius) 는 12px 가 되어 모서리를 둥글게 한다",
-    "border-radius 는 테두리 선의 두께를 정한다",
-    "var(--radius) 는 \"--radius\" 라는 글자를 그대로 값으로 쓴다"
+    "카드와 같은 흰색",
+    "연회색처럼 카드와 다른 색",
+    "투명",
+    "배경을 지정하지 않는다"
    ],
    "answer": 1
   },
-  "explanation": "정답은 \"padding 은 테두리 안쪽 여백이고, var(--radius) 는 12px 가 되어 모서리를 둥글게 한다\"예요. 박스 모델에서 padding 은 안쪽 여백, margin 은 바깥 여백입니다. 변수에 값을 모아 두면 여러 카드에서 같은 값을 쉽게 쓸 수 있어요."
+  "explanation": "정답은 \"연회색처럼 카드와 다른 색\"이에요. 바깥 배경과 카드 배경이 달라야 카드의 경계가 드러납니다."
  },
  {
   "id": "html-42-1-mcq-2",
   "type": "mcq",
-  "title": "프로필 카드 올바른 코드",
-  "description": "class=\"card\" 인 요소에 안쪽 여백 16px, 모서리 둥글기 12px, 흰 배경을 주는 올바른 코드는 무엇일까요?",
+  "title": "카드 여백·모서리 올바른 코드",
+  "description": "카드에 안쪽 여백과 둥근 모서리를 주는 올바른 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1655,20 +1631,20 @@
   "lessonId": "html-42-1",
   "content": {
    "choices": [
-    "<style>\n.card {\n  margin: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>",
-    "<style>\ncard {\n  padding: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>",
-    "<style>\n.card {\n  padding: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>",
-    "<style>\n.card {\n  padding: 16px;\n  border-round: 12px;\n  background: white;\n}\n</style>"
+    ".card { margin: 16px; border: 12px; }",
+    ".card { padding: 16px; border-radius: 12px; }",
+    ".card { padding 16px; radius 12px; }",
+    ".card { spacing: 16px; corner-radius: 12px; }"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 세 번째 코드예요. 클래스 선택자는 점(.)으로 시작하고, 안쪽 여백은 padding, 둥근 모서리는 border-radius 로 줍니다. margin 은 바깥 여백이고, border-round 라는 속성은 없어요."
+  "explanation": "정답은 두 번째 코드예요. 안쪽 여백은 padding, 둥근 모서리는 border-radius 로 지정합니다."
  },
  {
   "id": "html-42-1-mcq-3",
   "type": "mcq",
-  "title": "프로필 카드 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 카드는 어떻게 보일까요?\n<style>\nbody { background: #eee; }\n.card {\n  padding: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>\n<div class=\"card\">\n  <h2>김코딩</h2>\n  <p>프론트엔드 개발자</p>\n</div>",
+  "title": "카드 경계 위치",
+  "description": "다음 코드를 브라우저로 열면 카드의 경계는 어디에서 보일까요?\n<style>\nbody { background-color: #eee; }\n.card { background-color: white; padding: 16px; border-radius: 12px; }\n</style>\n<div class=\"card\">프로필</div>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -1676,20 +1652,20 @@
   "lessonId": "html-42-1",
   "content": {
    "choices": [
-    "회색 배경 위에 모서리가 둥근 흰 상자가 있고, 글자와 상자 가장자리 사이에 안쪽 여백이 있다",
-    "회색 배경 위에 모서리가 뾰족한 흰 상자가 있다",
-    "카드 배경도 회색이고, 글자가 상자 가장자리에 딱 붙어 있다",
-    "카드 상자는 보이지 않고 글자만 회색 배경 위에 보인다"
+    "보이지 않는다",
+    "글자 바로 둘레",
+    "흰 카드와 연회색 배경이 만나는 곳",
+    "화면 가장자리"
    ],
-   "answer": 0
+   "answer": 2
   },
-  "explanation": "정답은 \"회색 배경 위에 모서리가 둥근 흰 상자가 있고, 글자와 상자 가장자리 사이에 안쪽 여백이 있다\"예요. 페이지 배경(#eee)과 카드 배경(white)이 달라서 카드 모양이 보이고, border-radius 로 모서리가 둥글어지며 padding 이 안쪽 여백을 만듭니다."
+  "explanation": "정답은 \"흰 카드와 연회색 배경이 만나는 곳\"이에요. 카드 배경색이 패딩까지 칠해지므로 흰 영역과 연회색 배경의 경계가 카드 윤곽이 됩니다."
  },
  {
   "id": "html-42-1-parsons-1",
   "type": "parsons",
   "title": "프로필 카드 순서 맞추기 1",
-  "description": ".card 에 안쪽 여백 16px 를 먼저, 모서리 둥글기 12px 를 다음에 주는 규칙이 되도록 조각을 놓으세요.",
+  "description": "페이지 안에 프로필 카드 마크업이 들어가도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -1697,10 +1673,10 @@
   "lessonId": "html-42-1",
   "content": {
    "fragments": [
-    "}",
-    "  padding: 16px;",
-    "  border-radius: 12px;",
-    ".card {"
+    "</div>",
+    "  <h2>홍길동</h2>",
+    "  <p>웹 개발자</p>",
+    "<div class=\"card\">"
    ],
    "answer_order": [
     3,
@@ -1709,13 +1685,13 @@
     0
    ]
   },
-  "explanation": "padding 은 테두리 안쪽 여백을, border-radius 는 모서리 둥글기를 정합니다.\n\n올바른 순서:\n1) .card {\n2)   padding: 16px;\n3)   border-radius: 12px;\n4) }"
+  "explanation": "카드 div 안에 이름과 소개를 둡니다.\n\n올바른 순서:\n1) <div class=\"card\">\n2)   <h2>홍길동</h2>\n3)   <p>웹 개발자</p>\n4) </div>"
  },
  {
   "id": "html-42-1-parsons-2",
   "type": "parsons",
   "title": "프로필 카드 순서 맞추기 2",
-  "description": "style 에 카드 규칙을 쓰고, 그 아래 이름 \"김코딩\"(h2)이 소개 \"프론트엔드 개발자\"(p) 위에 오는 프로필 카드를 만들도록 조각을 놓으세요.",
+  "description": "페이지 배경과 카드 배경을 각각 지정하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -1723,31 +1699,25 @@
   "lessonId": "html-42-1",
   "content": {
    "fragments": [
-    "  <p>프론트엔드 개발자</p>",
-    "<div class=\"card\">",
-    ".card { padding: 16px; border-radius: 12px; background: white; }",
-    "</div>",
+    ".card { background-color: white; }",
     "<style>",
-    "  <h2>김코딩</h2>",
+    "body { background-color: #eee; }",
     "</style>"
    ],
    "answer_order": [
-    4,
-    2,
-    6,
     1,
-    5,
+    2,
     0,
     3
    ]
   },
-  "explanation": "카드 스타일은 바깥 div 에 주고, 그 안에 이름과 소개 같은 내용을 넣습니다.\n\n올바른 순서:\n1) <style>\n2) .card { padding: 16px; border-radius: 12px; background: white; }\n3) </style>\n4) <div class=\"card\">\n5)   <h2>김코딩</h2>\n6)   <p>프론트엔드 개발자</p>\n7) </div>"
+  "explanation": "페이지(body)와 카드에 서로 다른 배경색을 줍니다.\n\n올바른 순서:\n1) <style>\n2) body { background-color: #eee; }\n3) .card { background-color: white; }\n4) </style>"
  },
  {
   "id": "html-42-1-parsons-3",
   "type": "parsons",
   "title": "프로필 카드 순서 맞추기 3",
-  "description": ":root 에 변수 --space(16px), --radius(12px) 를 만들고, .card 에서 padding 줄을 먼저, 테두리와 모서리 둥글기 줄을 다음에 써서 변수를 사용한 뒤, 그 아래 카드 div 를 두도록 조각을 놓으세요.",
+  "description": "배경 대비, 안쪽 여백, 둥근 모서리를 갖춘 카드가 되도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -1755,33 +1725,35 @@
   "lessonId": "html-42-1",
   "content": {
    "fragments": [
-    "  border: 1px solid #ccc; border-radius: var(--radius);",
-    "<div class=\"card\">김코딩</div>",
-    ":root { --space: 16px; --radius: 12px; }",
-    "}",
-    "<style>",
-    "  padding: var(--space);",
     "</style>",
-    ".card {"
+    "body { background-color: #eee; }",
+    ".card {",
+    "  border-radius: 12px;",
+    "}",
+    "<div class=\"card\">프로필</div>",
+    "<style>",
+    "  background-color: white;",
+    "  padding: 16px;"
    ],
    "answer_order": [
-    4,
+    6,
+    1,
     2,
     7,
-    5,
-    0,
+    8,
     3,
-    6,
-    1
+    4,
+    0,
+    5
    ]
   },
-  "explanation": "여백과 둥글기 값을 변수로 만들어 두면, 여러 카드가 같은 값을 쓰고 한 곳에서 한꺼번에 바꿀 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) :root { --space: 16px; --radius: 12px; }\n3) .card {\n4)   padding: var(--space);\n5)   border: 1px solid #ccc; border-radius: var(--radius);\n6) }\n7) </style>\n8) <div class=\"card\">김코딩</div>"
+  "explanation": "배경 대비로 경계를 만들고, padding 과 border-radius 로 카드 모양을 다듬습니다.\n\n올바른 순서:\n1) <style>\n2) body { background-color: #eee; }\n3) .card {\n4)   background-color: white;\n5)   padding: 16px;\n6)   border-radius: 12px;\n7) }\n8) </style>\n9) <div class=\"card\">프로필</div>"
  },
  {
   "id": "html-42-1-blank-1",
   "type": "blank",
   "title": "카드 선택자 빈칸",
-  "description": "class=\"card\" 인 div 에 카드 스타일이 적용되도록 빈칸에 선택자를 채우세요.",
+  "description": "class=\"card\" 요소를 고르도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -1789,120 +1761,103 @@
   "lessonId": "html-42-1",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n{{1}} {\n  padding: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>\n<div class=\"card\">김코딩</div>",
+   "template": ".{{1}} {\n  background-color: white;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ".card"
+      "card"
      ],
-     "hint": "점과 클래스 이름"
+     "hint": "클래스 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \".card\"예요. class=\"card\" 인 요소는 점(.)을 붙인 클래스 선택자로 고릅니다."
+  "explanation": "빈칸에 들어갈 답은 \"card\"예요. .card 는 class=\"card\" 인 요소를 선택합니다."
  },
  {
-  "id": "html-42-1-blank-2",
-  "type": "blank",
-  "title": "안쪽 여백 빈칸",
-  "description": "카드의 테두리와 글자 사이에 16px 안쪽 여백이 생기도록 빈칸을 채우세요.",
-  "reward": 20,
+  "id": "html-42-1-short-2",
+  "type": "short",
+  "title": "안쪽 여백 속성 쓰기",
+  "description": "카드 내용과 테두리 사이의 안쪽 여백을 정하는 속성 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-42-1",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n.card {\n  {{1}}: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "padding"
-     ],
-     "hint": "테두리 안쪽 여백 속성"
-    }
+   "code": ".card {\n  ___: 16px;\n}",
+   "answer": [
+    "padding"
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"padding\"이에요. padding 은 박스 모델에서 내용과 테두리 사이의 안쪽 여백입니다."
+  "explanation": "정답은 \"padding\"이에요. padding 은 요소 안쪽 여백을 정합니다."
  },
  {
-  "id": "html-42-1-blank-3",
-  "type": "blank",
-  "title": "둥근 모서리 빈칸",
-  "description": "카드의 모서리가 12px 만큼 둥글어지도록 빈칸을 채우세요.",
-  "reward": 20,
+  "id": "html-42-1-short-3",
+  "type": "short",
+  "title": "흰 배경 값 쓰기",
+  "description": "카드 배경을 흰색으로 지정하는 값을 색 이름으로 빈칸(___)에 쓰세요.",
+  "reward": 30,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-42-1",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\n.card {\n  padding: 16px;\n  {{1}}: 12px;\n  background: white;\n}\n</style>",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "border-radius"
-     ],
-     "hint": "모서리를 둥글게 하는 속성"
-    }
+   "code": ".card {\n  background-color: ___;\n}",
+   "answer": [
+    "white"
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"border-radius\"예요. 값이 클수록 모서리가 더 둥글어집니다."
+  "explanation": "정답은 \"white\"예요. CSS 색 이름 white 는 흰색을 뜻합니다."
  },
  {
   "id": "html-42-1-code-1",
   "type": "code",
-  "title": "프로필 카드 꾸미기",
-  "description": "style 요소에서 body 의 배경(background)을 #eee 로 하고, .card 에 padding: 16px, border-radius: 12px, background: white 를 지정하세요. HTML 에는 class=\"card\" 인 div 안에 이름(h2)과 소개(p)를 차례로 넣으세요.",
+  "title": "프로필 카드 만들기",
+  "description": "body 의 배경을 연회색(예: #eee), 프로필 카드(.card) 배경을 white 로 지정하세요. 카드에 padding 과 border-radius 를 주세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-42-1",
   "content": {
-   "starter_code": "<!-- 프로필 카드를 만들고 .card 스타일로 꾸미세요 -->\n",
+   "starter_code": "<!-- 페이지 배경과 카드 배경을 다르게 하고 카드에 여백·모서리를 주세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
-     "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
+     "pattern": "class\\s*=\\s*[\\\"']?card",
+     "message": "class=\"card\" 요소를 만들어요",
+     "flags": "i"
     },
     {
-     "pattern": "(^|[\\s,}])body\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*#eee(eee)?\\b",
+     "pattern": "body\\s*\\{[^}]*background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "body 에 연회색 배경을 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": "body 의 배경을 #eee 로 지정해요"
+     "in": "style"
     },
     {
-     "pattern": "\\.card\\s*\\{([^}]*[;\\s])?padding\\s*:\\s*16px\\b",
+     "pattern": "\\.card\\s*\\{[^}]*background(-color)?\\s*:\\s*(white|#fff\\b|#ffffff)",
+     "message": ".card 배경을 white 로 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": ".card 에 padding: 16px 를 지정해요"
+     "in": "style"
     },
     {
-     "pattern": "\\.card\\s*\\{([^}]*[;\\s])?border-radius\\s*:\\s*12px\\b",
+     "pattern": "\\.card\\s*\\{[^}]*padding\\s*:\\s*[^;}\\s]",
+     "message": ".card 에 padding 을 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": ".card 에 border-radius: 12px 를 지정해요"
+     "in": "style"
     },
     {
-     "pattern": "\\.card\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*(white|#fff(fff)?)\\b",
+     "pattern": "\\.card\\s*\\{[^}]*border-radius\\s*:\\s*[^;}\\s]",
+     "message": ".card 에 border-radius 를 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": ".card 에 background: white 를 지정해요"
-    },
-    {
-     "pattern": "<div\\b[^>]*\\sclass\\s*=\\s*[\"']?([^\"'>]*\\s)?card[\"'\\s>][\\s\\S]*<h2\\b[\\s\\S]*<p\\b",
-     "flags": "i",
-     "message": "class=\"card\" 인 div 안에 h2 와 p 를 차례로 넣어요"
+     "in": "style"
     }
    ],
-   "solution": "<style>\nbody {\n  background: #eee;\n}\n.card {\n  padding: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>\n<div class=\"card\">\n  <h2>김코딩</h2>\n  <p>프론트엔드 개발자</p>\n</div>"
+   "solution": "<style>\nbody { background-color: #eee; }\n.card {\n  background-color: white;\n  padding: 16px;\n  border-radius: 12px;\n}\n</style>\n<div class=\"card\">\n  <h2>홍길동</h2>\n  <p>웹 개발자</p>\n</div>"
   },
-  "explanation": "padding 으로 안쪽 여백을, border-radius 로 둥근 모서리를 주고, 카드 배경을 페이지 배경과 다르게 하면 카드가 또렷하게 보입니다.\n\n모범 답안:\n<style>\nbody {\n  background: #eee;\n}\n.card {\n  padding: 16px;\n  border-radius: 12px;\n  background: white;\n}\n</style>\n<div class=\"card\">\n  <h2>김코딩</h2>\n  <p>프론트엔드 개발자</p>\n</div>"
+  "explanation": "페이지와 카드의 배경을 다르게 해야 카드 경계와 둥근 모서리가 보입니다.\n\n모범 답안:\n<style>\nbody { background-color: #eee; }\n.card {\n  background-color: white;\n  padding: 16px;\n  border-radius: 12px;\n}\n</style>\n<div class=\"card\">\n  <h2>홍길동</h2>\n  <p>웹 개발자</p>\n</div>"
  },
  {
   "id": "html-42-2-mcq-1",
@@ -2453,8 +2408,8 @@
  {
   "id": "html-42-4-mcq-1",
   "type": "mcq",
-  "title": "변수와 반응형 개념",
-  "description": ":root { --accent: gold; } 처럼 만든 CSS 변수를 반응형과 함께 쓸 때, 바르게 설명한 것은 무엇일까요?",
+  "title": "레이아웃 나누기 개념",
+  "description": "기본 레이아웃과 큰 화면 레이아웃을 나눌 때 쓰는 CSS 문법은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2462,20 +2417,20 @@
   "lessonId": "html-42-4",
   "content": {
    "choices": [
-    "변수 이름은 반드시 $ 로 시작해야 한다",
-    "변수는 :root 에 만들 수 없고 각 요소마다 따로 만들어야 한다",
-    "@media 안에서 변수 값만 바꾸면, 그 변수를 쓰는 모든 곳의 값이 함께 바뀐다",
-    "var(--accent) 는 \"--accent\" 라는 글자를 화면에 그대로 보여 준다"
+    "@import",
+    "@media 미디어 쿼리",
+    "@font-face",
+    "!important"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 \"@media 안에서 변수 값만 바꾸면, 그 변수를 쓰는 모든 곳의 값이 함께 바뀐다\"예요. CSS 변수는 -- 로 시작하고 var() 로 꺼내 씁니다. 미디어 쿼리에서 변수 하나만 바꾸면 화면 크기에 따라 여러 요소의 스타일이 한꺼번에 바뀌어요."
+  "explanation": "정답은 \"@media 미디어 쿼리\"예요. @media (min-width: …) 처럼 화면 조건에 따라 다른 규칙을 적용합니다."
  },
  {
   "id": "html-42-4-mcq-2",
   "type": "mcq",
-  "title": "CSS 변수 올바른 코드",
-  "description": "--accent 변수를 gold 로 만들고, h2 의 글자색을 그 변수 값으로 지정하는 올바른 코드는 무엇일까요?",
+  "title": "3열 그리드 올바른 코드",
+  "description": "768px 이상에서 카드 그리드를 3열로 만드는 올바른 코드는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2483,20 +2438,20 @@
   "lessonId": "html-42-4",
   "content": {
    "choices": [
-    "<style>\n:root { --accent: gold; }\nh2 { color: var(--accent); }\n</style>",
-    "<style>\n:root { --accent: gold; }\nh2 { color: --accent; }\n</style>",
-    "<style>\n:root { accent: gold; }\nh2 { color: var(accent); }\n</style>",
-    "<style>\n:root { --accent: gold; }\nh2 { color: var(accent); }\n</style>"
+    "@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+    "@media (max-width: 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+    "@media (min-width: 768px) {\n  .cards { grid-template-columns: 3; }\n}",
+    "@media (min-width = 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}"
    ],
    "answer": 0
   },
-  "explanation": "정답은 첫 번째 코드예요. 변수 이름은 -- 로 시작하고, 값을 쓸 때는 var(--이름) 처럼 var() 안에 -- 까지 함께 적어야 합니다."
+  "explanation": "정답은 첫 번째 코드예요. 이상은 min-width: 768px 로, 3열은 repeat(3, 1fr) 로 씁니다."
  },
  {
   "id": "html-42-4-mcq-3",
   "type": "mcq",
-  "title": "변수와 미디어 쿼리 실행 결과",
-  "description": "다음 코드를 화면 폭이 400px 인 휴대폰에서 열면 \"마추픽추\" 는 무슨 색일까요?\n<style>\n:root { --accent: gold; }\n@media (max-width: 600px) {\n  :root { --accent: tomato; }\n}\nh2 { color: var(--accent); }\n</style>\n<h2>마추픽추</h2>",
+  "title": "767px·768px 열 수",
+  "description": "다음 코드를 너비 767px 와 768px 화면에서 열면 카드 그리드는 각각 몇 열일까요?\n<style>\n.cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}\n</style>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -2504,20 +2459,20 @@
   "lessonId": "html-42-4",
   "content": {
    "choices": [
-    "금색(gold)",
-    "검은색",
-    "금색과 토마토색이 번갈아 바뀐다",
-    "토마토색(tomato)"
+    "767px: 3열, 768px: 3열",
+    "767px: 1열, 768px: 1열",
+    "767px: 3열, 768px: 1열",
+    "767px: 1열, 768px: 3열"
    ],
    "answer": 3
   },
-  "explanation": "정답은 \"토마토색(tomato)\"이에요. 화면 폭 400px 는 600px 이하라서 미디어 쿼리 안의 :root 규칙이 적용되고, --accent 가 tomato 로 바뀝니다. h2 는 var(--accent) 를 쓰므로 토마토색이 돼요."
+  "explanation": "정답은 \"767px: 1열, 768px: 3열\"이에요. min-width: 768px 는 768px 를 포함하므로 768px 부터 3열이 됩니다."
  },
  {
   "id": "html-42-4-parsons-1",
   "type": "parsons",
-  "title": "CSS 변수 테마 순서 맞추기 1",
-  "description": "style 안에 :root 변수 규칙을 먼저, 그 변수를 쓰는 h2 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "title": "불가사의 카드 순서 맞추기 1",
+  "description": ":root 변수 선언과 카드 마크업이 되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2525,25 +2480,27 @@
   "lessonId": "html-42-4",
   "content": {
    "fragments": [
-    "h2 { color: var(--accent); }",
-    "<style>",
     "</style>",
-    ":root { --accent: gold; }"
+    ":root { --accent: teal; --gap: 16px; }",
+    "  <div class=\"card\">만리장성</div></div>",
+    "<style>",
+    "<div class=\"cards\">"
    ],
    "answer_order": [
-    1,
     3,
+    1,
     0,
+    4,
     2
    ]
   },
-  "explanation": ":root 에 만든 변수는 문서 전체에서 var() 로 꺼내 쓸 수 있습니다.\n\n올바른 순서:\n1) <style>\n2) :root { --accent: gold; }\n3) h2 { color: var(--accent); }\n4) </style>"
+  "explanation": "변수는 style 안 :root 에 선언하고, 카드 목록은 그 아래에 둡니다.\n\n올바른 순서:\n1) <style>\n2) :root { --accent: teal; --gap: 16px; }\n3) </style>\n4) <div class=\"cards\">\n5)   <div class=\"card\">만리장성</div></div>"
  },
  {
   "id": "html-42-4-parsons-2",
   "type": "parsons",
-  "title": "CSS 변수 테마 순서 맞추기 2",
-  "description": "style 안에 :root, body, h2 순서로 규칙을 써서 어두운 배경(--bg)과 금색 제목(--accent) 테마를 만들고, 그 아래 제목 \"콜로세움\" 을 두도록 조각을 놓으세요.",
+  "title": "불가사의 카드 순서 맞추기 2",
+  "description": "기본 1열 그리드에 var() 테마를 적용하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -2551,29 +2508,29 @@
   "lessonId": "html-42-4",
   "content": {
    "fragments": [
-    "h2 { color: var(--accent); }",
-    "<h2>콜로세움</h2>",
-    ":root { --accent: gold; --bg: #222; }",
-    "</style>",
-    "body { background: var(--bg); }",
-    "<style>"
+    ".cards {",
+    "}",
+    ".card { border-top: 4px solid var(--accent); }",
+    "  display: grid;",
+    "  gap: var(--gap);",
+    "  grid-template-columns: 1fr;"
    ],
    "answer_order": [
-    5,
-    2,
-    4,
     0,
     3,
-    1
+    5,
+    4,
+    1,
+    2
    ]
   },
-  "explanation": "테마 색을 변수로 모아 두면, :root 의 값만 바꿔도 배경과 제목 색이 함께 바뀌는 테마가 됩니다.\n\n올바른 순서:\n1) <style>\n2) :root { --accent: gold; --bg: #222; }\n3) body { background: var(--bg); }\n4) h2 { color: var(--accent); }\n5) </style>\n6) <h2>콜로세움</h2>"
+  "explanation": "기본은 1fr 1열, 간격과 색은 var() 로 변수를 읽어 씁니다.\n\n올바른 순서:\n1) .cards {\n2)   display: grid;\n3)   grid-template-columns: 1fr;\n4)   gap: var(--gap);\n5) }\n6) .card { border-top: 4px solid var(--accent); }"
  },
  {
   "id": "html-42-4-parsons-3",
   "type": "parsons",
-  "title": "CSS 변수 테마 순서 맞추기 3",
-  "description": "style 안에 기본 :root 변수(--accent, --size)를 먼저, 화면 폭이 600px 이하일 때 --size 를 20px 로 바꾸는 미디어 쿼리를 다음에, 변수를 쓰는 h2 규칙을 마지막에 쓰고, 그 아래 제목 \"치첸이트사\" 를 두도록 조각을 놓으세요.",
+  "title": "불가사의 카드 순서 맞추기 3",
+  "description": "기본 스타일 뒤에 768px 이상 3열 미디어 쿼리를 두도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -2581,83 +2538,31 @@
   "lessonId": "html-42-4",
   "content": {
    "fragments": [
-    "h2 { color: var(--accent); font-size: var(--size); }",
-    "@media (max-width: 600px) {",
-    "<h2>치첸이트사</h2>",
-    "<style>",
-    "  :root { --size: 20px; }",
     "</style>",
-    ":root { --accent: gold; --size: 32px; }",
-    "}"
+    "}",
+    ".cards { display: grid; grid-template-columns: 1fr; gap: var(--gap); }",
+    "  .cards { grid-template-columns: repeat(3, 1fr); }",
+    ":root { --gap: 16px; }",
+    "@media (min-width: 768px) {",
+    "<style>"
    ],
    "answer_order": [
-    3,
     6,
-    1,
     4,
-    7,
-    0,
+    2,
     5,
-    2
+    3,
+    1,
+    0
    ]
   },
-  "explanation": "미디어 쿼리 안에서 변수 값만 바꾸면, 그 변수를 쓰는 h2 의 글자 크기가 좁은 화면에서 자동으로 작아집니다. 미디어 쿼리는 기본 :root 규칙보다 아래에 있어야 값을 덮어쓸 수 있어요.\n\n올바른 순서:\n1) <style>\n2) :root { --accent: gold; --size: 32px; }\n3) @media (max-width: 600px) {\n4)   :root { --size: 20px; }\n5) }\n6) h2 { color: var(--accent); font-size: var(--size); }\n7) </style>\n8) <h2>치첸이트사</h2>"
+  "explanation": "변수 → 기본 1열 → 미디어 쿼리 순서로 써야 큰 화면에서 3열이 기본값을 덮어씁니다.\n\n올바른 순서:\n1) <style>\n2) :root { --gap: 16px; }\n3) .cards { display: grid; grid-template-columns: 1fr; gap: var(--gap); }\n4) @media (min-width: 768px) {\n5)   .cards { grid-template-columns: repeat(3, 1fr); }\n6) }\n7) </style>"
  },
  {
-  "id": "html-42-4-blank-1",
-  "type": "blank",
-  "title": ":root 선택자 빈칸",
-  "description": "문서 전체에서 쓸 수 있는 변수를 만들도록 빈칸에 선택자를 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-42-4",
-  "caseSensitive": false,
-  "content": {
-   "template": "<style>\n{{1}} {\n  --accent: gold;\n}\nh2 { color: var(--accent); }\n</style>",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      ":root"
-     ],
-     "hint": "문서의 최상위 요소를 고르는 선택자 (콜론으로 시작)"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \":root\"예요. :root 는 문서의 최상위 요소(html)를 골라서, 여기에 만든 변수는 모든 요소에서 쓸 수 있습니다."
- },
- {
-  "id": "html-42-4-blank-2",
-  "type": "blank",
-  "title": "var 함수 빈칸",
-  "description": "h2 의 글자색에 --accent 변수 값을 쓰도록 빈칸을 채우세요.",
-  "reward": 20,
-  "difficulty": 1,
-  "level": "advanced",
-  "language": "html",
-  "lessonId": "html-42-4",
-  "caseSensitive": false,
-  "content": {
-   "template": "<style>\n:root { --accent: gold; }\nh2 { color: {{1}}--accent); }\n</style>",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "var("
-     ],
-     "hint": "변수 값을 꺼내 쓰는 함수와 여는 괄호"
-    }
-   ]
-  },
-  "explanation": "빈칸에 들어갈 답은 \"var(\"예요. var(--accent) 처럼 써야 변수에 담긴 gold 값이 적용됩니다."
- },
- {
-  "id": "html-42-4-short-3",
+  "id": "html-42-4-short-1",
   "type": "short",
-  "title": "변수 이름 기호 쓰기",
-  "description": "CSS 변수를 만들 때 이름 앞에 붙이는 기호를 빈칸(___)에 쓰세요.",
+  "title": "변수 읽는 함수 쓰기",
+  "description": "테마 변수 값을 읽어오는 함수 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -2665,57 +2570,119 @@
   "lessonId": "html-42-4",
   "caseSensitive": false,
   "content": {
-   "code": ":root {\n  ___accent: gold;\n}",
+   "code": ".cards {\n  gap: ___(--gap);\n}",
    "answer": [
-    "--"
+    "var"
    ]
   },
-  "explanation": "정답은 \"--\"예요. CSS 변수 이름은 --accent 처럼 하이픈 두 개로 시작하고, var(--accent) 로 값을 꺼내 씁니다."
+  "explanation": "정답은 \"var\"예요. var(--이름) 으로 :root 에 정의한 변수 값을 읽습니다."
+ },
+ {
+  "id": "html-42-4-blank-2",
+  "type": "blank",
+  "title": "화면 조건 빈칸",
+  "description": "768px 이상에서 적용되도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-42-4",
+  "caseSensitive": false,
+  "content": {
+   "template": "@media ({{1}}: 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "min-width"
+     ],
+     "hint": "최소 너비"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"min-width\"예요. (min-width: 768px) 는 너비가 768px 이상일 때 참입니다."
+ },
+ {
+  "id": "html-42-4-blank-3",
+  "type": "blank",
+  "title": "3열 빈칸",
+  "description": "같은 너비의 3열을 만들도록 빈칸을 채우세요.",
+  "reward": 20,
+  "difficulty": 1,
+  "level": "advanced",
+  "language": "html",
+  "lessonId": "html-42-4",
+  "caseSensitive": false,
+  "content": {
+   "template": ".cards {\n  grid-template-columns: repeat({{1}}, 1fr);\n}",
+   "blanks": [
+    {
+     "no": 1,
+     "answer": [
+      "3"
+     ],
+     "hint": "열의 개수"
+    }
+   ]
+  },
+  "explanation": "빈칸에 들어갈 답은 \"3\"이에요. repeat(3, 1fr) 는 1fr 열을 세 번 반복합니다."
  },
  {
   "id": "html-42-4-code-1",
   "type": "code",
-  "title": "변수로 반응형 테마 적용",
-  "description": "style 요소에서 :root 에 --accent: gold 변수를 만들고, h2 의 글자색(color)을 var(--accent) 로 지정하세요. 그리고 @media (max-width: 600px) 안에서 :root 의 --accent 를 tomato 로 바꾸세요. HTML 에는 불가사의 이름을 담은 h2 를 만드세요.",
+  "title": "반응형 불가사의 카드",
+  "description": "viewport 메타 태그를 넣고 :root 에 색·간격 변수(예: --accent, --gap)를 정의해 카드 목록(.cards)에 var() 로 적용하세요. .cards 는 기본 display: grid, grid-template-columns: 1fr 로 두고 @media (min-width: 768px) 에서 repeat(3, 1fr) 로 바꾸세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-42-4",
   "content": {
-   "starter_code": "<!-- :root 변수로 테마 색을 정하고, 좁은 화면에서 바꾸세요 -->\n",
+   "starter_code": "<!-- viewport 메타 태그, 변수, 카드 목록, 반응형 그리드를 작성하세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
-     "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
+     "pattern": "<meta\\b[^>]*name\\s*=\\s*[\\\"']?viewport",
+     "message": "viewport 메타 태그를 넣어요",
+     "flags": "i"
     },
     {
-     "pattern": ":root\\s*\\{[^}]*--accent\\s*:\\s*gold\\b",
+     "pattern": ":root\\s*\\{[^}]*--[\\w-]+\\s*:\\s*[^;}\\s][^}]*--[\\w-]+\\s*:",
+     "message": ":root 에 색·간격 변수를 두 개 이상 정의해요",
      "flags": "i",
-     "in": "style",
-     "message": ":root 에 --accent: gold 변수를 만들어요"
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])h2\\s*\\{([^}]*[;\\s])?color\\s*:\\s*var\\(\\s*--accent\\s*\\)",
+     "pattern": "var\\(\\s*--[\\w-]+\\s*\\)",
+     "message": "var() 로 변수를 적용해요",
      "flags": "i",
-     "in": "style",
-     "message": "h2 의 color 를 var(--accent) 로 지정해요"
+     "in": "style"
     },
     {
-     "pattern": "@media[^{]*\\(\\s*max-width\\s*:\\s*600px\\s*\\)\\s*\\{[^{}]*:root\\s*\\{[^}]*--accent\\s*:\\s*tomato\\b",
+     "pattern": "display\\s*:\\s*grid",
+     "message": "카드 목록에 display: grid 를 지정해요",
      "flags": "i",
-     "in": "style",
-     "message": "@media (max-width: 600px) 안에서 :root 의 --accent 를 tomato 로 바꿔요"
+     "in": "style"
     },
     {
-     "pattern": "<h2\\b[^>]*>[\\s\\S]*</h2>",
+     "pattern": "grid-template-columns\\s*:\\s*(1fr|100%)\\s*(;|})",
+     "message": "기본은 grid-template-columns: 1fr 로 1열이에요",
      "flags": "i",
-     "message": "불가사의 이름을 담은 h2 를 만들어요"
+     "in": "style"
+    },
+    {
+     "pattern": "@media\\s*\\(\\s*min-width\\s*:\\s*768px\\s*\\)\\s*\\{[^{}]*\\{[^}]*grid-template-columns\\s*:\\s*(repeat\\(\\s*3\\s*,\\s*1fr\\s*\\)|1fr\\s+1fr\\s+1fr)",
+     "message": "@media (min-width: 768px) 안에서 3열로 바꿔요",
+     "flags": "i",
+     "in": "style"
+    },
+    {
+     "pattern": "class\\s*=\\s*[\\\"']?cards",
+     "message": "class=\"cards\" 카드 목록을 만들어요",
+     "flags": "i"
     }
    ],
-   "solution": "<style>\n:root {\n  --accent: gold;\n}\n@media (max-width: 600px) {\n  :root {\n    --accent: tomato;\n  }\n}\nh2 {\n  color: var(--accent);\n}\n</style>\n<h2>마추픽추</h2>\n<h2>콜로세움</h2>"
+   "solution": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root {\n  --accent: teal;\n  --gap: 16px;\n}\n.cards {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: var(--gap);\n}\n.card { border-top: 4px solid var(--accent); padding: var(--gap); }\n@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}\n</style>\n<div class=\"cards\">\n  <div class=\"card\">만리장성</div>\n  <div class=\"card\">페트라</div>\n  <div class=\"card\">콜로세움</div>\n</div>"
   },
-  "explanation": "테마 색을 :root 변수로 만들고 var() 로 쓰면, 미디어 쿼리에서 변수 값만 바꿔도 화면 크기에 따라 테마가 바뀝니다.\n\n모범 답안:\n<style>\n:root {\n  --accent: gold;\n}\n@media (max-width: 600px) {\n  :root {\n    --accent: tomato;\n  }\n}\nh2 {\n  color: var(--accent);\n}\n</style>\n<h2>마추픽추</h2>\n<h2>콜로세움</h2>"
+  "explanation": "변수로 테마를 모으고, 모바일 기본 1열을 min-width 쿼리로 넓은 화면에서 3열로 확장합니다.\n\n모범 답안:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root {\n  --accent: teal;\n  --gap: 16px;\n}\n.cards {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: var(--gap);\n}\n.card { border-top: 4px solid var(--accent); padding: var(--gap); }\n@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}\n</style>\n<div class=\"cards\">\n  <div class=\"card\">만리장성</div>\n  <div class=\"card\">페트라</div>\n  <div class=\"card\">콜로세움</div>\n</div>"
  }
 ]

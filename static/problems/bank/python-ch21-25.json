@@ -4916,8 +4916,8 @@
  {
   "id": "py-24-4-mcq-1",
   "type": "mcq",
-  "title": "정렬 기준 key 개념",
-  "description": "sorted() 의 key 인자에 대한 설명으로 올바른 것은 무엇일까요?",
+  "title": "key 인자 개념",
+  "description": "sorted() 의 key 에 함수 이름(by_score)을 넘기는 이유는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -4925,20 +4925,20 @@
   "lessonId": "py-24-4",
   "content": {
    "choices": [
-    "정렬된 결과를 저장할 변수 이름을 준다",
-    "정렬할 때 무엇을 기준으로 비교할지 정하는 함수를 준다",
-    "딕셔너리의 키만 정렬하라는 뜻이다",
-    "정렬 방향(작은 순/큰 순)을 정한다"
+    "함수를 바로 실행해서 결과 하나만 얻으려고",
+    "정렬 결과를 거꾸로 뒤집으려고",
+    "각 항목마다 그 함수를 불러 정렬 기준 값을 정하게 하려고",
+    "딕셔너리를 리스트로 바꾸려고"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"정렬할 때 무엇을 기준으로 비교할지 정하는 함수를 준다\"예요. key=lambda x: x[1] 은 (키, 값) 짝에서 값 x[1] 을 기준으로 정렬하라는 뜻이에요. 방향은 reverse 로 정합니다."
+  "explanation": "정답은 \"각 항목마다 그 함수를 불러 정렬 기준 값을 정하게 하려고\"예요. key 에는 괄호 없이 함수 이름을 넘기고, sorted() 가 항목마다 그 함수를 불러 나온 값으로 비교합니다."
  },
  {
   "id": "py-24-4-mcq-2",
   "type": "mcq",
-  "title": "값 기준 정렬 올바른 코드",
-  "description": "딕셔너리 scores 를 값(점수) 기준으로 정렬하는 올바른 코드는 무엇일까요?",
+  "title": "점수 함수 올바른 코드",
+  "description": "항목 (이름, 점수) 에서 점수를 반환하는 함수로 올바른 것은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -4946,20 +4946,20 @@
   "lessonId": "py-24-4",
   "content": {
    "choices": [
-    "sorted(scores.items(), key=lambda x: x[0])",
-    "sorted(scores.items, key=lambda x: x[1])",
-    "sorted(scores.items(), key=x[1])",
-    "sorted(scores.items(), key=lambda x: x[1])"
+    "def by_score(item):\n    return item[1]",
+    "def by_score(item):\n    return item[0]",
+    "def by_score(item):\n    return item(1)",
+    "def by_score(item):\n    print(item[1])"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 네 번째 코드예요. items() 로 (키, 값) 짝을 만들고, key 에는 함수 lambda x: x[1] 을 줘야 값 기준이 돼요. x[0] 은 키 기준이고, items 에 괄호가 없으면 호출되지 않습니다."
+  "explanation": "정답은 첫 번째 코드예요. (이름, 점수) 튜플에서 점수는 인덱스 1 이고, 대괄호로 꺼내 return 해야 sorted() 가 그 값을 기준으로 씁니다."
  },
  {
   "id": "py-24-4-mcq-3",
   "type": "mcq",
-  "title": "값 기준 정렬 실행 결과",
-  "description": "다음 코드를 실행하면 무엇이 출력될까요?\nscores = {\"a\": 3, \"b\": 1, \"c\": 2}\nprint(sorted(scores.items(), key=lambda x: x[1]))",
+  "title": "딕셔너리 정렬 실행 결과",
+  "description": "다음 코드를 실행하면 무엇이 출력될까요?\ndef by_score(item):\n    return item[1]\n\nscores = {\"나\": 3, \"가\": 1}\nprint(sorted(scores.items(), key=by_score))",
   "reward": 10,
   "difficulty": 1,
   "level": "intermediate",
@@ -4967,20 +4967,20 @@
   "lessonId": "py-24-4",
   "content": {
    "choices": [
-    "[('b', 1), ('c', 2), ('a', 3)]",
-    "[('a', 3), ('b', 1), ('c', 2)]",
-    "[('a', 3), ('c', 2), ('b', 1)]",
-    "[1, 2, 3]"
+    "[('나', 3), ('가', 1)]",
+    "['가', '나']",
+    "[1, 3]",
+    "[('가', 1), ('나', 3)]"
    ],
-   "answer": 0
+   "answer": 3
   },
-  "explanation": "정답은 \"[('b', 1), ('c', 2), ('a', 3)]\"이에요. 값 x[1] 을 기준으로 작은 순으로 정렬되고, 결과는 (키, 값) 튜플의 리스트입니다."
+  "explanation": "정답은 \"[('가', 1), ('나', 3)]\"이에요. items() 의 (키, 값) 쌍을 점수 기준 오름차순으로 정렬하므로 점수 1 인 '가' 가 먼저 옵니다."
  },
  {
   "id": "py-24-4-parsons-1",
   "type": "parsons",
-  "title": "딕셔너리 정렬 순서 맞추기 1",
-  "description": "딕셔너리를 값 기준으로 정렬해 출력하도록 조각을 놓으세요.",
+  "title": "items() 순서 맞추기 1",
+  "description": "딕셔너리를 만들고 items() 로 (키, 값) 쌍을 꺼내 출력하도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
@@ -4988,23 +4988,23 @@
   "lessonId": "py-24-4",
   "content": {
    "fragments": [
-    "print(result)",
-    "scores = {\"a\": 3, \"b\": 1}",
-    "result = sorted(scores.items(), key=lambda x: x[1])"
+    "pairs = scores.items()",
+    "print(list(pairs))",
+    "scores = {\"나\": 3, \"가\": 1}"
    ],
    "answer_order": [
-    1,
     2,
-    0
+    0,
+    1
    ]
   },
-  "explanation": "items() 로 (키, 값) 짝을 꺼내고, key 로 값 x[1] 을 정렬 기준으로 정합니다.\n\n올바른 순서:\n1) scores = {\"a\": 3, \"b\": 1}\n2) result = sorted(scores.items(), key=lambda x: x[1])\n3) print(result)"
+  "explanation": "딕셔너리를 먼저 만든 뒤 items() 로 (키, 값) 쌍을 얻습니다.\n\n올바른 순서:\n1) scores = {\"나\": 3, \"가\": 1}\n2) pairs = scores.items()\n3) print(list(pairs))"
  },
  {
   "id": "py-24-4-parsons-2",
   "type": "parsons",
-  "title": "딕셔너리 정렬 순서 맞추기 2",
-  "description": "점수가 높은 순으로 정렬한 뒤, 이름과 점수를 한 줄씩 출력하도록 조각을 놓으세요.",
+  "title": "점수 정렬 순서 맞추기 2",
+  "description": "점수 함수를 정의한 뒤 딕셔너리 항목을 점수순으로 정렬하도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "intermediate",
@@ -5012,25 +5012,25 @@
   "lessonId": "py-24-4",
   "content": {
    "fragments": [
-    "for name, score in ranked:",
-    "ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)",
-    "scores = {\"kim\": 80, \"lee\": 95, \"park\": 70}",
-    "    print(name, score)"
+    "def by_score(item):",
+    "result = sorted(scores.items(), key=by_score)",
+    "    return item[1]",
+    "scores = {\"나\": 3, \"가\": 1, \"다\": 2}"
    ],
    "answer_order": [
-    2,
-    1,
     0,
-    3
+    2,
+    3,
+    1
    ]
   },
-  "explanation": "key 와 reverse=True 를 함께 쓰면 값이 큰 순서로 정렬돼요.\n\n올바른 순서:\n1) scores = {\"kim\": 80, \"lee\": 95, \"park\": 70}\n2) ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)\n3) for name, score in ranked:\n4)     print(name, score)"
+  "explanation": "key 로 넘길 함수는 sorted() 를 부르기 전에 정의되어 있어야 합니다.\n\n올바른 순서:\n1) def by_score(item):\n2)     return item[1]\n3) scores = {\"나\": 3, \"가\": 1, \"다\": 2}\n4) result = sorted(scores.items(), key=by_score)"
  },
  {
   "id": "py-24-4-parsons-3",
   "type": "parsons",
-  "title": "딕셔너리 정렬 순서 맞추기 3",
-  "description": "점수가 높은 순으로 정렬하고, 등수 변수를 1 로 만든 뒤, 등수와 이름, 점수를 차례로 출력하도록 조각을 놓으세요.",
+  "title": "점수 정렬 순서 맞추기 3",
+  "description": "점수 함수를 정의하고, 정렬한 뒤 이름과 점수를 한 줄씩 출력하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "intermediate",
@@ -5038,132 +5038,116 @@
   "lessonId": "py-24-4",
   "content": {
    "fragments": [
-    "scores = {\"kim\": 80, \"lee\": 95, \"park\": 70}",
-    "ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)",
-    "    print(rank, name, score)",
-    "rank = 1",
-    "for name, score in ranked:",
-    "    rank += 1"
+    "for name, score in result:",
+    "    print(name, score)",
+    "scores = {\"나\": 3, \"가\": 1, \"다\": 2}",
+    "def by_score(item):",
+    "    return item[1]",
+    "result = sorted(scores.items(), key=by_score)"
    ],
    "answer_order": [
-    0,
-    1,
     3,
     4,
     2,
-    5
+    5,
+    0,
+    1
    ]
   },
-  "explanation": "값 기준으로 정렬한 (이름, 점수) 짝을 순회하며 등수를 붙이면 순위표가 됩니다.\n\n올바른 순서:\n1) scores = {\"kim\": 80, \"lee\": 95, \"park\": 70}\n2) ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)\n3) rank = 1\n4) for name, score in ranked:\n5)     print(rank, name, score)\n6)     rank += 1"
+  "explanation": "함수 정의 → 정렬 → 반복 출력 순서로 진행합니다. 정렬 결과의 각 항목은 (이름, 점수) 튜플이에요.\n\n올바른 순서:\n1) def by_score(item):\n2)     return item[1]\n3) scores = {\"나\": 3, \"가\": 1, \"다\": 2}\n4) result = sorted(scores.items(), key=by_score)\n5) for name, score in result:\n6)     print(name, score)"
  },
  {
-  "id": "py-24-4-blank-1",
-  "type": "blank",
-  "title": "딕셔너리 정렬 함수 빈칸",
-  "description": "딕셔너리를 값 기준으로 정렬해 출력하도록 빈칸을 채우세요.",
-  "reward": 20,
+  "id": "py-24-4-short-1",
+  "type": "short",
+  "title": "점수 인덱스 쓰기",
+  "description": "항목 (이름, 점수) 에서 점수를 꺼내려면 빈칸(___)에 어떤 인덱스를 써야 할까요?",
+  "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
   "language": "python",
   "lessonId": "py-24-4",
   "content": {
-   "template": "scores = {\"a\": 3, \"b\": 1}\nprint({{1}}scores.items(), key=lambda x: x[1]))",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "sorted(",
-      "sorted ("
-     ],
-     "hint": "정렬된 새 리스트를 만드는 함수와 여는 괄호"
-    }
+   "code": "item = (\"가\", 1)\nscore = item[___]",
+   "answer": [
+    "1"
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"sorted(\"예요. sorted() 는 (키, 값) 짝들을 정렬한 새 리스트를 만듭니다."
+  "explanation": "정답은 \"1\"이에요. 튜플의 인덱스는 0 부터 시작하므로 이름은 0, 점수는 1 입니다."
  },
  {
-  "id": "py-24-4-blank-2",
-  "type": "blank",
-  "title": "정렬 기준 인자 빈칸",
-  "description": "값 x[1] 을 정렬 기준으로 쓰도록 빈칸을 채우세요.",
-  "reward": 20,
+  "id": "py-24-4-short-2",
+  "type": "short",
+  "title": "정렬 기준 인자 이름 쓰기",
+  "description": "sorted() 에 정렬 기준 함수를 넘기는 인자 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
   "language": "python",
   "lessonId": "py-24-4",
   "content": {
-   "template": "scores = {\"a\": 3, \"b\": 1}\nprint(sorted(scores.items(), {{1}}lambda x: x[1]))",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "key=",
-      "key ="
-     ],
-     "hint": "정렬 기준 함수를 받는 인자 이름과 ="
-    }
+   "code": "result = sorted(scores.items(), ___=by_score)",
+   "answer": [
+    "key"
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"key=\"예요. key 인자에 정렬 기준 함수를 주면 그 결과로 비교합니다."
+  "explanation": "정답은 \"key\"예요. key= 에 함수를 넘기면 그 함수가 돌려준 값을 기준으로 정렬합니다."
  },
  {
-  "id": "py-24-4-blank-3",
-  "type": "blank",
-  "title": "키와 값 꺼내기 빈칸",
-  "description": "딕셔너리에서 (키, 값) 짝을 꺼내 정렬하도록 빈칸을 채우세요.",
-  "reward": 20,
+  "id": "py-24-4-short-3",
+  "type": "short",
+  "title": "items 메서드 이름 쓰기",
+  "description": "딕셔너리의 (키, 값) 쌍을 얻는 메서드 이름을 빈칸(___)에 쓰세요.",
+  "reward": 30,
   "difficulty": 1,
   "level": "intermediate",
   "language": "python",
   "lessonId": "py-24-4",
   "content": {
-   "template": "scores = {\"a\": 3, \"b\": 1}\nprint(sorted(scores.{{1}}, key=lambda x: x[1]))",
-   "blanks": [
-    {
-     "no": 1,
-     "answer": [
-      "items()"
-     ],
-     "hint": "키와 값을 짝으로 꺼내는 메서드"
-    }
+   "code": "scores = {\"나\": 3, \"가\": 1}\npairs = scores.___()",
+   "answer": [
+    "items"
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"items()\"예요. items() 는 (키, 값) 짝을 꺼내 주므로 x[1] 로 값을 쓸 수 있어요."
+  "explanation": "정답은 \"items\"예요. items() 는 딕셔너리의 (키, 값) 쌍들을 돌려줍니다."
  },
  {
   "id": "py-24-4-code-1",
   "type": "code",
-  "title": "딕셔너리를 값 기준으로 정렬하기",
-  "description": "scores = {\"a\": 3, \"b\": 1, \"c\": 2} 딕셔너리를 만들고, sorted() 에 items() 와 key=lambda x: x[1] 을 써서 값 기준으로 정렬해 print() 로 출력하세요.",
+  "title": "점수순으로 딕셔너리 정렬하기",
+  "description": "함수 by_score(item) 을 정의해 item[1] 을 반환하세요. scores = {\"나\": 3, \"가\": 1, \"다\": 2} 의 항목(items())을 sorted() 와 key=by_score 로 점수 오름차순 정렬해 print() 로 출력하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "intermediate",
   "language": "python",
   "lessonId": "py-24-4",
   "content": {
-   "starter_code": "# scores 딕셔너리를 값 기준으로 정렬해 출력하세요\n",
+   "starter_code": "# by_score 함수를 만들고 scores 항목을 점수순으로 정렬해 출력하세요\n",
    "checks": [
     {
-     "pattern": "^\\s*scores\\s*=\\s*\\{",
-     "message": "scores 딕셔너리를 만들어요",
-     "flags": "m"
+     "pattern": "def\\s+by_score\\s*\\(\\s*item\\s*\\)\\s*:",
+     "message": "def by_score(item): 로 함수를 정의해요"
     },
     {
-     "pattern": "sorted\\s*\\(\\s*scores\\.items\\s*\\(\\s*\\)",
-     "message": "sorted(scores.items(), ...) 로 (키, 값) 짝을 정렬해요"
+     "pattern": "return\\s+item\\s*\\[\\s*1\\s*\\]",
+     "message": "return item[1] 로 점수를 반환해요"
     },
     {
-     "pattern": "key\\s*=\\s*lambda\\s+(\\w+)\\s*:\\s*\\1\\s*\\[\\s*1\\s*\\]",
-     "message": "key=lambda x: x[1] 로 값을 정렬 기준으로 정해요"
+     "pattern": "\\\"나\\\"\\s*:\\s*3|'나'\\s*:\\s*3",
+     "message": "scores 에 \"나\": 3, \"가\": 1, \"다\": 2 를 넣어요",
+     "in": "source"
+    },
+    {
+     "pattern": "sorted\\s*\\(\\s*\\w+\\s*\\.\\s*items\\s*\\(\\s*\\)\\s*,\\s*key\\s*=\\s*by_score\\s*\\)",
+     "message": "sorted(scores.items(), key=by_score) 로 정렬해요"
     },
     {
      "pattern": "print\\s*\\(",
      "message": "print() 로 결과를 출력해요"
     }
    ],
-   "solution": "scores = {\"a\": 3, \"b\": 1, \"c\": 2}\nprint(sorted(scores.items(), key=lambda x: x[1]))"
+   "solution": "def by_score(item):\n    return item[1]\n\nscores = {\"나\": 3, \"가\": 1, \"다\": 2}\nprint(sorted(scores.items(), key=by_score))"
   },
-  "explanation": "sorted() 의 key 인자에 정렬 기준 함수를 주면, 딕셔너리의 (키, 값) 짝을 값 기준으로 정렬할 수 있어요.\n\n모범 답안:\nscores = {\"a\": 3, \"b\": 1, \"c\": 2}\nprint(sorted(scores.items(), key=lambda x: x[1]))"
+  "explanation": "items() 로 얻은 (키, 값) 쌍을 sorted() 에 넘기고, key 로 점수를 돌려주는 함수를 주면 점수순으로 정렬됩니다.\n\n모범 답안:\ndef by_score(item):\n    return item[1]\n\nscores = {\"나\": 3, \"가\": 1, \"다\": 2}\nprint(sorted(scores.items(), key=by_score))"
  },
  {
   "id": "py-25-1-mcq-1",

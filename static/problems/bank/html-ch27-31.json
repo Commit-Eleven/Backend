@@ -3298,8 +3298,8 @@
  {
   "id": "html-29-3-mcq-1",
   "type": "mcq",
-  "title": ":last-child 개념",
-  "description": ":last-child 는 어떤 요소를 고를까요?",
+  "title": "last-child 개념",
+  "description": "li:last-child 는 어떤 항목을 선택할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3307,20 +3307,20 @@
   "lessonId": "html-29-3",
   "content": {
    "choices": [
-    "형제들 중 첫 번째 요소",
-    "형제들 중 마지막 요소",
-    "문서의 맨 마지막 줄",
-    "마지막에 마우스를 올린 요소"
+    "목록의 첫 번째 li",
+    "모든 li",
+    "부모의 마지막 자식인 li",
+    "마지막 ul"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 \"형제들 중 마지막 요소\"예요. :last-child 는 그 요소가 부모의 마지막 자식일 때 적용됩니다."
+  "explanation": "정답은 \"부모의 마지막 자식인 li\"예요. :last-child 는 부모 안에서 마지막 자리에 있는 요소를 고릅니다."
  },
  {
   "id": "html-29-3-mcq-2",
   "type": "mcq",
-  "title": ":last-child 올바른 코드",
-  "description": "목록의 마지막 li 의 테두리를 없애는 올바른 CSS 코드는 무엇일까요?",
+  "title": "마지막 구분선 없애기 올바른 코드",
+  "description": "모든 항목에 아래 구분선을 주고 마지막 항목만 구분선을 없애는 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3328,20 +3328,20 @@
   "lessonId": "html-29-3",
   "content": {
    "choices": [
-    "li:last { border: none; }",
-    "li:end-child { border: none; }",
-    "li:last-child { border = none; }",
-    "li:last-child { border: none; }"
+    "li { border-bottom: 1px solid; }\nli:last-child { border-bottom: none; }",
+    "li:last-child { border-bottom: 1px solid; }\nli { border-bottom: none; }",
+    "li { border-bottom: 1px solid; }\nli:last { border-bottom: none; }",
+    "li { border-bottom: 1px solid; }\nli.last-child { border-bottom: none; }"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 네 번째 코드예요. 마지막 자식은 :last-child 로 고르고, 선언은 속성: 값; 형태로 씁니다."
+  "explanation": "정답은 첫 번째 코드예요. 먼저 모든 li 에 구분선을 주고, 가상 클래스 :last-child 로 마지막 li 만 none 으로 덮어씁니다."
  },
  {
   "id": "html-29-3-mcq-3",
   "type": "mcq",
-  "title": ":last-child 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 아래 테두리(밑줄)가 보이는 항목은 무엇일까요?\n<style>\nli { border-bottom: 1px solid gray; }\nli:last-child { border: none; }\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n  <li>문의</li>\n</ul>",
+  "title": "밑줄 있는 항목 결과",
+  "description": "다음 코드를 브라우저로 열면 아래 구분선이 보이는 항목은 무엇일까요?\n<style>\nli { border-bottom: 1px solid; }\nli:last-child { border-bottom: none; }\n</style>\n<ul><li>사과</li><li>배</li><li>귤</li></ul>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -3349,20 +3349,20 @@
   "lessonId": "html-29-3",
   "content": {
    "choices": [
-    "\"홈\" 과 \"소개\"",
-    "\"문의\" 만",
-    "세 항목 모두",
-    "하나도 없다"
+    "사과만",
+    "귤만",
+    "사과와 배",
+    "세 항목 모두"
    ],
-   "answer": 0
+   "answer": 2
   },
-  "explanation": "정답은 \"홈\" 과 \"소개\"예요. 모든 li 에 아래 테두리를 준 뒤, 마지막 li 인 \"문의\" 만 :last-child 규칙으로 테두리를 없앴습니다."
+  "explanation": "정답은 \"사과와 배\"예요. 마지막 항목인 귤만 border-bottom: none 이 되어 구분선이 사라집니다."
  },
  {
   "id": "html-29-3-parsons-1",
   "type": "parsons",
-  "title": ":last-child 순서 맞추기 1",
-  "description": "마지막 li 의 테두리를 없애는 규칙이 되도록 조각을 놓으세요.",
+  "title": "마지막 자식 순서 맞추기 1",
+  "description": "목록과 항목 세 개의 HTML 이 되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -3370,23 +3370,27 @@
   "lessonId": "html-29-3",
   "content": {
    "fragments": [
-    "}",
-    "li:last-child {",
-    "  border: none;"
+    "</ul>",
+    "<ul>",
+    "  <li>사과</li>",
+    "  <li>배</li>",
+    "  <li>귤</li>"
    ],
    "answer_order": [
     1,
     2,
+    3,
+    4,
     0
    ]
   },
-  "explanation": "li 뒤에 :last-child 를 붙이고 { } 안에 border: none; 을 씁니다.\n\n올바른 순서:\n1) li:last-child {\n2)   border: none;\n3) }"
+  "explanation": "li 항목들은 ul 의 여는 태그와 닫는 태그 사이에 둡니다.\n\n올바른 순서:\n1) <ul>\n2)   <li>사과</li>\n3)   <li>배</li>\n4)   <li>귤</li>\n5) </ul>"
  },
  {
   "id": "html-29-3-parsons-2",
   "type": "parsons",
-  "title": ":last-child 순서 맞추기 2",
-  "description": "style 요소 안에 모든 li 에 아래 테두리를 주는 규칙을 먼저, 마지막 li 의 테두리를 없애는 규칙을 여러 줄로 다음에 쓰도록 조각을 놓으세요.",
+  "title": "마지막 자식 순서 맞추기 2",
+  "description": "모든 li 에 구분선을 준 뒤 마지막 항목만 예외로 두는 규칙이 되도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -3395,28 +3399,26 @@
   "content": {
    "fragments": [
     "li:last-child {",
+    "  border-bottom: 1px solid;",
     "}",
-    "li { border-bottom: 1px solid gray; }",
-    "  border: none;",
-    "<style>",
-    "</style>"
+    "li {",
+    "  border-bottom: none; }"
    ],
    "answer_order": [
-    4,
-    2,
-    0,
     3,
     1,
-    5
+    2,
+    0,
+    4
    ]
   },
-  "explanation": "먼저 모든 li 에 테두리를 주고, 마지막 li 만 :last-child 로 테두리를 없앱니다.\n\n올바른 순서:\n1) <style>\n2) li { border-bottom: 1px solid gray; }\n3) li:last-child {\n4)   border: none;\n5) }\n6) </style>"
+  "explanation": "일반 규칙을 먼저 쓰고 예외 규칙을 뒤에 써서 마지막 항목만 덮어씁니다.\n\n올바른 순서:\n1) li {\n2)   border-bottom: 1px solid;\n3) }\n4) li:last-child {\n5)   border-bottom: none; }"
  },
  {
   "id": "html-29-3-parsons-3",
   "type": "parsons",
-  "title": ":last-child 순서 맞추기 3",
-  "description": "모든 li 의 아래 테두리 규칙과 :last-child 규칙을 차례로 쓰고, \"홈\", \"소개\", \"문의\" 가 차례로 든 ul 목록을 만들도록 조각을 놓으세요.",
+  "title": "마지막 자식 순서 맞추기 3",
+  "description": "HTML 과 CSS 를 조합해 구분선을 확인할 수 있도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -3424,35 +3426,31 @@
   "lessonId": "html-29-3",
   "content": {
    "fragments": [
-    "  <li>홈</li>",
-    "  <li>소개</li>",
-    "<ul>",
-    "li { border-bottom: 1px solid gray; }",
     "</ul>",
-    "<style>",
+    "<li>사과</li><li>배</li><li>귤</li>",
     "</style>",
-    "li:last-child { border: none; }",
-    "  <li>문의</li>"
+    "li { border-bottom: 1px solid; }",
+    "<ul>",
+    "<style>",
+    "li:last-child { border-bottom: none; }"
    ],
    "answer_order": [
     5,
     3,
-    7,
     6,
     2,
-    0,
+    4,
     1,
-    8,
-    4
+    0
    ]
   },
-  "explanation": "항목 사이에만 구분선이 생기고, 마지막 \"문의\" 아래에는 선이 없습니다.\n\n올바른 순서:\n1) <style>\n2) li { border-bottom: 1px solid gray; }\n3) li:last-child { border: none; }\n4) </style>\n5) <ul>\n6)   <li>홈</li>\n7)   <li>소개</li>\n8)   <li>문의</li>\n9) </ul>"
+  "explanation": "style 에 일반 규칙과 예외 규칙을 쓰고, 아래에 목록을 둡니다.\n\n올바른 순서:\n1) <style>\n2) li { border-bottom: 1px solid; }\n3) li:last-child { border-bottom: none; }\n4) </style>\n5) <ul>\n6) <li>사과</li><li>배</li><li>귤</li>\n7) </ul>"
  },
  {
   "id": "html-29-3-blank-1",
   "type": "blank",
-  "title": "last-child 빈칸",
-  "description": "모든 li 에 아래 테두리를 주고, 마지막 li 만 테두리를 없애도록 빈칸을 채우세요.",
+  "title": "마지막 자식 선택자 빈칸",
+  "description": "마지막 li 만 선택하도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -3460,24 +3458,24 @@
   "lessonId": "html-29-3",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\nli { border-bottom: 1px solid gray; }\nli{{1}} { border: none; }\n</style>",
+   "template": "li:{{1}} {\n  border-bottom: none;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ":last-child"
+      "last-child"
      ],
-     "hint": "콜론과 마지막 자식을 뜻하는 이름"
+     "hint": "마지막 자식"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \":last-child\"예요. 형제 중 마지막 요소를 고르는 구조적 가상 클래스입니다."
+  "explanation": "빈칸에 들어갈 답은 \"last-child\"예요. li:last-child 는 부모의 마지막 자식인 li 를 선택합니다."
  },
  {
   "id": "html-29-3-short-2",
   "type": "short",
-  "title": "빨간 항목 고르기",
-  "description": "다음 코드를 브라우저로 열면 빨간색 글자로 보이는 항목은 무엇일까요? 항목 글자 그대로 쓰세요.",
+  "title": "아래 테두리 속성 쓰기",
+  "description": "요소 아래쪽에만 테두리를 그리는 CSS 속성 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -3485,18 +3483,18 @@
   "lessonId": "html-29-3",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\nli:last-child { color: red; }\n</style>\n<ul>\n  <li>월</li>\n  <li>화</li>\n  <li>수</li>\n</ul>",
+   "code": "li {\n  ___: 1px solid;\n}",
    "answer": [
-    "수"
+    "border-bottom"
    ]
   },
-  "explanation": "정답은 \"수\"예요. li:last-child 는 형제 li 중 마지막인 \"수\" 만 고릅니다."
+  "explanation": "정답은 \"border-bottom\"이에요. border-bottom 은 요소 아래쪽 테두리를 지정합니다."
  },
  {
   "id": "html-29-3-short-3",
   "type": "short",
-  "title": "last-child 이름 쓰기",
-  "description": "형제 중 마지막 요소를 고르도록 빈칸(___)에 들어갈 가상 클래스 이름을 쓰세요.",
+  "title": "테두리 없애는 값 쓰기",
+  "description": "마지막 항목의 아래 테두리를 없애는 값을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -3504,52 +3502,48 @@
   "lessonId": "html-29-3",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\nli:___ { border: none; }\n</style>",
+   "code": "li:last-child {\n  border-bottom: ___;\n}",
    "answer": [
-    "last-child"
+    "none",
+    "0"
    ]
   },
-  "explanation": "정답은 \"last-child\"예요. :last-child 는 형제 중 마지막 요소를 고릅니다."
+  "explanation": "정답은 \"none\"이에요. border-bottom: none 은 테두리를 그리지 않게 합니다."
  },
  {
   "id": "html-29-3-code-1",
   "type": "code",
-  "title": ":last-child 로 마지막 구분선 없애기",
-  "description": "style 요소에서 모든 li 에 아래 테두리(border-bottom: 1px solid gray)를 주고, li:last-child 로 마지막 li 의 테두리를 없애세요(border: none). ul 안에 li 를 두 개 이상 넣으세요.",
+  "title": "마지막 구분선 없애기",
+  "description": "항목이 세 개인 목록(ul)을 만드세요. 모든 li 에 border-bottom: 1px solid 를 적용한 뒤 li:last-child 만 border-bottom: none 으로 바꾸세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-29-3",
   "content": {
-   "starter_code": "<!-- li 아래 테두리 규칙과 li:last-child 규칙을 쓰고, ul 목록을 만드세요 -->\n",
+   "starter_code": "<!-- 항목 세 개 목록을 만들고 마지막 항목의 구분선만 없애세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "pattern": "<ul\\b[^>]*>([\\s\\S]*?<li\\b[^>]*>[\\s\\S]*?</li>){3}[\\s\\S]*?</ul>",
+     "message": "ul 안에 li 를 세 개 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])li\\s*\\{[^}]*border-bottom\\s*:\\s*1px\\s+solid",
+     "message": "모든 li 에 border-bottom: 1px solid 를 지정해요",
      "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])li\\s*\\{([^}]*[;\\s])?border(-bottom)?\\s*:\\s*[^;}\\s]",
-     "message": "li { border-bottom: 1px solid gray; } 로 모든 li 에 아래 테두리를 줘요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "(^|[\\s,}])li:last-child\\s*\\{([^}]*[;\\s])?border(-bottom)?\\s*:\\s*(none|0(px)?)\\b",
-     "message": "li:last-child { border: none; } 로 마지막 li 의 테두리를 없애요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*<li\\b[\\s\\S]*</ul>",
-     "message": "ul 안에 li 를 두 개 이상 넣어요",
-     "flags": "i"
+     "pattern": "li\\s*:\\s*last-child\\s*\\{[^}]*border-bottom\\s*:\\s*(none|0)",
+     "message": "li:last-child 에 border-bottom: none 을 지정해요",
+     "flags": "i",
+     "in": "style"
     }
    ],
-   "solution": "<style>\nli {\n  border-bottom: 1px solid gray;\n}\nli:last-child {\n  border: none;\n}\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n  <li>문의</li>\n</ul>"
+   "solution": "<style>\nli { border-bottom: 1px solid; }\nli:last-child { border-bottom: none; }\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n  <li>귤</li>\n</ul>"
   },
-  "explanation": ":last-child 는 부모의 마지막 자식에 적용되어, 마지막 구분선만 없앨 때 자주 씁니다. li 는 원래 테두리가 없으므로 먼저 테두리를 줘야 차이가 보여요.\n\n모범 답안:\n<style>\nli {\n  border-bottom: 1px solid gray;\n}\nli:last-child {\n  border: none;\n}\n</style>\n<ul>\n  <li>홈</li>\n  <li>소개</li>\n  <li>문의</li>\n</ul>"
+  "explanation": "공통 스타일을 모두에게 준 뒤 :last-child 로 마지막 항목만 예외 처리하면 항목이 늘어나도 그대로 동작합니다.\n\n모범 답안:\n<style>\nli { border-bottom: 1px solid; }\nli:last-child { border-bottom: none; }\n</style>\n<ul>\n  <li>사과</li>\n  <li>배</li>\n  <li>귤</li>\n</ul>"
  },
  {
   "id": "html-29-4-mcq-1",
@@ -4883,8 +4877,8 @@
  {
   "id": "html-30-4-mcq-1",
   "type": "mcq",
-  "title": "flex 배치 개념",
-  "description": "nav 안의 메뉴(ul)와 검색창을 가로로 나란히 두려면 부모 nav 에 무엇을 지정할까요?",
+  "title": "나란히 배치 개념",
+  "description": "메뉴와 검색 영역을 한 줄에 나란히 놓으려면 두 영역의 공통 부모에 어떤 CSS 를 줄까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4892,20 +4886,20 @@
   "lessonId": "html-30-4",
   "content": {
    "choices": [
-    "display: none",
-    "position: absolute",
+    "display: block",
     "display: flex",
-    "list-style: none"
+    "text-align: center",
+    "float: none"
    ],
-   "answer": 2
+   "answer": 1
   },
-  "explanation": "정답은 \"display: flex\"예요. 부모에 display: flex 를 주면 자식 요소들이 가로 한 줄로 나란히 놓입니다."
+  "explanation": "정답은 \"display: flex\"예요. 공통 부모를 Flexbox 로 만들면 자식인 메뉴와 검색 영역이 가로로 나란히 놓입니다."
  },
  {
   "id": "html-30-4-mcq-2",
   "type": "mcq",
-  "title": "입력칸과 버튼 올바른 코드",
-  "description": "nav 안에 글자 입력칸과 Search 버튼을 올바르게 만든 코드는 무엇일까요?",
+  "title": "검색 영역 올바른 태그",
+  "description": "입력란과 버튼을 가진 검색 영역을 만드는 올바른 태그 조합은 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4913,20 +4907,20 @@
   "lessonId": "html-30-4",
   "content": {
    "choices": [
-    "<nav>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>",
-    "<nav>\n  <input>Search</input>\n</nav>",
-    "<nav>\n  <input type=\"text\">\n  <button>Search\n</nav>",
-    "<nav>\n  <text input>\n  <button>Search</button>\n</nav>"
+    "<form>\n  <input type=\"search\">\n  <button>검색</button>\n</form>",
+    "<form>\n  <input type=\"button\">검색</input>\n</form>",
+    "<search>\n  <button type=\"search\">\n</search>",
+    "<form>\n  <input>검색</input>\n  <input>\n</form>"
    ],
    "answer": 0
   },
-  "explanation": "정답은 첫 번째 코드예요. input 은 닫는 태그가 없는 빈 요소이고, button 은 <button>글자</button> 처럼 열고 닫습니다."
+  "explanation": "정답은 첫 번째 코드예요. form 안에 type=\"search\" 입력란과 button 요소를 넣습니다. input 은 닫는 태그가 없어요."
  },
  {
   "id": "html-30-4-mcq-3",
   "type": "mcq",
-  "title": "flex 배치 실행 결과",
-  "description": "다음 코드를 브라우저로 열면 세 요소는 어떻게 배치될까요?\n<style>\nnav { display: flex; }\n</style>\n<nav>\n  <ul><li>홈</li></ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>",
+  "title": "좌우 배치 결과",
+  "description": "다음 코드를 브라우저로 열면 메뉴와 검색 폼은 어디에 놓일까요?\n<style>\nheader { display: flex; justify-content: space-between; }\n</style>\n<header>\n  <nav>메뉴</nav>\n  <form><input type=\"search\"><button>검색</button></form>\n</header>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -4934,20 +4928,20 @@
   "lessonId": "html-30-4",
   "content": {
    "choices": [
-    "세 요소가 위에서 아래로 한 줄씩 쌓인다",
-    "입력칸과 버튼만 보이고 메뉴는 숨겨진다",
-    "버튼이 입력칸 안에 들어간다",
-    "메뉴, 입력칸, 버튼이 한 줄에 가로로 나란히 놓인다"
+    "둘 다 가운데",
+    "메뉴는 오른쪽, 검색 폼은 왼쪽",
+    "메뉴는 왼쪽 끝, 검색 폼은 오른쪽 끝",
+    "위아래로 쌓인다"
    ],
-   "answer": 3
+   "answer": 2
   },
-  "explanation": "정답은 \"메뉴, 입력칸, 버튼이 한 줄에 가로로 나란히 놓인다\"예요. flex 가 없으면 블록인 ul 이 한 줄을 차지하지만, nav 가 flex 가 되면 자식들이 가로로 배치됩니다."
+  "explanation": "정답은 \"메뉴는 왼쪽 끝, 검색 폼은 오른쪽 끝\"이에요. space-between 은 첫 항목을 왼쪽 끝, 마지막 항목을 오른쪽 끝에 붙입니다."
  },
  {
   "id": "html-30-4-parsons-1",
   "type": "parsons",
-  "title": "입력칸과 버튼 순서 맞추기 1",
-  "description": "nav 안에 글자 입력칸을 먼저, Search 버튼을 다음에 두도록 조각을 놓으세요.",
+  "title": "검색 헤더 순서 맞추기 1",
+  "description": "메뉴와 검색 폼이 같은 헤더 안에 들어가도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -4955,25 +4949,25 @@
   "lessonId": "html-30-4",
   "content": {
    "fragments": [
-    "  <button>Search</button>",
-    "</nav>",
-    "<nav>",
-    "  <input type=\"text\">"
+    "<header>",
+    "</header>",
+    "  <form>검색</form>",
+    "  <nav>메뉴</nav>"
    ],
    "answer_order": [
-    2,
-    3,
     0,
+    3,
+    2,
     1
    ]
   },
-  "explanation": "input 은 닫는 태그 없이 쓰고, button 은 글자를 감싸 열고 닫습니다.\n\n올바른 순서:\n1) <nav>\n2)   <input type=\"text\">\n3)   <button>Search</button>\n4) </nav>"
+  "explanation": "두 영역을 같은 부모 header 안에 나란히 둡니다.\n\n올바른 순서:\n1) <header>\n2)   <nav>메뉴</nav>\n3)   <form>검색</form>\n4) </header>"
  },
  {
   "id": "html-30-4-parsons-2",
   "type": "parsons",
-  "title": "입력칸과 버튼 순서 맞추기 2",
-  "description": "nav 를 flex 로 만드는 규칙을 쓰고, nav 안에 입력칸과 Search 버튼을 차례로 두도록 조각을 놓으세요.",
+  "title": "검색 헤더 순서 맞추기 2",
+  "description": "검색 폼 안에 입력란과 버튼이 들어가도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -4981,31 +4975,25 @@
   "lessonId": "html-30-4",
   "content": {
    "fragments": [
-    "<style>",
-    "nav { display: flex; }",
-    "<nav>",
-    "</nav>",
-    "</style>",
-    "  <button>Search</button>",
-    "  <input type=\"text\">"
+    "</form>",
+    "  <input type=\"search\" placeholder=\"검색어\">",
+    "<form>",
+    "  <button>검색</button>"
    ],
    "answer_order": [
-    0,
-    1,
-    4,
     2,
-    6,
-    5,
-    3
+    1,
+    3,
+    0
    ]
   },
-  "explanation": "nav 에 display: flex 를 주면 안의 요소들이 가로로 나란히 놓입니다.\n\n올바른 순서:\n1) <style>\n2) nav { display: flex; }\n3) </style>\n4) <nav>\n5)   <input type=\"text\">\n6)   <button>Search</button>\n7) </nav>"
+  "explanation": "form 안에 입력란을 먼저, 버튼을 그다음에 둡니다.\n\n올바른 순서:\n1) <form>\n2)   <input type=\"search\" placeholder=\"검색어\">\n3)   <button>검색</button>\n4) </form>"
  },
  {
   "id": "html-30-4-parsons-3",
   "type": "parsons",
-  "title": "입력칸과 버튼 순서 맞추기 3",
-  "description": "nav 를 flex 로 만드는 규칙을 쓰고, nav 안에 메뉴 목록(홈), 입력칸, Search 버튼을 차례로 두도록 조각을 놓으세요.",
+  "title": "검색 헤더 순서 맞추기 3",
+  "description": "공통 부모에 Flexbox 를 적용해 메뉴와 검색 폼을 좌우에 놓도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -5013,33 +5001,31 @@
   "lessonId": "html-30-4",
   "content": {
    "fragments": [
-    "  <input type=\"text\">",
-    "nav { display: flex; }",
-    "  <ul><li>홈</li></ul>",
+    "header { display: flex; justify-content: space-between; }",
+    "<header>",
     "</style>",
-    "</nav>",
-    "<nav>",
-    "  <button>Search</button>",
-    "<style>"
+    "<style>",
+    "  <nav>메뉴</nav>",
+    "</header>",
+    "  <form><input type=\"search\"><button>검색</button></form>"
    ],
    "answer_order": [
-    7,
-    1,
     3,
-    5,
-    2,
     0,
+    2,
+    1,
+    4,
     6,
-    4
+    5
    ]
   },
-  "explanation": "flex 덕분에 원래 한 줄을 다 차지하는 ul 옆에도 입력칸과 버튼이 나란히 붙습니다.\n\n올바른 순서:\n1) <style>\n2) nav { display: flex; }\n3) </style>\n4) <nav>\n5)   <ul><li>홈</li></ul>\n6)   <input type=\"text\">\n7)   <button>Search</button>\n8) </nav>"
+  "explanation": "헤더에 Flexbox 와 space-between 을 주면 두 자식이 양끝으로 갈라집니다.\n\n올바른 순서:\n1) <style>\n2) header { display: flex; justify-content: space-between; }\n3) </style>\n4) <header>\n5)   <nav>메뉴</nav>\n6)   <form><input type=\"search\"><button>검색</button></form>\n7) </header>"
  },
  {
   "id": "html-30-4-blank-1",
   "type": "blank",
-  "title": "입력칸 태그 빈칸",
-  "description": "nav 안에 글자 입력칸을 만들도록 빈칸을 채우세요.",
+  "title": "가로 레이아웃 빈칸",
+  "description": "헤더의 자식들이 가로로 놓이도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -5047,24 +5033,24 @@
   "lessonId": "html-30-4",
   "caseSensitive": false,
   "content": {
-   "template": "<nav>\n  {{1}} type=\"text\">\n  <button>Search</button>\n</nav>",
+   "template": "header {\n  display: {{1}};\n  justify-content: space-between;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "<input"
+      "flex"
      ],
-     "hint": "입력칸 태그의 앞부분"
+     "hint": "Flexbox 를 켜는 값"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"<input\"이에요. input 요소는 type=\"text\" 로 글자 입력칸을 만들고 닫는 태그가 없습니다."
+  "explanation": "빈칸에 들어갈 답은 \"flex\"예요. display: flex 를 줘야 자식들이 가로로 놓이고 justify-content 가 동작합니다."
  },
  {
   "id": "html-30-4-blank-2",
   "type": "blank",
-  "title": "버튼 태그 빈칸",
-  "description": "nav 안에 Search 버튼을 만들도록 빈칸을 채우세요.",
+  "title": "검색 입력 타입 빈칸",
+  "description": "검색어를 입력하는 입력란이 되도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -5072,24 +5058,24 @@
   "lessonId": "html-30-4",
   "caseSensitive": false,
   "content": {
-   "template": "<nav>\n  <input type=\"text\">\n  {{1}}Search</button>\n</nav>",
+   "template": "<input type=\"{{1}}\">",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "<button>"
+      "search"
      ],
-     "hint": "버튼을 여는 태그"
+     "hint": "검색을 뜻하는 영어 단어"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"<button>\"이에요. 버튼은 <button> 과 </button> 사이에 보일 글자를 씁니다."
+  "explanation": "빈칸에 들어갈 답은 \"search\"예요. type=\"search\" 는 검색어 입력용 입력란을 만듭니다."
  },
  {
   "id": "html-30-4-short-3",
   "type": "short",
-  "title": "flex 값 쓰기",
-  "description": "nav 안의 메뉴와 검색창이 가로로 나란히 놓이도록 빈칸(___)에 들어갈 display 값을 쓰세요.",
+  "title": "버튼 태그 쓰기",
+  "description": "누를 수 있는 버튼을 만드는 태그 이름을 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5097,46 +5083,57 @@
   "lessonId": "html-30-4",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\nnav { display: ___; }\n</style>\n<nav>\n  <ul><li>홈</li></ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>",
+   "code": "<form>\n  <input type=\"search\">\n  <___>검색</___>\n</form>",
    "answer": [
-    "flex"
+    "button"
    ]
   },
-  "explanation": "정답은 \"flex\"예요. 부모에 display: flex 를 주면 자식 요소들이 가로로 나란히 배치됩니다."
+  "explanation": "정답은 \"button\"이에요. button 요소는 클릭할 수 있는 버튼을 만듭니다."
  },
  {
   "id": "html-30-4-code-1",
   "type": "code",
-  "title": "메뉴 옆에 검색창 배치",
-  "description": "nav 안에 메뉴 ul(li 하나 이상), 검색 input(type=\"text\"), button \"Search\" 를 차례로 넣고, style 요소에서 nav 에 display: flex 를 주어 나란히 배치하세요.",
+  "title": "메뉴와 검색 폼 좌우 배치",
+  "description": "header 안에 메뉴(nav)와 검색 폼(form)을 만드세요. 폼에는 type=\"search\" 입력란과 button 을 넣고, header 에 display: flex 와 justify-content: space-between 을 지정하세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-30-4",
   "content": {
-   "starter_code": "<!-- nav 에 메뉴, 입력칸, 버튼을 넣고 flex 로 나란히 두세요 -->\n",
+   "starter_code": "<!-- header 안에 메뉴와 검색 폼을 만들고 좌우에 배치하세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "pattern": "<header\\b[^>]*>[\\s\\S]*<nav\\b[^>]*>[\\s\\S]*</nav>[\\s\\S]*<form\\b[^>]*>[\\s\\S]*</form>[\\s\\S]*</header>",
+     "message": "header 안에 nav 와 form 을 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<input\\b[^>]*type\\s*=\\s*[\\\"']?search",
+     "message": "type=\"search\" 입력란을 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "<button\\b[^>]*>[\\s\\S]*</button>",
+     "message": "button 요소를 넣어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "header\\s*\\{[^}]*display\\s*:\\s*flex",
+     "message": "header 에 display: flex 를 지정해요",
      "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])nav\\s*\\{([^}]*[;\\s])?display\\s*:\\s*flex\\b",
-     "message": "nav { display: flex; } 로 nav 안의 요소를 가로로 나란히 둬요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "<nav\\b[^>]*>[\\s\\S]*<ul\\b[^>]*>[\\s\\S]*<li\\b[\\s\\S]*</ul>[\\s\\S]*<input\\b[^>]*>[\\s\\S]*<button\\b[^>]*>[\\s\\S]*?</button>[\\s\\S]*</nav>",
-     "message": "nav 안에 ul 메뉴, input, button 을 차례로 넣어요",
-     "flags": "i"
+     "pattern": "header\\s*\\{[^}]*justify-content\\s*:\\s*space-between",
+     "message": "header 에 justify-content: space-between 을 지정해요",
+     "flags": "i",
+     "in": "style"
     }
    ],
-   "solution": "<style>\nnav { display: flex; }\n</style>\n<nav>\n  <ul>\n    <li>홈</li>\n  </ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>"
+   "solution": "<style>\nheader {\n  display: flex;\n  justify-content: space-between;\n}\n</style>\n<header>\n  <nav><a href=\"#\">홈</a> <a href=\"#\">소개</a></nav>\n  <form>\n    <input type=\"search\" placeholder=\"검색어\">\n    <button>검색</button>\n  </form>\n</header>"
   },
-  "explanation": "부모 nav 에 display: flex 를 주면 메뉴, 입력칸, 버튼이 한 줄에 가로로 놓입니다.\n\n모범 답안:\n<style>\nnav { display: flex; }\n</style>\n<nav>\n  <ul>\n    <li>홈</li>\n  </ul>\n  <input type=\"text\">\n  <button>Search</button>\n</nav>"
+  "explanation": "두 영역의 공통 부모에 Flexbox 를 적용하고 space-between 으로 양끝에 나눠 배치합니다.\n\n모범 답안:\n<style>\nheader {\n  display: flex;\n  justify-content: space-between;\n}\n</style>\n<header>\n  <nav><a href=\"#\">홈</a> <a href=\"#\">소개</a></nav>\n  <form>\n    <input type=\"search\" placeholder=\"검색어\">\n    <button>검색</button>\n  </form>\n</header>"
  },
  {
   "id": "html-31-1-mcq-1",
@@ -5887,7 +5884,7 @@
   "id": "html-31-4-mcq-1",
   "type": "mcq",
   "title": "트랜지션 개념",
-  "description": "transition 속성은 무엇을 할까요?",
+  "description": "버튼 색을 부드럽게 바꾸려면 기본 상태와 호버 상태에 각각 무엇이 필요할까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5895,20 +5892,20 @@
   "lessonId": "html-31-4",
   "content": {
    "choices": [
-    "마우스를 올렸을 때의 스타일을 정한다",
-    "요소를 회전시킨다",
-    "요소를 다른 페이지로 이동시킨다",
-    "속성 값이 바뀔 때 정해진 시간에 걸쳐 부드럽게 변하게 한다"
+    "기본 상태에 transition, 호버 상태에 바뀔 값",
+    "호버 상태에만 transition",
+    "기본 상태에만 바뀔 값",
+    "둘 다 아무것도 필요 없다"
    ],
-   "answer": 3
+   "answer": 0
   },
-  "explanation": "정답은 \"속성 값이 바뀔 때 정해진 시간에 걸쳐 부드럽게 변하게 한다\"예요. 상태를 정하는 것은 :hover 이고, transition 은 그 변화가 일어나는 속도를 정합니다."
+  "explanation": "정답은 \"기본 상태에 transition, 호버 상태에 바뀔 값\"이에요. 기본 규칙에 transition 을 두면 들어갈 때와 나올 때 모두 부드럽게 바뀝니다."
  },
  {
   "id": "html-31-4-mcq-2",
   "type": "mcq",
-  "title": "트랜지션 올바른 코드",
-  "description": "버튼의 background 변화가 0.3초에 걸쳐 부드럽게 일어나도록 하는 올바른 CSS 코드는 무엇일까요?",
+  "title": "배경색 전환 올바른 코드",
+  "description": "배경색만 200ms 동안 전환하는 올바른 CSS 는 무엇일까요?",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5916,20 +5913,20 @@
   "lessonId": "html-31-4",
   "content": {
    "choices": [
-    "button { transition: background 0.3; }",
-    "button { transition: background 0.3s; }",
-    "button { transition = background 0.3s; }",
-    "button { transform: background 0.3s; }"
+    "button { transition: 200ms background-color 200ms; }",
+    "button { transition: background 200; }",
+    "button { transition: background-color 200ms; }",
+    "button:hover { transition-color: 200ms; }"
    ],
-   "answer": 1
+   "answer": 2
   },
-  "explanation": "정답은 두 번째 코드예요. transition 값에 바뀔 속성과 시간을 쓰고, 시간에는 s(초) 단위를 붙입니다."
+  "explanation": "정답은 세 번째 코드예요. transition 에는 바뀔 속성 이름과 시간(단위 포함)을 씁니다. 시간에는 ms 나 s 단위가 꼭 필요해요."
  },
  {
   "id": "html-31-4-mcq-3",
   "type": "mcq",
-  "title": "트랜지션 실행 결과",
-  "description": "다음 코드를 브라우저로 열고 버튼 위에 마우스를 올리면 배경은 어떻게 바뀔까요?\n<style>\nbutton {\n  background: white;\n  transition: background 2s;\n}\nbutton:hover { background: navy; }\n</style>\n<button>확인</button>",
+  "title": "호버 시 바뀌는 속성",
+  "description": "다음 코드를 브라우저로 열고 버튼에 포인터를 올리면 어떤 속성이 바뀔까요?\n<style>\nbutton { background-color: navy; color: white; transition: background-color 200ms; }\nbutton:hover { background-color: teal; }\n</style>\n<button>확인</button>",
   "reward": 10,
   "difficulty": 1,
   "level": "advanced",
@@ -5937,20 +5934,20 @@
   "lessonId": "html-31-4",
   "content": {
    "choices": [
-    "즉시 navy 로 바뀐다",
-    "2초 뒤에 갑자기 navy 로 바뀐다",
-    "2초 동안 흰색에서 navy 로 서서히 바뀐다",
-    "바뀌지 않는다"
+    "글자색",
+    "버튼 크기",
+    "테두리",
+    "배경색"
    ],
-   "answer": 2
+   "answer": 3
   },
-  "explanation": "정답은 \"2초 동안 흰색에서 navy 로 서서히 바뀐다\"예요. transition: background 2s 때문에 배경 변화가 2초에 걸쳐 부드럽게 일어납니다."
+  "explanation": "정답은 \"배경색\"이에요. :hover 규칙에는 background-color 만 있으므로 배경색이 navy 에서 teal 로 200ms 동안 바뀝니다."
  },
  {
   "id": "html-31-4-parsons-1",
   "type": "parsons",
   "title": "트랜지션 순서 맞추기 1",
-  "description": "버튼의 background 변화가 0.3초에 걸쳐 일어나는 규칙이 되도록 조각을 놓으세요.",
+  "description": "버튼의 기본 배경색을 지정하는 블록이 되도록 조각을 놓으세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -5958,23 +5955,23 @@
   "lessonId": "html-31-4",
   "content": {
    "fragments": [
-    "  transition: background 0.3s;",
-    "button {",
-    "}"
+    "  background-color: navy;",
+    "}",
+    "button {"
    ],
    "answer_order": [
-    1,
+    2,
     0,
-    2
+    1
    ]
   },
-  "explanation": "transition 에 바뀔 속성과 걸리는 시간을 씁니다.\n\n올바른 순서:\n1) button {\n2)   transition: background 0.3s;\n3) }"
+  "explanation": "선택자 블록 안에 기본 배경색을 씁니다.\n\n올바른 순서:\n1) button {\n2)   background-color: navy;\n3) }"
  },
  {
   "id": "html-31-4-parsons-2",
   "type": "parsons",
   "title": "트랜지션 순서 맞추기 2",
-  "description": "style 요소 안에 transition 이 있는 button 규칙을 여러 줄로 먼저, button:hover 규칙을 다음에 쓰도록 조각을 놓으세요.",
+  "description": "기본 규칙에 transition 을, 호버 규칙에 새 배경색을 넣도록 조각을 놓으세요.",
   "reward": 35,
   "difficulty": 2,
   "level": "advanced",
@@ -5982,29 +5979,29 @@
   "lessonId": "html-31-4",
   "content": {
    "fragments": [
-    "  transition: background 0.3s;",
-    "<style>",
+    "  background-color: teal; }",
     "}",
-    "</style>",
-    "button {",
-    "button:hover { background: navy; }"
+    "button:hover {",
+    "  background-color: navy;",
+    "  transition: background-color 200ms;",
+    "button {"
    ],
    "answer_order": [
-    1,
-    4,
-    0,
-    2,
     5,
-    3
+    3,
+    4,
+    1,
+    2,
+    0
    ]
   },
-  "explanation": "transition 은 평소 상태(button)에 써 두면, :hover 로 바뀔 때와 돌아올 때 모두 부드럽게 변합니다.\n\n올바른 순서:\n1) <style>\n2) button {\n3)   transition: background 0.3s;\n4) }\n5) button:hover { background: navy; }\n6) </style>"
+  "explanation": "transition 은 기본 규칙에, 바뀔 값은 :hover 규칙에 둡니다.\n\n올바른 순서:\n1) button {\n2)   background-color: navy;\n3)   transition: background-color 200ms;\n4) }\n5) button:hover {\n6)   background-color: teal; }"
  },
  {
   "id": "html-31-4-parsons-3",
   "type": "parsons",
   "title": "트랜지션 순서 맞추기 3",
-  "description": "button 규칙 안에 background 를 먼저, transition 을 다음에 쓰고, button:hover 규칙과 버튼 \"확인\" 을 차례로 두도록 조각을 놓으세요.",
+  "description": "기본 스타일과 호버 규칙을 버튼 HTML 에 연결하도록 조각을 놓으세요.",
   "reward": 40,
   "difficulty": 3,
   "level": "advanced",
@@ -6012,33 +6009,29 @@
   "lessonId": "html-31-4",
   "content": {
    "fragments": [
-    "}",
-    "  background: white;",
-    "  transition: background 0.3s;",
-    "button:hover { background: navy; }",
     "</style>",
     "<button>확인</button>",
-    "button {",
-    "<style>"
+    "button:hover { background-color: teal; }",
+    "<style>",
+    "button { background-color: navy; color: white; }",
+    "button { transition: background-color 200ms; }"
    ],
    "answer_order": [
-    7,
-    6,
-    1,
-    2,
-    0,
     3,
     4,
-    5
+    5,
+    2,
+    0,
+    1
    ]
   },
-  "explanation": "기본 배경 white 에서 hover 배경 navy 로 0.3초 동안 부드럽게 바뀝니다.\n\n올바른 순서:\n1) <style>\n2) button {\n3)   background: white;\n4)   transition: background 0.3s;\n5) }\n6) button:hover { background: navy; }\n7) </style>\n8) <button>확인</button>"
+  "explanation": "style 에 기본·전환·호버 규칙을 쓰고, 아래에 버튼을 둡니다.\n\n올바른 순서:\n1) <style>\n2) button { background-color: navy; color: white; }\n3) button { transition: background-color 200ms; }\n4) button:hover { background-color: teal; }\n5) </style>\n6) <button>확인</button>"
  },
  {
   "id": "html-31-4-blank-1",
   "type": "blank",
-  "title": "transition 빈칸",
-  "description": "버튼의 배경 변화가 0.3초에 걸쳐 부드럽게 일어나도록 빈칸에 속성 이름을 채우세요.",
+  "title": "전환할 속성 빈칸",
+  "description": "배경색이 200ms 동안 바뀌도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -6046,24 +6039,24 @@
   "lessonId": "html-31-4",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\nbutton {\n  {{1}}: background 0.3s;\n}\nbutton:hover { background: navy; }\n</style>",
+   "template": "button {\n  transition: {{1}} 200ms;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      "transition"
+      "background-color"
      ],
-     "hint": "변화를 부드럽게 만드는 속성"
+     "hint": "배경색 속성 이름"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \"transition\"이에요. transition 은 속성 값이 바뀌는 과정을 시간에 걸쳐 부드럽게 보여 줍니다."
+  "explanation": "빈칸에 들어갈 답은 \"background-color\"예요. transition 에 속성 이름을 쓰면 그 속성만 부드럽게 바뀝니다."
  },
  {
   "id": "html-31-4-blank-2",
   "type": "blank",
-  "title": ":hover 빈칸",
-  "description": "버튼에 마우스를 올리면 배경이 navy 로 바뀌도록 빈칸을 채우세요.",
+  "title": "호버 선택자 빈칸",
+  "description": "포인터를 올렸을 때의 규칙이 되도록 빈칸을 채우세요.",
   "reward": 20,
   "difficulty": 1,
   "level": "advanced",
@@ -6071,24 +6064,24 @@
   "lessonId": "html-31-4",
   "caseSensitive": false,
   "content": {
-   "template": "<style>\nbutton {\n  transition: background 0.3s;\n}\nbutton{{1}} { background: navy; }\n</style>",
+   "template": "button:{{1}} {\n  background-color: teal;\n}",
    "blanks": [
     {
      "no": 1,
      "answer": [
-      ":hover"
+      "hover"
      ],
-     "hint": "마우스가 올라간 상태"
+     "hint": "포인터를 올린 상태"
     }
    ]
   },
-  "explanation": "빈칸에 들어갈 답은 \":hover\"예요. :hover 로 바뀔 상태를 정하고, transition 이 그 변화를 부드럽게 만듭니다."
+  "explanation": "빈칸에 들어갈 답은 \"hover\"예요. :hover 는 포인터가 요소 위에 있을 때를 뜻합니다."
  },
  {
   "id": "html-31-4-short-3",
   "type": "short",
-  "title": "시간 단위 쓰기",
-  "description": "transition 시간이 0.3초가 되도록 빈칸(___)에 들어갈 시간 단위를 쓰세요.",
+  "title": "200ms 초 단위로 쓰기",
+  "description": "200ms 와 같은 시간을 초(s) 단위로 빈칸(___)에 쓰세요.",
   "reward": 30,
   "difficulty": 1,
   "level": "advanced",
@@ -6096,58 +6089,54 @@
   "lessonId": "html-31-4",
   "caseSensitive": false,
   "content": {
-   "code": "<style>\nbutton { transition: background 0.3___; }\n</style>",
+   "code": "button {\n  transition: background-color ___;\n}",
    "answer": [
-    "s"
+    "0.2s",
+    ".2s"
    ]
   },
-  "explanation": "정답은 \"s\"예요. CSS 시간은 s(초) 또는 ms(밀리초) 단위를 붙여 씁니다. 0.3s 는 0.3초예요."
+  "explanation": "정답은 \"0.2s\"예요. 1s 는 1000ms 이므로 200ms 는 0.2s 입니다."
  },
  {
   "id": "html-31-4-code-1",
   "type": "code",
-  "title": "hover 변화를 부드럽게",
-  "description": "style 요소에서 button 에 기본 배경(background: white)과 transition: background 0.3s 를 주고, button:hover 에서 background 를 navy 로 바꾸세요. button 요소도 하나 만드세요.",
+  "title": "부드러운 호버 버튼",
+  "description": "button 의 기본 background-color 와 button:hover 의 background-color 를 서로 다르게 지정하세요. 기본 규칙에 transition: background-color 200ms 를 넣으세요.",
   "reward": 40,
   "difficulty": 1,
   "level": "advanced",
   "language": "html",
   "lessonId": "html-31-4",
   "content": {
-   "starter_code": "<!-- button 에 transition 을 주고, :hover 배경을 바꾸세요 -->\n",
+   "starter_code": "<!-- 버튼의 기본·호버 배경색을 다르게 하고 transition 을 넣으세요 -->\n",
    "checks": [
     {
-     "pattern": "<style\\b[^>]*>[\\s\\S]*</style>",
+     "pattern": "<button\\b[^>]*>[\\s\\S]*</button>",
+     "message": "button 요소를 만들어요",
+     "flags": "i"
+    },
+    {
+     "pattern": "(^|[\\s,}])button\\s*\\{[^}]*background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "button 기본 규칙에 배경색을 지정해요",
      "flags": "i",
-     "message": "<style> ... </style> 요소를 만들어요"
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])button\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*[^;}\\s]",
-     "message": "button { background: white; } 처럼 버튼에 기본 배경을 줘요",
-     "in": "style",
-     "flags": "i"
+     "pattern": "(^|[\\s,}])button\\s*\\{[^}]*transition\\s*:\\s*background-color\\s+200ms",
+     "message": "button 기본 규칙에 transition: background-color 200ms 를 넣어요",
+     "flags": "i",
+     "in": "style"
     },
     {
-     "pattern": "(^|[\\s,}])button\\s*\\{([^}]*[;\\s])?transition\\s*:\\s*[^;}]*\\d(\\.\\d+)?m?s\\b",
-     "message": "button { transition: background 0.3s; } 처럼 시간을 넣어 transition 을 줘요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "(^|[\\s,}])button:hover\\s*\\{([^}]*[;\\s])?background(-color)?\\s*:\\s*navy\\b",
-     "message": "button:hover { background: navy; } 로 마우스를 올리면 배경을 바꿔요",
-     "in": "style",
-     "flags": "i"
-    },
-    {
-     "pattern": "<button\\b[^>]*>[\\s\\S]*?</button>",
-     "message": "<button> 요소를 만들어요",
-     "flags": "i"
+     "pattern": "button\\s*:\\s*hover\\s*\\{[^}]*background(-color)?\\s*:\\s*[^;}\\s]",
+     "message": "button:hover 에 다른 배경색을 지정해요",
+     "flags": "i",
+     "in": "style"
     }
    ],
-   "solution": "<style>\nbutton {\n  background: white;\n  transition: background 0.3s;\n}\nbutton:hover {\n  background: navy;\n  color: white;\n}\n</style>\n<button>확인</button>"
+   "solution": "<style>\nbutton {\n  background-color: navy;\n  color: white;\n  transition: background-color 200ms;\n}\nbutton:hover {\n  background-color: teal;\n}\n</style>\n<button>확인</button>"
   },
-  "explanation": "transition 을 평소 상태에 써 두면 :hover 로 값이 바뀔 때 정한 시간 동안 부드럽게 변합니다.\n\n모범 답안:\n<style>\nbutton {\n  background: white;\n  transition: background 0.3s;\n}\nbutton:hover {\n  background: navy;\n  color: white;\n}\n</style>\n<button>확인</button>"
+  "explanation": "transition 을 기본 규칙에 두어야 포인터가 들어갈 때와 나올 때 모두 전환 효과가 생깁니다.\n\n모범 답안:\n<style>\nbutton {\n  background-color: navy;\n  color: white;\n  transition: background-color 200ms;\n}\nbutton:hover {\n  background-color: teal;\n}\n</style>\n<button>확인</button>"
  },
  {
   "id": "html-31-5-mcq-1",
