@@ -363,6 +363,23 @@ export const documentComment = mysqlTable(
   }),
 )
 
+// 언어별 학습 수준. 언어마다 처음 들어갈 때 따로 고른다 (user.study_level 은 온보딩 때 고른 값)
+export const userLanguageLevel = mysqlTable(
+  'user_language_level',
+  {
+    userId: bigint('user_id', { mode: 'number' })
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    language: varchar('language', { length: 20 }).notNull(),
+    level: mysqlEnum('level', STUDY_LEVEL).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => ({
+    pk: primaryKey({ name: 'pk_user_language_level', columns: [t.userId, t.language] }),
+  }),
+)
+
 export const documentBookmark = mysqlTable(
   'document_bookmark',
   {

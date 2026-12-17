@@ -3,10 +3,10 @@
 // 주소창에서 레슨 id 만 바꿔 잠긴 레슨 문제를 여는 것을 막는다.
 //
 // 잠그는 레슨은 문제 은행에 문제가 있는 레슨(언어별 초급 섹션)뿐이다.
-// 중급·고급은 프론트가 초급 섹션을 모두 완료로 열어 두므로 서버도 막지 않는다.
+// 언어별 수준을 중급·고급으로 고른 언어는 프론트가 초급 섹션을 모두 완료로 열어 두므로 서버도 막지 않는다.
+import { languageLevels } from './db/language-levels'
 import { lessons } from './db/lessons'
 import { submissions } from './db/submissions'
-import { users } from './db/users'
 import { problemMetaById, problems } from './problems'
 
 // 레슨 id 는 <언어>-<챕터>-<레슨> 이라 챕터 번호, 레슨 번호 순으로 줄 세운다
@@ -40,10 +40,8 @@ export type LessonGate = (lessonId: string | undefined) => boolean
 
 // 이 사용자에게 레슨이 열려 있는지 알려 주는 함수를 만든다. 요청마다 한 번 만들어 쓴다
 export async function lessonGate(userId: number): Promise<LessonGate> {
-  const user = await users.findById(userId)
-  if (user?.studyLevel === 'intermediate' || user?.studyLevel === 'advanced') return () => true
-
-  const [completed, submitted] = await Promise.all([
+  const [levels, completed, submitted] = await Promise.all([
+    languageLevels.mapByUser(userId),
     lessons.listIdsByUser(userId),
     submissions.solvedMapByUser(userId),
   ])
@@ -63,6 +61,9 @@ export async function lessonGate(userId: number): Promise<LessonGate> {
   return (lessonId) => {
     const at = lessonId ? lessonOrder.get(lessonId) : undefined
     if (!at) return true
+    // 그 언어를 중급·고급으로 고른 사람은 그 언어의 초급 레슨을 모두 연다
+    const level = levels.get(at.language)
+    if (level === 'intermediate' || level === 'advanced') return true
     return at.index <= (furthest.get(at.language) ?? -1) + 1
   }
 }
