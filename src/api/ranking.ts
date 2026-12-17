@@ -31,6 +31,7 @@ ranking.get('', requireAuth, async (c) => {
       userId: row.id,
       nickname: row.nickname,
       tag: row.tag,
+      avatarUrl: row.avatarUrl,
       totalExp: row.totalExp,
     })),
     page,
