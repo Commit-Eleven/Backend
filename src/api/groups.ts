@@ -192,6 +192,28 @@ groups.post('/join', requireAuth, async (c) => {
   return ok(c, { groupId, userId, role: 'member' }, 201)
 })
 
+groups.delete('/:id/members/me', requireAuth, async (c) => {
+  const groupId = parseGroupId(c.req.param('id'))
+  const userId = c.get('userId')
+
+  await db.transaction(async (tx) => {
+    const [group] = await tx
+      .select({ ownerId: studyGroup.ownerId })
+      .from(studyGroup)
+      .where(eq(studyGroup.id, groupId))
+      .for('update')
+    if (!group) throw Errors.notFound('없는 그룹')
+    if (group.ownerId === userId)
+      throw Errors.forbidden('방장을 위임한 뒤 그룹에서 나갈 수 있습니다')
+
+    await tx
+      .delete(groupMember)
+      .where(and(eq(groupMember.groupId, groupId), eq(groupMember.userId, userId)))
+  })
+
+  return ok(c, { groupId, userId })
+})
+
 // 방장이 기존 멤버에게 방장 권한을 위임함
 groups.post('/:id/owner', requireAuth, async (c) => {
   const rawGroupId = c.req.param('id')
