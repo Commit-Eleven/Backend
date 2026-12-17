@@ -96,6 +96,7 @@ export const joinRequests = {
           nickname: user.nickname,
           tag: user.tag,
           totalExp: user.totalExp,
+          avatarUrl: user.avatarUrl,
         },
         createdAt: groupJoinRequest.createdAt,
       })
