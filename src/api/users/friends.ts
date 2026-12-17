@@ -1,9 +1,9 @@
-import { and, desc, eq, inArray, or } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, or } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { SEARCH_RESULT_LIMIT } from '../../util/config/constants'
 import { db } from '../../util/db/connection'
 import { notify } from '../../util/db/notifications'
-import { friend } from '../../util/db/schema'
+import { friend, user } from '../../util/db/schema'
 import { users } from '../../util/db/users'
 import { type AuthEnv, requireAuth } from '../../util/http/auth'
 import { readJsonBody } from '../../util/http/body'
@@ -83,25 +83,36 @@ async function sendRequest(requesterId: number, addresseeId: number) {
   if (!target) throw Errors.notFound('없는 사용자')
   if (!target.allowFriendRequests) throw Errors.forbidden('친구 요청을 받지 않는 사용자입니다')
 
-  const [existing] = await db
-    .select()
-    .from(friend)
-    .where(
-      or(
-        and(eq(friend.requesterId, requesterId), eq(friend.addresseeId, addresseeId)),
-        and(eq(friend.requesterId, addresseeId), eq(friend.addresseeId, requesterId)),
-      ),
-    )
-  if (existing) throw Errors.duplicate('이미 신청했거나 친구')
+  return db.transaction(async (tx) => {
+    // 두 사용자 행을 항상 id 순서로 잠근다. 서로 동시에 신청해도 차례로 처리돼 관계가 하나만 생긴다
+    const locked = await tx
+      .select({ id: user.id })
+      .from(user)
+      .where(inArray(user.id, [requesterId, addresseeId]))
+      .orderBy(asc(user.id))
+      .for('update')
+    if (locked.length < 2) throw Errors.notFound('없는 사용자')
 
-  const [inserted] = await db.insert(friend).values({ requesterId, addresseeId }).$returningId()
-  const [created] = await db.select().from(friend).where(eq(friend.id, inserted.id))
-  await notify(db, {
-    userId: addresseeId,
-    type: 'friend_request',
-    payload: { friendshipId: created.id, requesterId },
+    const [existing] = await tx
+      .select()
+      .from(friend)
+      .where(
+        or(
+          and(eq(friend.requesterId, requesterId), eq(friend.addresseeId, addresseeId)),
+          and(eq(friend.requesterId, addresseeId), eq(friend.addresseeId, requesterId)),
+        ),
+      )
+    if (existing) throw Errors.duplicate('이미 신청했거나 친구')
+
+    const [inserted] = await tx.insert(friend).values({ requesterId, addresseeId }).$returningId()
+    const [created] = await tx.select().from(friend).where(eq(friend.id, inserted.id))
+    await notify(tx, {
+      userId: addresseeId,
+      type: 'friend_request',
+      payload: { friendshipId: created.id, requesterId },
+    })
+    return { friendshipId: created.id, status: created.status }
   })
-  return { friendshipId: created.id, status: created.status }
 }
 
 async function acceptRequest(userId: number, friendshipId: number) {
