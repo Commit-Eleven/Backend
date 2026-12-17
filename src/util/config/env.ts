@@ -29,6 +29,11 @@ export const env = {
   // OAuth callback must return the browser to the app instead of rendering the token JSON.
   // Local development can override this with http://127.0.0.1:5173.
   frontendUrl: (Bun.env.FRONTEND_URL || 'https://codegram.me').replace(/\/+$/, ''),
+  // 관리자 페이지(/api/admin)에 들어갈 구글 이메일. 쉼표로 여러 개. 비어 있으면 페이지를 끈다
+  adminEmails: (Bun.env.ADMIN_EMAILS ?? '')
+    .split(',')
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean),
   isProd: Bun.env.NODE_ENV === 'production',
   // 개발용 토큰은 NODE_ENV 가 명시적으로 development 일 때만 연다.
   // production 이 아닌 값(미설정 포함)에서 실수로 열리지 않게 하기 위함이다.
