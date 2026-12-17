@@ -5,6 +5,7 @@ import { MAX_BODY_BYTES } from '../util/config/constants'
 import { env } from '../util/config/env'
 import { runMigrations } from '../util/db/migrate'
 import { AppError, fail } from '../util/http/response'
+import { admin } from './admin'
 import { curriculum } from './curriculum'
 import { documentComments } from './document-comments'
 import { documentReports } from './document-reports'
@@ -58,6 +59,7 @@ app.use('/api/*', (c, next) =>
 )
 
 app.route('/api/health', health)
+app.route('/api/admin', admin)
 
 app.route('/api/curriculum', curriculum)
 app.route('/api/units', units)

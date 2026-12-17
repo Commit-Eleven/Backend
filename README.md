@@ -22,6 +22,8 @@ src/
 ├── api/
 │   ├── index.ts              # 서버 진입점, 라우트 등록
 │   ├── health.ts             # DB 연결 상태
+│   ├── admin.ts              # 임시 관리자 페이지, 전체 초기화
+│   ├── admin-page.ts         # 관리자 화면 HTML
 │   ├── curriculum.ts         # 커리큘럼 조회
 │   ├── units.ts              # 단원 상세·진행률
 │   ├── lessons.ts            # 레슨 완료 저장
@@ -58,6 +60,7 @@ src/
     │   ├── notifications.ts  # 알림 생성(설정 반영)
     │   ├── invites.ts        # 그룹 초대
     │   ├── join-requests.ts  # 그룹 참여·참여 요청
+    │   ├── reset.ts          # 계정만 남기고 초기화, 백업 파일
     │   └── errors.ts         # DB 오류 판별
     ├── curriculum.ts         # 커리큘럼 파일 로딩
     ├── learning.ts           # 단원 진행률 계산
@@ -86,6 +89,8 @@ API의 기본 경로는 `api/index.ts`에서 파일 위치에 맞춰 등록합�
 | 기능 | 요청 |
 |---|---|
 | 서버 상태 | `GET /api/health` |
+| 관리자 페이지 (`ADMIN_EMAILS` 에 적은 계정만) | `GET /api/admin` |
+| 계정만 남기고 전체 초기화 (관리자) | `POST /api/admin/reset` |
 | 커리큘럼 조회 | `GET /api/curriculum` |
 | 구글 로그인·자동 가입 | `GET /api/social/login/google` |
 | 구글 콜백 | `GET /api/social/login/google/callback` |

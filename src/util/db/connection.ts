@@ -3,7 +3,7 @@ import mysql from 'mysql2/promise'
 import { env } from '../config/env'
 import * as schema from './schema'
 
-const pool = mysql.createPool({
+export const pool = mysql.createPool({
   host: env.db.host,
   port: env.db.port,
   user: env.db.user,
