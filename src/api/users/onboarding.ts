@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { STUDY_LANGUAGE, STUDY_LEVEL } from '../../util/config/constants'
 import { languageLevels } from '../../util/db/language-levels'
+import { reset } from '../../util/db/reset'
 import { users } from '../../util/db/users'
 import { type AuthEnv, requireAuth } from '../../util/http/auth'
 import { readJsonBody } from '../../util/http/body'
@@ -41,6 +42,7 @@ onboarding.get('/', requireAuth, async (c) => {
 
   return ok(c, {
     required: !isOnboarded(u),
+    resetId: await reset.lastId(), // 프론트가 저장해 둔 번호보다 크면 브라우저에 남은 예전 기록을 지운다
     languages: LANGUAGES,
     levels: LEVELS,
   })

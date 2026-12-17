@@ -380,6 +380,12 @@ export const userLanguageLevel = mysqlTable(
   }),
 )
 
+// 전체 초기화 기록. 가장 큰 id 가 바뀌면 프론트가 브라우저에 남은 예전 학습 기록을 지운다
+export const learningReset = mysqlTable('learning_reset', {
+  id: pk(),
+  createdAt: createdAt(),
+})
+
 export const documentBookmark = mysqlTable(
   'document_bookmark',
   {

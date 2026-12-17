@@ -165,6 +165,19 @@ async function load() {
 
 $('confirm').addEventListener('input', () => { $('reset').disabled = $('confirm').value.trim() !== '초기화' })
 
+// 오답노트, 쓰던 코드, 학습 수준은 브라우저에도 저장된다. 이 브라우저 것은 바로 지우고,
+// 다른 브라우저는 프론트가 초기화 번호(reset_id)를 보고 지운다
+function clearBrowserRecords() {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (/^(codegram[-.]|coddy-demo-)/.test(key)) localStorage.removeItem(key)
+    }
+    for (const key of Object.keys(sessionStorage)) {
+      if (/^codegram-(quiz|lesson-mode)-/.test(key)) sessionStorage.removeItem(key)
+    }
+  } catch {}
+}
+
 $('form').addEventListener('submit', async (event) => {
   event.preventDefault()
   if ($('confirm').value.trim() !== '초기화') return
@@ -173,8 +186,7 @@ $('form').addEventListener('submit', async (event) => {
   say('백업하고 지우는 중이에요. 창을 닫지 마세요.')
   try {
     const { backup } = (await (await call('/reset', { method: 'POST', body: JSON.stringify({ confirm: '초기화' }) })).json()).data
-    // 오답노트는 브라우저에도 저장돼서 이 브라우저 것은 같이 지운다
-    try { localStorage.removeItem('codegram-wrong-notes-v1') } catch {}
+    clearBrowserRecords()
     $('confirm').value = ''
     await load()
     say('초기화했어요. 백업 파일은 ' + backup + ' 이에요.')
@@ -236,7 +248,7 @@ export const adminPage = (nonce: string) => `<!doctype html>
 </section>
 <section>
 <h2>전체 초기화</h2>
-<p>모든 사용자의 경험치, 진행도, 제출 기록, 친구, 그룹, 문서, 알림을 지워요. 계정, 이름, 프로필 사진, 학습 설정은 남아요.</p>
+<p>모든 사용자의 경험치, 진행도, 제출 기록, 오답노트, 친구, 그룹, 문서, 알림, 학습 수준을 지워요. 계정, 이름, 프로필 사진은 남아요. 다음에 들어오면 배울 언어와 수준을 다시 골라요.</p>
 <p>지우기 전에 서버에 백업 파일을 만들어요. 이 화면에서는 되돌릴 수 없고, 되돌리려면 서버에서 백업 파일을 넣어야 해요.</p>
 <form id="form">
 <label for="confirm">계속하려면 ‘초기화’를 입력하세요</label>
