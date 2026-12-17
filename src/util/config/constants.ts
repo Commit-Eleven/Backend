@@ -4,6 +4,9 @@ export const FRIEND_STATUS = ['pending', 'accepted'] as const
 
 export const GROUP_ROLE = ['owner', 'manager', 'member'] as const
 
+// public 은 누구나 바로 참여, private 은 참여 요청을 방장이 수락해야 참여
+export const GROUP_VISIBILITY = ['public', 'private'] as const
+
 export const EXP_REASON = ['solve', 'bonus', 'event'] as const
 
 export const NOTIFICATION_TYPE = [
@@ -15,6 +18,8 @@ export const NOTIFICATION_TYPE = [
   'document_reviewed',
   'document_comment',
   'system',
+  'group_join_request',
+  'group_join_accepted',
 ] as const
 
 export const STUDY_LANGUAGE = ['html', 'javascript', 'java', 'python'] as const

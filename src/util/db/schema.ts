@@ -25,6 +25,7 @@ import {
   EXP_REASON,
   FRIEND_STATUS,
   GROUP_ROLE,
+  GROUP_VISIBILITY,
   NOTIFICATION_TYPE,
   PROFILE_VISIBILITY,
   REPORT_STATUS,
@@ -194,6 +195,7 @@ export const studyGroup = mysqlTable(
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
     capacity: smallint('capacity').default(DEFAULT_GROUP_CAPACITY).notNull(),
+    visibility: mysqlEnum('visibility', GROUP_VISIBILITY).default('public').notNull(),
     createdAt: createdAt(),
   },
   (t) => ({
@@ -216,6 +218,24 @@ export const groupMember = mysqlTable(
   (t) => ({
     pk: primaryKey({ name: 'pk_group_member', columns: [t.groupId, t.userId] }),
     idxUser: index('idx_gm_user').on(t.userId),
+  }),
+)
+
+// 비공개 그룹에 보낸 참여 요청. 수락·거절·취소하면 지운다
+export const groupJoinRequest = mysqlTable(
+  'group_join_request',
+  {
+    groupId: bigint('group_id', { mode: 'number' })
+      .notNull()
+      .references(() => studyGroup.id, { onDelete: 'cascade' }),
+    userId: bigint('user_id', { mode: 'number' })
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+  },
+  (t) => ({
+    pk: primaryKey({ name: 'pk_group_join_request', columns: [t.groupId, t.userId] }),
+    idxUser: index('idx_gjr_user').on(t.userId),
   }),
 )
 

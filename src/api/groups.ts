@@ -4,14 +4,17 @@ import {
   DEFAULT_GROUP_CAPACITY,
   GROUP_CAPACITY_MAX,
   GROUP_CAPACITY_MIN,
+  GROUP_VISIBILITY,
 } from '../util/config/constants'
 import { db } from '../util/db/connection'
 import { invites } from '../util/db/invites'
+import { joinRequests } from '../util/db/join-requests'
 import { groupMember, studyGroup, user } from '../util/db/schema'
 import { users } from '../util/db/users'
 import { type AuthEnv, requireAuth } from '../util/http/auth'
 import { readJsonBody } from '../util/http/body'
 import { toCamelCase } from '../util/http/case'
+import { parseEnum } from '../util/http/params'
 import { Errors, ok } from '../util/http/response'
 
 const NAME_MAX = 50
@@ -74,6 +77,7 @@ myGroups.get('/groups', requireAuth, async (c) => {
       description: studyGroup.description,
       ownerId: studyGroup.ownerId,
       capacity: studyGroup.capacity,
+      visibility: studyGroup.visibility,
       createdAt: studyGroup.createdAt,
       role: groupMember.role,
       joinedAt: groupMember.joinedAt,
@@ -116,6 +120,7 @@ groups.get('', requireAuth, async (c) => {
       description: studyGroup.description,
       ownerId: studyGroup.ownerId,
       capacity: studyGroup.capacity,
+      visibility: studyGroup.visibility,
       createdAt: studyGroup.createdAt,
     })
     .from(studyGroup)
@@ -133,6 +138,7 @@ groups.get('', requireAuth, async (c) => {
         .groupBy(groupMember.groupId)
     : []
   const memberCountByGroupId = new Map(memberCounts.map((item) => [item.groupId, item.value]))
+  const requestedIds = await joinRequests.requestedGroupIds(ids, c.get('userId'))
 
   return ok(c, {
     items: rows.map((group) => {
@@ -141,13 +147,15 @@ groups.get('', requireAuth, async (c) => {
         ...group,
         memberCount,
         isFull: memberCount >= group.capacity,
+        isRequested: requestedIds.has(group.id),
       }
     }),
     pagination: { page, limit, total: totalRow.value },
   })
 })
 
-// 그룹 참여. 이미 참여한 경우와 정원이 찬 경우는 충돌로 응답함.
+// 그룹 참여. 공개 그룹은 바로 들어가고(201), 비공개 그룹은 참여 요청을 보낸다(202).
+// 이미 참여한 경우와 정원이 찬 경우는 충돌로 응답함.
 groups.post('/join', requireAuth, async (c) => {
   const body = toCamelCase(await readJsonBody(c)) as {
     groupId?: unknown
@@ -166,30 +174,12 @@ groups.post('/join', requireAuth, async (c) => {
   const userId = c.get('userId')
   if (!(await users.findById(userId))) throw Errors.notFound('없는 사용자')
 
-  await db.transaction(async (tx) => {
-    // 같은 그룹에 대한 동시 참여 요청도 정원 검사를 순차 처리
-    const [group] = await tx
-      .select()
-      .from(studyGroup)
-      .where(eq(studyGroup.id, groupId))
-      .for('update')
-    if (!group) throw Errors.notFound('없는 그룹')
-
-    const [existing] = await tx
-      .select({ userId: groupMember.userId })
-      .from(groupMember)
-      .where(and(eq(groupMember.groupId, groupId), eq(groupMember.userId, userId)))
-    if (existing) throw Errors.duplicate('이미 참여한 그룹')
-
-    const [memberCount] = await tx
-      .select({ value: count() })
-      .from(groupMember)
-      .where(eq(groupMember.groupId, groupId))
-    if (memberCount.value >= group.capacity) throw Errors.duplicate('그룹 정원이 가득 참')
-
-    await tx.insert(groupMember).values({ groupId, userId, role: 'member' })
-  })
-  return ok(c, { groupId, userId, role: 'member' }, 201)
+  const result = await joinRequests.join(groupId, userId)
+  if (result === 'no_group') throw Errors.notFound('없는 그룹')
+  if (result === 'already_member') throw Errors.duplicate('이미 참여한 그룹')
+  if (result === 'full') throw Errors.duplicate('그룹 정원이 가득 참')
+  if (result === 'requested') return ok(c, { groupId, userId, status: result }, 202)
+  return ok(c, { groupId, userId, role: 'member', status: result }, 201)
 })
 
 // 방장이 기존 멤버에게 방장 권한을 위임함
@@ -313,26 +303,36 @@ groups.get('/:id/preview', requireAuth, async (c) => {
   const { group, members } = result
   const owner = members.find((m) => m.role === 'owner')
   const me = members.find((m) => m.id === c.get('userId'))
+  const requestedIds = await joinRequests.requestedGroupIds([id], c.get('userId'))
 
-  // 상세와 달리 경험치·참여 시각은 빼고 닉네임·태그·역할만 보여준다
+  // 상세와 달리 경험치·참여 시각은 빼고 닉네임·태그·역할만 보여준다.
+  // 비공개 그룹의 멤버 명단은 멤버에게만 보여준다
+  const visibleMembers = group.visibility === 'public' || me ? members : []
   return ok(c, {
     group: {
       id: group.id,
       name: group.name,
       description: group.description,
       capacity: group.capacity,
+      visibility: group.visibility,
       memberCount: group.memberCount,
       isFull: group.memberCount >= group.capacity,
       createdAt: group.createdAt,
     },
     owner: owner ? { id: owner.id, nickname: owner.nickname, tag: owner.tag } : null,
-    members: members.map((m) => ({ id: m.id, nickname: m.nickname, tag: m.tag, role: m.role })),
+    members: visibleMembers.map((m) => ({
+      id: m.id,
+      nickname: m.nickname,
+      tag: m.tag,
+      role: m.role,
+    })),
     isMember: me !== undefined,
+    isRequested: requestedIds.has(id),
     myRole: me?.role ?? null,
   })
 })
 
-// 팀 수정. 방장만 할 수 있다. name, description, capacity 중 보낸 것만 바꾼다
+// 팀 수정. 방장만 할 수 있다. name, description, capacity, visibility 중 보낸 것만 바꾼다
 groups.patch('/:id', requireAuth, async (c) => {
   const rawId = c.req.param('id')
   if (!/^[1-9]\d*$/.test(rawId)) throw Errors.invalidInput('id는 양의 정수여야 합니다')
@@ -344,13 +344,23 @@ groups.patch('/:id', requireAuth, async (c) => {
     name?: unknown
     description?: unknown
     capacity?: unknown
+    visibility?: unknown
   }
-  if (body.name === undefined && body.description === undefined && body.capacity === undefined) {
-    throw Errors.invalidInput('name, description, capacity 중 하나는 보내야 함')
+  const visibility = parseEnum(body.visibility, GROUP_VISIBILITY, 'visibility')
+  if (
+    body.name === undefined &&
+    body.description === undefined &&
+    body.capacity === undefined &&
+    visibility === undefined
+  ) {
+    throw Errors.invalidInput('name, description, capacity, visibility 중 하나는 보내야 함')
   }
 
   // 검사 규칙은 그룹 생성과 같다
-  const changes: { name?: string; description?: string | null; capacity?: number } = {}
+  const changes: Partial<
+    Pick<typeof studyGroup.$inferInsert, 'name' | 'description' | 'capacity' | 'visibility'>
+  > = {}
+  if (visibility !== undefined) changes.visibility = visibility
   if (body.name !== undefined) {
     if (typeof body.name !== 'string' || !body.name.trim()) throw Errors.invalidInput('name 필요')
     changes.name = body.name.trim()
@@ -419,11 +429,12 @@ const INVITE_ERRORS = {
   not_member: () => Errors.forbidden('그룹 멤버만 초대할 수 있음'),
   already_member: () => Errors.duplicate('이미 그룹 멤버'),
   already_invited: () => Errors.duplicate('이미 초대함'),
+  owner_only: () => Errors.forbidden('비공개 그룹은 방장만 초대할 수 있습니다'),
   full: () => Errors.duplicate('그룹 정원이 찼음'),
   invite_blocked: () => Errors.forbidden('상대가 그룹 초대 알림을 받지 않도록 설정했습니다'),
 }
 
-// 그룹 초대하기. 그룹 멤버면 누구나 초대할 수 있고, 받은 사람에게 group_invite 알림이 간다
+// 그룹 초대하기. 공개 그룹은 멤버면 누구나, 비공개 그룹은 방장만 초대할 수 있고, 받은 사람에게 group_invite 알림이 간다
 groups.post('/:id/invites', requireAuth, async (c) => {
   const rawId = c.req.param('id')
   if (!/^[1-9]\d*$/.test(rawId)) throw Errors.invalidInput('id는 양의 정수여야 합니다')
