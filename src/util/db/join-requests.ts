@@ -9,7 +9,7 @@ export type JoinResult = 'joined' | 'requested' | 'no_group' | 'already_member' 
 export type AcceptRequestResult = 'accepted' | 'no_group' | 'not_owner' | 'no_request' | 'full'
 export type RejectRequestResult = 'rejected' | 'no_group' | 'not_owner' | 'no_request'
 
-// 같은 그룹의 참여·수락·나가기를 순서대로 처리하려고 그룹 행을 잠근다
+// 같은 그룹의 참여·요청·수락을 순서대로 처리하려고 그룹 행을 잠근다
 async function lockGroup(tx: Tx, groupId: number) {
   const [group] = await tx.select().from(studyGroup).where(eq(studyGroup.id, groupId)).for('update')
   return group
@@ -149,21 +149,6 @@ export const joinRequests = {
       if (!group) return 'no_group'
       if (group.ownerId !== ownerId) return 'not_owner'
       return (await clearJoinRequest(tx, groupId, userId)) ? 'rejected' : 'no_request'
-    })
-  },
-
-  // 방장은 넘기거나 삭제해야 하므로 나갈 수 없다
-  async leave(groupId: number, userId: number): Promise<'left' | 'not_member' | 'owner'> {
-    return db.transaction(async (tx) => {
-      const group = await lockGroup(tx, groupId)
-      if (!group) return 'not_member'
-      if (group.ownerId === userId) return 'owner'
-
-      const mine = and(eq(groupMember.groupId, groupId), eq(groupMember.userId, userId))
-      const [member] = await tx.select({ userId: groupMember.userId }).from(groupMember).where(mine)
-      if (!member) return 'not_member'
-      await tx.delete(groupMember).where(mine)
-      return 'left'
     })
   },
 }

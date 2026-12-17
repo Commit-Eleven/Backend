@@ -51,14 +51,3 @@ groupJoinRequests.post(`${REQUEST}/reject`, requireAuth, async (c) => {
   if (result !== 'rejected') throw DECISION_ERRORS[result]()
   return ok(c, { groupId, userId, status: result })
 })
-
-// 그룹 나가기. 방장은 먼저 방장을 넘기거나 그룹을 삭제해야 한다
-groupJoinRequests.post(`${ID}/leave`, requireAuth, async (c) => {
-  const groupId = parseId(c.req.param('id'), 'id')
-  const result = await joinRequests.leave(groupId, c.get('userId'))
-  if (result === 'not_member') throw Errors.notFound('참여 중인 그룹이 아닙니다')
-  if (result === 'owner') {
-    throw Errors.duplicate('방장은 나갈 수 없습니다. 방장을 넘기거나 그룹을 삭제해 주세요')
-  }
-  return ok(c, { groupId, status: result })
-})

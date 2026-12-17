@@ -29,7 +29,7 @@ src/
 │   ├── tags.ts               # 태그 목록
 │   ├── groups.ts             # 그룹 생성·조회·참여·초대·삭제
 │   ├── group-invites.ts      # 받은 그룹 초대 수락·거절
-│   ├── group-join-requests.ts # 그룹 참여 요청·나가기
+│   ├── group-join-requests.ts # 그룹 참여 요청
 │   ├── notifications.ts      # 알림 생성·조회·설정
 │   ├── social/
 │   │   └── login.ts          # 구글 로그인, 토큰 교환·갱신, 로그아웃
@@ -57,7 +57,7 @@ src/
     │   ├── submissions.ts    # 제출 기록 저장·조회
     │   ├── notifications.ts  # 알림 생성(설정 반영)
     │   ├── invites.ts        # 그룹 초대
-    │   ├── join-requests.ts  # 그룹 참여·참여 요청·나가기
+    │   ├── join-requests.ts  # 그룹 참여·참여 요청
     │   └── errors.ts         # DB 오류 판별
     ├── curriculum.ts         # 커리큘럼 파일 로딩
     ├── learning.ts           # 단원 진행률 계산
@@ -108,7 +108,7 @@ API의 기본 경로는 `api/index.ts`에서 파일 위치에 맞춰 등록합�
 | 그룹 공개·비공개 | `PATCH /api/groups/:id` (body `{ visibility: public \| private }`, 방장만) |
 | 그룹 참여 요청 목록·수락·거절 | `GET /api/groups/:id/join-requests`, `POST /api/groups/:id/join-requests/:userId/{accept,reject}` (방장만) |
 | 내 참여 요청 취소 | `DELETE /api/groups/:id/join-requests/me` |
-| 그룹 나가기 | `POST /api/groups/:id/leave` (방장은 `409`) |
+| 그룹 나가기 | `DELETE /api/groups/:id/members/me` (방장은 `403`) |
 | 학습 통계 | `GET /api/users/me/stats` |
 | 단원 진행률 | `GET /api/users/me/progress?language=html`, `GET /api/units/:unitId` |
 | 문제 id로 조회 (유형 상관없음) | `GET /api/problems/:id` |
