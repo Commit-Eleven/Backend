@@ -29,6 +29,7 @@ src/
 │   ├── tags.ts               # 태그 목록
 │   ├── groups.ts             # 그룹 생성·조회·참여·초대·삭제
 │   ├── group-invites.ts      # 받은 그룹 초대 수락·거절
+│   ├── group-join-requests.ts # 그룹 참여 요청
 │   ├── notifications.ts      # 알림 생성·조회·설정
 │   ├── social/
 │   │   └── login.ts          # 구글 로그인, 토큰 교환·갱신, 로그아웃
@@ -56,6 +57,7 @@ src/
     │   ├── submissions.ts    # 제출 기록 저장·조회
     │   ├── notifications.ts  # 알림 생성(설정 반영)
     │   ├── invites.ts        # 그룹 초대
+    │   ├── join-requests.ts  # 그룹 참여·참여 요청
     │   └── errors.ts         # DB 오류 판별
     ├── curriculum.ts         # 커리큘럼 파일 로딩
     ├── learning.ts           # 단원 진행률 계산
@@ -103,6 +105,10 @@ API의 기본 경로는 `api/index.ts`에서 파일 위치에 맞춰 등록합�
 | 친구 수락·삭제 | `POST /api/users/friends/:id/accept`, `DELETE /api/users/friends/:id` |
 | 그룹 랭킹 | `GET /api/groups/:id/ranking` |
 | 그룹 삭제 | `DELETE /api/groups/:id` |
+| 그룹 공개·비공개 | `PATCH /api/groups/:id` (body `{ visibility: public \| private }`, 방장만) |
+| 그룹 참여 요청 목록·수락·거절 | `GET /api/groups/:id/join-requests`, `POST /api/groups/:id/join-requests/:userId/{accept,reject}` (방장만) |
+| 내 참여 요청 취소 | `DELETE /api/groups/:id/join-requests/me` |
+| 그룹 나가기 | `DELETE /api/groups/:id/members/me` (방장은 `403`) |
 | 학습 통계 | `GET /api/users/me/stats` |
 | 단원 진행률 | `GET /api/users/me/progress?language=html`, `GET /api/units/:unitId` |
 | 문제 id로 조회 (유형 상관없음) | `GET /api/problems/:id` |
@@ -139,6 +145,8 @@ API 문서(`/swagger`, `/doc`)는 제공하지 않으며, 프론트엔드 로그
 - 레슨 완료는 `lesson_progress`에 저장합니다. `lessonId`는 프론트가 정한 문자열(영문·숫자·`_`·`.`·`-`, 64자 이하)이며 서버의 단원·문제 id와는 따로 관리합니다. 문제가 있는 단원의 진행률은 제출 기록으로 계산하고, 문제가 없는 설명 레슨은 완료 API로 기록합니다.
 - 코드 작성 문제는 서버에서 코드를 실행하지 않고 `static/problems/code.json`의 `checks`(정규식)에 맞는지만 검사합니다. 틀리면 부족한 조건을 `failed`로 돌려줍니다.
 - 회원 탈퇴 시 제출 기록, 경험치, 친구, 알림, 레슨 기록은 함께 삭제됩니다. 다른 멤버가 남은 그룹의 방장이면 `409 OWNS_GROUPS`와 그룹 목록을 돌려주니 방장을 먼저 넘겨야 합니다. 나 혼자 남은 그룹은 계정과 함께 삭제됩니다.
+- 그룹은 `public`(기본)이면 `POST /api/groups/join`으로 바로 들어가고(`201`, `status: joined`), `private`이면 참여 요청이 만들어집니다(`202`, `status: requested`). 비공개 그룹도 목록과 미리보기에 나오지만 멤버가 아니면 `members`는 빈 배열이고, 초대는 방장만 보낼 수 있습니다. 목록과 미리보기의 `is_requested`로 내가 요청을 보낸 그룹인지 알 수 있습니다.
+- 참여 요청이 오면 방장에게 `group_join_request`, 수락되면 요청한 사람에게 `group_join_accepted` 알림이 갑니다. 거절은 알리지 않고, 다시 요청할 수 있습니다.
 - 프로필 공개 범위는 `public`(기본), `friends`, `private`입니다. 본인은 항상 볼 수 있고, 아니면 `403`입니다.
 - 프로필 사진은 `PATCH /api/users/me/avatar`에 `multipart/form-data`의 `image` 필드로 보냅니다. PNG·JPEG·WebP만 받고(파일 내용의 시그니처로 판별, SVG 제외), 파일 2MB·가로세로 4096px까지입니다. 서버는 원본 파일 이름 대신 무작위 이름으로 `AVATAR_DIR`(기본 `data/avatars`)에 저장하고 `/api/avatars/<파일>` 주소를 DB에 기록합니다. 기존처럼 JSON `{ "image_url": null }`을 보내 기본 사진으로 되돌릴 수 있고, 외부 주소를 보내는 방식도 호환을 위해 남아 있습니다. 사진을 바꾸면 이전에 업로드한 파일은 지웁니다.
 

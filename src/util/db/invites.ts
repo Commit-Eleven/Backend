@@ -1,5 +1,6 @@
 import { and, count, desc, eq, inArray, sql } from 'drizzle-orm'
 import { db } from './connection'
+import { clearJoinRequest } from './join-requests'
 import { notify } from './notifications'
 import { groupMember, notification, studyGroup, user } from './schema'
 
@@ -22,6 +23,7 @@ export type InviteResult =
         | 'not_member'
         | 'already_member'
         | 'already_invited'
+        | 'owner_only'
         | 'full'
         | 'invite_blocked'
     }
@@ -125,6 +127,7 @@ export const invites = {
       if (n >= group.capacity) return 'full'
 
       await tx.insert(groupMember).values({ groupId: group.id, userId: invite.userId })
+      await clearJoinRequest(tx, group.id, invite.userId)
       await tx.delete(notification).where(eq(notification.id, invite.id))
       // 방장에게 가입 알림. 방장이 직접 들어온 경우는 알리지 않는다
       if (group.ownerId !== invite.userId) {
@@ -154,6 +157,10 @@ export const invites = {
         .from(groupMember)
         .where(eq(groupMember.groupId, groupId))
       if (!members.some((m) => m.userId === inviterId)) return { status: 'not_member' }
+      // 방장이 허락하지 않은 사람이 초대로 들어오지 않게 한다
+      if (group.visibility === 'private' && group.ownerId !== inviterId) {
+        return { status: 'owner_only' }
+      }
       if (members.some((m) => m.userId === targetId)) return { status: 'already_member' }
       if (members.length >= group.capacity) return { status: 'full' }
 
