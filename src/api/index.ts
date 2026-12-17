@@ -10,6 +10,7 @@ import { documentComments } from './document-comments'
 import { documentReports } from './document-reports'
 import { documentsApi } from './documents'
 import { groupInvites } from './group-invites'
+import { groupJoinRequests } from './group-join-requests'
 import { groupSettings } from './group-settings'
 import { groups, myGroups } from './groups'
 import { health } from './health'
@@ -78,6 +79,7 @@ app.route('/api/users', userProfile)
 
 app.route('/api/groups', groups)
 app.route('/api/groups', groupSettings)
+app.route('/api/groups', groupJoinRequests)
 app.route('/api/group-invites', groupInvites)
 app.route('/api/documents', documentReports)
 app.route('/api/documents', documentComments)
