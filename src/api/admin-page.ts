@@ -15,7 +15,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid #2f8f76;outline-offset:2px}
 ul{list-style:none;margin:0;padding:0}li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0}
 li span{overflow-wrap:anywhere;min-width:0}
-.muted{color:#55625d}#message:empty{display:none}#message{margin-top:16px;padding:12px 16px;border-radius:8px;background:#e5f4ee}
+li small{display:block;color:#55625d;font-size:14px}
+h3{font-size:16px;margin:20px 0 4px}
+.search{display:flex;gap:8px}.search input{flex:1;min-width:0}.search button{flex:none}
+.muted{color:#55625d}#message:empty{display:none}#message{position:sticky;top:8px;z-index:1;margin-top:16px;padding:12px 16px;border-radius:8px;background:#e5f4ee}
 #message.error{background:#fbe9e7;color:#8c1d16}[hidden]{display:none!important}
 `
 
@@ -63,6 +66,71 @@ function renderCounts(counts) {
   }))
 }
 
+// 닉네임은 사용자가 정한 글자라 항상 textContent 로만 넣는다
+function personRow(person) {
+  const row = document.createElement('li')
+  const name = document.createElement('span')
+  const email = document.createElement('small')
+  const label = person.nickname + ' #' + person.tag
+  email.textContent = person.email
+  name.append(label, email)
+  row.append(name)
+  if (person.is_owner) {
+    const badge = document.createElement('span')
+    badge.className = 'muted'
+    badge.textContent = '주인'
+    row.append(badge)
+    return row
+  }
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = person.is_admin ? '관리자 빼기' : '관리자로 지정'
+  button.setAttribute('aria-label', label + ' ' + button.textContent)
+  button.addEventListener('click', async () => {
+    button.disabled = true
+    try {
+      await call('/admins/' + person.id, { method: person.is_admin ? 'DELETE' : 'PUT' })
+      say(label + (person.is_admin ? ' 님의 관리자 권한을 뺐어요.' : ' 님을 관리자로 지정했어요.'))
+      await loadPeople()
+    } catch (error) {
+      say(error.message, true)
+      button.disabled = false
+    }
+  })
+  row.append(button)
+  return row
+}
+
+let query = ''
+let searchCount = 0
+
+async function loadPeople() {
+  const { items } = (await (await call('/admins')).json()).data
+  $('admins').replaceChildren(...items.map(personRow))
+  if (query) await search()
+}
+
+// 늦게 온 예전 검색 결과가 새 결과를 덮지 않게 한다
+async function search() {
+  const turn = ++searchCount
+  const { items } = (await (await call('/users?q=' + encodeURIComponent(query))).json()).data
+  if (turn !== searchCount) return
+  $('results').replaceChildren(...items.map(personRow))
+  $('no-result').hidden = items.length > 0
+}
+
+$('search-form').addEventListener('submit', (event) => {
+  event.preventDefault()
+  query = $('query').value.trim()
+  if (!query) {
+    searchCount++
+    $('results').replaceChildren()
+    $('no-result').hidden = true
+    return
+  }
+  search().catch((error) => say(error.message, true))
+})
+
 function renderBackups(names) {
   $('backups').replaceChildren(...names.map((name) => {
     const row = document.createElement('li')
@@ -88,9 +156,10 @@ async function download(name) {
 }
 
 async function load() {
-  const { counts, backups } = (await (await call('/overview')).json()).data
+  const { counts, backups, is_owner } = (await (await call('/overview')).json()).data
   renderCounts(counts)
   renderBackups(backups)
+  $('people').hidden = !is_owner
   $('panel').hidden = false
 }
 
@@ -124,6 +193,7 @@ async function start() {
     return
   }
   await load()
+  if (!$('people').hidden) await loadPeople()
 }
 start().catch((error) => say(error.status === 403 ? '이 계정은 관리자가 아니에요.' : error.message, true))
   .finally(() => { $('loading').hidden = true })
@@ -151,6 +221,18 @@ export const adminPage = (nonce: string) => `<!doctype html>
 <section>
 <h2>지금 상태</h2>
 <dl id="counts"></dl>
+</section>
+<section id="people" hidden>
+<h2>관리자</h2>
+<p>관리자는 이 페이지에서 초기화를 하고 백업을 받을 수 있어요. 믿을 수 있는 사람만 넣으세요.</p>
+<ul id="admins"></ul>
+<h3>관리자 추가</h3>
+<form id="search-form" role="search">
+<label for="query">닉네임, 닉네임#태그, 이메일로 검색</label>
+<div class="search"><input id="query" type="search" maxlength="100" autocomplete="off"><button>검색</button></div>
+</form>
+<ul id="results" aria-live="polite"></ul>
+<p class="muted" id="no-result" hidden>찾는 사람이 없어요. Codegram에 한 번은 로그인한 사람만 나와요.</p>
 </section>
 <section>
 <h2>전체 초기화</h2>
