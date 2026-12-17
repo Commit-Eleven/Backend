@@ -5,7 +5,7 @@ import { db } from './connection'
 import { groupMember, studyGroup, user } from './schema'
 
 export type UserRow = typeof user.$inferSelect
-export type UserSummary = Pick<UserRow, 'id' | 'nickname' | 'tag' | 'totalExp'>
+export type UserSummary = Pick<UserRow, 'id' | 'nickname' | 'tag' | 'totalExp' | 'avatarUrl'>
 
 type NewUser = {
   email: string
@@ -21,9 +21,7 @@ export const users = {
   },
 
   // Public projection intentionally excludes email and providerId.
-  async findPublicProfileById(
-    id: number,
-  ): Promise<(UserSummary & Pick<UserRow, 'avatarUrl'>) | undefined> {
+  async findPublicProfileById(id: number): Promise<UserSummary | undefined> {
     const rows = await db
       .select({
         id: user.id,
@@ -47,6 +45,7 @@ export const users = {
         nickname: user.nickname,
         tag: user.tag,
         totalExp: user.totalExp,
+        avatarUrl: user.avatarUrl,
       })
       .from(user)
       .orderBy(desc(user.totalExp), asc(user.id))
@@ -66,7 +65,13 @@ export const users = {
   async findByIds(ids: number[]): Promise<UserSummary[]> {
     if (ids.length === 0) return []
     return db
-      .select({ id: user.id, nickname: user.nickname, tag: user.tag, totalExp: user.totalExp })
+      .select({
+        id: user.id,
+        nickname: user.nickname,
+        tag: user.tag,
+        totalExp: user.totalExp,
+        avatarUrl: user.avatarUrl,
+      })
       .from(user)
       .where(inArray(user.id, ids))
   },
@@ -180,7 +185,13 @@ export const users = {
       : and(like(user.nickname, `%${query}%`), ne(user.id, excludeId))
 
     return db
-      .select({ id: user.id, nickname: user.nickname, tag: user.tag, totalExp: user.totalExp })
+      .select({
+        id: user.id,
+        nickname: user.nickname,
+        tag: user.tag,
+        totalExp: user.totalExp,
+        avatarUrl: user.avatarUrl,
+      })
       .from(user)
       .where(condition)
       .limit(limit)

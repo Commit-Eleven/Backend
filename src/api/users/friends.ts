@@ -36,6 +36,7 @@ async function listFriends(userId: number, status?: FriendStatus) {
         id: otherId,
         nickname: '(알 수 없음)',
         tag: '0000',
+        avatarUrl: null,
         totalExp: 0,
       },
     }

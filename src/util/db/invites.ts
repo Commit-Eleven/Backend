@@ -58,7 +58,12 @@ export const invites = {
       : []
     const inviterRows = inviterIds.length
       ? await db
-          .select({ id: user.id, nickname: user.nickname, tag: user.tag })
+          .select({
+            id: user.id,
+            nickname: user.nickname,
+            tag: user.tag,
+            avatarUrl: user.avatarUrl,
+          })
           .from(user)
           .where(inArray(user.id, inviterIds))
       : []
