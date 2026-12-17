@@ -2,9 +2,10 @@ import { Hono } from 'hono'
 import { createMiddleware } from 'hono/factory'
 import { env } from '../util/config/env'
 import { reset } from '../util/db/reset'
-import { users } from '../util/db/users'
+import { type UserRow, users } from '../util/db/users'
 import { type AuthEnv, requireAuth } from '../util/http/auth'
 import { readJsonBody } from '../util/http/body'
+import { parseId } from '../util/http/params'
 import { Errors, fail, ok } from '../util/http/response'
 import { adminPage } from './admin-page'
 
@@ -12,6 +13,11 @@ import { adminPage } from './admin-page'
 export const admin = new Hono<AuthEnv>()
 
 const CONFIRM_TEXT = '초기화'
+const MAX_QUERY_LENGTH = 100
+const ADMIN_ID = '/admins/:id{[1-9][0-9]*}'
+
+// 주인은 ADMIN_EMAILS 에 적은 사람. 관리자를 넣고 빼는 건 주인만 한다
+const isOwner = (user: Pick<UserRow, 'email'>) => env.adminEmails.includes(user.email.toLowerCase())
 
 admin.use('*', async (c, next) => {
   if (env.adminEmails.length === 0) return fail(c, 'NotFound', '존재하지 않는 경로', 404)
@@ -19,14 +25,27 @@ admin.use('*', async (c, next) => {
   await next()
 })
 
-// 토큰만 믿지 않고 매번 DB 의 이메일로 확인한다. 이메일은 구글이 인증한 값이다
+// 토큰에 적힌 등급은 믿지 않고 매번 DB 에서 확인한다. 권한을 빼면 바로 막힌다
 const requireAdmin = createMiddleware<AuthEnv>(async (c, next) => {
   const user = await users.findById(c.get('userId'))
-  if (!user || !env.adminEmails.includes(user.email.toLowerCase())) {
+  if (!user || !(isOwner(user) || user.tier === 'admin')) {
     return fail(c, 'FORBIDDEN', '관리자만 볼 수 있습니다', 403)
   }
   await next()
 })
+
+const requireOwner = createMiddleware<AuthEnv>(async (c, next) => {
+  const user = await users.findById(c.get('userId'))
+  if (!user || !isOwner(user)) {
+    return fail(c, 'FORBIDDEN', '관리자를 넣고 빼는 건 주인만 할 수 있습니다', 403)
+  }
+  await next()
+})
+
+const toPerson = ({ tier, ...user }: Awaited<ReturnType<typeof users.findForAdmin>>[number]) => {
+  const owner = isOwner(user)
+  return { ...user, isOwner: owner, isAdmin: owner || tier === 'admin' }
+}
 
 // 화면 자체에는 정보가 없고, 데이터는 아래 API 에서 관리자에게만 준다
 admin.get('/', (c) => {
@@ -40,8 +59,49 @@ admin.get('/', (c) => {
 })
 
 admin.get('/overview', requireAuth, requireAdmin, async (c) => {
-  const [counts, backups] = await Promise.all([reset.counts(), reset.backups()])
-  return ok(c, { counts, backups })
+  const [counts, backups, user] = await Promise.all([
+    reset.counts(),
+    reset.backups(),
+    users.findById(c.get('userId')),
+  ])
+  return ok(c, { counts, backups, isOwner: user !== undefined && isOwner(user) })
+})
+
+admin.get('/admins', requireAuth, requireOwner, async (c) => {
+  const items = await users.listAdmins(env.adminEmails)
+  return ok(c, { items: items.map(toPerson) })
+})
+
+admin.get('/users', requireAuth, requireOwner, async (c) => {
+  const query = (c.req.query('q') ?? '').trim()
+  if (!query) throw Errors.invalidInput('q 파라미터 필요')
+  if (query.length > MAX_QUERY_LENGTH) {
+    throw Errors.invalidInput(`검색어는 ${MAX_QUERY_LENGTH}자 이하`)
+  }
+  const items = await users.searchForAdmin(query)
+  return ok(c, { items: items.map(toPerson) })
+})
+
+// 주인은 서버 설정으로만 정하므로 여기서 바꾸지 않는다
+async function findEditable(id: number): Promise<UserRow> {
+  const user = await users.findById(id)
+  if (!user) throw Errors.notFound('없는 사용자')
+  if (isOwner(user)) throw Errors.forbidden('주인의 권한은 바꿀 수 없습니다')
+  return user
+}
+
+admin.put(ADMIN_ID, requireAuth, requireOwner, async (c) => {
+  const user = await findEditable(parseId(c.req.param('id'), 'id'))
+  if (user.tier !== 'admin') await users.updateTier(user.id, 'admin')
+  console.warn(`[admin] user ${c.get('userId')} 가 user ${user.id} 를 관리자로 지정함`)
+  return ok(c, { id: user.id, isAdmin: true })
+})
+
+admin.delete(ADMIN_ID, requireAuth, requireOwner, async (c) => {
+  const user = await findEditable(parseId(c.req.param('id'), 'id'))
+  if (user.tier === 'admin') await users.updateTier(user.id, 'normal')
+  console.warn(`[admin] user ${c.get('userId')} 가 user ${user.id} 의 관리자 권한을 뺌`)
+  return ok(c, { id: user.id, isAdmin: false })
 })
 
 // 계정만 남기고 전부 비운다
