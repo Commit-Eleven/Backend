@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, inArray, like, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray, like, ne, or, type SQL, sql } from 'drizzle-orm'
 import type { PROFILE_VISIBILITY, STUDY_LANGUAGE, STUDY_LEVEL } from '../config/constants'
 import { SEARCH_RESULT_LIMIT } from '../config/constants'
 import { db } from './connection'
@@ -168,6 +168,45 @@ export const users = {
 
   async updateNickname(id: number, nickname: string, tag: string): Promise<void> {
     await db.update(user).set({ nickname, tag }).where(eq(user.id, id))
+  },
+
+  // 관리자 화면의 목록과 검색에만 쓴다. 사칭을 구별할 수 있게 이메일까지 준다
+  async findForAdmin(where: SQL | undefined, limit?: number) {
+    const rows = db
+      .select({
+        id: user.id,
+        nickname: user.nickname,
+        tag: user.tag,
+        email: user.email,
+        tier: user.tier,
+      })
+      .from(user)
+      .where(where)
+      .orderBy(asc(user.nickname), asc(user.id))
+    return limit === undefined ? rows : rows.limit(limit)
+  },
+
+  // 주인(ADMIN_EMAILS)과 관리자 등급을 받은 사람
+  async listAdmins(ownerEmails: readonly string[]) {
+    return users.findForAdmin(or(eq(user.tier, 'admin'), inArray(user.email, [...ownerEmails])))
+  },
+
+  // 닉네임이나 이메일 일부, 또는 닉네임#태그
+  async searchForAdmin(query: string) {
+    const [, nickname, tag] = query.match(/^(.+)#(\d{4})$/) ?? []
+    if (nickname) {
+      return users.findForAdmin(and(eq(user.nickname, nickname.trim()), eq(user.tag, tag)))
+    }
+    // % 와 _ 를 검색 기호가 아니라 글자로 찾는다
+    const pattern = `%${query.replace(/[\\%_]/g, '\\$&')}%`
+    return users.findForAdmin(
+      or(like(user.nickname, pattern), like(user.email, pattern)),
+      SEARCH_RESULT_LIMIT,
+    )
+  },
+
+  async updateTier(id: number, tier: UserRow['tier']): Promise<void> {
+    await db.update(user).set({ tier }).where(eq(user.id, id))
   },
 
   async search(

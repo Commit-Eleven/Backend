@@ -89,7 +89,9 @@ API의 기본 경로는 `api/index.ts`에서 파일 위치에 맞춰 등록합�
 | 기능 | 요청 |
 |---|---|
 | 서버 상태 | `GET /api/health` |
-| 관리자 페이지 (`ADMIN_EMAILS` 에 적은 계정만) | `GET /api/admin` |
+| 관리자 페이지 (주인과 관리자) | `GET /api/admin` |
+| 관리자 목록, 사용자 검색 (주인) | `GET /api/admin/admins`, `GET /api/admin/users?q=` |
+| 관리자 지정·해제 (주인) | `PUT`, `DELETE /api/admin/admins/:id` |
 | 계정만 남기고 전체 초기화 (관리자) | `POST /api/admin/reset` |
 | 커리큘럼 조회 | `GET /api/curriculum` |
 | 구글 로그인·자동 가입 | `GET /api/social/login/google` |
