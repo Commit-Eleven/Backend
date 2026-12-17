@@ -1,14 +1,18 @@
 import { mkdir, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { max } from 'drizzle-orm'
 import mysql, { type RowDataPacket } from 'mysql2/promise'
-import { pool } from './connection'
+import { DEFAULT_STUDY_LANGUAGE } from '../config/constants'
+import { db, pool } from './connection'
+import { learningReset } from './schema'
 
 // 되돌릴 때 쓸 SQL 파일을 두는 폴더. data/ 는 git 에 올라가지 않는다
 const BACKUP_DIR = 'data/backups'
 const BACKUP_FILE = /^reset-\d{8}T\d{9}Z\.sql$/
 
 // 초기화할 때 비우는 테이블. 부모가 먼저라서 백업은 이 순서로 넣고, 지울 때는 거꾸로 지운다.
-// 계정(user), 로그인(refresh_token, login_code), 알림 설정(notification_setting)은 남긴다
+// 계정(user), 로그인(refresh_token, login_code), 알림 설정(notification_setting)은 남긴다.
+// 학습 수준도 비워서 다음에 들어올 때 처음처럼 다시 고르게 한다
 const RESET_TABLES = [
   'study_group',
   'group_member',
@@ -24,6 +28,7 @@ const RESET_TABLES = [
   'exp_log',
   'submission',
   'lesson_progress',
+  'user_language_level',
 ] as const
 
 const INSERT_CHUNK = 200
@@ -67,16 +72,18 @@ export const reset = {
         return { columns: fields.map((f) => f.name), rows: rows as unknown as Cells[] }
       }
 
-      const accounts = await read('SELECT id, total_exp, study_unit_id FROM user')
+      const accounts = await read(
+        'SELECT id, total_exp, study_unit_id, study_language, study_level, onboarded_at FROM user',
+      )
       let body = ''
       for (const table of RESET_TABLES) {
         const { columns, rows } = await read(`SELECT * FROM ${mysql.escapeId(table)}`)
         body += insertSql(table, columns, rows)
       }
-      for (const [id, totalExp, unitId] of accounts.rows) {
+      for (const [id, ...learning] of accounts.rows) {
         body += mysql.format(
-          'UPDATE user SET total_exp = ?, study_unit_id = ?, updated_at = updated_at WHERE id = ?;\n',
-          [totalExp, unitId, id],
+          'UPDATE user SET total_exp = ?, study_unit_id = ?, study_language = ?, study_level = ?, onboarded_at = ?, updated_at = updated_at WHERE id = ?;\n',
+          [...learning, id],
         )
       }
 
@@ -92,8 +99,10 @@ export const reset = {
         await conn.query(`DELETE FROM ${mysql.escapeId(table)}`)
       }
       await conn.query(
-        'UPDATE user SET total_exp = 0, study_unit_id = NULL, updated_at = updated_at',
+        'UPDATE user SET total_exp = 0, study_unit_id = NULL, study_language = ?, study_level = NULL, onboarded_at = NULL, updated_at = updated_at',
+        [DEFAULT_STUDY_LANGUAGE],
       )
+      await conn.query('INSERT INTO learning_reset () VALUES ()')
       await conn.commit()
       return file
     } catch (error) {
@@ -103,6 +112,12 @@ export const reset = {
       // 시간대를 바꾼 연결이라 풀에 돌려주지 않고 끊는다
       conn.destroy()
     }
+  },
+
+  // 마지막 초기화 번호. 한 번도 안 했으면 0
+  async lastId(): Promise<number> {
+    const [row] = await db.select({ id: max(learningReset.id) }).from(learningReset)
+    return row.id ?? 0
   },
 
   // 최근 것이 위
