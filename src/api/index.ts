@@ -29,6 +29,7 @@ import { tags } from './tags'
 import { units } from './units'
 import { AVATAR_REQUEST_MAX_BYTES, avatar, avatars } from './users/avatar'
 import { friends } from './users/friends'
+import { languageLevelsApi } from './users/language-levels'
 import { me } from './users/me'
 import { onboarding } from './users/onboarding'
 import { userProfile } from './users/profile'
@@ -76,6 +77,7 @@ app.route('/api/me/avatar', avatar)
 app.route('/api/me', myGroups)
 app.route('/api/avatars', avatars)
 app.route('/api/users/onboarding', onboarding)
+app.route('/api/users/levels', languageLevelsApi)
 app.route('/api/users/friends', friends)
 app.route('/api/users', userProfile)
 

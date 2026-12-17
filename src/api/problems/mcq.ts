@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { STUDY_LEVEL } from '../../util/config/constants'
 import { awardSolveExp } from '../../util/db/exp'
+import { languageLevels } from '../../util/db/language-levels'
 import { submissions } from '../../util/db/submissions'
 import { users } from '../../util/db/users'
 import { type AuthEnv, requireAuth } from '../../util/http/auth'
@@ -93,8 +94,11 @@ mcq.get('', requireAuth, async (c) => {
     return c.json({ message }, 404)
   }
 
-  const user = await users.findById(userId)
-  const id = pickProblemId({ type: 'mcq', language, level: user?.studyLevel, solved })
+  // 언어를 정해 요청하면 그 언어의 수준, 아니면 온보딩 때 고른 수준으로 고른다
+  const studyLevel = language
+    ? await languageLevels.get(userId, language)
+    : (await users.findById(userId))?.studyLevel
+  const id = pickProblemId({ type: 'mcq', language, level: studyLevel, solved })
   const problem = toQuestion(unsolved.find((p) => p.id === id) ?? unsolved[0])
   return c.json({ problem }, 200)
 })

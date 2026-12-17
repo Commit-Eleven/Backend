@@ -11,6 +11,7 @@ import {
 } from '../../util/config/constants'
 import { findRecentExp } from '../../util/db/exp'
 import { invites } from '../../util/db/invites'
+import { languageLevels } from '../../util/db/language-levels'
 import { lessons } from '../../util/db/lessons'
 import { submissions } from '../../util/db/submissions'
 import { users } from '../../util/db/users'
@@ -110,7 +111,12 @@ me.patch('/learning', requireAuth, async (c) => {
   }
 
   const userId = c.get('userId')
-  await findMe(userId)
+  const before = await findMe(userId)
+  // 수준을 바꾸면 그 언어(안 보냈으면 지금 학습 언어)의 언어별 수준도 같이 바꾼다
+  if (body.level !== undefined) {
+    const language = (body.language ?? before.studyLanguage) as Language
+    if (isLanguage(language)) await languageLevels.set(userId, language, body.level as Level)
+  }
   await users.updateLearning(userId, {
     studyLanguage: body.language as Language | undefined,
     studyLevel: body.level as Level | undefined,

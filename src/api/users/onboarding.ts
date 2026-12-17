@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { STUDY_LANGUAGE, STUDY_LEVEL } from '../../util/config/constants'
+import { languageLevels } from '../../util/db/language-levels'
 import { users } from '../../util/db/users'
 import { type AuthEnv, requireAuth } from '../../util/http/auth'
 import { readJsonBody } from '../../util/http/body'
@@ -60,5 +61,6 @@ onboarding.post('/', requireAuth, async (c) => {
   if (isOnboarded(u)) throw Errors.duplicate('이미 온보딩을 끝냈음')
 
   await users.completeOnboarding(userId, body.language, body.level)
+  await languageLevels.set(userId, body.language, body.level)
   return ok(c, { studyLanguage: body.language, studyLevel: body.level })
 })
