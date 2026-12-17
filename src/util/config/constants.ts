@@ -1,3 +1,8 @@
+// 관리자 페이지 주인의 이메일(소문자)을 argon2id 로 바꾼 값. 저장소가 공개라서 이메일은 적지 않는다.
+// 바꾸려면: bun -e 'console.log(await Bun.password.hash("이메일",{algorithm:"argon2id",memoryCost:19456,timeCost:2}))'
+export const ADMIN_OWNER_HASH: string =
+  '$argon2id$v=19$m=19456,t=2,p=1$DWg2UhuKF9Y6yVZJsAGlgW0K/kZPQ9jwdqLzKUBX4Wk$jMs/5AhP+owCKmrF7wYQ0iQoodWEiBcscFZEkBR6NT8'
+
 export const USER_TIER = ['normal', 'creator', 'admin'] as const
 
 export const FRIEND_STATUS = ['pending', 'accepted'] as const

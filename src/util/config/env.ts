@@ -29,7 +29,7 @@ export const env = {
   // OAuth callback must return the browser to the app instead of rendering the token JSON.
   // Local development can override this with http://127.0.0.1:5173.
   frontendUrl: (Bun.env.FRONTEND_URL || 'https://codegram.me').replace(/\/+$/, ''),
-  // 관리자 페이지(/api/admin) 주인의 구글 이메일. 쉼표로 여러 개. 비어 있으면 페이지를 끈다
+  // 관리자 페이지(/api/admin) 주인을 더 넣을 때 쓰는 구글 이메일. 쉼표로 여러 개. 비워도 된다
   adminEmails: (Bun.env.ADMIN_EMAILS ?? '')
     .split(',')
     .map((email) => email.trim().toLowerCase())
