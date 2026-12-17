@@ -14,6 +14,8 @@ export async function awardSolveExp(
 ): Promise<ExpAward> {
   try {
     await db.transaction(async (tx) => {
+      // 사용자 행을 먼저 잠가서 같은 사람의 동시 제출을 차례로 처리한다 (교착 상태 방지)
+      await tx.select({ id: user.id }).from(user).where(eq(user.id, userId)).for('update')
       await tx.insert(expLog).values({ userId, problemId, amount, reason: 'solve' })
       await tx
         .update(user)
