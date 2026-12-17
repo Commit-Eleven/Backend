@@ -49,6 +49,7 @@ async function findGroupDetail(groupId: number) {
       id: user.id,
       nickname: user.nickname,
       tag: user.tag,
+      avatarUrl: user.avatarUrl,
       totalExp: user.totalExp,
       role: groupMember.role,
       joinedAt: groupMember.joinedAt,
@@ -341,12 +342,15 @@ groups.get('/:id/preview', requireAuth, async (c) => {
       isFull: group.memberCount >= group.capacity,
       createdAt: group.createdAt,
     },
-    owner: owner ? { id: owner.id, nickname: owner.nickname, tag: owner.tag } : null,
+    owner: owner
+      ? { id: owner.id, nickname: owner.nickname, tag: owner.tag, avatarUrl: owner.avatarUrl }
+      : null,
     members: visibleMembers.map((m) => ({
       id: m.id,
       nickname: m.nickname,
       tag: m.tag,
       role: m.role,
+      avatarUrl: m.avatarUrl,
     })),
     isMember: me !== undefined,
     isRequested: requestedIds.has(id),
@@ -508,6 +512,7 @@ groups.get('/:id/ranking', requireAuth, async (c) => {
       userId: user.id,
       nickname: user.nickname,
       tag: user.tag,
+      avatarUrl: user.avatarUrl,
       totalExp: user.totalExp,
     })
     .from(groupMember)
@@ -518,7 +523,13 @@ groups.get('/:id/ranking', requireAuth, async (c) => {
 
   const items = rows.map((row, index) => ({
     rank: index + 1,
-    user: { id: row.userId, nickname: row.nickname, tag: row.tag, totalExp: row.totalExp },
+    user: {
+      id: row.userId,
+      nickname: row.nickname,
+      tag: row.tag,
+      totalExp: row.totalExp,
+      avatarUrl: row.avatarUrl,
+    },
   }))
 
   return ok(c, {
